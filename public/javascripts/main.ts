@@ -407,7 +407,12 @@ declare const exports: {
     isEditLink = false,
     hasTimestamp = false
   ): string {
-    return getRecordUrl('funeral-homes', funeralHomeId, isEditLink, hasTimestamp)
+    return getRecordUrl(
+      'funeral-homes',
+      funeralHomeId,
+      isEditLink,
+      hasTimestamp
+    )
   }
 
   function getBurialSiteUrl(
