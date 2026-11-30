@@ -214,6 +214,21 @@
       <% } %>
     </div>
   </div>
+  <div class="panel-block is-block has-text-right">
+    <span class="has-text-grey">
+      <% if (contract.recordCreate_timeMillis === contract.recordUpdate_timeMillis) { %>
+      Created by
+      <em><%= contract.recordCreate_username %></em>
+      <% } else { %>
+      <% const updateDate = new Date(contract.recordUpdate_timeMillis) %>
+      Last updated by
+      <em><%= contract.recordUpdate_username %></em>
+      at
+      <em><%= dateTimeFunctions.dateToString(updateDate) %></em>
+      <em><%= dateTimeFunctions.dateToTimePeriodString(updateDate) %></em>
+      <% } %>
+    </span>
+  </div>
 </div>
 
 <% if ((contract.contractServiceTypes ?? []).length > 0) { %>

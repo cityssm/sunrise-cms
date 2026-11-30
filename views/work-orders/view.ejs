@@ -226,6 +226,21 @@
           </div>
         </div>
       </div>
+      <div class="panel-block is-block has-text-right">
+        <span class="has-text-grey">
+          <% if (workOrder.recordCreate_timeMillis === workOrder.recordUpdate_timeMillis) { %>
+          Created by
+          <em><%= workOrder.recordCreate_username %></em>
+          <% } else { %>
+          <% const updateDate = new Date(workOrder.recordUpdate_timeMillis) %>
+          Last updated by
+          <em><%= workOrder.recordUpdate_username %></em>
+          at
+          <em><%= dateTimeFunctions.dateToString(updateDate) %></em>
+          <em><%= dateTimeFunctions.dateToTimePeriodString(updateDate) %></em>
+          <% } %>
+        </span>
+      </div>
     </div>
 
     <div class="panel">
@@ -502,6 +517,7 @@
           </div>
         </div>
       </div>
+
       <% if (workOrder.workOrderMilestones.length === 0) { %>
       <div class="panel-block is-block">
         <div class="message is-info">
@@ -509,6 +525,7 @@
         </div>
       </div>
       <% } %>
+
       <%
         const currentDateNumber = dateTimeFunctions.dateToInteger(new Date())
       %>
