@@ -5,8 +5,8 @@ describe('Burial Sites - GPS Capture', () => {
     beforeEach('Loads page', () => {
         logout();
         login(testUpdate);
-        cy.visit('/burial-sites/gpsCapture');
-        cy.location('pathname').should('equal', '/burial-sites/gpsCapture');
+        cy.visit('/burial-sites/gps-capture');
+        cy.location('pathname').should('equal', '/burial-sites/gps-capture');
     });
     afterEach(logout);
     it('Has no detectable accessibility issues', () => {

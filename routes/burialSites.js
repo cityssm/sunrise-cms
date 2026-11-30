@@ -30,7 +30,7 @@ export default function getBurialSitesRouter() {
         .get('/', handler_search)
         .post('/doSearchBurialSites', handler_doSearchBurialSites);
     router
-        .get('/gpsCapture', updateCemeteriesGetHandler, handler_gpsCapture)
+        .get('/gps-capture', updateCemeteriesGetHandler, handler_gpsCapture)
         .post('/doSearchBurialSitesForGPS', updateCemeteriesPostHandler, handler_doSearchBurialSitesForGps)
         .post('/doUpdateBurialSiteLatitudeLongitude', updateCemeteriesPostHandler, handler_doUpdateBurialSiteLatitudeLongitude);
     router

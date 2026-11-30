@@ -33,7 +33,7 @@ describe('Read Only User', () => {
         cy.visit('/burial-sites');
         cy.get("a[href*='/new']").should('not.exist');
         cy.get("a[href*='/creator']").should('not.exist');
-        cy.get("a[href*='/gpsCapture']").should('not.exist');
+        cy.get("a[href*='/gps-capture']").should('not.exist');
     });
     it('Redirects to Dashboard when attempting to create or update a burial site', () => {
         cy.visit('/burial-sites/new');
@@ -42,8 +42,8 @@ describe('Read Only User', () => {
         cy.location('pathname').should('not.contain', 'edit');
         cy.visit('/burial-sites/creator');
         cy.location('pathname').should('not.contain', 'creator');
-        cy.visit('/burial-sites/gpsCapture');
-        cy.location('pathname').should('not.contain', 'gpsCapture');
+        cy.visit('/burial-sites/gps-capture');
+        cy.location('pathname').should('not.contain', 'gps-capture');
     });
     it('Has no link to create contracts on Contract Search', () => {
         cy.visit('/contracts');
