@@ -16,7 +16,7 @@ export default async function handler(request, response) {
             });
             return;
         }
-        const workOrderMilestones = await getWorkOrderMilestones({
+        const workOrderMilestones = getWorkOrderMilestones({
             workOrderId: request.body.workOrderId
         }, {
             orderBy: 'completion'
