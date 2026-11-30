@@ -28,7 +28,7 @@ import reopenWorkOrder from '../../database/reopenWorkOrder.js'
 import { updateBurialSiteStatus } from '../../database/updateBurialSite.js'
 import { buildBurialSiteName } from '../../helpers/burialSites.helpers.js'
 import { getDatabaseConnection } from '../../helpers/database.helpers.js'
-import type { BurialSite } from '../../types/record.types.js'
+import type { BurialSite, WorkOrder } from '../../types/record.types.js'
 
 import {
   getBurialSiteTypeId,
@@ -124,15 +124,20 @@ export default async function importFromWorkOrderCSV(): Promise<void> {
           database
         )
 
-        workOrder = await getWorkOrder(
+        workOrder = (await getWorkOrder(
           workOrderId,
           {
-            includeBurialSites: true,
-            includeComments: true,
-            includeMilestones: true
+            includeBurialSites: false,
+            includeComments: false,
+            includeMilestones: false
           },
           database
-        )
+        )) as WorkOrder
+
+        workOrder.workOrderBurialSites = []
+        workOrder.workOrderContracts = []
+        workOrder.workOrderComments = []
+        workOrder.workOrderMilestones = []
       }
 
       let burialSite: BurialSite | undefined
@@ -363,7 +368,14 @@ export default async function importFromWorkOrderCSV(): Promise<void> {
         intermentDepthId
       }
 
-      const contractId = addContract(contractForm, user, database)
+      const contractId = addContract(
+        contractForm,
+        {
+          ...user,
+          username: workOrder.recordCreate_username ?? user.username
+        },
+        database
+      )
 
       // Service Type
 

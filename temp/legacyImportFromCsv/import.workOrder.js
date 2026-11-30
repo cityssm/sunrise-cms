@@ -68,11 +68,15 @@ export default async function importFromWorkOrderCSV() {
                     workOrderTypeId: importIds.generalWorkOrderTypeId ?? 1,
                     workOrderStatusId: importIds.enteredWorkOrderStatusId ?? 1
                 }, user, database);
-                workOrder = await getWorkOrder(workOrderId, {
-                    includeBurialSites: true,
-                    includeComments: true,
-                    includeMilestones: true
-                }, database);
+                workOrder = (await getWorkOrder(workOrderId, {
+                    includeBurialSites: false,
+                    includeComments: false,
+                    includeMilestones: false
+                }, database));
+                workOrder.workOrderBurialSites = [];
+                workOrder.workOrderContracts = [];
+                workOrder.workOrderComments = [];
+                workOrder.workOrderMilestones = [];
             }
             let burialSite;
             if (!cremationCemeteryKeys.has(workOrderRow.WO_CEMETERY)) {
@@ -191,7 +195,10 @@ export default async function importFromWorkOrderCSV() {
                 intermentContainerTypeId,
                 intermentDepthId
             };
-            const contractId = addContract(contractForm, user, database);
+            const contractId = addContract(contractForm, {
+                ...user,
+                username: workOrder.recordCreate_username ?? user.username
+            }, database);
             if (workOrderRow.WO_INTERMENT_YR !== '') {
                 const burialSiteTypeId = getBurialSiteTypeId(workOrderRow.WO_CEMETERY);
                 addContractServiceType({
