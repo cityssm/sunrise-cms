@@ -453,7 +453,7 @@
                   <% } %>
                 </div>
               </div>
-            <% } %>
+            <% } // for contractFields %>
 
             <input
               id="contract--contractTypeFieldIds"
@@ -880,48 +880,53 @@ const burialSiteNameSegments = configFunctions.getConfigProperty('settings.buria
     <% } %>
 
     <% for (let segmentIndex = 1; segmentIndex <= 5; segmentIndex += 1) { %>
-      <%
-        const segmentIndexString = segmentIndex.toString();
-        const segment = burialSiteNameSegments.segments[segmentIndexString];
-      %>
-      <% if (segment?.isAvailable ?? false) { %>
-        <% if (segmentIndex !== 1 && (burialSiteNameSegments.separator ?? '') !== '') { %>
-          <p class="control">
-            <span class="button is-static">
-              <%= burialSiteNameSegments.separator %>
-            </span>
-          </p>
-        <% } %>
-        <% if ((segment.prefix ?? '') !== '') { %>
-          <p class="control">
-            <span class="button is-static">
-              <%= segment.prefix %>
-            </span>
-          </p>
-        <% } %>
-        <div class="control"
-          title="<%= segment.label ?? '' %>">
+    <%
+      const segmentIndexString = segmentIndex.toString();
+      const segment = burialSiteNameSegments.segments[segmentIndexString];
+    
+      if (!(segment?.isAvailable ?? false)) continue
+    %>
 
-          <input
-            class="input"
-            name="burialSiteNameSegment<%= segmentIndexString %>"
-            data-required="<%= (segment.isRequired ?? false) ? 'true' : 'false' %>"
-            type="text"
-            minlength="<%= Math.max(Math.min(segment.minLength ?? 1, 20), 1) %>"
-            maxlength="<%= Math.max(Math.min(segment.maxLength ?? 20, 20), 1) %>"
-            aria-label="<%= segment.label ?? '' %>"
-            placeholder="<%= segment.label ?? '' %>"
-          />
-        </div>
-        <% if ((segment.suffix ?? '') !== '') { %>
-          <p class="control">
-            <span class="button is-static">
-              <%= segment.suffix %>
-            </span>
-          </p>
-        <% } %>
-      <% } %>
+    <% if (segmentIndex !== 1 && (burialSiteNameSegments.separator ?? '') !== '') { %>
+    <p class="control">
+      <span class="button is-static">
+        <%= burialSiteNameSegments.separator %>
+      </span>
+    </p>
     <% } %>
+
+    <% if ((segment.prefix ?? '') !== '') { %>
+    <p class="control">
+      <span class="button is-static">
+        <%= segment.prefix %>
+      </span>
+    </p>
+    <% } %>
+
+    <div class="control"
+      title="<%= segment.label ?? '' %>">
+
+      <input
+        class="input"
+        name="burialSiteNameSegment<%= segmentIndexString %>"
+        data-required="<%= (segment.isRequired ?? false) ? 'true' : 'false' %>"
+        type="text"
+        minlength="<%= Math.max(Math.min(segment.minLength ?? 1, 20), 1) %>"
+        maxlength="<%= Math.max(Math.min(segment.maxLength ?? 20, 20), 1) %>"
+        aria-label="<%= segment.label ?? '' %>"
+        placeholder="<%= segment.label ?? '' %>"
+      />
+    </div>
+
+    <% if ((segment.suffix ?? '') !== '') { %>
+    <p class="control">
+      <span class="button is-static">
+        <%= segment.suffix %>
+      </span>
+    </p>
+    <% } %>
+  
+    <% } // end for segmentIndex %>
   </div>
 </div>
     

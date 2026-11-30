@@ -12,7 +12,10 @@ const isBurialSiteSearch = headTitle === t('cemeteries.burialSiteSearch');
       >
         <div class="columns is-mobile is-1">
           <div class="column is-narrow">
-            <span class="icon"><i class="fa-solid fa-plus-circle has-text-success-light" data-fa-glow="10" style="--fa-glow-color:var(--bulma-text)"></i></span>
+            <span class="icon">
+              <!-- eslint-disable-next-line @html-eslint/no-inline-styles -->
+              <i class="fa-solid fa-plus-circle has-text-success-light" data-fa-glow="10" style="--fa-glow-color:var(--bulma-text)"></i>
+            </span>
           </div>
           <div class="column is-hidden-touch has-text-weight-semibold">
             <%= t('cemeteries.createNewCemetery') %>
@@ -31,7 +34,10 @@ const isBurialSiteSearch = headTitle === t('cemeteries.burialSiteSearch');
       >
         <div class="columns is-mobile is-1">
           <div class="column is-narrow">
-            <span class="icon"><i class="fa-solid fa-plus-circle has-text-success-light" data-fa-glow="10" style="--fa-glow-color:var(--bulma-text)"></i></span>
+            <span class="icon">
+              <!-- eslint-disable-next-line @html-eslint/no-inline-styles -->
+              <i class="fa-solid fa-plus-circle has-text-success-light" data-fa-glow="10" style="--fa-glow-color:var(--bulma-text)"></i>
+            </span>
           </div>
           <div class="column is-hidden-touch has-text-weight-semibold">
             <%= t('cemeteries.createNewBurialSite') %>
@@ -141,6 +147,7 @@ const isBurialSiteSearch = headTitle === t('cemeteries.burialSiteSearch');
               <span class="fa-layers">
                 <i class="fa-solid fa-gear"></i>
                 <% if (configCounts.burialSiteTypes === 0) { %>
+                <!-- eslint-disable-next-line @html-eslint/no-inline-styles -->
                 <span class="fa-layers-counter" style="background:var(--bulma-danger)">0</span>
                 <% } %>
               </span>

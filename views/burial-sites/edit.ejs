@@ -275,12 +275,15 @@
               </span>
             </p>
             <% } %>
+            
             <% for (let segmentIndex = 1; segmentIndex <= 5; segmentIndex += 1) { %>
             <%
-            const segmentIndexString = segmentIndex.toString();
-            const segment = burialSiteNameSegments.segments[segmentIndexString];
+              const segmentIndexString = segmentIndex.toString();
+              const segment = burialSiteNameSegments.segments[segmentIndexString];
+
+              if (!(segment?.isAvailable ?? false)) continue
             %>
-            <% if (segment?.isAvailable ?? false) { %>
+
             <% if (segmentIndex !== 1 && (burialSiteNameSegments.separator ?? '') !== '') { %>
             <p class="control">
               <span class="button is-static">
@@ -288,6 +291,7 @@
               </span>
             </p>
             <% } %>
+
             <% if ((segment.prefix ?? '') !== '') { %>
             <p class="control">
               <span class="button is-static">
@@ -295,6 +299,7 @@
               </span>
             </p>
             <% } %>
+
             <div class="control"
               title="<%= segment.label ?? '' %>">
 
@@ -311,6 +316,7 @@
                 placeholder="<%= segment.label ?? '' %>"
               />
             </div>
+
             <% if ((segment.suffix ?? '') !== '') { %>
             <p class="control">
               <span class="button is-static">
@@ -318,7 +324,7 @@
               </span>
             </p>
             <% } %>
-            <% } %>
+
             <% } %>
           </div>
 
