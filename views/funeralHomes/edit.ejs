@@ -272,11 +272,11 @@
 <%- include('./_viewEdit-workOrders'); -%>
 <% } %>
 
-<%- include('../_footerA'); -%>
+<%- include('../_footer-a'); -%>
 
 <% if (configFunctions.getConfigProperty('settings.auditLog.enabled') && !isCreate) { %>
 <script src="<%= urlPrefix %>/javascripts/record.auditLog.js"></script>
 <% } %>
 <script src="<%= urlPrefix %>/javascripts/funeralHome.edit.js"></script>
 
-<%- include('../_footerB'); -%>
+<%- include('../_footer-b'); -%>

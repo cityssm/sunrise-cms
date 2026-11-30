@@ -271,11 +271,11 @@
 <%- include('./_viewEdit-burialSiteSummaries', { includeCreateButton: false }); -%>
 <%- include('./_viewEdit-workOrders'); -%>
 
-<%- include('../_footerA'); -%>
+<%- include('../_footer-a'); -%>
 
 <% if (configFunctions.getConfigProperty('settings.auditLog.enabled') && user.userProperties.canUpdateCemeteries) { %>
 <script src="<%= urlPrefix %>/javascripts/record.auditLog.js"></script>
 <% } %>
 <script src="<%= urlPrefix %>/javascripts/cemetery.view.js"></script>
 
-<%- include('../_footerB'); -%>
+<%- include('../_footer-b'); -%>

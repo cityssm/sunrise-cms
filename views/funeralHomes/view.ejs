@@ -161,11 +161,11 @@
 
 <%- include('./_viewEdit-workOrders'); -%>
 
-<%- include('../_footerA'); -%>
+<%- include('../_footer-a'); -%>
 
 <% if (configFunctions.getConfigProperty('settings.auditLog.enabled') && user.userProperties.canUpdateContracts) { %>
 <script src="<%= urlPrefix %>/javascripts/record.auditLog.js"></script>
 <% } %>
 <script src="<%= urlPrefix %>/javascripts/funeralHome.view.js"></script>
 
-<%- include('../_footerB'); -%>
+<%- include('../_footer-b'); -%>

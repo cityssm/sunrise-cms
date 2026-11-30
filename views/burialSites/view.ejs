@@ -305,11 +305,11 @@
 
 <%- include('./_viewEdit-contracts', { isEdit: false }) %>
 
-<%- include('../_footerA'); -%>
+<%- include('../_footer-a'); -%>
 
 <% if (configFunctions.getConfigProperty('settings.auditLog.enabled') && user.userProperties.canUpdateCemeteries) { %>
 <script src="<%= urlPrefix %>/javascripts/record.auditLog.js"></script>
 <% } %>
 <script src="<%= urlPrefix %>/javascripts/burialSite.view.js"></script>
 
-<%- include('../_footerB'); -%>
+<%- include('../_footer-b'); -%>
