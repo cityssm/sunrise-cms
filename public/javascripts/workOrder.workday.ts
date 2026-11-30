@@ -34,7 +34,7 @@ declare const exports: {
   const canUpdateWorkOrders =
     document.querySelector('main')?.dataset.canUpdateWorkOrders === 'true'
 
-  let currentDateString = cityssm.dateToString(new Date())
+  const currentDateString = cityssm.dateToString(new Date())
 
   let workdayDate = cityssm.dateStringToDate(exports.workdayDateString)
 
@@ -57,6 +57,9 @@ declare const exports: {
     )
 
     const isMilestoneCompleted = toggleButtonElement.ariaChecked === 'true'
+
+    const isMilestoneFuture =
+      cityssm.dateToString(workdayDate) > currentDateString
 
     function doToggleMilestone(): void {
       const workdayDateString = cityssm.dateToString(workdayDate)
@@ -100,6 +103,19 @@ declare const exports: {
 
         okButton: {
           text: 'Yes, Reopen this Milestone',
+
+          callbackFunction: doToggleMilestone
+        }
+      })
+    } else if (isMilestoneFuture) {
+      bulmaJS.confirm({
+        contextualColorName: 'warning',
+        title: 'Complete Future Work Order Milestone',
+
+        message: 'Are you sure you want to complete this future milestone?',
+
+        okButton: {
+          text: 'Yes, Complete this Milestone',
 
           callbackFunction: doToggleMilestone
         }
@@ -342,10 +358,11 @@ declare const exports: {
         </span>
       `
 
-    const milestoneTimeString =
-      milestone.workOrderMilestoneTime === null
-        ? 'Update Milestone Time'
-        : milestone.workOrderMilestoneTimePeriodString
+    const hasMilestoneTime = milestone.workOrderMilestoneTime !== null
+
+    const milestoneTimeString = hasMilestoneTime
+      ? milestone.workOrderMilestoneTimePeriodString
+      : 'Update Milestone Time'
 
     const milestoneTimeHtml =
       !isMilestoneCompleted && options.canUpdateThisWorkOrder
@@ -353,14 +370,16 @@ declare const exports: {
           <button
             class="button button--edit-milestone-time"
             data-work-order-milestone-id="${milestone.workOrderMilestoneId}"
-            data-work-order-milestone-time-string="${milestone.workOrderMilestoneTime === null ? '' : milestone.workOrderMilestoneTimeString}"
+            data-work-order-milestone-time-string="${hasMilestoneTime ? milestone.workOrderMilestoneTimeString : ''}"
             type="button"
             title="Edit Milestone Time"
           >
             ${milestoneTimeString}
           </button>
         `
-        : milestoneTimeString
+        : hasMilestoneTime
+          ? milestoneTimeString
+          : ''
 
     // eslint-disable-next-line browser-security/no-innerhtml
     milestoneElement.innerHTML = /* html */ `
@@ -587,15 +606,10 @@ declare const exports: {
   ): void {
     workdayContainer.replaceChildren()
 
-    currentDateString = cityssm.dateToString(new Date())
-
     for (const workOrder of workOrders) {
       const isWorkOrderClosed = workOrder.workOrderCloseDate !== null
 
-      const canUpdateThisWorkOrder =
-        !isWorkOrderClosed &&
-        canUpdateWorkOrders &&
-        cityssm.dateToString(workdayDate) <= currentDateString
+      const canUpdateThisWorkOrder = !isWorkOrderClosed && canUpdateWorkOrders // && cityssm.dateToString(workdayDate) <= currentDateString
 
       const workOrderElement = document.createElement('div')
       workOrderElement.className = 'panel avoid-page-break'

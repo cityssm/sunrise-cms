@@ -1,7 +1,7 @@
 {
     const { sunrise } = exports;
     const canUpdateWorkOrders = document.querySelector('main')?.dataset.canUpdateWorkOrders === 'true';
-    let currentDateString = cityssm.dateToString(new Date());
+    const currentDateString = cityssm.dateToString(new Date());
     let workdayDate = cityssm.dateStringToDate(exports.workdayDateString);
     const cemeteryFilterElement = document.querySelector('#filter--cemeteryId');
     const workdayContainer = document.querySelector('#container--workday');
@@ -10,6 +10,7 @@
         const toggleButtonElement = clickEvent.currentTarget;
         const workOrderMilestoneId = Math.trunc(Number(toggleButtonElement.dataset.workOrderMilestoneId ?? ''));
         const isMilestoneCompleted = toggleButtonElement.ariaChecked === 'true';
+        const isMilestoneFuture = cityssm.dateToString(workdayDate) > currentDateString;
         function doToggleMilestone() {
             const workdayDateString = cityssm.dateToString(workdayDate);
             cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/${isMilestoneCompleted ? 'doReopenWorkdayWorkOrderMilestone' : 'doCompleteWorkdayWorkOrderMilestone'}`, {
@@ -39,6 +40,17 @@
                 message: 'Are you sure you want to reopen this milestone?',
                 okButton: {
                     text: 'Yes, Reopen this Milestone',
+                    callbackFunction: doToggleMilestone
+                }
+            });
+        }
+        else if (isMilestoneFuture) {
+            bulmaJS.confirm({
+                contextualColorName: 'warning',
+                title: 'Complete Future Work Order Milestone',
+                message: 'Are you sure you want to complete this future milestone?',
+                okButton: {
+                    text: 'Yes, Complete this Milestone',
                     callbackFunction: doToggleMilestone
                 }
             });
@@ -198,22 +210,25 @@
           <i class="${milestoneCheckIcon}"></i>
         </span>
       `;
-        const milestoneTimeString = milestone.workOrderMilestoneTime === null
-            ? 'Update Milestone Time'
-            : milestone.workOrderMilestoneTimePeriodString;
+        const hasMilestoneTime = milestone.workOrderMilestoneTime !== null;
+        const milestoneTimeString = hasMilestoneTime
+            ? milestone.workOrderMilestoneTimePeriodString
+            : 'Update Milestone Time';
         const milestoneTimeHtml = !isMilestoneCompleted && options.canUpdateThisWorkOrder
             ? `
           <button
             class="button button--edit-milestone-time"
             data-work-order-milestone-id="${milestone.workOrderMilestoneId}"
-            data-work-order-milestone-time-string="${milestone.workOrderMilestoneTime === null ? '' : milestone.workOrderMilestoneTimeString}"
+            data-work-order-milestone-time-string="${hasMilestoneTime ? milestone.workOrderMilestoneTimeString : ''}"
             type="button"
             title="Edit Milestone Time"
           >
             ${milestoneTimeString}
           </button>
         `
-            : milestoneTimeString;
+            : hasMilestoneTime
+                ? milestoneTimeString
+                : '';
         milestoneElement.innerHTML = `
       <div class="columns is-mobile">
         <div class="column is-narrow">
@@ -366,12 +381,9 @@
     }
     function renderWorkOrders(workdayDateString, workOrders) {
         workdayContainer.replaceChildren();
-        currentDateString = cityssm.dateToString(new Date());
         for (const workOrder of workOrders) {
             const isWorkOrderClosed = workOrder.workOrderCloseDate !== null;
-            const canUpdateThisWorkOrder = !isWorkOrderClosed &&
-                canUpdateWorkOrders &&
-                cityssm.dateToString(workdayDate) <= currentDateString;
+            const canUpdateThisWorkOrder = !isWorkOrderClosed && canUpdateWorkOrders;
             const workOrderElement = document.createElement('div');
             workOrderElement.className = 'panel avoid-page-break';
             let progressTagClassName = '';
