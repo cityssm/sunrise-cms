@@ -4,7 +4,7 @@
   <ul>
     <li><a href="<%= urlPrefix %>/dashboard"><%= t('home') %></a></li>
     <li>
-      <a href="<%= urlPrefix %>/funeralHomes">
+      <a href="<%= urlPrefix %>/funeral-homes">
         <span class="icon is-small"><i class="fa-solid fa-place-of-worship"></i></span>
         <span><%= t('contracts.funeralHomes') %></span>
       </a>
@@ -47,7 +47,7 @@
       <% if (!funeralHomeIsDeleted) { %>
       <a
         class="button is-info"
-        href="<%= urlPrefix %>/funeralHomes/<%= funeralHome.funeralHomeId %>/previous"
+        href="<%= urlPrefix %>/funeral-homes/<%= funeralHome.funeralHomeId %>/previous"
         title="<%= t('contracts.previousFuneralHome') %>"
         rel="prev"
       >
@@ -56,7 +56,7 @@
       </a>
       <a
         class="button is-info"
-        href="<%= urlPrefix %>/funeralHomes/<%= funeralHome.funeralHomeId %>/next"
+        href="<%= urlPrefix %>/funeral-homes/<%= funeralHome.funeralHomeId %>/next"
         title="<%= t('next') %>"
         rel="next"
       >
@@ -78,7 +78,7 @@
         <div class="control">
           <a
             class="button is-primary"
-            href="<%= urlPrefix %>/funeralHomes/<%= funeralHome.funeralHomeId %>/edit"
+            href="<%= urlPrefix %>/funeral-homes/<%= funeralHome.funeralHomeId %>/edit"
           >
             <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
             <span>
@@ -110,7 +110,7 @@
                   data-record-create-millis="<%= funeralHome.recordCreate_timeMillis %>"
                   data-record-update-user="<%= funeralHome.recordUpdate_username %>"
                   data-record-update-millis="<%= funeralHome.recordUpdate_timeMillis %>"
-                  data-audit-log-url="<%= urlPrefix %>/funeralHomes/doGetRecordAuditLog"
+                  data-audit-log-url="<%= urlPrefix %>/funeral-homes/doGetRecordAuditLog"
                   href="#"
                 >
                   <span class="icon is-small"><i class="fa-solid fa-clock-rotate-left"></i></span>

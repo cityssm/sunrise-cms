@@ -29,7 +29,7 @@ export default async function handler(
 
     if (funeralHome === undefined) {
       response.redirect(
-        `${getConfigProperty('reverseProxy.urlPrefix')}/funeralHomes/?error=funeralHomeIdNotFound`
+        `${getConfigProperty('reverseProxy.urlPrefix')}/funeral-homes/?error=funeralHomeIdNotFound`
       )
       return
     }
@@ -68,7 +68,7 @@ export default async function handler(
       database
     )
 
-    response.render('funeralHomes/view', {
+    response.render('funeral-homes/view', {
       headTitle: funeralHome.funeralHomeName,
 
       funeralHome,

@@ -38,7 +38,7 @@ export default function handler(request: Request, response: Response): void {
     ? getUnprocessedOrderFormCount()
     : 0
 
-  response.render('funeralHomes/search', {
+  response.render('funeral-homes/search', {
     headTitle: i18next.t('contracts.funeralHomeSearch', {
       lng: response.locals.lng
     }),

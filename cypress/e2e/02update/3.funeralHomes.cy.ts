@@ -19,17 +19,17 @@ describe('Funeral Homes - Update', () => {
   afterEach(logout)
 
   it('Has a "Create" link on the Funeral Home Search', () => {
-    cy.visit('/funeralHomes', {
+    cy.visit('/funeral-homes', {
       retryOnNetworkFailure: true
     }).wait(minimumNavigationDelayMillis)
 
-    cy.location('pathname').should('equal', '/funeralHomes')
+    cy.location('pathname').should('equal', '/funeral-homes')
 
-    cy.get("a[href$='/funeralHomes/new']").should('exist')
+    cy.get("a[href$='/funeral-homes/new']").should('exist')
   })
 
   it('Creates a new funeral home', () => {
-    cy.visit('/funeralHomes/new')
+    cy.visit('/funeral-homes/new')
 
     cy.log('Check the accessibility')
 

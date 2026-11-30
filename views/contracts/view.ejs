@@ -293,7 +293,7 @@ const displayServicesPanel =
           <% if (contract.funeralHomeName === null) { %>
           <span class="has-text-grey">(<%= t('contracts.noFuneralHome') %>)</span>
           <% } else { %>
-          <a class="<%= contract.funeralHomeIsActive ? '' : 'has-text-danger-dark' %>" href="<%= urlPrefix %>/funeralHomes/<%= contract.funeralHomeId %>">
+          <a class="<%= contract.funeralHomeIsActive ? '' : 'has-text-danger-dark' %>" href="<%= urlPrefix %>/funeral-homes/<%= contract.funeralHomeId %>">
             <%= contract.funeralHomeName %>
           </a>
           <% } %>

@@ -9,8 +9,8 @@ describe('Funeral Home Search', () => {
     });
     afterEach(logout);
     it('Can view a funeral home from the search results', () => {
-        cy.visit('/funeralHomes');
-        cy.location('pathname').should('equal', '/funeralHomes');
+        cy.visit('/funeral-homes');
+        cy.location('pathname').should('equal', '/funeral-homes');
         cy.injectAxe();
         cy.checkA11y(undefined, undefined, logAccessibilityViolations);
         checkDeadLinks();
@@ -18,9 +18,9 @@ describe('Funeral Home Search', () => {
             .first()
             .then(($link) => {
             const href = $link.attr('href');
-            expect(href).to.include('/funeralHomes/');
+            expect(href).to.include('/funeral-homes/');
             cy.wrap($link).click().wait(minimumNavigationDelayMillis);
-            cy.location('pathname').should('include', '/funeralHomes/');
+            cy.location('pathname').should('include', '/funeral-homes/');
             cy.log('Check accessibility on the funeral home view page');
             cy.injectAxe();
             cy.checkA11y(undefined, undefined, logAccessibilityViolations);

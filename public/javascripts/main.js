@@ -237,7 +237,7 @@
         return getRecordUrl('cemeteries', cemeteryId, isEditLink, hasTimestamp);
     }
     function getFuneralHomeUrl(funeralHomeId = '', isEditLink = false, hasTimestamp = false) {
-        return getRecordUrl('funeralHomes', funeralHomeId, isEditLink, hasTimestamp);
+        return getRecordUrl('funeral-homes', funeralHomeId, isEditLink, hasTimestamp);
     }
     function getBurialSiteUrl(burialSiteId = '', isEditLink = false, hasTimestamp = false) {
         return getRecordUrl('burialSites', burialSiteId, isEditLink, hasTimestamp);

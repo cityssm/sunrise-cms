@@ -15,7 +15,7 @@ export default function handler(
     response.redirect(
       `${getConfigProperty(
         'reverseProxy.urlPrefix'
-      )}/funeralHomes/?error=noNextFuneralHomeIdFound`
+      )}/funeral-homes/?error=noNextFuneralHomeIdFound`
     )
     return
   }
@@ -23,6 +23,6 @@ export default function handler(
   response.redirect(
     `${getConfigProperty(
       'reverseProxy.urlPrefix'
-    )}/funeralHomes/${nextFuneralHomeId.toString()}`
+    )}/funeral-homes/${nextFuneralHomeId.toString()}`
   )
 }

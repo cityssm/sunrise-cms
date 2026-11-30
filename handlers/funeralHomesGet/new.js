@@ -11,7 +11,7 @@ export default function handler(_request, response) {
         funeralHomePhoneNumber: '',
         isAvailableOnPortal: false
     };
-    response.render('funeralHomes/edit', {
+    response.render('funeral-homes/edit', {
         headTitle: i18next.t('contracts.createNewFuneralHome', {
             lng: response.locals.lng
         }),

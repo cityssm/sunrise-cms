@@ -437,7 +437,7 @@ export default async function getApp(): Promise<express.Express> {
     .use(`${urlPrefix}/print`, sessionCheckHandler, routerPrint())
     .use(`${urlPrefix}/cemeteries`, sessionCheckHandler, routerCemeteries())
     .use(`${urlPrefix}/burialSites`, sessionCheckHandler, routerBurialSites())
-    .use(`${urlPrefix}/funeralHomes`, sessionCheckHandler, routerFuneralHomes())
+    .use(`${urlPrefix}/funeral-homes`, sessionCheckHandler, routerFuneralHomes())
     .use(`${urlPrefix}/contracts`, sessionCheckHandler, await routerContracts())
     .use(`${urlPrefix}/workOrders`, sessionCheckHandler, routerWorkOrders())
     .use(`${urlPrefix}/reports`, sessionCheckHandler, routerReports())

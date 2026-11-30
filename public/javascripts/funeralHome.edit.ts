@@ -46,7 +46,7 @@ declare const exports: {
     formEvent.preventDefault()
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/funeralHomes/${isCreate ? 'doCreateFuneralHome' : 'doUpdateFuneralHome'}`,
+      `${sunrise.urlPrefix}/funeral-homes/${isCreate ? 'doCreateFuneralHome' : 'doUpdateFuneralHome'}`,
       funeralHomeForm,
       (
         responseJSON: DoCreateFuneralHomeResponse | DoUpdateFuneralHomeResponse
@@ -90,7 +90,7 @@ declare const exports: {
 
       function doDelete(): void {
         cityssm.postJSON(
-          `${sunrise.urlPrefix}/funeralHomes/doDeleteFuneralHome`,
+          `${sunrise.urlPrefix}/funeral-homes/doDeleteFuneralHome`,
           {
             funeralHomeId
           },

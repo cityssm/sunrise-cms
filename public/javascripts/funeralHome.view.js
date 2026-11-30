@@ -10,7 +10,7 @@
             return;
         }
         function doRestore() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/funeralHomes/doRestoreFuneralHome`, { funeralHomeId }, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/funeral-homes/doRestoreFuneralHome`, { funeralHomeId }, (responseJSON) => {
                 if (responseJSON.success) {
                     globalThis.location.reload();
                 }

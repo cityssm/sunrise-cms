@@ -4,14 +4,14 @@
   <ul>
     <li><a href="<%= urlPrefix %>/dashboard"><%= t('home') %></a></li>
     <li>
-      <a href="<%= urlPrefix %>/funeralHomes">
+      <a href="<%= urlPrefix %>/funeral-homes">
         <span class="icon is-small"><i class="fa-solid fa-place-of-worship"></i></span>
         <span><%= t('contracts.funeralHomes') %></span>
       </a>
     </li>
     <% if (!isCreate) { %>
     <li>
-      <a href="<%= urlPrefix %>/funeralHomes/<%= funeralHome.funeralHomeId %>">
+      <a href="<%= urlPrefix %>/funeral-homes/<%= funeralHome.funeralHomeId %>">
         <%= funeralHome.funeralHomeName || ('(' + t('contracts.noName') + ')') %>
       </a>
     </li>
@@ -47,7 +47,7 @@
   <div class="column is-narrow has-text-right">
     <div class="buttons is-right">
       <% if (isCreate) { %>
-      <a class="button is-danger is-light" href="<%= urlPrefix %>/funeralHomes">
+      <a class="button is-danger is-light" href="<%= urlPrefix %>/funeral-homes">
         <%= t('cancel') %>
       </a>
       <button class="button is-primary is-light" type="submit" form="form--funeralHome">
@@ -96,7 +96,7 @@
                   data-record-create-millis="<%= funeralHome.recordCreate_timeMillis %>"
                   data-record-update-user="<%= funeralHome.recordUpdate_username %>"
                   data-record-update-millis="<%= funeralHome.recordUpdate_timeMillis %>"
-                  data-audit-log-url="<%= urlPrefix %>/funeralHomes/doGetRecordAuditLog"
+                  data-audit-log-url="<%= urlPrefix %>/funeral-homes/doGetRecordAuditLog"
                   href="#"
                 >
                   <span class="icon"><i class="fa-solid fa-clock-rotate-left"></i></span>

@@ -17,7 +17,7 @@
     }
     function updateFuneralHome(formEvent) {
         formEvent.preventDefault();
-        cityssm.postJSON(`${sunrise.urlPrefix}/funeralHomes/${isCreate ? 'doCreateFuneralHome' : 'doUpdateFuneralHome'}`, funeralHomeForm, (responseJSON) => {
+        cityssm.postJSON(`${sunrise.urlPrefix}/funeral-homes/${isCreate ? 'doCreateFuneralHome' : 'doUpdateFuneralHome'}`, funeralHomeForm, (responseJSON) => {
             if (!('success' in responseJSON) || responseJSON.success) {
                 clearUnsavedChanges();
                 if (isCreate) {
@@ -48,7 +48,7 @@
         ?.addEventListener('click', (clickEvent) => {
         clickEvent.preventDefault();
         function doDelete() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/funeralHomes/doDeleteFuneralHome`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/funeral-homes/doDeleteFuneralHome`, {
                 funeralHomeId
             }, (responseJSON) => {
                 if (responseJSON.success) {

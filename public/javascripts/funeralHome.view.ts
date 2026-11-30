@@ -32,7 +32,7 @@ declare const exports: {
 
       function doRestore(): void {
         cityssm.postJSON(
-          `${sunrise.urlPrefix}/funeralHomes/doRestoreFuneralHome`,
+          `${sunrise.urlPrefix}/funeral-homes/doRestoreFuneralHome`,
           { funeralHomeId },
           (responseJSON: DoRestoreFuneralHomeResponse) => {
             if (responseJSON.success) {

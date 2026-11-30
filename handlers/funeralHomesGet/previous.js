@@ -4,8 +4,8 @@ export default function handler(request, response) {
     const funeralHomeId = Math.trunc(Number(request.params.funeralHomeId));
     const previousFuneralHomeId = getPreviousFuneralHomeId(funeralHomeId);
     if (previousFuneralHomeId === undefined) {
-        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/funeralHomes/?error=noPreviousFuneralHomeIdFound`);
+        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/funeral-homes/?error=noPreviousFuneralHomeIdFound`);
         return;
     }
-    response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/funeralHomes/${previousFuneralHomeId.toString()}`);
+    response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/funeral-homes/${previousFuneralHomeId.toString()}`);
 }

@@ -12,7 +12,7 @@ export default async function handler(request, response) {
         database = getDatabaseConnection();
         const funeralHome = getFuneralHome(request.params.funeralHomeId, false, database);
         if (funeralHome === undefined) {
-            response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/funeralHomes/?error=funeralHomeIdNotFound`);
+            response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/funeral-homes/?error=funeralHomeIdNotFound`);
             return;
         }
         const contracts = await getContracts({
@@ -36,12 +36,12 @@ export default async function handler(request, response) {
             includeComments: false,
             includeMilestones: true
         }, database);
-        response.render('funeralHomes/edit', {
+        response.render('funeral-homes/edit', {
             headTitle: funeralHome.funeralHomeName,
             funeralHome,
+            isCreate: false,
             contracts: contracts.contracts,
-            relatedOpenWorkOrders: relatedOpenWorkOrders.workOrders,
-            isCreate: false
+            relatedOpenWorkOrders: relatedOpenWorkOrders.workOrders
         });
     }
     catch (error) {
