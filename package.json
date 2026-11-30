@@ -71,7 +71,7 @@
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "csrf-csrf": "^4.1.0",
-    "date-holidays": "^3.39.2",
+    "date-holidays": "^4.0.0",
     "ejs": "^7.0.2",
     "exit-hook": "^5.1.0",
     "express": "^5.3.0",
