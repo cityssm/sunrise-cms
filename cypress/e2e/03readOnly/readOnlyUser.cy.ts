@@ -110,8 +110,8 @@ describe('Read Only User', () => {
   it('Redirects to Dashboard when attempting to access admin sections', () => {
     const adminPaths = [
       '/admin/fees',
-      '/admin/contractTypes',
-      '/admin/burialSiteTypes',
+      '/admin/contract-types',
+      '/admin/burial-site-types',
       '/admin/tables',
       '/admin/users',
       '/admin/settings',

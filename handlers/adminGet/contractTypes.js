@@ -13,7 +13,7 @@ export default function handler(_request, response) {
             contractTypePrintTitles[printEjs] = printConfig.title;
         }
     }
-    response.render('admin/contractTypes', {
+    response.render('admin/contract-types', {
         headTitle: i18next.t('admin:contractTypeManagement', {
             lng: response.locals.lng
         }),

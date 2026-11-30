@@ -89,14 +89,17 @@ export async function authenticate(
 /* cspell:ignore burialsites burialsitetypes contracttypes milestonecalendar updatelog workorders */
 
 const safeRedirects = new Set([
-  '/admin/burialsitetypes',
+  '/admin/audit-logs',
+  '/admin/burial-site-types',
   '/admin/cleanup',
-  '/admin/contracttypes',
+  '/admin/contract-types',
   '/admin/fees',
   '/admin/settings',
+  '/admin/stat-holidays',
   '/admin/tables',
-  '/burialsites',
-  '/burialsites/new',
+  '/admin/users',
+  '/burial-sites',
+  '/burial-sites/new',
   '/cemeteries',
   '/cemeteries/new',
   '/contracts',
@@ -104,15 +107,15 @@ const safeRedirects = new Set([
   '/dashboard',
   '/dashboard/updatelog',
   '/reports',
-  '/workorders',
-  '/workorders/milestonecalendar',
-  '/workorders/new',
-  '/workorders/outlook',
-  '/workorders/workday'
+  '/work-orders',
+  '/work-orders/milestone-calendar',
+  '/work-orders/new',
+  '/work-orders/outlook',
+  '/work-orders/workday'
 ])
 
 const recordUrl =
-  /^\/(?:cemeteries|burialsites|contracts|funeralHomes|workorders)\/\d+(?:\/edit)?$/v
+  /^\/(?:cemeteries|burial-sites|contracts|funeral-homes|work-orders)\/\d+(?:\/edit)?$/v
 
 const printUrl = /^\/print\/(?:pdf|screen)\/[\d\-/=?A-Za-z]+$/
 

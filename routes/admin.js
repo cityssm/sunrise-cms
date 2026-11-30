@@ -118,7 +118,7 @@ export default function getAdminRouter() {
         .post('/doMoveFeeDown', handler_doMoveFeeDown)
         .post('/doDeleteFee', handler_doDeleteFee);
     router
-        .get('/contractTypes', handler_contractTypes)
+        .get('/contract-types', handler_contractTypes)
         .post('/doAddContractType', handler_doAddContractType)
         .post('/doUpdateContractType', handler_doUpdateContractType)
         .post('/doMoveContractTypeUp', handler_doMoveContractTypeUp)
@@ -136,7 +136,7 @@ export default function getAdminRouter() {
         .post('/doMoveContractTypePrintDown', handler_doMoveContractTypePrintDown)
         .post('/doDeleteContractTypePrint', handler_doDeleteContractTypePrint);
     router
-        .get('/burialSiteTypes', handler_burialSiteTypes)
+        .get('/burial-site-types', handler_burialSiteTypes)
         .post('/doAddBurialSiteType', handler_doAddBurialSiteType)
         .post('/doUpdateBurialSiteType', handler_doUpdateBurialSiteType)
         .post('/doMoveBurialSiteTypeUp', handler_doMoveBurialSiteTypeUp)
@@ -211,8 +211,9 @@ export default function getAdminRouter() {
         .post('/doDeleteUser', handler_doDeleteUser);
     router
         .get('/settings', handler_settings)
-        .post('/doUpdateSetting', handler_doUpdateSetting)
-        .get('/statHolidays', handler_statHolidays)
+        .post('/doUpdateSetting', handler_doUpdateSetting);
+    router
+        .get('/stat-holidays', handler_statHolidays)
         .post('/doUpdateStatHolidays', handler_doUpdateStatHolidays)
         .post('/doGetStatHolidayLocationOptions', handler_doGetStatHolidayLocationOptions)
         .post('/doAddStatHolidayDate', handler_doAddStatHolidayDate)

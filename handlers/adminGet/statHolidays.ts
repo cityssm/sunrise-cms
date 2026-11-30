@@ -16,7 +16,7 @@ export default function handler(_request: Request, response: Response): void {
 
   const upcomingStatHolidays = getUpcomingStatHolidays(statHolidaySettings)
 
-  response.render('admin/statHolidays', {
+  response.render('admin/stat-holidays', {
     headTitle: i18next.t('admin:statHolidayManagement', {
       lng: response.locals.lng
     }),

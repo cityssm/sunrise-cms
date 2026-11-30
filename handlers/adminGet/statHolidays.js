@@ -4,7 +4,7 @@ export default function handler(_request, response) {
     const statHolidaySettings = getWorkOrderStatHolidaySettings();
     const holidayLocationOptions = getHolidayLocationOptions(statHolidaySettings);
     const upcomingStatHolidays = getUpcomingStatHolidays(statHolidaySettings);
-    response.render('admin/statHolidays', {
+    response.render('admin/stat-holidays', {
         headTitle: i18next.t('admin:statHolidayManagement', {
             lng: response.locals.lng
         }),

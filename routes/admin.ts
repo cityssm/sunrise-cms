@@ -133,7 +133,7 @@ export default function getAdminRouter(): Router {
    */
 
   router
-    .get('/contractTypes', handler_contractTypes)
+    .get('/contract-types', handler_contractTypes)
     .post('/doAddContractType', handler_doAddContractType)
     .post('/doUpdateContractType', handler_doUpdateContractType)
     .post('/doMoveContractTypeUp', handler_doMoveContractTypeUp)
@@ -162,7 +162,7 @@ export default function getAdminRouter(): Router {
    */
 
   router
-    .get('/burialSiteTypes', handler_burialSiteTypes)
+    .get('/burial-site-types', handler_burialSiteTypes)
     .post('/doAddBurialSiteType', handler_doAddBurialSiteType)
     .post('/doUpdateBurialSiteType', handler_doUpdateBurialSiteType)
     .post('/doMoveBurialSiteTypeUp', handler_doMoveBurialSiteTypeUp)
@@ -310,7 +310,9 @@ export default function getAdminRouter(): Router {
   router
     .get('/settings', handler_settings)
     .post('/doUpdateSetting', handler_doUpdateSetting)
-    .get('/statHolidays', handler_statHolidays)
+
+  router
+    .get('/stat-holidays', handler_statHolidays)
     .post('/doUpdateStatHolidays', handler_doUpdateStatHolidays)
     .post(
       '/doGetStatHolidayLocationOptions',

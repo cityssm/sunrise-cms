@@ -18,11 +18,11 @@ describe('Admin - Contract Type Management', () => {
     logout()
     login(testAdmin)
 
-    cy.visit('/admin/contractTypes', {
+    cy.visit('/admin/contract-types', {
       retryOnNetworkFailure: true
     }).wait(minimumNavigationDelayMillis)
 
-    cy.location('pathname').should('equal', '/admin/contractTypes')
+    cy.location('pathname').should('equal', '/admin/contract-types')
   })
 
   afterEach(logout)

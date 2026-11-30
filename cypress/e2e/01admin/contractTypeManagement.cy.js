@@ -7,10 +7,10 @@ describe('Admin - Contract Type Management', () => {
     beforeEach('Loads page', () => {
         logout();
         login(testAdmin);
-        cy.visit('/admin/contractTypes', {
+        cy.visit('/admin/contract-types', {
             retryOnNetworkFailure: true
         }).wait(minimumNavigationDelayMillis);
-        cy.location('pathname').should('equal', '/admin/contractTypes');
+        cy.location('pathname').should('equal', '/admin/contract-types');
     });
     afterEach(logout);
     it('Adds a new contract type', () => {

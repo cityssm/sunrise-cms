@@ -7,10 +7,10 @@ describe('Admin - Burial Site Type Management', () => {
     beforeEach('Loads page', () => {
         logout();
         login(testAdmin);
-        cy.visit('/admin/burialSiteTypes', {
+        cy.visit('/admin/burial-site-types', {
             retryOnNetworkFailure: true
         }).wait(minimumNavigationDelayMillis);
-        cy.location('pathname').should('equal', '/admin/burialSiteTypes');
+        cy.location('pathname').should('equal', '/admin/burial-site-types');
     });
     afterEach(logout);
     it('Has no detectable accessibility issues', () => {
