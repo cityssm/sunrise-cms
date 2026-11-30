@@ -87,10 +87,7 @@
           <th class="has-width-1">&nbsp;</th>
           <% } %>
           <th>Contract Type</th>
-          <th>Contract Date</th>
-          <% if (configFunctions.getConfigProperty("settings.contracts.contractEndDateIsAvailable")) { %>
-          <th>End Date</th>
-          <% } %>
+          <th>Action Date</th>
           <th>Interments</th>
         </tr>
       </thead>
@@ -116,16 +113,33 @@
               #<%= contract.contractNumber %>
             </span>
           </td>
-          <td><%= contract.contractStartDateString %></td>
-          <% if (configFunctions.getConfigProperty("settings.contracts.contractEndDateIsAvailable")) { %>
           <td>
-            <% if (contract.contractEndDate) { %>
-            <%= contract.contractEndDateString %>
+            <% if (contract.funeralDate !== null) { %>
+            <ul class="fa-ul ml-5">
+              <li title="Service Date">
+                <span class="fa-li"><i class="fa-solid fa-place-of-worship"></i></span>
+                <span>
+                  <%= contract.funeralDateString ?? '' %><br />
+                  <span class="is-size-7"><%= contract.funeralTimePeriodString ?? '' %></span>
+                </span>
+              </li>
+            </ul>
+            <% } else if (contract.contractIsFuture) { %>
+            <ul class="fa-ul ml-5">
+              <li title="Future Contract">
+                <span class="fa-li"><i class="fa-solid fa-flip-horizontal fa-clock-rotate-left"></i></span>
+                <span><%= contract.contractStartDateString %></span>
+              </li>
+            </ul>
             <% } else { %>
-            <span class="has-text-grey">(<%= t('noEndDate') %>)</span>
+            <ul class="fa-ul ml-5">
+              <li title="Contract Date">
+                <span class="fa-li"><i class="fa-solid fa-play"></i></span>
+                <span><%= contract.contractStartDateString %></span>
+              </li>
+            </ul>
             <% } %>
           </td>
-          <% } %>
           <td>
             <% if (contract.contractInterments.length === 0) { %>
             <span class="has-text-grey">(<%= t('contracts.noInterments') %>)</span>
