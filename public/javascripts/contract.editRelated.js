@@ -58,8 +58,7 @@
       <thead>
         <tr>
           <th>${cityssm.escapeHTML(i18next.t('contracts.contractType'))}</th>
-          <th>${cityssm.escapeHTML(i18next.t('contracts.contractDate'))}</th>
-          ${contractEndDateIsAvailable ? `<th>${cityssm.escapeHTML(i18next.t('contracts.endDate'))}</th>` : ''}
+          <th>${cityssm.escapeHTML(i18next.t('contracts.actionDate'))}</th>
           <th>${cityssm.escapeHTML(i18next.t('contracts.recipients'))}</th>
           <th></th>
         </tr>
@@ -81,6 +80,34 @@
             const contractRowElement = document.createElement('tr');
             contractRowElement.dataset.contractId =
                 relatedContract.contractId.toString();
+            let contractDateHtml;
+            if (relatedContract.funeralDate !== null) {
+                contractDateHtml = `<ul class="fa-ul ml-5">
+            <li title="Service Date">
+              <span class="fa-li"><i class="fa-solid fa-place-of-worship"></i></span>
+              <span>
+                ${cityssm.escapeHTML(relatedContract.funeralDateString ?? '')}<br />
+                <span class="is-size-7">${cityssm.escapeHTML(relatedContract.funeralTimePeriodString ?? '')}</span>
+              </span>
+            </li>
+          </ul>`;
+            }
+            else if (relatedContract.contractIsFuture) {
+                contractDateHtml = `<ul class="fa-ul ml-5">
+            <li title="Future Contract">
+              <span class="fa-li"><i class="fa-solid fa-flip-horizontal fa-clock-rotate-left"></i></span>
+              <span>${cityssm.escapeHTML(relatedContract.contractStartDateString)}</span>
+            </li>
+          </ul>`;
+            }
+            else {
+                contractDateHtml = `<ul class="fa-ul ml-5">
+            <li title="Contract Date">
+              <span class="fa-li"><i class="fa-solid fa-play"></i></span>
+              <span>${cityssm.escapeHTML(relatedContract.contractStartDateString)}</span>
+            </li>
+          </ul>`;
+            }
             contractRowElement.innerHTML = `
         <td>
           <a class="has-text-weight-bold"
@@ -89,7 +116,7 @@
           </a><br />
           <span class="is-size-7">#${relatedContract.contractNumber}</span>
         </td>
-        <td>${relatedContract.contractStartDateString}</td>
+        <td>${contractDateHtml}</td>
         ${contractEndDateIsAvailable
                 ? `
               <td>

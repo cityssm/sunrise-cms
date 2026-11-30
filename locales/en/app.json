@@ -184,6 +184,7 @@
   
   "contract": "Contract",
   "contracts": "Contracts",
+  "contracts.actionDate": "Action Date",
   "contracts.addRelatedContract": "Add Related Contract",
   "contracts.birthDate": "Birth Date",
   "contracts.birthPlace": "Birth Place",
