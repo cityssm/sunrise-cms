@@ -9,11 +9,11 @@ export default function getDashboardRouter() {
     const router = Router();
     router.get('/', handler_dashboard);
     router
-        .get('/userSettings', handler_userSettings)
+        .get('/user-settings', handler_userSettings)
         .post('/doUpdateConsignoCloudUserSettings', handler_doUpdateConsignoCloudUserSettings)
         .post('/doResetApiKey', handler_doResetApiKey);
     router
-        .get('/updateLog', handler_updateLog)
+        .get('/update-log', handler_updateLog)
         .post('/doGetRecordUpdateLog', handler_doGetRecordUpdateLog);
     return router;
 }

@@ -1,3 +1,5 @@
+/* eslint-disable express-security/require-route-authentication -- Authentication handled in app */
+
 import { Router } from 'express'
 
 import handler_dashboard from '../handlers/dashboardGet/dashboard.js'
@@ -16,7 +18,7 @@ export default function getDashboardRouter(): Router {
   // User Settings
 
   router
-    .get('/userSettings', handler_userSettings)
+    .get('/user-settings', handler_userSettings)
     .post(
       '/doUpdateConsignoCloudUserSettings',
       handler_doUpdateConsignoCloudUserSettings
@@ -26,7 +28,7 @@ export default function getDashboardRouter(): Router {
   // Update Log
 
   router
-    .get('/updateLog', handler_updateLog)
+    .get('/update-log', handler_updateLog)
     .post('/doGetRecordUpdateLog', handler_doGetRecordUpdateLog)
 
   return router

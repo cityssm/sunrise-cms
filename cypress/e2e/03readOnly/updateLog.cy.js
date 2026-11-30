@@ -8,8 +8,8 @@ describe('Update Log', () => {
     });
     afterEach(logout);
     it('Has no detectable accessibility issues', () => {
-        cy.visit('/dashboard/updateLog');
-        cy.location('pathname').should('equal', '/dashboard/updateLog');
+        cy.visit('/dashboard/update-log');
+        cy.location('pathname').should('equal', '/dashboard/update-log');
         cy.injectAxe();
         cy.checkA11y(undefined, undefined, logAccessibilityViolations);
         checkDeadLinks();
