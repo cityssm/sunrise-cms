@@ -26,7 +26,7 @@ const isBurialSiteSearch = headTitle === t('cemeteries.burialSiteSearch');
   <ul class="menu-list">
     <li>
       <a
-        href="<%= urlPrefix %>/burialSites/new"
+        href="<%= urlPrefix %>/burial-sites/new"
         title="<%= t('cemeteries.createBurialSite') %>"
       >
         <div class="columns is-mobile is-1">
@@ -63,7 +63,7 @@ const isBurialSiteSearch = headTitle === t('cemeteries.burialSiteSearch');
     <li>
       <a
         class="<%= (isBurialSiteSearch ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/burialSites"
+        href="<%= urlPrefix %>/burial-sites"
         title="<%= t('cemeteries.burialSiteSearch') %>"
         rel="search"
       >
@@ -78,7 +78,7 @@ const isBurialSiteSearch = headTitle === t('cemeteries.burialSiteSearch');
     <li>
       <a
         class="<%= (headTitle === t('cemeteries.burialSiteMap') ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/burialSites/map"
+        href="<%= urlPrefix %>/burial-sites/map"
         title="<%= t('cemeteries.burialSiteMap') %>"
       >
         <div class="columns is-mobile is-1">
@@ -98,7 +98,7 @@ const isBurialSiteSearch = headTitle === t('cemeteries.burialSiteSearch');
     <li>
       <a
         class="<%= (headTitle === t('cemeteries.burialSiteRangeCreator') ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/burialSites/creator"
+        href="<%= urlPrefix %>/burial-sites/creator"
         title="<%= t('cemeteries.burialSiteRangeCreator') %>"
       >
         <div class="columns is-mobile is-1">
@@ -112,7 +112,7 @@ const isBurialSiteSearch = headTitle === t('cemeteries.burialSiteSearch');
     <li>
       <a
         class="<%= (headTitle === t('cemeteries.gpsCoordinateCapture') ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/burialSites/gpsCapture"
+        href="<%= urlPrefix %>/burial-sites/gpsCapture"
         title="<%= t('cemeteries.gpsCoordinateCapture') %>"
       >
         <div class="columns is-mobile is-1">

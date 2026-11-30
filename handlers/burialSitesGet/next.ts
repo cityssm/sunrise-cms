@@ -15,7 +15,7 @@ export default function handler(
     response.redirect(
       `${getConfigProperty(
         'reverseProxy.urlPrefix'
-      )}/burialSites/?error=noNextBurialSiteIdFound`
+      )}/burial-sites/?error=noNextBurialSiteIdFound`
     )
     return
   }
@@ -23,6 +23,6 @@ export default function handler(
   response.redirect(
     `${getConfigProperty(
       'reverseProxy.urlPrefix'
-    )}/burialSites/${nextBurialSiteId.toString()}`
+    )}/burial-sites/${nextBurialSiteId.toString()}`
   )
 }

@@ -57,7 +57,7 @@ export default async function handler(
   const burialSiteTypes = getCachedBurialSiteTypes()
   const burialSiteStatuses = getCachedBurialSiteStatuses()
 
-  response.render('burialSites/edit', {
+  response.render('burial-sites/edit', {
     headTitle: i18next.t('cemeteries.createBurialSite', {
       lng: response.locals.lng
     }),

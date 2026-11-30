@@ -4,7 +4,7 @@
   <ul>
     <li><a href="<%= urlPrefix %>/dashboard"><%= t('home') %></a></li>
     <li>
-      <a href="<%= urlPrefix %>/burialSites">
+      <a href="<%= urlPrefix %>/burial-sites">
         <span class="icon is-small"><i class="fa-solid fa-map-pin"></i></span>
         <span><%= t('cemeteries.burialSites') %></span>
       </a>
@@ -56,7 +56,7 @@
     <div class="buttons is-right">
       <a
         class="button is-info"
-        href="<%= urlPrefix %>/burialSites/<%= burialSite.burialSiteId %>/previous"
+        href="<%= urlPrefix %>/burial-sites/<%= burialSite.burialSiteId %>/previous"
         title="Previous Burial Site"
         rel="prev"
       >
@@ -65,7 +65,7 @@
       </a>
       <a
         class="button is-info"
-        href="<%= urlPrefix %>/burialSites/<%= burialSite.burialSiteId %>/next"
+        href="<%= urlPrefix %>/burial-sites/<%= burialSite.burialSiteId %>/next"
         title="Next Burial Site"
         rel="next"
       >
@@ -76,7 +76,7 @@
       <div class="field has-addons">
         <div class="control">
           <a class="button is-primary"
-            href="<%= urlPrefix %>/burialSites/<%= burialSite.burialSiteId %>/edit"
+            href="<%= urlPrefix %>/burial-sites/<%= burialSite.burialSiteId %>/edit"
           >
             <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
             <span>
@@ -108,7 +108,7 @@
                   data-record-create-millis="<%= burialSite.recordCreate_timeMillis %>"
                   data-record-update-user="<%= burialSite.recordUpdate_username %>"
                   data-record-update-millis="<%= burialSite.recordUpdate_timeMillis %>"
-                  data-audit-log-url="<%= urlPrefix %>/burialSites/doGetRecordAuditLog"
+                  data-audit-log-url="<%= urlPrefix %>/burial-sites/doGetRecordAuditLog"
                   href="#"
                 >
                   <span class="icon is-small"><i class="fa-solid fa-clock-rotate-left"></i></span>

@@ -15,7 +15,7 @@ export default async function handler(
 
   if (burialSite === undefined) {
     response.redirect(
-      `${getConfigProperty('reverseProxy.urlPrefix')}/burialSites/?error=burialSiteIdNotFound`
+      `${getConfigProperty('reverseProxy.urlPrefix')}/burial-sites/?error=burialSiteIdNotFound`
     )
     return
   }
@@ -25,7 +25,7 @@ export default async function handler(
   const burialSiteTypes = getCachedBurialSiteTypes()
   const burialSiteStatuses = getCachedBurialSiteStatuses()
 
-  response.render('burialSites/edit', {
+  response.render('burial-sites/edit', {
     headTitle: burialSite.burialSiteName,
 
     burialSite,

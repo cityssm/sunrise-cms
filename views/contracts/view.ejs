@@ -164,7 +164,7 @@
         <p class="mb-2">
           <strong><%= t('contracts.burialSite') %></strong><br />
           <% if (contract.burialSiteId) { %>
-          <a class="<%= contract.burialSiteIsActive ? '' : 'has-text-danger-dark' %>" href="<%= urlPrefix %>/burialSites/<%= contract.burialSiteId %>">
+          <a class="<%= contract.burialSiteIsActive ? '' : 'has-text-danger-dark' %>" href="<%= urlPrefix %>/burial-sites/<%= contract.burialSiteId %>">
             <%= contract.burialSiteName %>
           </a>
           <% } else { %>

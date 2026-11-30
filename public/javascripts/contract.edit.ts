@@ -504,7 +504,7 @@ declare const exports: {
         sunrise.getLoadingParagraphHtml('Searching...')
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/burialSites/doSearchBurialSites`,
+        `${sunrise.urlPrefix}/burial-sites/doSearchBurialSites`,
         burialSiteSelectFormElement,
         (responseJSON: DoSearchBurialSitesResponse) => {
           if (responseJSON.count === 0) {
@@ -597,7 +597,7 @@ declare const exports: {
       createEvent.preventDefault()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/burialSites/doCreateBurialSite`,
+        `${sunrise.urlPrefix}/burial-sites/doCreateBurialSite`,
         burialSiteCreateFormElement,
         (responseJSON: DoCreateBurialSiteResponse) => {
           if (responseJSON.success) {

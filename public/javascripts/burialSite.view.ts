@@ -98,7 +98,7 @@ declare const exports: {
 
       function doRestore(): void {
         cityssm.postJSON(
-          `${sunrise.urlPrefix}/burialSites/doRestoreBurialSite`,
+          `${sunrise.urlPrefix}/burial-sites/doRestoreBurialSite`,
           { burialSiteId },
           (responseJSON: DoRestoreBurialSiteResponse) => {
             if (responseJSON.success) {

@@ -4,14 +4,14 @@
   <ul>
     <li><a href="<%= urlPrefix %>/dashboard"><%= t('home') %></a></li>
     <li>
-      <a href="<%= urlPrefix %>/burialSites">
+      <a href="<%= urlPrefix %>/burial-sites">
         <span class="icon is-small"><i class="fa-solid fa-map-pin"></i></span>
         <span><%= t('cemeteries.burialSites') %></span>
       </a>
     </li>
     <% if (!isCreate) { %>
     <li>
-      <a href="<%= urlPrefix %>/burialSites/<%= burialSite.burialSiteId %>">
+      <a href="<%= urlPrefix %>/burial-sites/<%= burialSite.burialSiteId %>">
         <%= burialSite.burialSiteName %>
       </a>
     </li>
@@ -58,7 +58,7 @@
   <div class="column is-narrow has-text-right">
     <div class="buttons is-right">
       <% if (isCreate) { %>
-      <a class="button is-danger is-light" href="<%= urlPrefix %>/burialSites">
+      <a class="button is-danger is-light" href="<%= urlPrefix %>/burial-sites">
         Cancel
       </a>
       <button class="button is-primary is-light" type="submit" form="form--burialSite">
@@ -107,7 +107,7 @@
                   data-record-create-millis="<%= burialSite.recordCreate_timeMillis %>"
                   data-record-update-user="<%= burialSite.recordUpdate_username %>"
                   data-record-update-millis="<%= burialSite.recordUpdate_timeMillis %>"
-                  data-audit-log-url="<%= urlPrefix %>/burialSites/doGetRecordAuditLog"
+                  data-audit-log-url="<%= urlPrefix %>/burial-sites/doGetRecordAuditLog"
                   href="#"
                 >
                   <span class="icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
@@ -129,7 +129,7 @@
 <div class="message is-info">
   <p class="message-body">
     Note that if you are creating a range of burial sites, the
-    <a href="<%= urlPrefix %>/burialSites/creator">Burial Site Range Creator tool</a>
+    <a href="<%= urlPrefix %>/burial-sites/creator">Burial Site Range Creator tool</a>
     can help streamline the process.
   </p>
 </div>

@@ -4,11 +4,11 @@ import { getConfigProperty } from '../../helpers/config.helpers.js';
 export default async function handler(request, response) {
     const burialSite = await getBurialSite(request.params.burialSiteId, request.session.user?.userProperties.canUpdateCemeteries);
     if (burialSite === undefined) {
-        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/burialSites/?error=burialSiteIdNotFound`);
+        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/burial-sites/?error=burialSiteIdNotFound`);
         return;
     }
     const isBurialSiteDeleted = burialSite.recordDelete_timeMillis !== null;
-    response.render('burialSites/view', {
+    response.render('burial-sites/view', {
         headTitle: burialSite.burialSiteName,
         burialSite
     });

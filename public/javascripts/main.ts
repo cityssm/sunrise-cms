@@ -370,7 +370,7 @@ declare const exports: {
 
   function getRecordUrl(
     recordTypePlural:
-      | 'burialSites'
+      | 'burial-sites'
       | 'cemeteries'
       | 'contracts'
       | 'funeral-homes'
@@ -415,7 +415,7 @@ declare const exports: {
     isEditLink = false,
     hasTimestamp = false
   ): string {
-    return getRecordUrl('burialSites', burialSiteId, isEditLink, hasTimestamp)
+    return getRecordUrl('burial-sites', burialSiteId, isEditLink, hasTimestamp)
   }
 
   function getContractUrl(

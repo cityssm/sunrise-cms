@@ -59,7 +59,7 @@ declare const exports: {
     formEvent.preventDefault()
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/burialSites/${isCreate ? 'doCreateBurialSite' : 'doUpdateBurialSite'}`,
+      `${sunrise.urlPrefix}/burial-sites/${isCreate ? 'doCreateBurialSite' : 'doUpdateBurialSite'}`,
       formElement,
       (
         responseJSON: DoCreateBurialSiteResponse | DoUpdateBurialSiteResponse
@@ -106,7 +106,7 @@ declare const exports: {
 
       function doDelete(): void {
         cityssm.postJSON(
-          `${sunrise.urlPrefix}/burialSites/doDeleteBurialSite`,
+          `${sunrise.urlPrefix}/burial-sites/doDeleteBurialSite`,
           {
             burialSiteId
           },
@@ -218,7 +218,7 @@ declare const exports: {
       }
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/burialSites/doGetBurialSiteTypeFields`,
+        `${sunrise.urlPrefix}/burial-sites/doGetBurialSiteTypeFields`,
         {
           burialSiteTypeId: burialSiteTypeIdElement.value
         },
@@ -406,7 +406,7 @@ declare const exports: {
       submitEvent.preventDefault()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/burialSites/doUpdateBurialSiteComment`,
+        `${sunrise.urlPrefix}/burial-sites/doUpdateBurialSiteComment`,
         editFormElement,
         (responseJSON: DoUpdateBurialSiteCommentResponse) => {
           if (responseJSON.success) {
@@ -491,7 +491,7 @@ declare const exports: {
 
     function doDelete(): void {
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/burialSites/doDeleteBurialSiteComment`,
+        `${sunrise.urlPrefix}/burial-sites/doDeleteBurialSiteComment`,
         {
           burialSiteCommentId,
           burialSiteId
@@ -611,7 +611,7 @@ declare const exports: {
       formEvent.preventDefault()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/burialSites/doAddBurialSiteComment`,
+        `${sunrise.urlPrefix}/burial-sites/doAddBurialSiteComment`,
         formEvent.currentTarget as HTMLFormElement,
         (responseJSON: DoAddBurialSiteCommentResponse) => {
           if (!responseJSON.success) {

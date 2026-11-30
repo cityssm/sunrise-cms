@@ -142,7 +142,7 @@ declare const exports: {
       .burialSiteNameSegment5 as string
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/burialSites/doCreateBurialSite`,
+      `${sunrise.urlPrefix}/burial-sites/doCreateBurialSite`,
       {
         cemeteryId,
 
@@ -287,7 +287,7 @@ declare const exports: {
       ).click()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/burialSites/doGetBurialSiteNamesByRange`,
+        `${sunrise.urlPrefix}/burial-sites/doGetBurialSiteNamesByRange`,
         formElement,
         renderBurialSiteNames
       )

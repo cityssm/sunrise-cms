@@ -275,7 +275,7 @@ declare const exports: {
     }
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/burialSites/doGetBurialSitesForMap`,
+      `${sunrise.urlPrefix}/burial-sites/doGetBurialSitesForMap`,
       { cemeteryId },
       (rawResponseJSON: unknown) => {
         // Type uses an interface, causing an error if used directly

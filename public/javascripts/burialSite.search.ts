@@ -190,7 +190,7 @@ declare const exports: {
     )
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/burialSites/doSearchBurialSites`,
+      `${sunrise.urlPrefix}/burial-sites/doSearchBurialSites`,
       searchFilterFormElement,
       renderBurialSites
     )

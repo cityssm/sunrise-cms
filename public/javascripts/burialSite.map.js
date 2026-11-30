@@ -155,7 +155,7 @@
             statsTotalElement.textContent = '0';
             return;
         }
-        cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doGetBurialSitesForMap`, { cemeteryId }, (rawResponseJSON) => {
+        cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doGetBurialSitesForMap`, { cemeteryId }, (rawResponseJSON) => {
             const responseJson = rawResponseJSON;
             if (responseJson.success) {
                 allBurialSites = responseJson.burialSites;

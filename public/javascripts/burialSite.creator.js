@@ -76,7 +76,7 @@
             .burialSiteNameSegment4;
         const burialSiteNameSegment5 = panelBlockElement.dataset
             .burialSiteNameSegment5;
-        cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doCreateBurialSite`, {
+        cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doCreateBurialSite`, {
             cemeteryId,
             burialSiteNameSegment1,
             burialSiteNameSegment2,
@@ -174,7 +174,7 @@
             .querySelector('#burialSitePreview--loading')
             ?.classList.remove('is-hidden');
         document.querySelector('#tab--burialSitePreview').click();
-        cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doGetBurialSiteNamesByRange`, formElement, renderBurialSiteNames);
+        cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doGetBurialSiteNamesByRange`, formElement, renderBurialSiteNames);
     });
     const cemeteryKeyFromSpanElement = document.querySelector('#burialSiteCreator--cemeteryKey_from');
     if (cemeteryKeyFromSpanElement !== null) {

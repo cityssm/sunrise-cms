@@ -18,14 +18,14 @@ export default async function handler(
 
   if (burialSite === undefined) {
     response.redirect(
-      `${getConfigProperty('reverseProxy.urlPrefix')}/burialSites/?error=burialSiteIdNotFound`
+      `${getConfigProperty('reverseProxy.urlPrefix')}/burial-sites/?error=burialSiteIdNotFound`
     )
     return
   }
 
   const isBurialSiteDeleted = burialSite.recordDelete_timeMillis !== null
 
-  response.render('burialSites/view', {
+  response.render('burial-sites/view', {
     headTitle: burialSite.burialSiteName,
 
     burialSite

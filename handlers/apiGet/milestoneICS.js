@@ -113,7 +113,7 @@ function buildEventDescriptionHTML_lots(request, milestone) {
             descriptionHtml += `
         <tr>
           <td>
-            <a href="${urlRoot}/burialSites/${burialSite.burialSiteId.toString()}">
+            <a href="${urlRoot}/burial-sites/${burialSite.burialSiteId.toString()}">
               ${escapeHtml(burialSite.burialSiteName)}
             </a>
           </td>

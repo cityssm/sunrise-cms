@@ -5,8 +5,8 @@ describe('Burial Sites - Range Creator', () => {
     beforeEach('Loads page', () => {
         logout();
         login(testUpdate);
-        cy.visit('/burialSites/creator');
-        cy.location('pathname').should('equal', '/burialSites/creator');
+        cy.visit('/burial-sites/creator');
+        cy.location('pathname').should('equal', '/burial-sites/creator');
     });
     afterEach(logout);
     it('Has no detectable accessibility issues', () => {

@@ -240,7 +240,7 @@
         return getRecordUrl('funeral-homes', funeralHomeId, isEditLink, hasTimestamp);
     }
     function getBurialSiteUrl(burialSiteId = '', isEditLink = false, hasTimestamp = false) {
-        return getRecordUrl('burialSites', burialSiteId, isEditLink, hasTimestamp);
+        return getRecordUrl('burial-sites', burialSiteId, isEditLink, hasTimestamp);
     }
     function getContractUrl(contractId = '', isEditLink = false, hasTimestamp = false) {
         return getRecordUrl('contracts', contractId, isEditLink, hasTimestamp);

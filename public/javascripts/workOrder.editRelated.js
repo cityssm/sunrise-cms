@@ -668,7 +668,7 @@
             event?.preventDefault();
             searchResultsContainerElement.innerHTML =
                 sunrise.getLoadingParagraphHtml('Searching...');
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doSearchBurialSites`, searchFormElement, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doSearchBurialSites`, searchFormElement, (responseJSON) => {
                 if (responseJSON.burialSites.length === 0) {
                     searchResultsContainerElement.innerHTML = `
                 <div class="message is-info">

@@ -113,7 +113,7 @@
     }
     function getBurialSites() {
         searchResultsContainerElement.innerHTML = sunrise.getLoadingParagraphHtml('Loading Burial Sites...');
-        cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doSearchBurialSites`, searchFilterFormElement, renderBurialSites);
+        cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doSearchBurialSites`, searchFilterFormElement, renderBurialSites);
     }
     function resetOffsetAndGetBurialSites() {
         offsetElement.value = '0';

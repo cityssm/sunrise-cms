@@ -11,8 +11,8 @@ describe('Burial Sites - GPS Capture', () => {
     logout()
     login(testUpdate)
 
-    cy.visit('/burialSites/gpsCapture')
-    cy.location('pathname').should('equal', '/burialSites/gpsCapture')
+    cy.visit('/burial-sites/gpsCapture')
+    cy.location('pathname').should('equal', '/burial-sites/gpsCapture')
   })
 
   afterEach(logout)

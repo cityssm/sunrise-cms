@@ -7,14 +7,14 @@ import { getBurialSiteImages } from '../../helpers/images.helpers.js';
 export default async function handler(request, response) {
     const burialSite = await getBurialSite(request.params.burialSiteId);
     if (burialSite === undefined) {
-        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/burialSites/?error=burialSiteIdNotFound`);
+        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/burial-sites/?error=burialSiteIdNotFound`);
         return;
     }
     const cemeteries = getCachedCemeteries();
     const burialSiteImages = await getBurialSiteImages();
     const burialSiteTypes = getCachedBurialSiteTypes();
     const burialSiteStatuses = getCachedBurialSiteStatuses();
-    response.render('burialSites/edit', {
+    response.render('burial-sites/edit', {
         headTitle: burialSite.burialSiteName,
         burialSite,
         isCreate: false,

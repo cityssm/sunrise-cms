@@ -1,4 +1,4 @@
-<% const burialSiteSearchUrl = urlPrefix + "/burialSites?cemeteryId=" + cemetery.cemeteryId; %>
+<% const burialSiteSearchUrl = urlPrefix + "/burial-sites?cemeteryId=" + cemetery.cemeteryId; %>
 <div class="panel mt-4">
   <div class="panel-heading">
     <div class="level is-mobile">
@@ -15,7 +15,7 @@
       <div class="level-right">
         <% if (includeCreateButton) { %>
         <div class="level-item">
-          <a class="button is-small is-success has-text-weight-normal" href="<%=urlPrefix %>/burialSites/new?cemeteryId=<%= cemetery.cemeteryId %>">
+          <a class="button is-small is-success has-text-weight-normal" href="<%=urlPrefix %>/burial-sites/new?cemeteryId=<%= cemetery.cemeteryId %>">
             <span class="icon"><i class="fa-solid fa-plus"></i></span>
             <span><%= t('cemeteries.createBurialSite') %></span>
           </a>

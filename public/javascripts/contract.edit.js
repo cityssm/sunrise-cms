@@ -307,7 +307,7 @@
         function searchBurialSites() {
             burialSiteSelectResultsElement.innerHTML =
                 sunrise.getLoadingParagraphHtml('Searching...');
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doSearchBurialSites`, burialSiteSelectFormElement, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doSearchBurialSites`, burialSiteSelectFormElement, (responseJSON) => {
                 if (responseJSON.count === 0) {
                     burialSiteSelectResultsElement.innerHTML = `
               <div class="message is-info">
@@ -380,7 +380,7 @@
         }
         function createBurialSite(createEvent) {
             createEvent.preventDefault();
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doCreateBurialSite`, burialSiteCreateFormElement, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doCreateBurialSite`, burialSiteCreateFormElement, (responseJSON) => {
                 if (responseJSON.success) {
                     setUnsavedChanges();
                     renderSelectedBurialSiteAndClose(responseJSON.burialSiteId, responseJSON.burialSiteName);

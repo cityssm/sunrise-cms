@@ -156,7 +156,7 @@ declare const exports: {
     }
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/burialSites/doSearchBurialSitesForGPS`,
+      `${sunrise.urlPrefix}/burial-sites/doSearchBurialSitesForGPS`,
       searchData,
       (responseJSON: DoSearchBurialSitesForGpsResponse) => {
         if (responseJSON.success) {
@@ -211,7 +211,7 @@ declare const exports: {
     }
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/burialSites/doUpdateBurialSiteLatitudeLongitude`,
+      `${sunrise.urlPrefix}/burial-sites/doUpdateBurialSiteLatitudeLongitude`,
       updateData,
       (responseJSON: DoUpdateBurialSiteLatitudeLongitudeResponse) => {
         captureButton.disabled = false

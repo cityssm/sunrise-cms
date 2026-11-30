@@ -10,7 +10,7 @@ export default function handler(request: Request, response: Response): void {
   const burialSiteTypes = getCachedBurialSiteTypes()
   const burialSiteStatuses = getCachedBurialSiteStatuses()
 
-  response.render('burialSites/creator', {
+  response.render('burial-sites/creator', {
     headTitle: i18next.t('cemeteries.burialSiteRangeCreator', {
       lng: response.locals.lng
     }),

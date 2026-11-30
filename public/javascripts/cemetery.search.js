@@ -129,7 +129,7 @@
               ${buildCemeteryFeaturesHtml(cemetery)}
             </td>
             <td class="has-text-right">
-              <a href="${sunrise.urlPrefix}/burialSites?cemeteryId=${cemetery.cemeteryId}">${cemetery.burialSiteCount}</a>
+              <a href="${sunrise.urlPrefix}/burial-sites?cemeteryId=${cemetery.cemeteryId}">${cemetery.burialSiteCount}</a>
             </td>
           </tr>
         `);

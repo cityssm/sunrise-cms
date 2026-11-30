@@ -1041,7 +1041,7 @@ declare const exports: {
           sunrise.getLoadingParagraphHtml('Searching...')
 
         cityssm.postJSON(
-          `${sunrise.urlPrefix}/burialSites/doSearchBurialSites`,
+          `${sunrise.urlPrefix}/burial-sites/doSearchBurialSites`,
           searchFormElement,
           (responseJSON: DoSearchBurialSitesResponse) => {
             if (responseJSON.burialSites.length === 0) {

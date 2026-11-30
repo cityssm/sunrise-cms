@@ -215,7 +215,7 @@ export default async function getApp() {
         .use(`${urlPrefix}/dashboard`, sessionCheckHandler, routerDashboard())
         .use(`${urlPrefix}/print`, sessionCheckHandler, routerPrint())
         .use(`${urlPrefix}/cemeteries`, sessionCheckHandler, routerCemeteries())
-        .use(`${urlPrefix}/burialSites`, sessionCheckHandler, routerBurialSites())
+        .use(`${urlPrefix}/burial-sites`, sessionCheckHandler, routerBurialSites())
         .use(`${urlPrefix}/funeral-homes`, sessionCheckHandler, routerFuneralHomes())
         .use(`${urlPrefix}/contracts`, sessionCheckHandler, await routerContracts())
         .use(`${urlPrefix}/workOrders`, sessionCheckHandler, routerWorkOrders())

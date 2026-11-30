@@ -169,7 +169,7 @@ function buildEventDescriptionHTML_lots(
       descriptionHtml += /* html */ `
         <tr>
           <td>
-            <a href="${urlRoot}/burialSites/${burialSite.burialSiteId.toString()}">
+            <a href="${urlRoot}/burial-sites/${burialSite.burialSiteId.toString()}">
               ${escapeHtml(burialSite.burialSiteName)}
             </a>
           </td>

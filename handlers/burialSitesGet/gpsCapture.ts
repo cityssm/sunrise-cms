@@ -10,7 +10,7 @@ export default function handler(request: Request, response: Response): void {
   const burialSiteTypes = getCachedBurialSiteTypes()
   const burialSiteStatuses = getCachedBurialSiteStatuses()
 
-  response.render('burialSites/gpsCapture', {
+  response.render('burial-sites/gpsCapture', {
     headTitle: i18next.t('cemeteries.gpsCoordinateCapture', {
       lng: response.locals.lng
     }),

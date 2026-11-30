@@ -308,7 +308,7 @@ declare const exports: {
     return /* html */ `
       <li>
         <span class="fa-li"><i class="fa-solid fa-map-pin"></i></span>
-        <a href="${sunrise.urlPrefix}/burialSites/${burialSite.burialSiteId}" target="_blank">
+        <a href="${sunrise.urlPrefix}/burial-sites/${burialSite.burialSiteId}" target="_blank">
           ${cityssm.escapeHTML(burialSite.burialSiteName ?? '')}
         </a><br />
         <span class="is-size-7">${cityssm.escapeHTML(burialSite.cemeteryName ?? '')}</span>

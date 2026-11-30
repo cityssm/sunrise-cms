@@ -6,7 +6,7 @@ import { i18next } from '../../helpers/i18n.helpers.js'
 export default function handler(request: Request, response: Response): void {
   const cemeteries = getCachedCemeteries()
 
-  response.render('burialSites/map', {
+  response.render('burial-sites/map', {
     headTitle: i18next.t('cemeteries.burialSiteMap', {
       lng: response.locals.lng
     }),

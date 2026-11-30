@@ -10,15 +10,15 @@ describe('Burial Sites - Update', () => {
     });
     afterEach(logout);
     it('Has a "Create" link on the Burial Site Search', () => {
-        cy.visit('/burialSites');
-        cy.location('pathname').should('equal', '/burialSites');
+        cy.visit('/burial-sites');
+        cy.location('pathname').should('equal', '/burial-sites');
         cy.injectAxe();
         cy.checkA11y(undefined, undefined, logAccessibilityViolations);
         checkDeadLinks();
-        cy.get("a[href$='/burialSites/new']").should('exist');
+        cy.get("a[href$='/burial-sites/new']").should('exist');
     });
     it('Creates a New Burial Site', () => {
-        cy.visit('/burialSites/new', {
+        cy.visit('/burial-sites/new', {
             retryOnStatusCodeFailure: true
         });
         cy.log('Check the accessibility');

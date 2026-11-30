@@ -33,7 +33,7 @@ export default function handler(request: Request, response: Response): void {
   const burialSiteTypes = getCachedBurialSiteTypes()
   const burialSiteStatuses = getCachedBurialSiteStatuses()
 
-  response.render('burialSites/search', {
+  response.render('burial-sites/search', {
     headTitle: i18next.t('cemeteries.burialSiteSearch', {
       lng: response.locals.lng
     }),

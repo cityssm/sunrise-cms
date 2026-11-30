@@ -82,7 +82,7 @@
             cemeteryId,
             hasCoordinates: formData.get('hasCoordinates')
         };
-        cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doSearchBurialSitesForGPS`, searchData, (responseJSON) => {
+        cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doSearchBurialSitesForGPS`, searchData, (responseJSON) => {
             if (responseJSON.success) {
                 allBurialSites = responseJSON.burialSites;
                 renderBurialSites();
@@ -121,7 +121,7 @@
             burialSiteLatitude: currentPosition.latitude.toFixed(coordinatePrecision),
             burialSiteLongitude: currentPosition.longitude.toFixed(coordinatePrecision)
         };
-        cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doUpdateBurialSiteLatitudeLongitude`, updateData, (responseJSON) => {
+        cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doUpdateBurialSiteLatitudeLongitude`, updateData, (responseJSON) => {
             captureButton.disabled = false;
             if (responseJSON.success) {
                 captureButton.innerHTML = `

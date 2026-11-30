@@ -11,8 +11,8 @@ describe('Burial Sites - Range Creator', () => {
     logout()
     login(testUpdate)
 
-    cy.visit('/burialSites/creator')
-    cy.location('pathname').should('equal', '/burialSites/creator')
+    cy.visit('/burial-sites/creator')
+    cy.location('pathname').should('equal', '/burial-sites/creator')
   })
 
   afterEach(logout)

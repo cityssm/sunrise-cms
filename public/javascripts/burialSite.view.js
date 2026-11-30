@@ -37,7 +37,7 @@
             return;
         }
         function doRestore() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doRestoreBurialSite`, { burialSiteId }, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doRestoreBurialSite`, { burialSiteId }, (responseJSON) => {
                 if (responseJSON.success) {
                     globalThis.location.reload();
                 }

@@ -18,7 +18,7 @@
     const formElement = document.querySelector('#form--burialSite');
     function updateBurialSite(formEvent) {
         formEvent.preventDefault();
-        cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/${isCreate ? 'doCreateBurialSite' : 'doUpdateBurialSite'}`, formElement, (responseJSON) => {
+        cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/${isCreate ? 'doCreateBurialSite' : 'doUpdateBurialSite'}`, formElement, (responseJSON) => {
             if (responseJSON.success) {
                 clearUnsavedChanges();
                 if (isCreate || shouldRefreshOnSave) {
@@ -51,7 +51,7 @@
         ?.addEventListener('click', (clickEvent) => {
         clickEvent.preventDefault();
         function doDelete() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doDeleteBurialSite`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doDeleteBurialSite`, {
                 burialSiteId
             }, (responseJSON) => {
                 if (responseJSON.success) {
@@ -121,7 +121,7 @@
         `;
                 return;
             }
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doGetBurialSiteTypeFields`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doGetBurialSiteTypeFields`, {
                 burialSiteTypeId: burialSiteTypeIdElement.value
             }, (responseJSON) => {
                 if (responseJSON.burialSiteTypeFields.length === 0) {
@@ -241,7 +241,7 @@
         let editCloseModalFunction;
         function editComment(submitEvent) {
             submitEvent.preventDefault();
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doUpdateBurialSiteComment`, editFormElement, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doUpdateBurialSiteComment`, editFormElement, (responseJSON) => {
                 if (responseJSON.success) {
                     burialSiteComments = responseJSON.burialSiteComments;
                     editCloseModalFunction();
@@ -292,7 +292,7 @@
         const burialSiteCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
             .burialSiteCommentId ?? ''));
         function doDelete() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doDeleteBurialSiteComment`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doDeleteBurialSiteComment`, {
                 burialSiteCommentId,
                 burialSiteId
             }, (responseJSON) => {
@@ -391,7 +391,7 @@
         let addCommentCloseModalFunction;
         function doAddComment(formEvent) {
             formEvent.preventDefault();
-            cityssm.postJSON(`${sunrise.urlPrefix}/burialSites/doAddBurialSiteComment`, formEvent.currentTarget, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/burial-sites/doAddBurialSiteComment`, formEvent.currentTarget, (responseJSON) => {
                 if (!responseJSON.success) {
                     return;
                 }
