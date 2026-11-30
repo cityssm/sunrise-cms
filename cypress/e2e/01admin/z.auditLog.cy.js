@@ -6,10 +6,10 @@ describe('Admin - Audit Log Management', () => {
     beforeEach('Loads page', () => {
         logout();
         login(testAdmin);
-        cy.visit('/admin/auditLog', {
+        cy.visit('/admin/audit-log', {
             retryOnNetworkFailure: true
         }).wait(minimumNavigationDelayMillis);
-        cy.location('pathname').should('equal', '/admin/auditLog');
+        cy.location('pathname').should('equal', '/admin/audit-log');
     });
     afterEach(logout);
     it('Has no detectable accessibility issues', () => {

@@ -116,7 +116,7 @@ describe('Read Only User', () => {
       '/admin/users',
       '/admin/settings',
       '/admin/database',
-      '/admin/auditLog'
+      '/admin/audit-log'
     ]
 
     for (const adminPath of adminPaths) {

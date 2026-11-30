@@ -15,11 +15,11 @@ describe('Admin - Audit Log Management', () => {
     logout()
     login(testAdmin)
 
-    cy.visit('/admin/auditLog', {
+    cy.visit('/admin/audit-log', {
       retryOnNetworkFailure: true
     }).wait(minimumNavigationDelayMillis)
 
-    cy.location('pathname').should('equal', '/admin/auditLog')
+    cy.location('pathname').should('equal', '/admin/audit-log')
   })
 
   afterEach(logout)

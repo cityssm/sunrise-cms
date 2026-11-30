@@ -334,7 +334,7 @@ export default function getAdminRouter(): Router {
 
   if (getConfigProperty('settings.auditLog.enabled')) {
     router
-      .get('/auditLog', handler_auditLog)
+      .get('/audit-log', handler_auditLog)
       .post('/doGetAuditLog', handler_doGetAuditLog)
       .post('/doPurgeAuditLog', handler_doPurgeAuditLog)
   }
