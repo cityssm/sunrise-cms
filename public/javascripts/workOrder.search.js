@@ -196,7 +196,7 @@
     }
     function getWorkOrders() {
         searchResultsContainerElement.innerHTML = sunrise.getLoadingParagraphHtml('Loading Work Orders...');
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doSearchWorkOrders`, searchFilterFormElement, renderWorkOrders);
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doSearchWorkOrders`, searchFilterFormElement, renderWorkOrders);
     }
     function resetOffsetAndGetWorkOrders() {
         offsetElement.value = '0';

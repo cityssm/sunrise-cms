@@ -151,7 +151,7 @@
       </div>
       <div class="column">
         <div class="panel">
-          <a class="panel-block" href="<%= urlPrefix %>/workOrders">
+          <a class="panel-block" href="<%= urlPrefix %>/work-orders">
             <div class="media">
               <div class="media-left">
                 <i class="fa-solid fa-4x fa-hard-hat"></i>
@@ -168,14 +168,14 @@
           </a>
           <div class="panel-block is-block">
             <% if (user.userProperties.canUpdateWorkOrders) { %>
-            <a class="button is-fullwidth is-success is-light mb-2" href="<%= urlPrefix %>/workOrders/new">
+            <a class="button is-fullwidth is-success is-light mb-2" href="<%= urlPrefix %>/work-orders/new">
               <span class="icon">
                 <i class="fa-solid fa-plus"></i>
               </span>
               <span><%= t('workOrders.newWorkOrder') %></span>
             </a>
             <% } %>
-            <a class="button is-fullwidth is-link is-light" href="<%= urlPrefix %>/workOrders/workday">
+            <a class="button is-fullwidth is-link is-light" href="<%= urlPrefix %>/work-orders/workday">
               <span class="icon">
                 <i class="fa-solid fa-calendar-check"></i>
               </span>

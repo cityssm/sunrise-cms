@@ -9,9 +9,9 @@ describe('Work Order Search', () => {
     });
     afterEach(logout);
     it('Can view a work order from the search results', () => {
-        cy.intercept('/workOrders/doSearchWorkOrders').as('searchWorkOrders');
-        cy.visit('/workOrders');
-        cy.location('pathname').should('equal', '/workOrders');
+        cy.intercept('/work-orders/doSearchWorkOrders').as('searchWorkOrders');
+        cy.visit('/work-orders');
+        cy.location('pathname').should('equal', '/work-orders');
         cy.injectAxe();
         cy.checkA11y(undefined, undefined, logAccessibilityViolations);
         checkDeadLinks();
@@ -23,9 +23,9 @@ describe('Work Order Search', () => {
             const href = $link.attr('href');
             expect(href, 'link has an href attribute')
                 .to.be.a('string')
-                .and.to.include('/workOrders/');
+                .and.to.include('/work-orders/');
             cy.wrap($link).click().wait(minimumNavigationDelayMillis);
-            cy.location('pathname').should('include', '/workOrders/');
+            cy.location('pathname').should('include', '/work-orders/');
             cy.log('Check accessibility on the work order view page');
             cy.injectAxe();
             cy.checkA11y(undefined, undefined, logAccessibilityViolations);

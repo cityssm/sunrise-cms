@@ -26,7 +26,7 @@ declare const exports: {
 
       function doReopen(): void {
         cityssm.postJSON(
-          `${sunrise.urlPrefix}/workOrders/doReopenWorkOrder`,
+          `${sunrise.urlPrefix}/work-orders/doReopenWorkOrder`,
           {
             workOrderId
           },

@@ -21,7 +21,7 @@ export default function handler(request: Request, response: Response): void {
   const workOrderTypes = getCachedWorkOrderTypes()
   const workOrderStatuses = getCachedWorkOrderStatuses()
 
-  response.render('workOrders/search', {
+  response.render('work-orders/search', {
     headTitle: i18next.t('workOrders.workOrderSearch', {
       lng: response.locals.lng
     }),

@@ -4,7 +4,7 @@
   <ul>
     <li><a href="<%= urlPrefix %>/dashboard"><%= t('home') %></a></li>
     <li>
-      <a href="<%= urlPrefix %>/workOrders">
+      <a href="<%= urlPrefix %>/work-orders">
         <span class="icon is-small"><i class="fa-solid fa-hard-hat"></i></span>
         <span><%= t('workOrders') %></span>
       </a>
@@ -116,7 +116,7 @@
                   data-record-create-millis="<%= workOrder.recordCreate_timeMillis %>"
                   data-record-update-user="<%= workOrder.recordUpdate_username %>"
                   data-record-update-millis="<%= workOrder.recordUpdate_timeMillis %>"
-                  data-audit-log-url="<%= urlPrefix %>/workOrders/doGetRecordAuditLog"
+                  data-audit-log-url="<%= urlPrefix %>/work-orders/doGetRecordAuditLog"
                   href="#"
                 >
                   <span class="icon is-small"><i class="fa-solid fa-clock-rotate-left"></i></span>
@@ -132,7 +132,7 @@
       <div class="field has-addons">
         <div class="control">
           <a class="button is-primary"
-            href="<%= urlPrefix %>/workOrders/<%= workOrder.workOrderId %>/edit"
+            href="<%= urlPrefix %>/work-orders/<%= workOrder.workOrderId %>/edit"
           >
             <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
             <span>
@@ -165,7 +165,7 @@
                   data-record-create-millis="<%= workOrder.recordCreate_timeMillis %>"
                   data-record-update-user="<%= workOrder.recordUpdate_username %>"
                   data-record-update-millis="<%= workOrder.recordUpdate_timeMillis %>"
-                  data-audit-log-url="<%= urlPrefix %>/workOrders/doGetRecordAuditLog"
+                  data-audit-log-url="<%= urlPrefix %>/work-orders/doGetRecordAuditLog"
                   href="#"
                 >
                   <span class="icon is-small"><i class="fa-solid fa-clock-rotate-left"></i></span>

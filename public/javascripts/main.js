@@ -246,7 +246,7 @@
         return getRecordUrl('contracts', contractId, isEditLink, hasTimestamp);
     }
     function getWorkOrderUrl(workOrderId = '', isEditLink = false, hasTimestamp = false) {
-        return getRecordUrl('workOrders', workOrderId, isEditLink, hasTimestamp);
+        return getRecordUrl('work-orders', workOrderId, isEditLink, hasTimestamp);
     }
     function initializeMinDateUpdate(minDateElement, valueDateElement) {
         valueDateElement.min = minDateElement.value;

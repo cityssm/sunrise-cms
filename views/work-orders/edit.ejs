@@ -3,7 +3,7 @@
   <ul>
     <li><a href="<%= urlPrefix %>/dashboard"><%= t('home') %></a></li>
     <li>
-      <a href="<%= urlPrefix %>/workOrders">
+      <a href="<%= urlPrefix %>/work-orders">
         <span class="icon is-small"><i class="fa-solid fa-hard-hat"></i></span>
         <span><%= t('workOrders') %></span>
       </a>
@@ -16,7 +16,7 @@
     </li>
     <% } else { %>
     <li>
-      <a href="<%= urlPrefix %>/workOrders/<%= workOrder.workOrderId %>">
+      <a href="<%= urlPrefix %>/work-orders/<%= workOrder.workOrderId %>">
         <%= t('workOrders.workOrderTitle', { number: workOrder.workOrderNumber || ('(' + t('workOrders.noNumber') + ')') }) %>
       </a>
     </li>
@@ -100,7 +100,7 @@
       </div>
       <% } %>
       <% if (isCreate) { %>
-      <a class="button is-danger is-light" href="<%= urlPrefix %>/workOrders">
+      <a class="button is-danger is-light" href="<%= urlPrefix %>/work-orders">
         <%= t('cancel') %>
       </a>
       <button class="button is-primary is-light" type="submit" form="form--workOrderEdit">
@@ -151,7 +151,7 @@
                   data-record-create-millis="<%= workOrder.recordCreate_timeMillis %>"
                   data-record-update-user="<%= workOrder.recordUpdate_username %>"
                   data-record-update-millis="<%= workOrder.recordUpdate_timeMillis %>"
-                  data-audit-log-url="<%= urlPrefix %>/workOrders/doGetRecordAuditLog"
+                  data-audit-log-url="<%= urlPrefix %>/work-orders/doGetRecordAuditLog"
                   href="#"
                 >
                   <span class="icon">

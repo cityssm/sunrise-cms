@@ -65,7 +65,7 @@ declare const exports: {
       const workdayDateString = cityssm.dateToString(workdayDate)
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/${isMilestoneCompleted ? 'doReopenWorkdayWorkOrderMilestone' : 'doCompleteWorkdayWorkOrderMilestone'}`,
+        `${sunrise.urlPrefix}/work-orders/${isMilestoneCompleted ? 'doReopenWorkdayWorkOrderMilestone' : 'doCompleteWorkdayWorkOrderMilestone'}`,
         {
           workdayDateString,
           workOrderMilestoneId
@@ -154,7 +154,7 @@ declare const exports: {
       const formElement = submitEvent.currentTarget as HTMLFormElement
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doUpdateWorkdayWorkOrderMilestoneTime`,
+        `${sunrise.urlPrefix}/work-orders/doUpdateWorkdayWorkOrderMilestoneTime`,
         formElement,
         (responseJSON: DoUpdateWorkdayWorkOrderMilestoneTimeResponse) => {
           if (responseJSON.success) {
@@ -265,7 +265,7 @@ declare const exports: {
 
     function doClose(): void {
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doCloseWorkdayWorkOrder`,
+        `${sunrise.urlPrefix}/work-orders/doCloseWorkdayWorkOrder`,
         {
           workdayDateString,
           workOrderId
@@ -771,7 +771,7 @@ declare const exports: {
     const workdayDateString = cityssm.dateToString(workdayDate)
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/doGetWorkdayReport`,
+      `${sunrise.urlPrefix}/work-orders/doGetWorkdayReport`,
       {
         cemeteryId: cemeteryFilterElement.value,
         workdayDateString

@@ -86,7 +86,7 @@ declare const exports: {
 
       // eslint-disable-next-line browser-security/no-innerhtml
       dateCell.innerHTML = /* html */ `
-        <a href="${sunrise.urlPrefix}/workOrders/workday/?workdayDateString=${cityssm.escapeHTML(cityssm.dateToString(calendarDate))}">
+        <a href="${sunrise.urlPrefix}/work-orders/workday/?workdayDateString=${cityssm.escapeHTML(cityssm.dateToString(calendarDate))}">
           ${cityssm.escapeHTML(calendarDate.getDate().toString())}
         </a>
       `
@@ -331,7 +331,7 @@ declare const exports: {
       sunrise.getLoadingParagraphHtml('Loading Milestones...')
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/doGetWorkOrderMilestones`,
+      `${sunrise.urlPrefix}/work-orders/doGetWorkOrderMilestones`,
       workOrderSearchFiltersFormElement,
       (responseJSON: DoGetWorkOrderMilestonesResponse) => {
         renderMilestones(

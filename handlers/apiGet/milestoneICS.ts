@@ -28,7 +28,7 @@ function escapeHtml(stringToEscape: string): string {
 }
 
 function getWorkOrderUrl(workOrderId?: number): string {
-  return `${getAppUrl()}/workOrders/${workOrderId}`
+  return `${getAppUrl()}/work-orders/${workOrderId}`
 }
 
 function buildEventSummary(milestone: WorkOrderMilestone): string {

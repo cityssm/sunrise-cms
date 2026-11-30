@@ -443,7 +443,7 @@ export default async function getApp(): Promise<express.Express> {
       routerFuneralHomes()
     )
     .use(`${urlPrefix}/contracts`, sessionCheckHandler, await routerContracts())
-    .use(`${urlPrefix}/workOrders`, sessionCheckHandler, routerWorkOrders())
+    .use(`${urlPrefix}/work-orders`, sessionCheckHandler, routerWorkOrders())
     .use(`${urlPrefix}/reports`, sessionCheckHandler, routerReports())
 
   app.use(

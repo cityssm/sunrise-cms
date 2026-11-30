@@ -52,7 +52,7 @@ declare const exports: {
       submitEvent.preventDefault()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doUpdateWorkOrderComment`,
+        `${sunrise.urlPrefix}/work-orders/doUpdateWorkOrderComment`,
         editFormElement,
         (responseJSON: DoUpdateWorkOrderCommentResponse) => {
           if (responseJSON.success) {
@@ -138,7 +138,7 @@ declare const exports: {
 
     function doDelete(): void {
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doDeleteWorkOrderComment`,
+        `${sunrise.urlPrefix}/work-orders/doDeleteWorkOrderComment`,
         {
           workOrderCommentId,
           workOrderId
@@ -250,7 +250,7 @@ declare const exports: {
       formEvent.preventDefault()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doAddWorkOrderComment`,
+        `${sunrise.urlPrefix}/work-orders/doAddWorkOrderComment`,
         formEvent.currentTarget as HTMLFormElement,
         (responseJSON: DoAddWorkOrderCommentResponse) => {
           if (!responseJSON.success) {

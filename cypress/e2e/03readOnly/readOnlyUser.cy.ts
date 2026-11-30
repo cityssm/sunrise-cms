@@ -95,15 +95,15 @@ describe('Read Only User', () => {
   // Work Orders
 
   it('Has no link to create work orders on Work Order Search', () => {
-    cy.visit('/workOrders')
+    cy.visit('/work-orders')
     cy.get("a[href*='/new']").should('not.exist')
   })
 
   it('Redirects to Dashboard when attempting to create a work order', () => {
-    cy.visit('/workOrders/new')
+    cy.visit('/work-orders/new')
     cy.location('pathname').should('not.contain', 'new')
 
-    cy.visit('/workOrders/1/edit')
+    cy.visit('/work-orders/1/edit')
     cy.location('pathname').should('not.contain', 'edit')
   })
 

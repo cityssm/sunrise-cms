@@ -13,7 +13,7 @@
         const isMilestoneFuture = cityssm.dateToString(workdayDate) > currentDateString;
         function doToggleMilestone() {
             const workdayDateString = cityssm.dateToString(workdayDate);
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/${isMilestoneCompleted ? 'doReopenWorkdayWorkOrderMilestone' : 'doCompleteWorkdayWorkOrderMilestone'}`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/${isMilestoneCompleted ? 'doReopenWorkdayWorkOrderMilestone' : 'doCompleteWorkdayWorkOrderMilestone'}`, {
                 workdayDateString,
                 workOrderMilestoneId
             }, (responseJSON) => {
@@ -75,7 +75,7 @@
         function doUpdateTime(submitEvent) {
             submitEvent.preventDefault();
             const formElement = submitEvent.currentTarget;
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doUpdateWorkdayWorkOrderMilestoneTime`, formElement, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doUpdateWorkdayWorkOrderMilestoneTime`, formElement, (responseJSON) => {
                 if (responseJSON.success) {
                     closeModalFunction?.();
                     bulmaJS.alert({
@@ -139,7 +139,7 @@
         const workdayDateString = cityssm.dateToString(workdayDate);
         const workOrderId = Math.trunc(Number(closeButtonElement.dataset.workOrderId ?? ''));
         function doClose() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doCloseWorkdayWorkOrder`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doCloseWorkdayWorkOrder`, {
                 workdayDateString,
                 workOrderId
             }, (responseJSON) => {
@@ -498,7 +498,7 @@
     function getWorkdayReport() {
         workdayContainer.innerHTML = sunrise.getLoadingParagraphHtml('Loading workday report...');
         const workdayDateString = cityssm.dateToString(workdayDate);
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doGetWorkdayReport`, {
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doGetWorkdayReport`, {
             cemeteryId: cemeteryFilterElement.value,
             workdayDateString
         }, (responseJSON) => {

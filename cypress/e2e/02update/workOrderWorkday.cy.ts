@@ -16,7 +16,7 @@ describe('Work Orders - Workday Report', () => {
 
   afterEach(logout)
 
-  const workdayUrl = '/workOrders/workday'
+  const workdayUrl = '/work-orders/workday'
   const dateSpanSelector = '#workdayDateStringSpan'
 
   it('Should page between days', () => {

@@ -138,7 +138,7 @@ declare const i18next: i18n
     ).value
 
     globalThis.location.assign(
-      `${urlPrefix}/workOrders/byWorkOrderNumber/${encodeURIComponent(workOrderNumber)}`
+      `${urlPrefix}/work-orders/byWorkOrderNumber/${encodeURIComponent(workOrderNumber)}`
     )
   }
 
@@ -158,7 +158,7 @@ declare const i18next: i18n
             modalElement.querySelector(
               '#quickSearch--workOrdersLink'
             ) as HTMLAnchorElement
-          ).href = `${urlPrefix}/workOrders`
+          ).href = `${urlPrefix}/work-orders`
         },
         onshown(modalElement) {
           bulmaJS.toggleHtmlClipped()

@@ -4,7 +4,7 @@
   <ul class="menu-list">
     <li>
       <a
-        href="<%= urlPrefix %>/workOrders/new"
+        href="<%= urlPrefix %>/work-orders/new"
         title="<%= t('workOrders.createNewWorkOrder') %>"
       >
         <div class="columns is-mobile is-1">
@@ -24,7 +24,7 @@
     <li>
       <a
         class="<%= (isWorkOrderSearch ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/workOrders"
+        href="<%= urlPrefix %>/work-orders"
         title="<%= t('workOrders.workOrderSearch') %>"
         rel="search"
       >
@@ -39,7 +39,7 @@
     <li>
       <a
         class="<%= (headTitle === t('workOrders.workdayReport') ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/workOrders/workday"
+        href="<%= urlPrefix %>/work-orders/workday"
         title="<%= t('workOrders.workdayReport') %>"
       >
         <div class="columns is-mobile is-1">
@@ -53,7 +53,7 @@
     <li>
       <a
         class="<%= (headTitle === t('workOrders.milestoneCalendar') ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/workOrders/milestoneCalendar"
+        href="<%= urlPrefix %>/work-orders/milestoneCalendar"
         title="<%= t('workOrders.milestoneCalendar') %>"
       >
         <div class="columns is-mobile is-1">
@@ -70,7 +70,7 @@
     <li>
       <a
         class="<%= (headTitle === t('workOrders.icalIntegration') ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/workOrders/ical"
+        href="<%= urlPrefix %>/work-orders/ical"
         title="<%= t('workOrders.icalIntegration') %>"
       >
         <div class="columns is-mobile is-1">

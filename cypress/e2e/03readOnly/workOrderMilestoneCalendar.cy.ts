@@ -16,7 +16,7 @@ describe('Work Order Milestone Calendar', () => {
 
   afterEach(logout)
 
-  const milestoneCalendarUrl = '/workOrders/milestoneCalendar'
+  const milestoneCalendarUrl = '/work-orders/milestoneCalendar'
   const monthSelector = '#searchFilter--workOrderMilestoneMonth'
   const yearSelector = '#searchFilter--workOrderMilestoneYear'
 
@@ -112,7 +112,7 @@ describe('Work Order Milestone Calendar', () => {
       .then(($link) => {
         // Get the href to verify it contains the workday path
         const href = $link.attr('href')
-        expect(href).to.include('/workOrders/workday')
+        expect(href).to.include('/work-orders/workday')
         expect(href).to.include('workdayDateString=')
 
         // Extract the date string from the link's parent td element
@@ -122,7 +122,7 @@ describe('Work Order Milestone Calendar', () => {
         cy.wrap($link).click()
 
         // Verify we navigated to the workday page
-        cy.location('pathname').should('include', '/workOrders/workday')
+        cy.location('pathname').should('include', '/work-orders/workday')
         cy.location('search').should(
           'include',
           `workdayDateString=${dateString}`

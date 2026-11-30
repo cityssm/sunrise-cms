@@ -8,10 +8,10 @@ export default async function handler(request, response) {
         includeMilestones: true
     });
     if (workOrder === undefined) {
-        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/workOrders/?error=workOrderIdNotFound`);
+        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/work-orders/?error=workOrderIdNotFound`);
         return;
     }
-    response.render('workOrders/view', {
+    response.render('work-orders/view', {
         headTitle: i18next.t('workOrders.workOrderTitle', {
             number: workOrder.workOrderNumber,
             lng: response.locals.lng

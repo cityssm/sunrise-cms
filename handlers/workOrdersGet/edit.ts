@@ -27,7 +27,7 @@ export default async function handler(
     response.redirect(
       `${getConfigProperty(
         'reverseProxy.urlPrefix'
-      )}/workOrders/?error=workOrderIdNotFound`
+      )}/work-orders/?error=workOrderIdNotFound`
     )
     return
   }
@@ -36,7 +36,7 @@ export default async function handler(
     response.redirect(
       `${getConfigProperty(
         'reverseProxy.urlPrefix'
-      )}/workOrders/${workOrder.workOrderId.toString()}/?error=workOrderIsClosed`
+      )}/work-orders/${workOrder.workOrderId.toString()}/?error=workOrderIsClosed`
     )
     return
   }
@@ -53,7 +53,7 @@ export default async function handler(
     getWorkOrderStatHolidaySettings()
   ).map((holiday) => holiday.dateString)
 
-  response.render('workOrders/edit', {
+  response.render('work-orders/edit', {
     headTitle: i18next.t('workOrders.workOrderTitle', {
       number: workOrder.workOrderNumber,
 

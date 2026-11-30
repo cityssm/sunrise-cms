@@ -41,7 +41,7 @@
             dateCell.dataset.dateString = cityssm.dateToString(calendarDate);
             dateCell.style.height = '3rem';
             dateCell.innerHTML = `
-        <a href="${sunrise.urlPrefix}/workOrders/workday/?workdayDateString=${cityssm.escapeHTML(cityssm.dateToString(calendarDate))}">
+        <a href="${sunrise.urlPrefix}/work-orders/workday/?workdayDateString=${cityssm.escapeHTML(cityssm.dateToString(calendarDate))}">
           ${cityssm.escapeHTML(calendarDate.getDate().toString())}
         </a>
       `;
@@ -210,7 +210,7 @@
         }
         milestoneCalendarContainerElement.innerHTML =
             sunrise.getLoadingParagraphHtml('Loading Milestones...');
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doGetWorkOrderMilestones`, workOrderSearchFiltersFormElement, (responseJSON) => {
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doGetWorkOrderMilestones`, workOrderSearchFiltersFormElement, (responseJSON) => {
             renderMilestones(responseJSON.workOrderMilestones, responseJSON.statHolidayDateStrings, responseJSON.workDayRanges);
         });
     }

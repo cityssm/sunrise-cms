@@ -14,11 +14,11 @@ export default async function handler(request, response) {
         includeMilestones: true
     });
     if (workOrder === undefined) {
-        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/workOrders/?error=workOrderIdNotFound`);
+        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/work-orders/?error=workOrderIdNotFound`);
         return;
     }
     if (workOrder.workOrderCloseDate !== null) {
-        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/workOrders/${workOrder.workOrderId.toString()}/?error=workOrderIsClosed`);
+        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/work-orders/${workOrder.workOrderId.toString()}/?error=workOrderIsClosed`);
         return;
     }
     const workOrderTypes = getCachedWorkOrderTypes();
@@ -27,7 +27,7 @@ export default async function handler(request, response) {
     const burialSiteStatuses = getCachedBurialSiteStatuses();
     const workOrderWorkDayRanges = getWorkOrderWorkDayRanges();
     const workOrderStatHolidayDateStrings = getUpcomingStatHolidays(getWorkOrderStatHolidaySettings()).map((holiday) => holiday.dateString);
-    response.render('workOrders/edit', {
+    response.render('work-orders/edit', {
         headTitle: i18next.t('workOrders.workOrderTitle', {
             number: workOrder.workOrderNumber,
             lng: response.locals.lng

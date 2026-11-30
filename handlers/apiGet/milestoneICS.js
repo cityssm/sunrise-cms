@@ -10,7 +10,7 @@ function escapeHtml(stringToEscape) {
     return stringToEscape.replaceAll(/[^\d a-z]/gi, (c) => `&#${c.codePointAt(0)};`);
 }
 function getWorkOrderUrl(workOrderId) {
-    return `${getAppUrl()}/workOrders/${workOrderId}`;
+    return `${getAppUrl()}/work-orders/${workOrderId}`;
 }
 function buildEventSummary(milestone) {
     let summary = (milestone.workOrderMilestoneCompletionDate ? '✔ ' : '') +

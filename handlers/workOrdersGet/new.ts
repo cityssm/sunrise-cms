@@ -59,7 +59,7 @@ export default function handler(
     workOrderMilestoneDateString = dateToString(currentDate)
   }
 
-  response.render('workOrders/edit', {
+  response.render('work-orders/edit', {
     headTitle: i18next.t('workOrders.newWorkOrder', {
       lng: response.locals.lng
     }),

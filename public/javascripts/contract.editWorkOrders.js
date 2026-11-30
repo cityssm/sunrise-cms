@@ -31,7 +31,7 @@
         let createCloseModalFunction;
         function doCreate(formEvent) {
             formEvent.preventDefault();
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doCreateWorkOrder`, formEvent.currentTarget, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doCreateWorkOrder`, formEvent.currentTarget, (responseJSON) => {
                 createCloseModalFunction();
                 confirmOpenNewWorkOrder(responseJSON.workOrderId);
             });

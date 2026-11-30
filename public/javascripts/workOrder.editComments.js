@@ -11,7 +11,7 @@
         let editCloseModalFunction;
         function editComment(submitEvent) {
             submitEvent.preventDefault();
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doUpdateWorkOrderComment`, editFormElement, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doUpdateWorkOrderComment`, editFormElement, (responseJSON) => {
                 if (responseJSON.success) {
                     workOrderComments = responseJSON.workOrderComments;
                     editCloseModalFunction();
@@ -58,7 +58,7 @@
         const workOrderCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
             .workOrderCommentId ?? ''));
         function doDelete() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doDeleteWorkOrderComment`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doDeleteWorkOrderComment`, {
                 workOrderCommentId,
                 workOrderId
             }, (responseJSON) => {
@@ -150,7 +150,7 @@
         let addCommentCloseModalFunction;
         function doAddComment(formEvent) {
             formEvent.preventDefault();
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doAddWorkOrderComment`, formEvent.currentTarget, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doAddWorkOrderComment`, formEvent.currentTarget, (responseJSON) => {
                 if (!responseJSON.success) {
                     return;
                 }

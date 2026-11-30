@@ -3,7 +3,7 @@
     const workOrderId = document.querySelector('#workOrderEdit--workOrderId').value;
     const isCreate = workOrderId === '';
     if (!isCreate && !/^\d+$/.test(workOrderId)) {
-        globalThis.location.assign(`${sunrise.urlPrefix}/workOrders`);
+        globalThis.location.assign(`${sunrise.urlPrefix}/work-orders`);
     }
     const workOrderFormElement = document.querySelector('#form--workOrderEdit');
     sunrise.initializeUnlockFieldButtons(workOrderFormElement);
@@ -21,7 +21,7 @@
     }
     workOrderFormElement.addEventListener('submit', (submitEvent) => {
         submitEvent.preventDefault();
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/${isCreate ? 'doCreateWorkOrder' : 'doUpdateWorkOrder'}`, submitEvent.currentTarget, (responseJSON) => {
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/${isCreate ? 'doCreateWorkOrder' : 'doUpdateWorkOrder'}`, submitEvent.currentTarget, (responseJSON) => {
             if (!('success' in responseJSON) || responseJSON.success) {
                 clearUnsavedChanges();
                 if (isCreate) {
@@ -47,7 +47,7 @@
         inputElement.addEventListener('change', setUnsavedChanges);
     }
     function doClose() {
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doCloseWorkOrder`, {
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doCloseWorkOrder`, {
             workOrderId
         }, (responseJSON) => {
             if (responseJSON.success) {
@@ -63,12 +63,12 @@
         });
     }
     function doDelete() {
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doDeleteWorkOrder`, {
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doDeleteWorkOrder`, {
             workOrderId
         }, (responseJSON) => {
             if (responseJSON.success) {
                 clearUnsavedChanges();
-                globalThis.location.assign(`${sunrise.urlPrefix}/workOrders`);
+                globalThis.location.assign(`${sunrise.urlPrefix}/work-orders`);
             }
             else {
                 bulmaJS.alert({
@@ -240,7 +240,7 @@
           ${sunrise.getLoadingParagraphHtml('Loading conflicting milestones...')}
         </div>
       `);
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doGetWorkOrderMilestones`, {
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doGetWorkOrderMilestones`, {
             workOrderMilestoneDateFilter: 'date',
             workOrderMilestoneDateString
         }, (responseJSON) => {
@@ -297,7 +297,7 @@
         const workOrderMilestoneId = Math.trunc(Number(clickEvent.currentTarget.closest('.container--milestone').dataset.workOrderMilestoneId ?? ''));
         const workOrderMilestone = workOrderMilestones.find((currentMilestone) => currentMilestone.workOrderMilestoneId === workOrderMilestoneId);
         function doComplete() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doCompleteWorkOrderMilestone`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doCompleteWorkOrderMilestone`, {
                 workOrderId,
                 workOrderMilestoneId
             }, processMilestoneResponse);
@@ -322,7 +322,7 @@
         clickEvent.preventDefault();
         const { workOrderMilestoneId } = clickEvent.currentTarget.closest('.container--milestone').dataset;
         function doReopen() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doReopenWorkOrderMilestone`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doReopenWorkOrderMilestone`, {
                 workOrderId,
                 workOrderMilestoneId
             }, processMilestoneResponse);
@@ -341,7 +341,7 @@
         clickEvent.preventDefault();
         const { workOrderMilestoneId } = clickEvent.currentTarget.closest('.container--milestone').dataset;
         function doDeleteMilestone() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doDeleteWorkOrderMilestone`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doDeleteWorkOrderMilestone`, {
                 workOrderId,
                 workOrderMilestoneId
             }, processMilestoneResponse);
@@ -399,7 +399,7 @@
         let workOrderMilestoneDateStringElement;
         function doEdit(submitEvent) {
             submitEvent.preventDefault();
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doUpdateWorkOrderMilestone`, submitEvent.currentTarget, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doUpdateWorkOrderMilestone`, submitEvent.currentTarget, (responseJSON) => {
                 processMilestoneResponse(responseJSON);
                 if (responseJSON.success) {
                     editCloseModalFunction();
@@ -601,7 +601,7 @@
         let workOrderMilestoneDateStringElement;
         let addCloseModalFunction;
         function _doAdd() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doAddWorkOrderMilestone`, addFormElement, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doAddWorkOrderMilestone`, addFormElement, (responseJSON) => {
                 processMilestoneResponse(responseJSON);
                 if (responseJSON.success) {
                     addCloseModalFunction();

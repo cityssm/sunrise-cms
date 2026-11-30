@@ -374,7 +374,7 @@ declare const exports: {
       | 'cemeteries'
       | 'contracts'
       | 'funeral-homes'
-      | 'workOrders',
+      | 'work-orders',
     recordId: number | string,
     isEditLink: boolean,
     hasTimestamp: boolean
@@ -436,7 +436,7 @@ declare const exports: {
     isEditLink = false,
     hasTimestamp = false
   ): string {
-    return getRecordUrl('workOrders', workOrderId, isEditLink, hasTimestamp)
+    return getRecordUrl('work-orders', workOrderId, isEditLink, hasTimestamp)
   }
 
   /*

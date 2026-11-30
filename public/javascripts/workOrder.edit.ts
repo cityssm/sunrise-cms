@@ -35,7 +35,7 @@ declare const exports: {
 
   // eslint-disable-next-line require-unicode-regexp
   if (!isCreate && !/^\d+$/.test(workOrderId)) {
-    globalThis.location.assign(`${sunrise.urlPrefix}/workOrders`)
+    globalThis.location.assign(`${sunrise.urlPrefix}/work-orders`)
   }
 
   const workOrderFormElement = document.querySelector(
@@ -62,7 +62,7 @@ declare const exports: {
     submitEvent.preventDefault()
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/${isCreate ? 'doCreateWorkOrder' : 'doUpdateWorkOrder'}`,
+      `${sunrise.urlPrefix}/work-orders/${isCreate ? 'doCreateWorkOrder' : 'doUpdateWorkOrder'}`,
       submitEvent.currentTarget as HTMLFormElement,
       (responseJSON: DoCreateWorkOrderResponse | DoUpdateWorkOrderResponse) => {
         if (!('success' in responseJSON) || responseJSON.success) {
@@ -101,7 +101,7 @@ declare const exports: {
 
   function doClose(): void {
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/doCloseWorkOrder`,
+      `${sunrise.urlPrefix}/work-orders/doCloseWorkOrder`,
       {
         workOrderId
       },
@@ -123,14 +123,14 @@ declare const exports: {
 
   function doDelete(): void {
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/doDeleteWorkOrder`,
+      `${sunrise.urlPrefix}/work-orders/doDeleteWorkOrder`,
       {
         workOrderId
       },
       (responseJSON: DoDeleteWorkOrderResponse) => {
         if (responseJSON.success) {
           clearUnsavedChanges()
-          globalThis.location.assign(`${sunrise.urlPrefix}/workOrders`)
+          globalThis.location.assign(`${sunrise.urlPrefix}/work-orders`)
         } else {
           bulmaJS.alert({
             contextualColorName: 'danger',
@@ -367,7 +367,7 @@ declare const exports: {
     )
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/doGetWorkOrderMilestones`,
+      `${sunrise.urlPrefix}/work-orders/doGetWorkOrderMilestones`,
       {
         workOrderMilestoneDateFilter: 'date',
         workOrderMilestoneDateString
@@ -461,7 +461,7 @@ declare const exports: {
 
     function doComplete(): void {
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doCompleteWorkOrderMilestone`,
+        `${sunrise.urlPrefix}/work-orders/doCompleteWorkOrderMilestone`,
         {
           workOrderId,
           workOrderMilestoneId
@@ -501,7 +501,7 @@ declare const exports: {
 
     function doReopen(): void {
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doReopenWorkOrderMilestone`,
+        `${sunrise.urlPrefix}/work-orders/doReopenWorkOrderMilestone`,
         {
           workOrderId,
           workOrderMilestoneId
@@ -535,7 +535,7 @@ declare const exports: {
 
     function doDeleteMilestone(): void {
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doDeleteWorkOrderMilestone`,
+        `${sunrise.urlPrefix}/work-orders/doDeleteWorkOrderMilestone`,
         {
           workOrderId,
           workOrderMilestoneId
@@ -647,7 +647,7 @@ declare const exports: {
       submitEvent.preventDefault()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doUpdateWorkOrderMilestone`,
+        `${sunrise.urlPrefix}/work-orders/doUpdateWorkOrderMilestone`,
         submitEvent.currentTarget as HTMLFormElement,
         (responseJSON: DoUpdateWorkOrderMilestoneResponse) => {
           processMilestoneResponse(responseJSON)
@@ -948,7 +948,7 @@ declare const exports: {
 
       function _doAdd(): void {
         cityssm.postJSON(
-          `${sunrise.urlPrefix}/workOrders/doAddWorkOrderMilestone`,
+          `${sunrise.urlPrefix}/work-orders/doAddWorkOrderMilestone`,
           addFormElement,
           (responseJSON: DoAddWorkOrderMilestoneResponse) => {
             processMilestoneResponse(responseJSON)

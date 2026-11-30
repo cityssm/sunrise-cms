@@ -6,7 +6,7 @@ export default function handler(_request, response) {
     const workOrderTypes = getCachedWorkOrderTypes();
     const workOrderMilestoneTypes = getCachedWorkOrderMilestoneTypes();
     const appUrl = getAppUrl();
-    response.render('workOrders/ical', {
+    response.render('work-orders/ical', {
         headTitle: i18next.t('workOrders.icalIntegration', {
             lng: response.locals.lng
         }),

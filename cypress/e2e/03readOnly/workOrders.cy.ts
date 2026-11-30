@@ -18,11 +18,11 @@ describe('Work Order Search', () => {
   afterEach(logout)
 
   it('Can view a work order from the search results', () => {
-    cy.intercept('/workOrders/doSearchWorkOrders').as('searchWorkOrders')
+    cy.intercept('/work-orders/doSearchWorkOrders').as('searchWorkOrders')
 
-    cy.visit('/workOrders')
+    cy.visit('/work-orders')
 
-    cy.location('pathname').should('equal', '/workOrders')
+    cy.location('pathname').should('equal', '/work-orders')
 
     cy.injectAxe()
     cy.checkA11y(undefined, undefined, logAccessibilityViolations)
@@ -38,11 +38,11 @@ describe('Work Order Search', () => {
 
         expect(href, 'link has an href attribute')
           .to.be.a('string')
-          .and.to.include('/workOrders/')
+          .and.to.include('/work-orders/')
 
         cy.wrap($link).click().wait(minimumNavigationDelayMillis)
 
-        cy.location('pathname').should('include', '/workOrders/')
+        cy.location('pathname').should('include', '/work-orders/')
 
         cy.log('Check accessibility on the work order view page')
 

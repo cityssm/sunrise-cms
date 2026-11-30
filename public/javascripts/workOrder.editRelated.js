@@ -10,7 +10,7 @@
     function deleteContract(clickEvent) {
         const { contractId } = clickEvent.currentTarget.closest('.container--contract').dataset;
         function doDelete() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doDeleteWorkOrderContract`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doDeleteWorkOrderContract`, {
                 contractId,
                 workOrderId
             }, (responseJSON) => {
@@ -39,7 +39,7 @@
         });
     }
     function addBurialSite(burialSiteId, callbackFunction) {
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doAddWorkOrderBurialSite`, {
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doAddWorkOrderBurialSite`, {
             burialSiteId,
             workOrderId
         }, (responseJSON) => {
@@ -60,7 +60,7 @@
         });
     }
     function addContract(contractId, callbackFunction) {
-        cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doAddWorkOrderContract`, {
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doAddWorkOrderContract`, {
             contractId,
             workOrderId
         }, (responseJSON) => {
@@ -273,7 +273,7 @@
         let editCloseModalFunction;
         function doUpdateBurialSiteStatus(submitEvent) {
             submitEvent.preventDefault();
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doUpdateBurialSiteStatus`, submitEvent.currentTarget, (responseJSON) => {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doUpdateBurialSiteStatus`, submitEvent.currentTarget, (responseJSON) => {
                 if (responseJSON.success) {
                     workOrderBurialSites = responseJSON.workOrderBurialSites;
                     renderRelatedBurialSitesAndContracts();
@@ -340,7 +340,7 @@
     function deleteBurialSite(clickEvent) {
         const { burialSiteId } = clickEvent.currentTarget.closest('.container--burialSite').dataset;
         function doDelete() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doDeleteWorkOrderBurialSite`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doDeleteWorkOrderBurialSite`, {
                 burialSiteId,
                 workOrderId
             }, (responseJSON) => {

@@ -16,21 +16,21 @@ describe('Work Orders - Update', () => {
   afterEach(logout)
 
   it('Has a "Create" link on the Work Order Search', () => {
-    cy.visit('/workOrders', {
+    cy.visit('/work-orders', {
       retryOnNetworkFailure: true
     })
 
-    cy.location('pathname').should('equal', '/workOrders')
+    cy.location('pathname').should('equal', '/work-orders')
 
-    cy.get("a[href$='/workOrders/new']").should('exist')
+    cy.get("a[href$='/work-orders/new']").should('exist')
   })
 
   it('Creates a New Work Order', () => {
-    cy.visit('/workOrders/new', {
+    cy.visit('/work-orders/new', {
       retryOnNetworkFailure: true
     })
 
-    cy.location('pathname').should('equal', '/workOrders/new')
+    cy.location('pathname').should('equal', '/work-orders/new')
 
     cy.injectAxe()
     cy.checkA11y(undefined, undefined, logAccessibilityViolations)

@@ -67,7 +67,7 @@
     function doWorkOrderQuickSearch(formEvent) {
         formEvent.preventDefault();
         const workOrderNumber = document.querySelector('#quickSearchWorkOrder--workOrderNumber').value;
-        globalThis.location.assign(`${urlPrefix}/workOrders/byWorkOrderNumber/${encodeURIComponent(workOrderNumber)}`);
+        globalThis.location.assign(`${urlPrefix}/work-orders/byWorkOrderNumber/${encodeURIComponent(workOrderNumber)}`);
     }
     document
         .querySelector('#navbar--quickSearch')
@@ -77,7 +77,7 @@
             onshow(modalElement) {
                 ;
                 modalElement.querySelector('#quickSearch--contractsLink').href = `${urlPrefix}/contracts`;
-                modalElement.querySelector('#quickSearch--workOrdersLink').href = `${urlPrefix}/workOrders`;
+                modalElement.querySelector('#quickSearch--workOrdersLink').href = `${urlPrefix}/work-orders`;
             },
             onshown(modalElement) {
                 bulmaJS.toggleHtmlClipped();

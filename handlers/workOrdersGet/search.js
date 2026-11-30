@@ -15,7 +15,7 @@ export default function handler(request, response) {
     const funeralHomes = getFuneralHomes();
     const workOrderTypes = getCachedWorkOrderTypes();
     const workOrderStatuses = getCachedWorkOrderStatuses();
-    response.render('workOrders/search', {
+    response.render('work-orders/search', {
         headTitle: i18next.t('workOrders.workOrderSearch', {
             lng: response.locals.lng
         }),

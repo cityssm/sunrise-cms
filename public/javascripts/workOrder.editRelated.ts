@@ -65,7 +65,7 @@ declare const exports: {
 
     function doDelete(): void {
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doDeleteWorkOrderContract`,
+        `${sunrise.urlPrefix}/work-orders/doDeleteWorkOrderContract`,
         {
           contractId,
           workOrderId
@@ -105,7 +105,7 @@ declare const exports: {
     callbackFunction?: (success: boolean) => void
   ): void {
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/doAddWorkOrderBurialSite`,
+      `${sunrise.urlPrefix}/work-orders/doAddWorkOrderBurialSite`,
       {
         burialSiteId,
         workOrderId
@@ -135,7 +135,7 @@ declare const exports: {
     callbackFunction?: (success?: boolean) => void
   ): void {
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/doAddWorkOrderContract`,
+      `${sunrise.urlPrefix}/work-orders/doAddWorkOrderContract`,
       {
         contractId,
         workOrderId
@@ -437,7 +437,7 @@ declare const exports: {
       submitEvent.preventDefault()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doUpdateBurialSiteStatus`,
+        `${sunrise.urlPrefix}/work-orders/doUpdateBurialSiteStatus`,
         submitEvent.currentTarget as HTMLFormElement,
         (responseJSON: DoUpdateBurialSiteStatusResponse) => {
           if (responseJSON.success) {
@@ -545,7 +545,7 @@ declare const exports: {
 
     function doDelete(): void {
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doDeleteWorkOrderBurialSite`,
+        `${sunrise.urlPrefix}/work-orders/doDeleteWorkOrderBurialSite`,
         {
           burialSiteId,
           workOrderId

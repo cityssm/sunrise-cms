@@ -218,7 +218,7 @@ export default async function getApp() {
         .use(`${urlPrefix}/burial-sites`, sessionCheckHandler, routerBurialSites())
         .use(`${urlPrefix}/funeral-homes`, sessionCheckHandler, routerFuneralHomes())
         .use(`${urlPrefix}/contracts`, sessionCheckHandler, await routerContracts())
-        .use(`${urlPrefix}/workOrders`, sessionCheckHandler, routerWorkOrders())
+        .use(`${urlPrefix}/work-orders`, sessionCheckHandler, routerWorkOrders())
         .use(`${urlPrefix}/reports`, sessionCheckHandler, routerReports());
     app.use(`${urlPrefix}/api/:apiKey`, permissionHandlers.apiGetHandler, routerApi());
     app.use(`${urlPrefix}/admin`, sessionCheckHandler, permissionHandlers.adminGetHandler, routerAdmin());

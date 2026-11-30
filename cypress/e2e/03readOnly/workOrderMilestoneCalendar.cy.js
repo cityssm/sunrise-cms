@@ -7,7 +7,7 @@ describe('Work Order Milestone Calendar', () => {
         login(testView);
     });
     afterEach(logout);
-    const milestoneCalendarUrl = '/workOrders/milestoneCalendar';
+    const milestoneCalendarUrl = '/work-orders/milestoneCalendar';
     const monthSelector = '#searchFilter--workOrderMilestoneMonth';
     const yearSelector = '#searchFilter--workOrderMilestoneYear';
     it('Has no detectable accessibility issues', () => {
@@ -78,11 +78,11 @@ describe('Work Order Milestone Calendar', () => {
             .first()
             .then(($link) => {
             const href = $link.attr('href');
-            expect(href).to.include('/workOrders/workday');
+            expect(href).to.include('/work-orders/workday');
             expect(href).to.include('workdayDateString=');
             const dateString = $link.closest('td').attr('data-date-string');
             cy.wrap($link).click();
-            cy.location('pathname').should('include', '/workOrders/workday');
+            cy.location('pathname').should('include', '/work-orders/workday');
             cy.location('search').should('include', `workdayDateString=${dateString}`);
         });
     });

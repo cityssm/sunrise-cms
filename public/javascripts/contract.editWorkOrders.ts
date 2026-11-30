@@ -90,7 +90,7 @@ declare const exports: {
       formEvent.preventDefault()
 
       cityssm.postJSON(
-        `${sunrise.urlPrefix}/workOrders/doCreateWorkOrder`,
+        `${sunrise.urlPrefix}/work-orders/doCreateWorkOrder`,
         formEvent.currentTarget as HTMLFormElement,
         (responseJSON: DoCreateWorkOrderResponse) => {
           createCloseModalFunction()

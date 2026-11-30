@@ -6,7 +6,7 @@
         const workOrderId = clickEvent.currentTarget.dataset.workOrderId ??
             '';
         function doReopen() {
-            cityssm.postJSON(`${sunrise.urlPrefix}/workOrders/doReopenWorkOrder`, {
+            cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doReopenWorkOrder`, {
                 workOrderId
             }, (responseJSON) => {
                 if (responseJSON.success) {

@@ -18,12 +18,12 @@ export default async function handler(
     response.redirect(
       `${getConfigProperty(
         'reverseProxy.urlPrefix'
-      )}/workOrders/?error=workOrderIdNotFound`
+      )}/work-orders/?error=workOrderIdNotFound`
     )
     return
   }
 
-  response.render('workOrders/view', {
+  response.render('work-orders/view', {
     headTitle: i18next.t('workOrders.workOrderTitle', {
       number: workOrder.workOrderNumber,
 

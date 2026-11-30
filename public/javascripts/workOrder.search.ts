@@ -294,7 +294,7 @@ declare const exports: {
     )
 
     cityssm.postJSON(
-      `${sunrise.urlPrefix}/workOrders/doSearchWorkOrders`,
+      `${sunrise.urlPrefix}/work-orders/doSearchWorkOrders`,
       searchFilterFormElement,
       renderWorkOrders
     )

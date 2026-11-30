@@ -54,7 +54,7 @@ const workOrderCloseDateAlias = settingFunctions.getSettingValue("aliases.workOr
         <% for (const workOrder of contract.workOrders) { %>
         <tr>
           <td>
-            <a class="has-text-weight-bold" href="<%= urlPrefix %>/workOrders/<%= workOrder.workOrderId %>">
+            <a class="has-text-weight-bold" href="<%= urlPrefix %>/work-orders/<%= workOrder.workOrderId %>">
               <%= workOrder.workOrderNumber %>
             </a>
           </td>
