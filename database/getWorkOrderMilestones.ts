@@ -41,11 +41,11 @@ type WorkOrderMilestoneOptions = {
 
 const commaSeparatedNumbersRegex = /^\d+(?:,\d+)*$/
 
-export default async function getWorkOrderMilestones(
+export default function getWorkOrderMilestones(
   filters: WorkOrderMilestoneFilters,
   options: WorkOrderMilestoneOptions,
   connectedDatabase?: DatabaseSync
-): Promise<WorkOrderMilestone[]> {
+): WorkOrderMilestone[] {
   const database = connectedDatabase ?? getDatabaseConnection()
 
   database.function(

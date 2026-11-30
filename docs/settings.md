@@ -23,5 +23,3 @@ setting shows:
 
 For text settings, enter the desired value and select **Save**. For boolean
 settings, choose **True**, **False**, or **Default** and save the selection.
-
-Settings marked as not user-configurable are only available in `config.js`.

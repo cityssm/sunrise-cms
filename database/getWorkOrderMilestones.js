@@ -3,7 +3,7 @@ import { getCachedSettingValue } from '../helpers/cache/settings.cache.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import getContractInterments from './getContractInterments.js';
 const commaSeparatedNumbersRegex = /^\d+(?:,\d+)*$/;
-export default async function getWorkOrderMilestones(filters, options, connectedDatabase) {
+export default function getWorkOrderMilestones(filters, options, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
     database.function('userFn_dateIntegerToString', {
         deterministic: true

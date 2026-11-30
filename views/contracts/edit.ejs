@@ -98,10 +98,10 @@
             <% for (const printName of contractTypePrints) { %>
             <% const printConfig = printFunctions.getPrintConfig(printName); %>
             <% if (printConfig) { %>
-              <a class="dropdown-item" href="<%= urlPrefix %>/print/<%= printName %>/?contractId=<%= contract.contractId %>" target="_blank">
-                <span class="icon"><i class="fa-solid fa-print"></i></span>
-                <span><%= printConfig.title %></span>
-              </a>
+            <a class="dropdown-item" href="<%= urlPrefix %>/print/<%= printName %>/?contractId=<%= contract.contractId %>" target="_blank">
+              <span class="icon"><i class="fa-solid fa-print"></i></span>
+              <span><%= printConfig.title %></span>
+            </a>
             <% } %>
             <% } %>
 
@@ -378,83 +378,90 @@
         <div class="column">
           <div id="container--contractFields">
             <% if (isCreate) { %>
-              <div class="message is-info">
-                <p class="message-body">
-                  Select the contract type to load the available fields.
-                </p>
-              </div>
-            <% } else if (contract.contractFields.length === 0) { %>
-              <div class="message is-info">
-                <p class="message-body">
-                  The current contract type has no additional fields.
-                </p>
-              </div>
-            <% } else { %>
-              <% let contractTypeFieldIds = ""; %>
-              <% for (const contractField of contract.contractFields) { %>
-                <% contractTypeFieldIds += "," + contractField.contractTypeFieldId; %>
-                <div class="field">
-                  <label class="label" for="contract--fieldValue_<%= contractField.contractTypeFieldId %>">
-                    <%= contractField.contractTypeField %>
-                  </label>
-                  <div class="control">
-                    <% if (contractField.fieldType === 'select' || (contractField.fieldValues ?? '') !== "") { %>
-                      <%
-                        const fieldValues = contractField.fieldValues.split("\n");
-                        let valueFound = false;
-                      %>
-                      <div class="select is-fullwidth">
-                        <select
-                          id="contract--fieldValue_<%= contractField.contractTypeFieldId %>"
-                          name="fieldValue_<%= contractField.contractTypeFieldId %>"
-                        >
-                          <% if (!contractField.isRequired || contractField.contractFieldValue === "") { %>
-                            <option value="">(<%= t('contracts.notSet') %>)</option>
-                          <% } %>
 
-                          <% for (const fieldValue of fieldValues) { %>
-                            <%
-                              if (fieldValue === contractField.fieldValue) {
-                                valueFound = true;
-                              }
-                            %>
-                            <option
-                              data-selected="<%= (fieldValue === contractField.fieldValue ? 'true' : 'false') %>"
-                              value="<%= fieldValue %>"
-                            >
-                              <%= fieldValue %>
-                            </option>
-                          <% } %>
-                          
-                          <% if (!valueFound && contractField.fieldValue !== "") { %>
-                            <option value="<%= contractField.fieldValue %>" selected>
-                              <%= contractField.fieldValue %>
-                            </option>
-                          <% } %>
-                        </select>
-                      </div>
-                    <% } else { %>
-                      <input
-                        class="input"
+            <div class="message is-info">
+              <p class="message-body">
+                Select the contract type to load the available fields.
+              </p>
+            </div>
+
+            <% } else if (contract.contractFields.length === 0) { %>
+
+            <div class="message is-info">
+              <p class="message-body">
+                The current contract type has no additional fields.
+              </p>
+            </div>
+
+            <% } else { %>
+
+            <% let contractTypeFieldIds = ""; %>
+            <% for (const contractField of contract.contractFields) { %>
+              <% contractTypeFieldIds += "," + contractField.contractTypeFieldId; %>
+              <div class="field">
+                <label class="label" for="contract--fieldValue_<%= contractField.contractTypeFieldId %>">
+                  <%= contractField.contractTypeField %>
+                </label>
+                <div class="control">
+                  <% if (contractField.fieldType === 'select' || (contractField.fieldValues ?? '') !== "") { %>
+                    <%
+                      const fieldValues = contractField.fieldValues.split("\n");
+                      let valueFound = false;
+                    %>
+                    <div class="select is-fullwidth">
+                      <select
                         id="contract--fieldValue_<%= contractField.contractTypeFieldId %>"
                         name="fieldValue_<%= contractField.contractTypeFieldId %>"
-                        data-pattern="<%= contractField.pattern %>"
-                        data-required="<%= contractField.isRequired ? 'true' : 'false' %>"
-                        type="<%= contractField.fieldType %>"
-                        value="<%= contractField.fieldValue %>"
-                        minlength="<%= contractField.minLength %>"
-                        maxlength="<%= contractField.maxLength %>"
-                      />
-                    <% } %>
-                  </div>
+                      >
+                        <% if (!contractField.isRequired || contractField.contractFieldValue === "") { %>
+                          <option value="">(<%= t('contracts.notSet') %>)</option>
+                        <% } %>
+
+                        <% for (const fieldValue of fieldValues) { %>
+                          <%
+                            if (fieldValue === contractField.fieldValue) {
+                              valueFound = true;
+                            }
+                          %>
+                          <option
+                            data-selected="<%= (fieldValue === contractField.fieldValue ? 'true' : 'false') %>"
+                            value="<%= fieldValue %>"
+                          >
+                            <%= fieldValue %>
+                          </option>
+                        <% } %>
+                        
+                        <% if (!valueFound && contractField.fieldValue !== "") { %>
+                          <option value="<%= contractField.fieldValue %>" selected>
+                            <%= contractField.fieldValue %>
+                          </option>
+                        <% } %>
+                      </select>
+                    </div>
+                  <% } else { %>
+                    <input
+                      class="input"
+                      id="contract--fieldValue_<%= contractField.contractTypeFieldId %>"
+                      name="fieldValue_<%= contractField.contractTypeFieldId %>"
+                      data-pattern="<%= contractField.pattern %>"
+                      data-required="<%= contractField.isRequired ? 'true' : 'false' %>"
+                      type="<%= contractField.fieldType %>"
+                      value="<%= contractField.fieldValue %>"
+                      minlength="<%= contractField.minLength %>"
+                      maxlength="<%= contractField.maxLength %>"
+                    />
+                  <% } %>
                 </div>
-              <% } %>
-              <input
-                id="contract--contractTypeFieldIds"
-                name="contractTypeFieldIds"
-                type="hidden"
-                value="<%= contractTypeFieldIds.slice(1) %>"
-              />
+              </div>
+            <% } %>
+
+            <input
+              id="contract--contractTypeFieldIds"
+              name="contractTypeFieldIds"
+              type="hidden"
+              value="<%= contractTypeFieldIds.slice(1) %>"
+            />
+
             <% } %>
           </div>
         </div>
@@ -919,7 +926,6 @@ const burialSiteNameSegments = configFunctions.getConfigProperty('settings.buria
 </div>
     
 <%- include('../_footer-a'); -%>
-
 
 <script>
   exports.cityDefault = "<%= settingFunctions.getSettingValue('defaults.city') %>";

@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-magic-numbers */
+
 import type { DatabaseSync } from 'node:sqlite'
 
 import { getCurrentUserVersion } from './helpers.js'
