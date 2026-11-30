@@ -205,38 +205,43 @@ declare const exports: {
       `
     )
 
+    let contractDateHtml: string
+
+    if (contract.funeralDate !== null) {
+      contractDateHtml = /* html */ `<ul class="fa-ul ml-5">
+          <li title="Service Date">
+            <span class="fa-li"><i class="fa-solid fa-place-of-worship"></i></span>
+            <span>
+              ${cityssm.escapeHTML(contract.funeralDateString ?? '')}<br />
+              <span class="is-size-7">${cityssm.escapeHTML(contract.funeralTimePeriodString ?? '')}</span>
+            </span>
+          </li>
+        </ul>`
+    } else if (contract.contractIsFuture) {
+      contractDateHtml = /* html */ `<ul class="fa-ul ml-5">
+          <li title="Future Contract">
+            <span class="fa-li"><i class="fa-solid fa-flip-horizontal fa-clock-rotate-left"></i></span>
+            <span>${cityssm.escapeHTML(contract.contractStartDateString)}</span>
+          </li>
+        </ul>`
+    } else {
+      contractDateHtml = /* html */ `<ul class="fa-ul ml-5">
+          <li title="Contract Date">
+            <span class="fa-li"><i class="fa-solid fa-play"></i></span>
+            <span>${cityssm.escapeHTML(contract.contractStartDateString)}</span>
+          </li>
+        </ul>`
+    }
+
+    // eslint-disable-next-line browser-security/no-innerhtml
     contractRowElement.insertAdjacentHTML(
       'beforeend',
       /* html */ `
         <td class="is-nowrap">
-          ${
-            !exports.contractEndDateIsAvailable && contract.contractIsFuture
-              ? /* html */ `
-                <span class="icon is-size-7 has-text-warning-dark" title="Future Contract"><i class="fa-solid fa-flip-horizontal fa-clock-rotate-left"></i></span>
-              `
-              : ''
-          }
-          ${cityssm.escapeHTML(contract.contractStartDateString)}
+          ${contractDateHtml}
         </td>
       `
     )
-
-    if (exports.contractEndDateIsAvailable) {
-      // eslint-disable-next-line browser-security/no-innerhtml
-      contractRowElement.insertAdjacentHTML(
-        'beforeend',
-        /* html */ `
-          <td>
-            ${
-              contract.contractEndDate === null &&
-              contract.contractEndDateString === undefined
-                ? '<span class="has-text-grey-dark">(No End Date)</span>'
-                : contract.contractEndDateString
-            }
-          </td>
-        `
-      )
-    }
 
     // eslint-disable-next-line browser-security/no-innerhtml
     contractRowElement.insertAdjacentHTML(
@@ -321,8 +326,7 @@ declare const exports: {
             <th>Contract Type</th>
             <th>Service Types</th>
             <th>Burial Site</th>
-            <th>Contract Date</th>
-            ${exports.contractEndDateIsAvailable ? '<th>End Date</th>' : ''}
+            <th>Action Date</th>
             <th>Contacts</th>
             <th class="has-width-1"><span class="is-sr-only">Related</span></th>
             <th class="has-width-1 is-hidden-print"><span class="is-sr-only">Print</span></th>

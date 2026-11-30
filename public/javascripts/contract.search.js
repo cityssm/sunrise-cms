@@ -121,26 +121,39 @@
           <span class="is-size-7">${cityssm.escapeHTML(contract.cemeteryName ?? '')}</span>
         </td>
       `);
+        let contractDateHtml;
+        if (contract.funeralDate !== null) {
+            contractDateHtml = `<ul class="fa-ul ml-5">
+          <li title="Service Date">
+            <span class="fa-li"><i class="fa-solid fa-place-of-worship"></i></span>
+            <span>
+              ${cityssm.escapeHTML(contract.funeralDateString ?? '')}<br />
+              <span class="is-size-7">${cityssm.escapeHTML(contract.funeralTimePeriodString ?? '')}</span>
+            </span>
+          </li>
+        </ul>`;
+        }
+        else if (contract.contractIsFuture) {
+            contractDateHtml = `<ul class="fa-ul ml-5">
+          <li title="Future Contract">
+            <span class="fa-li"><i class="fa-solid fa-flip-horizontal fa-clock-rotate-left"></i></span>
+            <span>${cityssm.escapeHTML(contract.contractStartDateString)}</span>
+          </li>
+        </ul>`;
+        }
+        else {
+            contractDateHtml = `<ul class="fa-ul ml-5">
+          <li title="Contract Date">
+            <span class="fa-li"><i class="fa-solid fa-play"></i></span>
+            <span>${cityssm.escapeHTML(contract.contractStartDateString)}</span>
+          </li>
+        </ul>`;
+        }
         contractRowElement.insertAdjacentHTML('beforeend', `
         <td class="is-nowrap">
-          ${!exports.contractEndDateIsAvailable && contract.contractIsFuture
-            ? `
-                <span class="icon is-size-7 has-text-warning-dark" title="Future Contract"><i class="fa-solid fa-flip-horizontal fa-clock-rotate-left"></i></span>
-              `
-            : ''}
-          ${cityssm.escapeHTML(contract.contractStartDateString)}
+          ${contractDateHtml}
         </td>
       `);
-        if (exports.contractEndDateIsAvailable) {
-            contractRowElement.insertAdjacentHTML('beforeend', `
-          <td>
-            ${contract.contractEndDate === null &&
-                contract.contractEndDateString === undefined
-                ? '<span class="has-text-grey-dark">(No End Date)</span>'
-                : contract.contractEndDateString}
-          </td>
-        `);
-        }
         contractRowElement.insertAdjacentHTML('beforeend', `
         <td>
           <ul class="fa-ul ml-5">${contactsHtml}</ul>
@@ -200,8 +213,7 @@
             <th>Contract Type</th>
             <th>Service Types</th>
             <th>Burial Site</th>
-            <th>Contract Date</th>
-            ${exports.contractEndDateIsAvailable ? '<th>End Date</th>' : ''}
+            <th>Action Date</th>
             <th>Contacts</th>
             <th class="has-width-1"><span class="is-sr-only">Related</span></th>
             <th class="has-width-1 is-hidden-print"><span class="is-sr-only">Print</span></th>
