@@ -16,7 +16,7 @@ describe('Work Order Milestone Calendar', () => {
 
   afterEach(logout)
 
-  const milestoneCalendarUrl = '/work-orders/milestoneCalendar'
+  const milestoneCalendarUrl = '/work-orders/milestone-calendar'
   const monthSelector = '#searchFilter--workOrderMilestoneMonth'
   const yearSelector = '#searchFilter--workOrderMilestoneYear'
 

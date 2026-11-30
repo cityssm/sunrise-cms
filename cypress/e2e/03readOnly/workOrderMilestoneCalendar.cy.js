@@ -7,7 +7,7 @@ describe('Work Order Milestone Calendar', () => {
         login(testView);
     });
     afterEach(logout);
-    const milestoneCalendarUrl = '/work-orders/milestoneCalendar';
+    const milestoneCalendarUrl = '/work-orders/milestone-calendar';
     const monthSelector = '#searchFilter--workOrderMilestoneMonth';
     const yearSelector = '#searchFilter--workOrderMilestoneYear';
     it('Has no detectable accessibility issues', () => {

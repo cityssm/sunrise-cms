@@ -41,7 +41,7 @@ export default function getWorkOrdersRouter() {
         .get('/', handler_search)
         .post('/doSearchWorkOrders', handler_doSearchWorkOrders);
     router
-        .get('/milestoneCalendar', handler_milestoneCalendar)
+        .get('/milestone-calendar', handler_milestoneCalendar)
         .post('/doGetWorkOrderMilestones', handler_doGetWorkOrderMilestones);
     router.get('/ical', handler_ical);
     router
