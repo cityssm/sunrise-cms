@@ -34,16 +34,18 @@ export default async function handler(
 
     const workOrderMilestoneId = addWorkOrderMilestone(
       request.body,
-      request.session.user as User
+      request.session.user as User,
+      database
     )
 
-    const workOrderMilestones = await getWorkOrderMilestones(
+    const workOrderMilestones = getWorkOrderMilestones(
       {
         workOrderId: request.body.workOrderId
       },
       {
         orderBy: 'completion'
-      }
+      },
+      database
     )
 
     response.json({

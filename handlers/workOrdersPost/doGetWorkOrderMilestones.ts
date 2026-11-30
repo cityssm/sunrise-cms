@@ -21,7 +21,7 @@ export default async function handler(
   request: Request,
   response: Response<DoGetWorkOrderMilestonesResponse>
 ): Promise<void> {
-  const workOrderMilestones = await getWorkOrderMilestones(
+  const workOrderMilestones = getWorkOrderMilestones(
     request.body as WorkOrderMilestoneFilters,
     {
       includeWorkOrders: true,

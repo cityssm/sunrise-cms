@@ -8,12 +8,12 @@ export default async function handler(request, response) {
     let database;
     try {
         database = getDatabaseConnection();
-        const workOrderMilestoneId = addWorkOrderMilestone(request.body, request.session.user);
-        const workOrderMilestones = await getWorkOrderMilestones({
+        const workOrderMilestoneId = addWorkOrderMilestone(request.body, request.session.user, database);
+        const workOrderMilestones = getWorkOrderMilestones({
             workOrderId: request.body.workOrderId
         }, {
             orderBy: 'completion'
-        });
+        }, database);
         response.json({
             success: true,
             workOrderMilestoneId,

@@ -131,7 +131,7 @@ async function _getWorkOrder(
     }
 
     if (options.includeMilestones) {
-      workOrder.workOrderMilestones = await getWorkOrderMilestones(
+      workOrder.workOrderMilestones = getWorkOrderMilestones(
         {
           workOrderId: workOrder.workOrderId
         },

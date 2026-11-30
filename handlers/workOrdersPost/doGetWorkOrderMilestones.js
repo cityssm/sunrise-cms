@@ -3,7 +3,7 @@ import getWorkOrderMilestones from '../../database/getWorkOrderMilestones.js';
 import { getWorkOrderWorkDayRanges } from '../../helpers/settings.helpers.js';
 import { getUpcomingStatHolidays, getWorkOrderStatHolidaySettings } from '../../helpers/statHolidays.helpers.js';
 export default async function handler(request, response) {
-    const workOrderMilestones = await getWorkOrderMilestones(request.body, {
+    const workOrderMilestones = getWorkOrderMilestones(request.body, {
         includeWorkOrders: true,
         orderBy: 'date'
     });

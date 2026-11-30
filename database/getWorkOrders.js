@@ -125,7 +125,7 @@ async function addInclusions(workOrders, options, database) {
             workOrder.workOrderMilestones =
                 workOrder.workOrderMilestoneCount === 0
                     ? []
-                    : await getWorkOrderMilestones({
+                    : getWorkOrderMilestones({
                         workOrderId: workOrder.workOrderId
                     }, {
                         orderBy: 'date'

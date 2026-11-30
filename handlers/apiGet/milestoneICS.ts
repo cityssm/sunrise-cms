@@ -409,7 +409,7 @@ export default async function handler(
     workOrderMilestoneFilters.workOrderMilestoneDateFilter = 'recent'
   }
 
-  const workOrderMilestones = await getWorkOrderMilestones(
+  const workOrderMilestones = getWorkOrderMilestones(
     workOrderMilestoneFilters,
     {
       includeWorkOrders: true,

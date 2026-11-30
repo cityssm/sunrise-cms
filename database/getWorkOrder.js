@@ -70,7 +70,7 @@ async function _getWorkOrder(sql, workOrderIdOrWorkOrderNumber, options, connect
             workOrder.workOrderComments = getWorkOrderComments(workOrder.workOrderId, database);
         }
         if (options.includeMilestones) {
-            workOrder.workOrderMilestones = await getWorkOrderMilestones({
+            workOrder.workOrderMilestones = getWorkOrderMilestones({
                 workOrderId: workOrder.workOrderId
             }, {
                 includeWorkOrders: false,

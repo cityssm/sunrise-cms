@@ -52,7 +52,7 @@ export default async function handler(
       return
     }
 
-    const workOrderMilestones = await getWorkOrderMilestones(
+    const workOrderMilestones = getWorkOrderMilestones(
       {
         workOrderId: request.body.workOrderId
       },
