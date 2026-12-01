@@ -57,8 +57,7 @@ export default function updateCemetery(
     : undefined
 
   const result = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       UPDATE Cemeteries
       SET
         cemeteryName = ?,
@@ -81,8 +80,7 @@ export default function updateCemetery(
       WHERE
         cemeteryId = ?
         AND recordDelete_timeMillis IS NULL
-    `
-    )
+    `)
     .run(
       updateForm.cemeteryName,
       updateForm.cemeteryKey,

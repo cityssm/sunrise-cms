@@ -10,8 +10,7 @@ export default function getUser(
   const database = connectedDatabase ?? getDatabaseConnection(true)
 
   const user = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         username,
         isActive,
@@ -28,8 +27,7 @@ export default function getUser(
       WHERE
         username = ?
         AND recordDelete_timeMillis IS NULL
-    `
-    )
+    `)
     .get(username) as DatabaseUser | undefined
 
   if (connectedDatabase === undefined) {

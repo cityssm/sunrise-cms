@@ -9,8 +9,7 @@ export default function getUsers(
   const database = connectedDatabase ?? getDatabaseConnection(true)
 
   const users = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         username,
         isActive,
@@ -28,8 +27,7 @@ export default function getUsers(
         recordDelete_timeMillis IS NULL
       ORDER BY
         username
-    `
-    )
+    `)
     .all() as unknown as DatabaseUser[]
 
   if (connectedDatabase === undefined) {

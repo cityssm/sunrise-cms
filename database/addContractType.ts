@@ -24,8 +24,7 @@ export default function addContractType(
   const rightNowMillis = Date.now()
 
   const result = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       INSERT INTO
         ContractTypes (
           contractType,
@@ -39,8 +38,7 @@ export default function addContractType(
         )
       VALUES
         (?, ?, ?, ?, ?, ?, ?, ?)
-    `
-    )
+    `)
     .run(
       form.contractType,
       form.isPreneed === undefined ? 0 : 1,
@@ -54,16 +52,14 @@ export default function addContractType(
 
   if (isAuditLoggingEnabled) {
     const recordAfter = database
-      .prepare(
-        /* sql */ `
+      .prepare(/* sql */ `
         SELECT
           *
         FROM
           ContractTypes
         WHERE
           contractTypeId = ?
-      `
-      )
+      `)
       .get(result.lastInsertRowid)
 
     createAuditLogEntries(

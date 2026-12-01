@@ -100,63 +100,63 @@ function addIncludedWorkOrderDetails(workOrderMilestones, database) {
     const placeholders = workOrderIds.map(() => '?').join(', ');
     const burialSites = database
         .prepare(`
-        SELECT
-          wbs.workOrderId,
-          b.burialSiteId,
-          b.burialSiteName,
-          b.cemeteryId,
-          cem.cemeteryName
-        FROM
-          WorkOrderBurialSites wbs
-          INNER JOIN BurialSites b ON wbs.burialSiteId = b.burialSiteId
-          LEFT JOIN Cemeteries cem ON b.cemeteryId = cem.cemeteryId
-        WHERE
-          wbs.workOrderId IN (${placeholders})
-          AND wbs.recordDelete_timeMillis IS NULL
-          AND b.recordDelete_timeMillis IS NULL
-        ORDER BY
-          b.burialSiteName,
-          b.burialSiteId
-      `)
+      SELECT
+        wbs.workOrderId,
+        b.burialSiteId,
+        b.burialSiteName,
+        b.cemeteryId,
+        cem.cemeteryName
+      FROM
+        WorkOrderBurialSites wbs
+        INNER JOIN BurialSites b ON wbs.burialSiteId = b.burialSiteId
+        LEFT JOIN Cemeteries cem ON b.cemeteryId = cem.cemeteryId
+      WHERE
+        wbs.workOrderId IN (${placeholders})
+        AND wbs.recordDelete_timeMillis IS NULL
+        AND b.recordDelete_timeMillis IS NULL
+      ORDER BY
+        b.burialSiteName,
+        b.burialSiteId
+    `)
         .all(...workOrderIds);
     const contracts = database
         .prepare(`
-        SELECT
-          wc.workOrderId,
-          c.contractId,
-          c.contractNumber,
-          c.contractTypeId,
-          ct.contractType,
-          c.burialSiteId,
-          b.burialSiteName,
-          cem.cemeteryName,
-          c.contractStartDate,
-          c.contractEndDate,
-          c.purchaserName,
-          c.funeralHomeId,
-          c.funeralDirectorName,
-          c.funeralDate,
-          c.funeralTime,
-          c.directionOfArrival,
-          c.committalTypeId,
-          cm.committalType,
-          f.funeralHomeName
-        FROM
-          WorkOrderContracts wc
-          INNER JOIN Contracts c ON wc.contractId = c.contractId
-          LEFT JOIN ContractTypes ct ON c.contractTypeId = ct.contractTypeId
-          LEFT JOIN BurialSites b ON c.burialSiteId = b.burialSiteId
-          LEFT JOIN Cemeteries cem ON b.cemeteryId = cem.cemeteryId
-          LEFT JOIN CommittalTypes cm ON c.committalTypeId = cm.committalTypeId
-          LEFT JOIN FuneralHomes f ON c.funeralHomeId = f.funeralHomeId
-        WHERE
-          wc.workOrderId IN (${placeholders})
-          AND wc.recordDelete_timeMillis IS NULL
-          AND c.recordDelete_timeMillis IS NULL
-        ORDER BY
-          c.contractStartDate DESC,
-          c.contractId DESC
-      `)
+      SELECT
+        wc.workOrderId,
+        c.contractId,
+        c.contractNumber,
+        c.contractTypeId,
+        ct.contractType,
+        c.burialSiteId,
+        b.burialSiteName,
+        cem.cemeteryName,
+        c.contractStartDate,
+        c.contractEndDate,
+        c.purchaserName,
+        c.funeralHomeId,
+        c.funeralDirectorName,
+        c.funeralDate,
+        c.funeralTime,
+        c.directionOfArrival,
+        c.committalTypeId,
+        cm.committalType,
+        f.funeralHomeName
+      FROM
+        WorkOrderContracts wc
+        INNER JOIN Contracts c ON wc.contractId = c.contractId
+        LEFT JOIN ContractTypes ct ON c.contractTypeId = ct.contractTypeId
+        LEFT JOIN BurialSites b ON c.burialSiteId = b.burialSiteId
+        LEFT JOIN Cemeteries cem ON b.cemeteryId = cem.cemeteryId
+        LEFT JOIN CommittalTypes cm ON c.committalTypeId = cm.committalTypeId
+        LEFT JOIN FuneralHomes f ON c.funeralHomeId = f.funeralHomeId
+      WHERE
+        wc.workOrderId IN (${placeholders})
+        AND wc.recordDelete_timeMillis IS NULL
+        AND c.recordDelete_timeMillis IS NULL
+      ORDER BY
+        c.contractStartDate DESC,
+        c.contractId DESC
+    `)
         .all(...workOrderIds);
     const contractIds = [
         ...new Set(contracts.map((contract) => contract.contractId))

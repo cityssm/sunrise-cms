@@ -9,8 +9,7 @@ export default function getNextFuneralHomeId(
   const database = connectedDatabase ?? getDatabaseConnection(true)
 
   const result = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         funeralHomeId
       FROM
@@ -29,8 +28,7 @@ export default function getNextFuneralHomeId(
         funeralHomeName
       LIMIT
         1
-    `
-    )
+    `)
     .get(funeralHomeId) as unknown as { funeralHomeId: number } | undefined
 
   if (connectedDatabase === undefined) {

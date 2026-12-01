@@ -113,8 +113,7 @@ export default function getBurialSiteNamesByRange(
     })
 
     const burialSiteIdResult = database
-      .prepare(
-        /* sql */ `
+      .prepare(/* sql */ `
         SELECT
           burialSiteId
         FROM
@@ -122,8 +121,7 @@ export default function getBurialSiteNamesByRange(
         WHERE
           burialSiteName = ?
           AND recordDelete_timeMillis IS NULL
-      `
-      )
+      `)
       .get(burialSiteName) as { burialSiteId: number } | undefined
 
     results.push({

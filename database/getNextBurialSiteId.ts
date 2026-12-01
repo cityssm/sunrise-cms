@@ -9,8 +9,7 @@ export default function getNextBurialSiteId(
   const database = connectedDatabase ?? getDatabaseConnection(true)
 
   const result = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         burialSiteId
       FROM
@@ -29,8 +28,7 @@ export default function getNextBurialSiteId(
         burialSiteName
       LIMIT
         1
-    `
-    )
+    `)
 
     .get(burialSiteId) as unknown as { burialSiteId: number } | undefined
 

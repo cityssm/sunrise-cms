@@ -9,8 +9,7 @@ export default function getPreviousContractId(
   const database = connectedDatabase ?? getDatabaseConnection(true)
 
   const result = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         contractId
       FROM
@@ -29,8 +28,7 @@ export default function getPreviousContractId(
         contractNumber DESC
       LIMIT
         1
-    `
-    )
+    `)
     .get(contractId) as unknown as { contractId: number } | undefined
 
   if (connectedDatabase === undefined) {

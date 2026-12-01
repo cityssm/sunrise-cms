@@ -10,8 +10,7 @@ export default function getBurialSiteFields(
   const database = connectedDatabase ?? getDatabaseConnection(true)
 
   const burialSiteFields = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         l.burialSiteId,
         l.burialSiteTypeFieldId,
@@ -75,8 +74,7 @@ export default function getBurialSiteFields(
         burialSiteTypeOrderNumber,
         f.orderNumber,
         f.burialSiteTypeField
-    `
-    )
+    `)
     .all(
       burialSiteId,
       burialSiteId,

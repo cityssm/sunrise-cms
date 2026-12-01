@@ -10,8 +10,7 @@ export default function getContractServiceTypes(
   const database = connectedDatabase ?? getDatabaseConnection(true)
 
   const serviceTypes = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         st.serviceTypeId,
         st.serviceType,
@@ -26,8 +25,7 @@ export default function getContractServiceTypes(
       ORDER BY
         st.orderNumber,
         st.serviceType
-    `
-    )
+    `)
     .all(contractId) as unknown as ServiceType[]
 
   if (connectedDatabase === undefined) {

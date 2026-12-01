@@ -31,8 +31,7 @@ export default function getNextContractNumber(
   )
 
   const contractNumberRecord = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         contractNumber
       FROM
@@ -45,8 +44,7 @@ export default function getNextContractNumber(
         CAST(contractNumber AS INTEGER) DESC
       LIMIT
         1
-    `
-    )
+    `)
     .get(currentYearString, paddingLength) as
     | {
         contractNumber: string

@@ -10,8 +10,7 @@ export default function getContractFields(
   const database = connectedDatabase ?? getDatabaseConnection(true)
 
   const fields = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         cf.contractId,
         cf.contractTypeFieldId,
@@ -75,8 +74,7 @@ export default function getContractFields(
         contractTypeOrderNumber,
         f.orderNumber,
         f.contractTypeField
-    `
-    )
+    `)
     .all(
       contractId,
       contractId,

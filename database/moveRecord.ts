@@ -48,16 +48,14 @@ export function moveRecordDown(
   )
 
   database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       UPDATE ${recordTable}
       SET
         orderNumber = orderNumber - 1
       WHERE
         recordDelete_timeMillis IS NULL
         AND orderNumber = ? + 1
-    `
-    )
+    `)
     .run(currentOrderNumber)
 
   const wasSuccessful = updateRecordOrderNumber(
@@ -90,32 +88,28 @@ export function moveRecordDownToBottom(
   )
 
   const { maxOrderNumber } = database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       SELECT
         MAX(orderNumber) AS maxOrderNumber
       FROM
         ${recordTable}
       WHERE
         recordDelete_timeMillis IS NULL
-    `
-    )
+    `)
     .get() as { maxOrderNumber: number }
 
   if (currentOrderNumber !== maxOrderNumber) {
     updateRecordOrderNumber(recordTable, recordId, maxOrderNumber + 1, database)
 
     database
-      .prepare(
-        /* sql */ `
+      .prepare(/* sql */ `
         UPDATE ${recordTable}
         SET
           orderNumber = orderNumber - 1
         WHERE
           recordDelete_timeMillis IS NULL
           AND orderNumber > ?
-      `
-      )
+      `)
       .run(currentOrderNumber)
   }
 
@@ -150,16 +144,14 @@ export function moveRecordUp(
   }
 
   database
-    .prepare(
-      /* sql */ `
+    .prepare(/* sql */ `
       UPDATE ${recordTable}
       SET
         orderNumber = orderNumber + 1
       WHERE
         recordDelete_timeMillis IS NULL
         AND orderNumber = ? - 1
-    `
-    )
+    `)
     .run(currentOrderNumber)
 
   const wasSuccessful = updateRecordOrderNumber(
@@ -195,16 +187,14 @@ export function moveRecordUpToTop(
     updateRecordOrderNumber(recordTable, recordId, -1, database)
 
     database
-      .prepare(
-        /* sql */ `
+      .prepare(/* sql */ `
         UPDATE ${recordTable}
         SET
           orderNumber = orderNumber + 1
         WHERE
           recordDelete_timeMillis IS NULL
           AND orderNumber < ?
-      `
-      )
+      `)
       .run(currentOrderNumber)
   }
 
@@ -224,16 +214,14 @@ function getCurrentOrderNumber(
 ): number {
   const currentOrderNumber: number = (
     database
-      .prepare(
-        /* sql */ `
+      .prepare(/* sql */ `
         SELECT
           orderNumber
         FROM
           ${recordTable}
         WHERE
           ${recordIdColumns.get(recordTable)} = ?
-      `
-      )
+      `)
       .get(recordId) as { orderNumber: number }
   ).orderNumber
 
