@@ -15,7 +15,7 @@
   },
   "sideEffects": true,
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=26.0.0"
   },
   "scripts": {
     "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --env-file=.env/.dev.test.env --test --test-concurrency 1 \"./test/*.test.js\"",
@@ -112,7 +112,7 @@
     "@types/tcp-port-used": "^1.0.4",
     "axe-core": "^4.14.1",
     "cspell-cli": "^10.5.0",
-    "cypress": "^16.4.0",
+    "cypress": "^16.5.0",
     "cypress-axe": "^1.7.0",
     "editorconfig-checker": "^7.0.0",
     "eslint-config-cityssm": "^62.1.0",
@@ -127,7 +127,7 @@
   },
   "overrides": {
     "cypress-axe": {
-      "cypress": "16.4.0"
+      "cypress": "16.5.0"
     }
   },
   "allowScripts": {
@@ -135,6 +135,6 @@
     "win-version-info@6.0.1": true,
     "puppeteer@25.16.0": true,
     "@cityssm/pdf-puppeteer@7.0.0": true,
-    "cypress@16.4.0": true
+    "cypress@16.5.0": true
   }
 }
