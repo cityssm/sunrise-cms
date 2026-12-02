@@ -30,6 +30,7 @@ export default async function handler(
       offset: 0,
 
       includeBurialSites: true,
+      includeComments: true,
       includeMilestones: true
     }
   )

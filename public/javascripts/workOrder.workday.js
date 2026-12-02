@@ -1,8 +1,10 @@
+/* eslint-disable sonarjs/no-nested-conditional */
 {
     const { sunrise } = exports;
     const canUpdateWorkOrders = document.querySelector('main')?.dataset.canUpdateWorkOrders === 'true';
     const currentDateString = cityssm.dateToString(new Date());
     let workdayDate = cityssm.dateStringToDate(exports.workdayDateString);
+    let renderedWorkOrders = [];
     const cemeteryFilterElement = document.querySelector('#filter--cemeteryId');
     const workdayContainer = document.querySelector('#container--workday');
     let incompleteMilestoneDays;
@@ -169,8 +171,88 @@
             }
         });
     }
+    function updateWorkOrderStatus(changeEvent) {
+        const selectElement = changeEvent.currentTarget;
+        const statusWorkOrderId = Math.trunc(Number(selectElement.dataset.workOrderId ?? ''));
+        const workOrder = renderedWorkOrders.find((currentWorkOrder) => currentWorkOrder.workOrderId === statusWorkOrderId);
+        if (workOrder === undefined) {
+            return;
+        }
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doUpdateWorkOrder`, {
+            workOrderId: statusWorkOrderId,
+            workOrderNumber: workOrder.workOrderNumber ?? '',
+            workOrderDescription: workOrder.workOrderDescription ?? '',
+            workOrderTypeId: workOrder.workOrderTypeId ?? '',
+            workOrderOpenDateString: workOrder.workOrderOpenDateString ?? '',
+            workOrderStatusId: selectElement.value
+        }, (statusResponseJSON) => {
+            if (statusResponseJSON.success) {
+                workOrder.workOrderStatusId = Math.trunc(Number(selectElement.value));
+                workOrder.workOrderStatus = exports.workOrderStatuses.find((status) => status.workOrderStatusId ===
+                    Math.trunc(Number(selectElement.value)))?.workOrderStatus;
+                bulmaJS.alert({
+                    contextualColorName: 'success',
+                    message: 'Work Order Status updated successfully.'
+                });
+                renderWorkOrders(cityssm.dateToString(workdayDate), renderedWorkOrders);
+            }
+            else {
+                bulmaJS.alert({
+                    contextualColorName: 'danger',
+                    title: 'Error Updating Work Order Status',
+                    message: 'Please try again.'
+                });
+            }
+        });
+    }
+    function openAddWorkOrderComment(commentClickEvent) {
+        const buttonElement = commentClickEvent.currentTarget;
+        const commentWorkOrderId = Math.trunc(Number(buttonElement.dataset.workOrderId ?? ''));
+        let closeModalFunction;
+        cityssm.openHtmlModal('workOrder-addComment', {
+            onshow(modalElement) {
+                ;
+                modalElement.querySelector('#workOrderCommentAdd--workOrderId').value = commentWorkOrderId.toString();
+                modalElement
+                    .querySelector('form')
+                    ?.addEventListener('submit', (submitEvent) => {
+                    submitEvent.preventDefault();
+                    cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doAddWorkOrderComment`, submitEvent.currentTarget, (commentResponseJSON) => {
+                        if (commentResponseJSON.success) {
+                            const workOrder = renderedWorkOrders.find((currentWorkOrder) => currentWorkOrder.workOrderId === commentWorkOrderId);
+                            if (workOrder !== undefined) {
+                                workOrder.workOrderComments =
+                                    commentResponseJSON.workOrderComments;
+                            }
+                            bulmaJS.alert({
+                                contextualColorName: 'success',
+                                message: 'Comment added successfully.'
+                            });
+                            renderWorkOrders(cityssm.dateToString(workdayDate), renderedWorkOrders);
+                            closeModalFunction?.();
+                        }
+                        else {
+                            bulmaJS.alert({
+                                contextualColorName: 'danger',
+                                title: 'Error Adding Comment',
+                                message: commentResponseJSON.errorMessage
+                            });
+                        }
+                    });
+                });
+            },
+            onshown(modalElement, _closeModalFunction) {
+                bulmaJS.toggleHtmlClipped();
+                closeModalFunction = _closeModalFunction;
+                modalElement.querySelector('#workOrderCommentAdd--comment').focus();
+            },
+            onremoved() {
+                bulmaJS.toggleHtmlClipped();
+            }
+        });
+    }
     function buildBurialSiteHtml(burialSite) {
-        return `
+        return /* html */ `
       <li>
         <span class="fa-li"><i class="fa-solid fa-map-pin"></i></span>
         <a href="${sunrise.urlPrefix}/burial-sites/${burialSite.burialSiteId}" target="_blank">
@@ -191,7 +273,7 @@
             ? 'fa-solid fa-check'
             : 'fa-regular fa-square';
         const milestoneCheckHtml = options.canUpdateThisWorkOrder
-            ? `
+            ? /* html */ `
         <button
           class="button button--toggle-milestone"
           data-work-order-milestone-id="${milestone.workOrderMilestoneId}"
@@ -205,7 +287,7 @@
           </span>
         </button>
       `
-            : `
+            : /* html */ `
         <span class="icon is-small">
           <i class="${milestoneCheckIcon}"></i>
         </span>
@@ -215,7 +297,7 @@
             ? milestone.workOrderMilestoneTimePeriodString
             : 'Update Milestone Time';
         const milestoneTimeHtml = !isMilestoneCompleted && options.canUpdateThisWorkOrder
-            ? `
+            ? /* html */ `
           <button
             class="button button--edit-milestone-time"
             data-work-order-milestone-id="${milestone.workOrderMilestoneId}"
@@ -229,7 +311,8 @@
             : hasMilestoneTime
                 ? milestoneTimeString
                 : '';
-        milestoneElement.innerHTML = `
+        // eslint-disable-next-line browser-security/no-innerhtml
+        milestoneElement.innerHTML = /* html */ `
       <div class="columns is-mobile">
         <div class="column is-narrow">
           ${milestoneCheckHtml}
@@ -263,8 +346,13 @@
         const burialSitesContainerElement = workOrderElement.querySelector('.list--burialSites');
         const workOrderContracts = workOrder.workOrderContracts ?? [];
         for (const contract of workOrderContracts) {
-            if (contract.funeralDate !== null) {
-                workOrderElement.insertAdjacentHTML('beforeend', `
+            if (contract.funeralDate !== null ||
+                (contract.funeralHomeName ?? '') !== '' ||
+                (contract.funeralDirectorName ?? '') !== '' ||
+                (contract.directionOfArrival ?? '') !== '' ||
+                (contract.committalType ?? '') !== '') {
+                workOrderElement.insertAdjacentHTML('beforeend', 
+                /* html */ `
             <div class="panel-block is-block">
               <div class="columns is-mobile">
                 <div class="column is-narrow">
@@ -275,7 +363,7 @@
                     <div class="column">
                       ${contract.funeralHomeId === null
                     ? '(No Funeral Home)'
-                    : `
+                    : /* html */ `
                             <a href="${sunrise.getFuneralHomeUrl(contract.funeralHomeId)}" target="_blank">
                               ${cityssm.escapeHTML(contract.funeralHomeName ?? '')}
                             </a>
@@ -290,7 +378,8 @@
                   <div class="columns">
                     <div class="column">
                       <strong>Direction of Arrival</strong><br />
-                      ${cityssm.escapeHTML(contract.directionOfArrival ?? '')}
+                      ${cityssm.escapeHTML(contract.directionOfArrivalDescription ?? '')}
+                      <span class="tag">${cityssm.escapeHTML(contract.directionOfArrival ?? '')}</span>
                     </div>
                     <div class="column">
                       <strong>Committal Type</strong><br />
@@ -308,7 +397,8 @@
             }
             const contractInterments = contract.contractInterments ?? [];
             for (const interment of contractInterments) {
-                contactContainerElement.insertAdjacentHTML('beforeend', `
+                contactContainerElement.insertAdjacentHTML('beforeend', 
+                /* html */ `
             <li>
               <span class="fa-li"><i class="fa-solid fa-user"></i></span>
               ${cityssm.escapeHTML(interment.deceasedName)}<br />
@@ -318,10 +408,12 @@
             </li>
           `);
             }
+            // eslint-disable-next-line unicorn/prefer-continue
             if (contract.burialSiteId !== undefined &&
                 contract.burialSiteId !== null &&
                 !usedBurialSiteIds.has(contract.burialSiteId)) {
                 usedBurialSiteIds.add(contract.burialSiteId);
+                // eslint-disable-next-line browser-security/no-innerhtml
                 burialSitesContainerElement.insertAdjacentHTML('beforeend', buildBurialSiteHtml(contract));
             }
         }
@@ -330,12 +422,15 @@
             if (usedBurialSiteIds.has(burialSite.burialSiteId)) {
                 continue;
             }
+            // eslint-disable-next-line browser-security/no-innerhtml
             burialSitesContainerElement.insertAdjacentHTML('beforeend', buildBurialSiteHtml(burialSite));
         }
     }
     function renderMilestonesOnWorkOrder(workOrder, workOrderElement, options) {
         const workdayDateString = cityssm.dateToString(workdayDate);
+        // eslint-disable-next-line unicorn/consistent-boolean-name
         let includesMilestones = false;
+        // eslint-disable-next-line unicorn/consistent-boolean-name
         let includesIncompleteMilestones = false;
         const workOrderMilestones = workOrder.workOrderMilestones ?? [];
         for (const milestone of workOrderMilestones) {
@@ -353,16 +448,19 @@
             workOrderElement.append(milestoneElement);
         }
         if (!includesMilestones) {
-            workOrderElement.insertAdjacentHTML('beforeend', `
+            workOrderElement.insertAdjacentHTML('beforeend', 
+            /* html */ `
           <div class="panel-block is-block">
             <p class="has-text-grey">No individual milestones for this work order.</p>
           </div>
         `);
         }
+        // eslint-disable-next-line unicorn/prefer-early-return
         if (!includesIncompleteMilestones && options.canUpdateThisWorkOrder) {
             workOrderElement
                 .querySelector(':scope .panel-heading .level-right')
-                ?.insertAdjacentHTML('beforeend', `
+                ?.insertAdjacentHTML('beforeend', 
+            /* html */ `
             <div class="level-item is-hidden-print">
               <button class="button is-small button--close-work-order"
                 data-work-order-id="${cityssm.escapeHTML(workOrder.workOrderId.toString())}"
@@ -380,10 +478,11 @@
         }
     }
     function renderWorkOrders(workdayDateString, workOrders) {
+        renderedWorkOrders = workOrders;
         workdayContainer.replaceChildren();
         for (const workOrder of workOrders) {
             const isWorkOrderClosed = workOrder.workOrderCloseDate !== null;
-            const canUpdateThisWorkOrder = !isWorkOrderClosed && canUpdateWorkOrders;
+            const canUpdateThisWorkOrder = !isWorkOrderClosed && canUpdateWorkOrders; // && cityssm.dateToString(workdayDate) <= currentDateString
             const workOrderElement = document.createElement('div');
             workOrderElement.className = 'panel avoid-page-break';
             let progressTagClassName = '';
@@ -394,7 +493,8 @@
             else if ((workOrder.workOrderMilestoneOverdueCount ?? 0) > 0) {
                 progressTagClassName = 'is-warning';
             }
-            workOrderElement.innerHTML = `
+            // eslint-disable-next-line browser-security/no-innerhtml
+            workOrderElement.innerHTML = /* html */ `
         <div class="panel-heading p-3">
           <div class="level is-mobile">
             <div class="level-left">
@@ -409,7 +509,7 @@
                     #${cityssm.escapeHTML(workOrder.workOrderNumber ?? '')}
                   </a>
                   ${isWorkOrderClosed
-                ? `
+                ? /* html */ `
                         <span class="tag is-info">
                           <span class="icon is-small"><i class="fa-solid fa-stop"></i></span>
                           <span>Closed</span>
@@ -420,6 +520,38 @@
               </div>
             </div>
             <div class="level-right">
+              ${canUpdateThisWorkOrder
+                ? /* html */ `
+                    <div class="level-item is-hidden-print">
+                      <div class="select is-small">
+                        <select
+                          class="select--work-order-status"
+                          data-work-order-id="${cityssm.escapeHTML(workOrder.workOrderId.toString())}"
+                          aria-label="Work Order Status"
+                        >
+                          ${exports.workOrderStatuses
+                    .map((status) => /* html */ `
+                                <option
+                                  value="${status.workOrderStatusId}"
+                                  ${status.workOrderStatusId === workOrder.workOrderStatusId ? 'selected' : ''}
+                                >${cityssm.escapeHTML(status.workOrderStatus)}</option>
+                              `)
+                    .join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="level-item is-hidden-print">
+                      <button
+                        class="button is-small button--add-work-order-comment"
+                        data-work-order-id="${cityssm.escapeHTML(workOrder.workOrderId.toString())}"
+                        type="button"
+                      >
+                        <span class="icon is-small"><i class="fa-solid fa-comment"></i></span>
+                        <span>Add Comment</span>
+                      </button>
+                    </div>
+                  `
+                : ''}
               <div class="level-item">
                 <div class="tags has-addons">
                   <span class="tag is-dark">Progress</span>
@@ -435,7 +567,7 @@
           <p>${cityssm.escapeHTML((workOrder.workOrderDescription ?? '') === '' ? (workOrder.workOrderType ?? '') : (workOrder.workOrderDescription ?? ''))}</p>
           ${(workOrder.workOrderContracts ?? []).length > 0 ||
                 (workOrder.workOrderBurialSites ?? []).length > 0
-                ? `
+                ? /* html */ `
                 <div class="columns">
                   <div class="column">
                     <ul class="fa-ul list--contacts"></ul>
@@ -446,9 +578,41 @@
                 </div>
               `
                 : ''}
+          ${(workOrder.workOrderComments ?? []).length > 0
+                ? /* html */ `
+                <div class="mt-3">
+                  <strong>Comments</strong>
+                  <ul class="mt-2">
+                    ${workOrder.workOrderComments
+                    ?.map((comment) => /* html */ `
+                          <li>
+                            <span class="is-size-7 has-text-grey">
+                              ${cityssm.escapeHTML(comment.commentDateString ?? '')}
+                              ${cityssm.escapeHTML(comment.commentTime === 0 ? '' : (comment.commentTimePeriodString ?? ''))}
+                            </span><br />
+                            ${cityssm.escapeHTML(comment.comment ?? '')}
+                          </li>
+                        `)
+                    .join('')}
+                  </ul>
+                </div>
+              `
+                : ''}
         </div>
       `;
+            workOrderElement
+                .querySelector('.select--work-order-status')
+                ?.addEventListener('change', updateWorkOrderStatus);
+            workOrderElement
+                .querySelector('.button--add-work-order-comment')
+                ?.addEventListener('click', openAddWorkOrderComment);
+            /*
+             * Contracts
+             */
             renderContractsAndBurialSitesOnWorkOrder(workOrder, workOrderElement);
+            /*
+             * Milestones
+             */
             renderMilestonesOnWorkOrder(workOrder, workOrderElement, {
                 canUpdateThisWorkOrder,
                 workdayDateString
@@ -456,7 +620,8 @@
             workdayContainer.append(workOrderElement);
         }
         if (workOrders.length === 0) {
-            workdayContainer.insertAdjacentHTML('beforeend', `
+            workdayContainer.insertAdjacentHTML('beforeend', 
+            /* html */ `
           <div class="message is-info">
             <p class="message-body">No work orders for this workday.</p>
           </div>
@@ -481,6 +646,7 @@
                     buttonElement.className = 'button is-white is-fullwidth';
                     buttonElement.type = 'button';
                     buttonElement.textContent = `${day.workdayDateString} — ${day.incompleteMilestoneCount} incomplete`;
+                    // eslint-disable-next-line no-loop-func
                     buttonElement.addEventListener('click', () => {
                         if (closeModalFunction !== undefined) {
                             selectIncompleteMilestoneDay(day.workdayDateString, closeModalFunction);
@@ -547,3 +713,4 @@
         ?.closest('.column')
         ?.classList.add('is-hidden-mobile');
 }
+export {};

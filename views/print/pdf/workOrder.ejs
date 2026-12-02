@@ -61,7 +61,7 @@
             <% } %>
           </td>
           <td>
-            <% if (contract.funeralDateString || contract.funeralHomeName || (contract.directionOfArrival ?? '') !== '' || contract.committalType) { %>
+            <% if (contract.funeralDateString || contract.funeralHomeName || (contract.funeralDirectorName ?? '') !== '' || (contract.directionOfArrival ?? '') !== '' || contract.committalType) { %>
             <% if (contract.funeralDateString) { %>
             <strong>Service:</strong> <%= contract.funeralDateString %>
             <% if (contract.funeralTime !== null && contract.funeralTime !== 0) { %>
@@ -70,6 +70,9 @@
             <% } %>
             <% if (contract.funeralHomeName) { %>
             <strong>Funeral Home:</strong> <%= contract.funeralHomeName %><br />
+            <% } %>
+            <% if ((contract.funeralDirectorName ?? '') !== '') { %>
+            <strong>Funeral Director:</strong> <%= contract.funeralDirectorName %><br />
             <% } %>
             <% if ((contract.directionOfArrival ?? '') !== '') { %>
             <strong>Direction of Arrival:</strong> <%= contract.directionOfArrivalDescription %>
