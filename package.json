@@ -61,7 +61,7 @@
     "@cityssm/jsbarcode-svg": "^0.2.1",
     "@cityssm/ntfy-publish": "^1.1.1",
     "@cityssm/object-difference": "^0.1.0",
-    "@cityssm/pdf-puppeteer": "^7.0.0",
+    "@cityssm/pdf-puppeteer": "^8.0.0",
     "@cityssm/scheduled-task": "^1.0.0",
     "@cityssm/to-millis": "^1.0.1",
     "@cityssm/utils-datetime": "^1.5.0",
