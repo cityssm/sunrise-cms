@@ -38,7 +38,7 @@ const showServicesSection = isCreate ||
           <label class="label" for="contract--funeralHomeId">
             Funeral Home
           </label>
-          <div class="control">
+          <div class="control has-icons-left">
             <div class="select is-fullwidth">
               <select id="contract--funeralHomeId" name="funeralHomeId">
                 <option value="">(<%= t('contracts.noFuneralHome') %>)</option>
@@ -73,6 +73,9 @@ const showServicesSection = isCreate ||
                 <% } %>
               </select>
             </div>
+            <span class="icon is-left">
+              <i class="fa-solid fa-place-of-worship"></i>
+            </span>
           </div>
         </div>
 
@@ -191,7 +194,7 @@ const showServicesSection = isCreate ||
           <label class="label" for="contract--funeralDirectorName">
             Funeral Director's Name
           </label>
-          <div class="control">
+          <div class="control has-icons-left">
             <input
               class="input"
               id="contract--funeralDirectorName"
@@ -202,6 +205,9 @@ const showServicesSection = isCreate ||
               autocomplete="off"
               list="datalist--funeralDirectors"
             />
+            <span class="icon is-left">
+              <i class="fa-solid fa-user-tie"></i>
+            </span>
 
             <datalist id="datalist--funeralDirectors">
               <% for (const funeralDirectorName of funeralDirectorNames) { %>
@@ -262,7 +268,7 @@ const showServicesSection = isCreate ||
         </div>
         <div class="field">
           <label class="label" for="contract--directionOfArrival">Direction of Arrival</label>
-          <div class="control">
+          <div class="control has-icons-left">
             <div class="select is-fullwidth">
               <select id="contract--directionOfArrival" name="directionOfArrival" data-directions-of-arrival="<%= JSON.stringify(dataLists.directionsOfArrival) %>">
                 <option value="">(<%= t('contracts.noDirection') %>)</option>
@@ -284,11 +290,14 @@ const showServicesSection = isCreate ||
                 <% } %>
               </select>
             </div>
+            <span class="icon is-left">
+              <i class="fa-solid fa-compass"></i>
+            </span>
           </div>
         </div>
         <div class="field">
           <label class="label" for="contract--committalTypeId">Committal Type</label>
-          <div class="control">
+          <div class="control has-icons-left">
             <div class="select is-fullwidth">
               <select id="contract--committalTypeId" name="committalTypeId">
                 <option value="">(<%= t('contracts.noCommittalType') %>)</option>
@@ -316,6 +325,9 @@ const showServicesSection = isCreate ||
                 <% } %>
               </select>
             </div>
+            <span class="icon is-left">
+              <i class="fa-solid fa-flag"></i>
+            </span>
           </div>
         </div>
       </div>
