@@ -20,6 +20,7 @@ declare const cityssm: CityssmGlobal
     '#emptyMessage'
   ) as HTMLElement
   const clockElement = document.querySelector('#clock') as HTMLElement
+  let autoScrollDirection = 1
 
   function escapeHtml(value: string): string {
     return value.replaceAll(/[&<>"']/g, (character) => {
@@ -182,6 +183,29 @@ declare const cityssm: CityssmGlobal
     }
   }
 
+  function autoScrollWorkOrders() {
+    const scrollableWidth =
+      workOrdersElement.scrollWidth - workOrdersElement.clientWidth
+
+    if (scrollableWidth <= 0) {
+      workOrdersElement.scrollLeft = 0
+      autoScrollDirection = 1
+      return
+    }
+
+    const step = 1
+
+    workOrdersElement.scrollLeft += step * autoScrollDirection
+
+    if (workOrdersElement.scrollLeft >= scrollableWidth) {
+      workOrdersElement.scrollLeft = scrollableWidth
+      autoScrollDirection = -1
+    } else if (workOrdersElement.scrollLeft <= 0) {
+      workOrdersElement.scrollLeft = 0
+      autoScrollDirection = 1
+    }
+  }
+
   async function refreshData() {
     cityssm.postJSON(apiUrl, {}, (responseJson: WorkdayTvDataResponse) => {
       dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`
@@ -206,4 +230,6 @@ declare const cityssm: CityssmGlobal
   setInterval(() => {
     void refreshData()
   }, 60_000)
+
+  setInterval(autoScrollWorkOrders, 40)
 }

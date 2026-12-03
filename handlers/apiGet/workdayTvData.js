@@ -86,6 +86,10 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
         const isClosed = workOrder.workOrderCloseDate !== null &&
             workOrder.workOrderCloseDate !== undefined;
         const isCompleteAndClosed = isClosed && !hasOutstandingMilestones;
+        const serviceDateString = (workOrder.workOrderContracts ?? [])
+            .map((contract) => contract.funeralDateString ?? '')
+            .filter((dateString) => dateString !== '')
+            .toSorted((dateA, dateB) => dateA.localeCompare(dateB))[0] ?? '';
         const includeWorkOrder = visibleMilestones.length > 0 ||
             (!isClosed && dayMilestones.length === 0) ||
             (isRecentlyUpdated && !isClosed);
@@ -110,6 +114,7 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
             hasOutstandingMilestones,
             isCompleteAndClosed,
             isRecentlyUpdated,
+            serviceDateString,
             workOrderDescription: workOrder.workOrderDescription,
             workOrderId: workOrder.workOrderId,
             workOrderMilestones: visibleMilestones.map((milestone) => ({
@@ -130,7 +135,22 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
             workOrderStatus: workOrder.workOrderStatus
         };
     })
-        .filter((workOrder) => workOrder !== undefined);
+        .filter((workOrder) => workOrder !== undefined)
+        .toSorted((workOrderA, workOrderB) => {
+        if (workOrderA.isCompleteAndClosed !== workOrderB.isCompleteAndClosed) {
+            return workOrderA.isCompleteAndClosed ? 1 : -1;
+        }
+        const serviceDateA = workOrderA.serviceDateString === ''
+            ? '9999-12-31'
+            : workOrderA.serviceDateString;
+        const serviceDateB = workOrderB.serviceDateString === ''
+            ? '9999-12-31'
+            : workOrderB.serviceDateString;
+        if (serviceDateA !== serviceDateB) {
+            return serviceDateA.localeCompare(serviceDateB);
+        }
+        return (workOrderA.workOrderNumber ?? '').localeCompare(workOrderB.workOrderNumber ?? '');
+    });
 }
 async function getWorkOrdersForDate(workdayDateString, cemeteryId) {
     const result = await getWorkOrders({

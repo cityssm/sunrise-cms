@@ -30,17 +30,24 @@
 
       #workOrders {
         margin-top: 1.5rem;
-        display: grid;
+        display: flex;
+        flex-wrap: nowrap;
         gap: 1rem;
-        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: smooth;
+        padding-bottom: 0.5rem;
       }
 
       .work-order {
+        flex: 0 0 calc(50vw - 2.5rem);
+        min-height: calc(100vh - 7rem);
         background-color: #1f2937;
         border: 0.25rem solid #374151;
         border-radius: 0.75rem;
         padding: 1rem;
         animation: fadeIn 0.3s ease-in;
+        box-sizing: border-box;
       }
 
       .work-order.is-updated {

@@ -4,6 +4,7 @@
     const workOrdersElement = document.querySelector('#workOrders');
     const emptyMessageElement = document.querySelector('#emptyMessage');
     const clockElement = document.querySelector('#clock');
+    let autoScrollDirection = 1;
     function escapeHtml(value) {
         return value.replaceAll(/[&<>"']/g, (character) => {
             switch (character) {
@@ -126,6 +127,24 @@
             workOrdersElement.append(workOrderElement);
         }
     }
+    function autoScrollWorkOrders() {
+        const scrollableWidth = workOrdersElement.scrollWidth - workOrdersElement.clientWidth;
+        if (scrollableWidth <= 0) {
+            workOrdersElement.scrollLeft = 0;
+            autoScrollDirection = 1;
+            return;
+        }
+        const step = 1;
+        workOrdersElement.scrollLeft += step * autoScrollDirection;
+        if (workOrdersElement.scrollLeft >= scrollableWidth) {
+            workOrdersElement.scrollLeft = scrollableWidth;
+            autoScrollDirection = -1;
+        }
+        else if (workOrdersElement.scrollLeft <= 0) {
+            workOrdersElement.scrollLeft = 0;
+            autoScrollDirection = 1;
+        }
+    }
     async function refreshData() {
         cityssm.postJSON(apiUrl, {}, (responseJson) => {
             dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`;
@@ -146,4 +165,5 @@
     setInterval(() => {
         void refreshData();
     }, 60_000);
+    setInterval(autoScrollWorkOrders, 40);
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { describe, it } from 'node:test';
-import { buildWorkdayTVData } from '../handlers/apiGet/workdayTVData.js';
+import { buildWorkdayTvData } from '../handlers/apiGet/workdayTvData.js';
 await describe('handlers.apiGet.workdayTVData', async () => {
     await it('shows tomorrow when today has no remaining activities', async () => {
         const now = new Date('2026-03-10T12:00:00');
@@ -47,7 +47,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                 ]
             ]
         ]);
-        const responseData = await buildWorkdayTVData({
+        const responseData = await buildWorkdayTvData({
             getWorkOrdersByDate: async (workdayDateString) => byDate.get(workdayDateString) ?? [],
             now
         });
@@ -57,7 +57,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     });
     await it('highlights overdue milestones and recently updated work orders', async () => {
         const now = new Date('2026-03-10T11:30:00');
-        const responseData = await buildWorkdayTVData({
+        const responseData = await buildWorkdayTvData({
             getWorkOrdersByDate: async () => [
                 {
                     recordUpdate_timeMillis: now.getTime() - 15 * 60 * 1000,
@@ -84,7 +84,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     });
     await it('drops stale completed milestones from the display', async () => {
         const now = new Date('2026-03-10T16:00:00');
-        const responseData = await buildWorkdayTVData({
+        const responseData = await buildWorkdayTvData({
             getWorkOrdersByDate: async () => [
                 {
                     workOrderId: 9,
@@ -117,7 +117,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     });
     await it('includes status and contract details in the response', async () => {
         const now = new Date('2026-03-10T09:00:00');
-        const responseData = await buildWorkdayTVData({
+        const responseData = await buildWorkdayTvData({
             getWorkOrdersByDate: async () => [
                 {
                     workOrderId: 12,
@@ -159,7 +159,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     });
     await it('flags complete closed work orders and outstanding milestones', async () => {
         const now = new Date('2026-03-10T09:00:00');
-        const responseData = await buildWorkdayTVData({
+        const responseData = await buildWorkdayTvData({
             getWorkOrdersByDate: async () => [
                 {
                     workOrderId: 20,
@@ -198,5 +198,68 @@ await describe('handlers.apiGet.workdayTVData', async () => {
         assert.strictEqual(closedWorkOrder?.hasOutstandingMilestones, false);
         assert.strictEqual(openWorkOrder?.isCompleteAndClosed, false);
         assert.strictEqual(openWorkOrder?.hasOutstandingMilestones, true);
+    });
+    await it('orders by service date and places complete/closed work orders last', async () => {
+        const now = new Date('2026-03-10T09:00:00');
+        const responseData = await buildWorkdayTvData({
+            getWorkOrdersByDate: async () => [
+                {
+                    workOrderId: 31,
+                    workOrderNumber: 'WO-31',
+                    workOrderCloseDate: null,
+                    workOrderMilestones: [
+                        {
+                            workOrderMilestoneId: 311,
+                            workOrderMilestoneDate: 20260310,
+                            workOrderMilestoneDateString: '2026-03-10',
+                            workOrderMilestoneDescription: 'Pending',
+                            workOrderMilestoneCompletionDate: null,
+                            recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+                        }
+                    ],
+                    workOrderContracts: [
+                        { contractId: 1, contractNumber: '1', funeralDateString: '2026-03-12' }
+                    ]
+                },
+                {
+                    workOrderId: 32,
+                    workOrderNumber: 'WO-32',
+                    workOrderCloseDate: null,
+                    workOrderMilestones: [
+                        {
+                            workOrderMilestoneId: 321,
+                            workOrderMilestoneDate: 20260310,
+                            workOrderMilestoneDateString: '2026-03-10',
+                            workOrderMilestoneDescription: 'Pending',
+                            workOrderMilestoneCompletionDate: null,
+                            recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+                        }
+                    ],
+                    workOrderContracts: [
+                        { contractId: 2, contractNumber: '2', funeralDateString: '2026-03-11' }
+                    ]
+                },
+                {
+                    workOrderId: 33,
+                    workOrderNumber: 'WO-33',
+                    workOrderCloseDate: 20260310,
+                    workOrderMilestones: [
+                        {
+                            workOrderMilestoneId: 331,
+                            workOrderMilestoneDate: 20260310,
+                            workOrderMilestoneDateString: '2026-03-10',
+                            workOrderMilestoneDescription: 'Done',
+                            workOrderMilestoneCompletionDate: 20260310,
+                            recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+                        }
+                    ],
+                    workOrderContracts: [
+                        { contractId: 3, contractNumber: '3', funeralDateString: '2026-03-01' }
+                    ]
+                }
+            ],
+            now
+        });
+        assert.deepStrictEqual(responseData.workOrders.map((workOrder) => workOrder.workOrderId), [32, 31, 33]);
     });
 });

@@ -38,6 +38,7 @@ type TvWorkOrder = {
   hasOutstandingMilestones: boolean
   isCompleteAndClosed: boolean
   isRecentlyUpdated: boolean
+  serviceDateString: string
   workOrderDescription?: string
   workOrderId: number
   workOrderMilestones: TvWorkOrderMilestone[]
@@ -219,6 +220,10 @@ function toTvWorkOrders(
         workOrder.workOrderCloseDate !== null &&
         workOrder.workOrderCloseDate !== undefined
       const isCompleteAndClosed = isClosed && !hasOutstandingMilestones
+      const serviceDateString = (workOrder.workOrderContracts ?? [])
+        .map((contract) => contract.funeralDateString ?? '')
+        .filter((dateString) => dateString !== '')
+        .toSorted((dateA, dateB) => dateA.localeCompare(dateB))[0] ?? ''
 
       const includeWorkOrder =
         visibleMilestones.length > 0 ||
@@ -249,6 +254,7 @@ function toTvWorkOrders(
         hasOutstandingMilestones,
         isCompleteAndClosed,
         isRecentlyUpdated,
+        serviceDateString,
         workOrderDescription: workOrder.workOrderDescription,
         workOrderId: workOrder.workOrderId,
 
@@ -281,6 +287,29 @@ function toTvWorkOrders(
       } satisfies TvWorkOrder
     })
     .filter((workOrder) => workOrder !== undefined)
+    .toSorted((workOrderA, workOrderB) => {
+      if (workOrderA.isCompleteAndClosed !== workOrderB.isCompleteAndClosed) {
+        return workOrderA.isCompleteAndClosed ? 1 : -1
+      }
+
+      const serviceDateA =
+        workOrderA.serviceDateString === ''
+          ? '9999-12-31'
+          : workOrderA.serviceDateString
+
+      const serviceDateB =
+        workOrderB.serviceDateString === ''
+          ? '9999-12-31'
+          : workOrderB.serviceDateString
+
+      if (serviceDateA !== serviceDateB) {
+        return serviceDateA.localeCompare(serviceDateB)
+      }
+
+      return (workOrderA.workOrderNumber ?? '').localeCompare(
+        workOrderB.workOrderNumber ?? ''
+      )
+    })
 }
 
 async function getWorkOrdersForDate(
