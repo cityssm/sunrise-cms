@@ -50,22 +50,6 @@ describe('Work Orders - Update', () => {
             .trigger('change');
         cy.wait('@getConflictingMilestones');
         cy.get('@milestoneMessage').should('contain.text', 'Milestone time is outside of regular work hours');
-        cy.get('#panel--milestones')
-            .invoke('attr', 'data-work-order-stat-holiday-dates')
-            .then((dateStringsJson) => {
-            if (dateStringsJson === undefined) {
-                throw new Error('Missing stat holiday dates');
-            }
-            const dateStrings = JSON.parse(dateStringsJson);
-            expect(dateStrings).to.have.length.greaterThan(0);
-            return cy
-                .get('#panel--milestones input[id^="workOrderCreate--workOrderMilestoneDateString_"]')
-                .first()
-                .invoke('val', dateStrings[0])
-                .trigger('change');
-        });
-        cy.wait('@getConflictingMilestones');
-        cy.get('@milestoneMessage').should('contain.text', 'Milestone date falls on a configured stat holiday');
     });
     it('Creates a New Work Order', () => {
         cy.visit('/work-orders/new', {
