@@ -146,8 +146,10 @@
 
     <script>
       (() => {
-        const apiUrl =
-          '<%= urlPrefix %>/api/<%= encodeURIComponent(apiKey) %>/workdayTVData'
+        const apiUrl = window.location.pathname.replace(
+          /\/workdayTV\/?$/,
+          '/workdayTVData'
+        )
 
         const dateLabelElement = document.querySelector('#dateLabel')
         const workOrdersElement = document.querySelector('#workOrders')
