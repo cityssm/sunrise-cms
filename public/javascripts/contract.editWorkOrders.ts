@@ -2,6 +2,7 @@ import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
 import type { DoCreateWorkOrderResponse } from '../../handlers/workOrdersPost/doCreateWorkOrder.js'
+import type { DoGetWorkOrderMilestonesResponse } from '../../handlers/workOrdersPost/doGetWorkOrderMilestones.js'
 import type {
   ServiceType,
   WorkOrderMilestoneType,
@@ -174,6 +175,53 @@ declare const exports: {
       }
 
       messageElement.textContent = warningMessages.join(' ')
+
+      const milestoneDateString = dateElement.value
+      const milestoneTimeString = timeElement.value
+
+      cityssm.postJSON(
+        `${sunrise.urlPrefix}/work-orders/doGetWorkOrderMilestones`,
+        {
+          workOrderMilestoneDateFilter: 'date',
+          workOrderMilestoneDateString: milestoneDateString
+        },
+        (responseJSON: DoGetWorkOrderMilestonesResponse) => {
+          if (
+            dateElement.value !== milestoneDateString ||
+            timeElement.value !== milestoneTimeString
+          ) {
+            return
+          }
+
+          const milestoneCount = responseJSON.workOrderMilestones.length
+
+          const conflictMessages = [
+            /* html */ `There ${milestoneCount === 1 ? 'is' : 'are'}
+              <a href="${sunrise.urlPrefix}/work-orders/workday?workdayDateString=${milestoneDateString}" target="_blank">
+                ${milestoneCount} other milestone${milestoneCount === 1 ? '' : 's'}
+              </a>
+              scheduled for this date.`
+          ]
+
+          if (milestoneTimeString !== '') {
+            const sameTimeMilestoneCount =
+              responseJSON.workOrderMilestones.filter(
+                (milestone) =>
+                  milestone.workOrderMilestoneTimeString === milestoneTimeString
+              ).length
+
+            conflictMessages.push(
+              `${sameTimeMilestoneCount} of these milestones ${sameTimeMilestoneCount === 1 ? 'is' : 'are'} at the same time.`
+            )
+          }
+
+          // eslint-disable-next-line browser-security/no-innerhtml
+          messageElement.innerHTML = [
+            ...conflictMessages,
+            ...warningMessages
+          ].join('<br />')
+        }
+      )
     }
 
     cityssm.openHtmlModal('contract-createWorkOrder', {
@@ -308,6 +356,7 @@ declare const exports: {
                           type="date"
                           value="${cityssm.escapeHTML(defaultMilestoneDateString)}"
                           title="Milestone Date"
+                          aria-label="${cityssm.escapeHTML(milestoneType.workOrderMilestoneType)} Milestone Date"
                           required
                         />
                       </div>
@@ -322,12 +371,13 @@ declare const exports: {
                           value=""
                           step="900"
                           title="Milestone Time"
+                          aria-label="${cityssm.escapeHTML(milestoneType.workOrderMilestoneType)} Milestone Time"
                         />
                       </div>
                     </div>
                   </div>
                   <p
-                    class="has-text-warning-dark is-size-7"
+                    class="has-text-warning-dark is-size-7 mb-4"
                     id="workOrderCreate--workOrderMilestoneDateTimeMessage_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
                   ></p>
                   <div class="control">
@@ -344,9 +394,22 @@ declare const exports: {
             </div>
           `
 
-          milestoneElement
-            .querySelector('input[type="checkbox"]')
-            ?.addEventListener('change', toggleActiveMilestone)
+          const activeMilestoneCheckbox =
+            milestoneElement.querySelector<HTMLInputElement>(
+              'input[type="checkbox"]'
+            )
+
+          activeMilestoneCheckbox?.addEventListener(
+            'change',
+            toggleActiveMilestone
+          )
+          activeMilestoneCheckbox?.addEventListener('change', () => {
+            if (activeMilestoneCheckbox.checked) {
+              refreshMilestoneDateTimeMessage(
+                milestoneType.workOrderMilestoneTypeId
+              )
+            }
+          })
 
           milestoneElement
             .querySelector(
@@ -370,9 +433,11 @@ declare const exports: {
 
           workOrderMilestonesContainer.append(milestoneElement)
 
-          refreshMilestoneDateTimeMessage(
-            milestoneType.workOrderMilestoneTypeId
-          )
+          if (isContractServiceType) {
+            refreshMilestoneDateTimeMessage(
+              milestoneType.workOrderMilestoneTypeId
+            )
+          }
         }
       },
       onshown(modalElement, closeModalFunction) {
