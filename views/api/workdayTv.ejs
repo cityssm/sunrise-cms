@@ -17,9 +17,12 @@
       }
 
       main {
-        min-height: 100vh;
+        height: 100vh;
         box-sizing: border-box;
         padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
       }
 
       header {
@@ -53,7 +56,10 @@
         margin-top: 1.5rem;
         display: flex;
         flex-wrap: nowrap;
+        align-items: stretch;
         gap: 1rem;
+        flex: 1 1 auto;
+        min-height: 0;
         overflow-x: auto;
         overflow-y: hidden;
         padding: 0.75rem 0.75rem 1rem;
@@ -61,13 +67,14 @@
 
       .work-order {
         flex: 0 0 calc(50vw - 2.5rem);
-        min-height: calc(100vh - 7rem);
+        min-height: 100%;
         background-color: #1f2937;
         border: 0.25rem solid #374151;
         border-radius: 0.75rem;
         padding: 1.5rem;
         animation: fadeIn 0.3s ease-in;
         box-sizing: border-box;
+        overflow-y: auto;
       }
 
       .work-order.is-updated {
