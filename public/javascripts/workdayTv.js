@@ -141,25 +141,25 @@
     function autoScrollWorkOrders() {
         const workOrderElements = workOrdersElement.querySelectorAll('.work-order');
         if (workOrderElements.length <= 2) {
-            workOrdersElement.scrollTo({ left: 0, behavior: 'auto' });
+            workOrdersElement.scrollTo({ behavior: 'auto', left: 0 });
             autoScrollIndex = 0;
             return;
         }
         const scrollableWidth = workOrdersElement.scrollWidth - workOrdersElement.clientWidth;
         if (scrollableWidth <= 0) {
-            workOrdersElement.scrollTo({ left: 0, behavior: 'auto' });
+            workOrdersElement.scrollTo({ behavior: 'auto', left: 0 });
             autoScrollIndex = 0;
             return;
         }
         autoScrollIndex = (autoScrollIndex + 1) % workOrderElements.length;
         if (autoScrollIndex === 0) {
-            workOrdersElement.scrollTo({ left: 0, behavior: 'auto' });
+            workOrdersElement.scrollTo({ behavior: 'auto', left: 0 });
             return;
         }
         const targetElement = workOrderElements[autoScrollIndex];
         workOrdersElement.scrollTo({
-            left: targetElement.offsetLeft - workOrdersElement.offsetLeft,
-            behavior: 'smooth'
+            behavior: 'smooth',
+            left: targetElement.offsetLeft - workOrdersElement.offsetLeft
         });
     }
     async function refreshData() {
@@ -186,8 +186,10 @@
     updateClock();
     void refreshData();
     setInterval(updateClock, 1000);
+    const dataRefreshInterval = 60_000;
+    const autoScrollInterval = 9000;
     setInterval(() => {
         void refreshData();
-    }, 60_000);
-    setInterval(autoScrollWorkOrders, 9000);
+    }, dataRefreshInterval);
+    setInterval(autoScrollWorkOrders, autoScrollInterval);
 }
