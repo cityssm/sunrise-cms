@@ -187,6 +187,7 @@
                           type="date"
                           value="${cityssm.escapeHTML(defaultMilestoneDateString)}"
                           title="Milestone Date"
+                          aria-label="${cityssm.escapeHTML(milestoneType.workOrderMilestoneType)} Milestone Date"
                           required
                         />
                       </div>
@@ -201,6 +202,7 @@
                           value=""
                           step="900"
                           title="Milestone Time"
+                          aria-label="${cityssm.escapeHTML(milestoneType.workOrderMilestoneType)} Milestone Time"
                         />
                       </div>
                     </div>
