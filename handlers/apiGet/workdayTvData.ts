@@ -9,7 +9,7 @@ import type { WorkOrder, WorkOrderMilestone } from '../../types/record.types.js'
 const millisecondsInOneHour = 60 * 60 * 1000
 const maxFutureDaysToCheck = 30
 
-type TvWorkOrderMilestone = {
+export type TvWorkOrderMilestone = {
   isCompleted: boolean
   isOverdue: boolean
   workOrderMilestoneDateString: string
@@ -242,17 +242,29 @@ function toTvWorkOrders(
         isRecentlyUpdated,
         workOrderDescription: workOrder.workOrderDescription,
         workOrderId: workOrder.workOrderId,
+
         workOrderMilestones: visibleMilestones.map((milestone) => ({
           isCompleted: milestone.workOrderMilestoneCompletionDate !== null,
           isOverdue: isMilestoneOverdue(milestone, workdayDateString, now),
+
           workOrderMilestoneDateString:
             milestone.workOrderMilestoneDateString ?? '',
+
           workOrderMilestoneDescription:
             milestone.workOrderMilestoneDescription,
+
           workOrderMilestoneId: milestone.workOrderMilestoneId,
+
           workOrderMilestoneTimePeriodString:
-            milestone.workOrderMilestoneTimePeriodString,
-          workOrderMilestoneTimeString: milestone.workOrderMilestoneTimeString,
+            milestone.workOrderMilestoneTime === null
+              ? ''
+              : milestone.workOrderMilestoneTimePeriodString,
+
+          workOrderMilestoneTimeString:
+            milestone.workOrderMilestoneTime === null
+              ? ''
+              : milestone.workOrderMilestoneTimeString,
+
           workOrderMilestoneType: milestone.workOrderMilestoneType
         })),
         workOrderNumber: workOrder.workOrderNumber,

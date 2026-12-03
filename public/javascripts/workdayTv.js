@@ -81,7 +81,7 @@
         for (const workOrder of workOrders) {
             const workOrderElement = document.createElement('article');
             workOrderElement.className = `work-order${workOrder.isRecentlyUpdated ? ' is-updated' : ''}`;
-            const title = `${workOrder.workOrderNumber ?? ''}`.trim();
+            const title = (workOrder.workOrderNumber ?? '').trim();
             const milestoneItems = workOrder.workOrderMilestones
                 .map((milestone) => `
             <li class="milestone${milestone.isOverdue ? ' is-overdue' : ''}${milestone.isCompleted ? ' is-completed' : ''}">
@@ -108,11 +108,11 @@
         }
     }
     async function refreshData() {
-        const response = await fetch(apiUrl);
-        const responseJson = (await response.json());
-        dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`;
-        renderWorkOrders(responseJson.workOrders);
-        emptyMessageElement.hidden = responseJson.workOrders.length > 0;
+        cityssm.postJSON(apiUrl, {}, (responseJson) => {
+            dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`;
+            renderWorkOrders(responseJson.workOrders);
+            emptyMessageElement.hidden = responseJson.workOrders.length > 0;
+        });
     }
     function updateClock() {
         clockElement.textContent = new Date().toLocaleTimeString([], {

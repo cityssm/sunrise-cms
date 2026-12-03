@@ -34,6 +34,11 @@ export type Config = {
     disableRateLimit?: boolean
 
     /**
+     * Disable CSRF Protection
+     */
+    disableCsrf?: boolean
+
+    /**
      * Is traffic forwarded by a reverse proxy
      */
     trafficIsForwarded?: boolean

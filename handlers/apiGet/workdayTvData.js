@@ -114,8 +114,12 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
                 workOrderMilestoneDateString: milestone.workOrderMilestoneDateString ?? '',
                 workOrderMilestoneDescription: milestone.workOrderMilestoneDescription,
                 workOrderMilestoneId: milestone.workOrderMilestoneId,
-                workOrderMilestoneTimePeriodString: milestone.workOrderMilestoneTimePeriodString,
-                workOrderMilestoneTimeString: milestone.workOrderMilestoneTimeString,
+                workOrderMilestoneTimePeriodString: milestone.workOrderMilestoneTime === null
+                    ? ''
+                    : milestone.workOrderMilestoneTimePeriodString,
+                workOrderMilestoneTimeString: milestone.workOrderMilestoneTime === null
+                    ? ''
+                    : milestone.workOrderMilestoneTimeString,
                 workOrderMilestoneType: milestone.workOrderMilestoneType
             })),
             workOrderNumber: workOrder.workOrderNumber,

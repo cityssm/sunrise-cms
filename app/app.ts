@@ -408,25 +408,31 @@ export default async function getApp(): Promise<express.Express> {
    * CSRF PROTECTION
    */
 
-  const {
-    doubleCsrfProtection, // This is the default CSRF protection middleware.
-    generateCsrfToken // Use this in your routes to provide a CSRF token.
-  } = doubleCsrf({
-    getSecret: (_request) => getCsrfSecret(), // Return a secret for the request
-    getSessionIdentifier: (request) => request.session.id // Return the request's unique identifier
-  })
+  if (!configFunctions.getConfigProperty('reverseProxy.disableCsrf')) {
+    const {
+      doubleCsrfProtection, // This is the default CSRF protection middleware.
+      generateCsrfToken // Use this in your routes to provide a CSRF token.
+    } = doubleCsrf({
+      getSecret: (_request) => getCsrfSecret(), // Return a secret for the request
+      getSessionIdentifier: (request) => request.session.id, // Return the request's unique identifier
 
-  app.use(doubleCsrfProtection)
+      skipCsrfProtection(request) {
+        return request.path.startsWith(`${urlPrefix}/api/`)
+      }
+    })
+
+    app.use(doubleCsrfProtection)
+
+    app.use((request, response, next) => {
+      response.locals.csrfToken = generateCsrfToken(request, response)
+
+      next()
+    })
+  }
 
   /*
    * ROUTES
    */
-
-  app.use((request, response, next) => {
-    response.locals.csrfToken = generateCsrfToken(request, response)
-
-    next()
-  })
 
   app.get(`${urlPrefix}/`, sessionCheckHandler, (_request, response) => {
     response.redirect(`${urlPrefix}/dashboard`)

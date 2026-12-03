@@ -1,6 +1,12 @@
 /* eslint-disable runtime-cleanup/no-floating-timers */
+import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
-import type { WorkdayTvDataResponse } from '../../handlers/apiGet/workdayTvData.js'
+import type {
+  TvWorkOrderMilestone,
+  WorkdayTvDataResponse
+} from '../../handlers/apiGet/workdayTvData.js'
+
+declare const cityssm: CityssmGlobal
 
 {
   const apiUrl = globalThis.location.pathname.replace(
@@ -45,7 +51,7 @@ import type { WorkdayTvDataResponse } from '../../handlers/apiGet/workdayTvData.
     })
   }
 
-  function getMilestoneHeading(milestone) {
+  function getMilestoneHeading(milestone: TvWorkOrderMilestone) {
     const timeText = (
       milestone.workOrderMilestoneTimePeriodString ??
       milestone.workOrderMilestoneTimeString ??
@@ -118,7 +124,7 @@ import type { WorkdayTvDataResponse } from '../../handlers/apiGet/workdayTvData.
       const workOrderElement = document.createElement('article')
       workOrderElement.className = `work-order${workOrder.isRecentlyUpdated ? ' is-updated' : ''}`
 
-      const title = `${workOrder.workOrderNumber ?? ''}`.trim()
+      const title = (workOrder.workOrderNumber ?? '').trim()
 
       const milestoneItems = workOrder.workOrderMilestones
         .map(
@@ -156,13 +162,11 @@ import type { WorkdayTvDataResponse } from '../../handlers/apiGet/workdayTvData.
   }
 
   async function refreshData() {
-    const response = await fetch(apiUrl)
-
-    const responseJson = (await response.json()) as WorkdayTvDataResponse
-
-    dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`
-    renderWorkOrders(responseJson.workOrders)
-    emptyMessageElement.hidden = responseJson.workOrders.length > 0
+    cityssm.postJSON(apiUrl, {}, (responseJson: WorkdayTvDataResponse) => {
+      dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`
+      renderWorkOrders(responseJson.workOrders)
+      emptyMessageElement.hidden = responseJson.workOrders.length > 0
+    })
   }
 
   function updateClock() {
