@@ -71,7 +71,10 @@ export default async function getContracts(filters, options, connectedDatabase) 
           c.funeralDate,
           c.funeralTime,
           c.directionOfArrival,
-          COALESCE(d.directionOfArrivalDescription, pd.directionOfArrivalDescription) AS directionOfArrivalDescription,
+          COALESCE(
+            d.directionOfArrivalDescription,
+            pd.directionOfArrivalDescription
+          ) AS directionOfArrivalDescription,
           c.committalTypeId,
           cm.committalType
         FROM
@@ -82,9 +85,9 @@ export default async function getContracts(filters, options, connectedDatabase) 
           LEFT JOIN BurialSiteTypes lt ON b.burialSiteTypeId = lt.burialSiteTypeId
           LEFT JOIN Cemeteries cem ON b.cemeteryId = cem.cemeteryId
           LEFT JOIN CemeteryDirectionsOfArrival d ON cem.cemeteryId = d.cemeteryId
-            AND c.directionOfArrival = d.directionOfArrival
+          AND c.directionOfArrival = d.directionOfArrival
           LEFT JOIN CemeteryDirectionsOfArrival pd ON cem.parentCemeteryId = pd.cemeteryId
-            AND c.directionOfArrival = pd.directionOfArrival
+          AND c.directionOfArrival = pd.directionOfArrival
           LEFT JOIN FuneralHomes f ON c.funeralHomeId = f.funeralHomeId
           ${sqlWhereClause}
           ${options.orderBy !== undefined &&

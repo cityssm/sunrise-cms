@@ -70,7 +70,10 @@ export default async function getContract(contractId, connectedDatabase) {
         userFn_timeIntegerToString (c.funeralTime) AS funeralTimeString,
         userFn_timeIntegerToPeriodString (c.funeralTime) AS funeralTimePeriodString,
         c.directionOfArrival,
-        COALESCE(d.directionOfArrivalDescription, pd.directionOfArrivalDescription) AS directionOfArrivalDescription,
+        COALESCE(
+          d.directionOfArrivalDescription,
+          pd.directionOfArrivalDescription
+        ) AS directionOfArrivalDescription,
         c.committalTypeId,
         ct.committalType,
         c.recordCreate_username,

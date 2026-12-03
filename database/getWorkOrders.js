@@ -179,7 +179,10 @@ async function addInclusions(workOrders, options, database) {
           c.funeralDate,
           c.funeralTime,
           c.directionOfArrival,
-          COALESCE(d.directionOfArrivalDescription, pd.directionOfArrivalDescription) AS directionOfArrivalDescription,
+          COALESCE(
+            d.directionOfArrivalDescription,
+            pd.directionOfArrivalDescription
+          ) AS directionOfArrivalDescription,
           c.committalTypeId,
           cm.committalType,
           f.funeralHomeName
