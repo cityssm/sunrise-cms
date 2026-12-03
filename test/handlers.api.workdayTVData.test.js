@@ -9,15 +9,16 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                 '2026-03-10',
                 [
                     {
-                        workOrderId: 1,
                         workOrderCloseDate: null,
+                        workOrderId: 1,
                         workOrderMilestones: [
                             {
                                 workOrderMilestoneId: 11,
+                                workOrderId: 1,
+                                workOrderMilestoneCompletionDate: 20260310,
                                 workOrderMilestoneDate: 20260310,
                                 workOrderMilestoneDateString: '2026-03-10',
                                 workOrderMilestoneDescription: 'Completed milestone',
-                                workOrderMilestoneCompletionDate: 20260310,
                                 recordUpdate_timeMillis: now.getTime() - 3 * 60 * 60 * 1000
                             }
                         ]
@@ -28,15 +29,16 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                 '2026-03-11',
                 [
                     {
-                        workOrderId: 2,
                         workOrderCloseDate: null,
+                        workOrderId: 2,
                         workOrderMilestones: [
                             {
                                 workOrderMilestoneId: 22,
+                                workOrderId: 2,
+                                workOrderMilestoneCompletionDate: null,
                                 workOrderMilestoneDate: 20260311,
                                 workOrderMilestoneDateString: '2026-03-11',
                                 workOrderMilestoneDescription: 'Upcoming milestone',
-                                workOrderMilestoneCompletionDate: null,
                                 workOrderMilestoneTime: 1300,
                                 workOrderMilestoneTimePeriodString: '1:00 p.m.',
                                 workOrderMilestoneTimeString: '13:00',
@@ -68,10 +70,11 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                     workOrderMilestones: [
                         {
                             workOrderMilestoneId: 51,
+                            workOrderId: 5,
+                            workOrderMilestoneCompletionDate: null,
                             workOrderMilestoneDate: 20260310,
                             workOrderMilestoneDateString: '2026-03-10',
                             workOrderMilestoneDescription: 'Start task',
-                            workOrderMilestoneCompletionDate: null,
                             workOrderMilestoneTime: 900,
                             workOrderMilestoneTimePeriodString: '9:00 a.m.',
                             workOrderMilestoneTimeString: '09:00',
@@ -95,18 +98,20 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                     workOrderMilestones: [
                         {
                             workOrderMilestoneId: 91,
+                            workOrderId: 9,
+                            workOrderMilestoneCompletionDate: 20260310,
                             workOrderMilestoneDate: 20260310,
                             workOrderMilestoneDateString: '2026-03-10',
                             workOrderMilestoneDescription: 'Completed long ago',
-                            workOrderMilestoneCompletionDate: 20260310,
                             recordUpdate_timeMillis: now.getTime() - 2 * 60 * 60 * 1000
                         },
                         {
                             workOrderMilestoneId: 92,
+                            workOrderId: 9,
+                            workOrderMilestoneCompletionDate: null,
                             workOrderMilestoneDate: 20260310,
                             workOrderMilestoneDateString: '2026-03-10',
                             workOrderMilestoneDescription: 'Still pending',
-                            workOrderMilestoneCompletionDate: null,
                             workOrderMilestoneTime: 1700,
                             recordUpdate_timeMillis: now.getTime() - 5 * 60 * 1000
                         }
@@ -125,19 +130,6 @@ await describe('handlers.apiGet.workdayTVData', async () => {
             getIncompletePastMilestonesCount: async () => 0,
             getWorkOrdersByDate: async () => [
                 {
-                    workOrderId: 12,
-                    workOrderNumber: 'WO-12',
-                    workOrderStatus: 'Open',
-                    workOrderMilestones: [
-                        {
-                            workOrderMilestoneId: 121,
-                            workOrderMilestoneDate: 20260310,
-                            workOrderMilestoneDateString: '2026-03-10',
-                            workOrderMilestoneDescription: 'Pending task',
-                            workOrderMilestoneCompletionDate: null,
-                            recordUpdate_timeMillis: now.getTime() - 2 * 60 * 1000
-                        }
-                    ],
                     workOrderContracts: [
                         {
                             contractId: 1,
@@ -152,7 +144,21 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                             funeralTimePeriodString: '9:30 a.m.',
                             contractInterments: [{ deceasedName: 'Test Deceased' }]
                         }
-                    ]
+                    ],
+                    workOrderId: 12,
+                    workOrderMilestones: [
+                        {
+                            workOrderMilestoneId: 121,
+                            workOrderId: 12,
+                            workOrderMilestoneDate: 20260310,
+                            workOrderMilestoneDateString: '2026-03-10',
+                            workOrderMilestoneDescription: 'Pending task',
+                            workOrderMilestoneCompletionDate: null,
+                            recordUpdate_timeMillis: now.getTime() - 2 * 60 * 1000
+                        }
+                    ],
+                    workOrderNumber: 'WO-12',
+                    workOrderStatus: 'Open'
                 }
             ],
             now
@@ -168,29 +174,31 @@ await describe('handlers.apiGet.workdayTVData', async () => {
             getIncompletePastMilestonesCount: async () => 0,
             getWorkOrdersByDate: async () => [
                 {
-                    workOrderId: 20,
                     workOrderCloseDate: 20260310,
+                    workOrderId: 20,
                     workOrderMilestones: [
                         {
                             workOrderMilestoneId: 201,
+                            workOrderId: 20,
+                            workOrderMilestoneCompletionDate: 20260310,
                             workOrderMilestoneDate: 20260310,
                             workOrderMilestoneDateString: '2026-03-10',
                             workOrderMilestoneDescription: 'Done',
-                            workOrderMilestoneCompletionDate: 20260310,
                             recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
                         }
                     ]
                 },
                 {
-                    workOrderId: 21,
                     workOrderCloseDate: null,
+                    workOrderId: 21,
                     workOrderMilestones: [
                         {
                             workOrderMilestoneId: 211,
+                            workOrderId: 21,
+                            workOrderMilestoneCompletionDate: null,
                             workOrderMilestoneDate: 20260310,
                             workOrderMilestoneDateString: '2026-03-10',
                             workOrderMilestoneDescription: 'Pending',
-                            workOrderMilestoneCompletionDate: null,
                             recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
                         }
                     ]
@@ -209,19 +217,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
             getIncompletePastMilestonesCount: async () => 0,
             getWorkOrdersByDate: async () => [
                 {
-                    workOrderId: 31,
-                    workOrderNumber: 'WO-31',
                     workOrderCloseDate: null,
-                    workOrderMilestones: [
-                        {
-                            workOrderMilestoneId: 311,
-                            workOrderMilestoneDate: 20260310,
-                            workOrderMilestoneDateString: '2026-03-10',
-                            workOrderMilestoneDescription: 'Pending',
-                            workOrderMilestoneCompletionDate: null,
-                            recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
-                        }
-                    ],
                     workOrderContracts: [
                         {
                             contractId: 1,
@@ -229,15 +225,12 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                             funeralDateString: '2026-03-11',
                             funeralTime: 1300
                         }
-                    ]
-                },
-                {
-                    workOrderId: 32,
-                    workOrderNumber: 'WO-32',
-                    workOrderCloseDate: null,
+                    ],
+                    workOrderId: 31,
                     workOrderMilestones: [
                         {
-                            workOrderMilestoneId: 321,
+                            workOrderMilestoneId: 311,
+                            workOrderId: 31,
                             workOrderMilestoneDate: 20260310,
                             workOrderMilestoneDateString: '2026-03-10',
                             workOrderMilestoneDescription: 'Pending',
@@ -245,6 +238,10 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                             recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
                         }
                     ],
+                    workOrderNumber: 'WO-31'
+                },
+                {
+                    workOrderCloseDate: null,
                     workOrderContracts: [
                         {
                             contractId: 2,
@@ -252,15 +249,35 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                             funeralDateString: '2026-03-11',
                             funeralTime: 900
                         }
-                    ]
+                    ],
+                    workOrderId: 32,
+                    workOrderMilestones: [
+                        {
+                            workOrderMilestoneId: 321,
+                            workOrderId: 32,
+                            workOrderMilestoneDate: 20260310,
+                            workOrderMilestoneDateString: '2026-03-10',
+                            workOrderMilestoneDescription: 'Pending',
+                            workOrderMilestoneCompletionDate: null,
+                            recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+                        }
+                    ],
+                    workOrderNumber: 'WO-32'
                 },
                 {
-                    workOrderId: 33,
-                    workOrderNumber: 'WO-33',
                     workOrderCloseDate: 20260310,
+                    workOrderContracts: [
+                        {
+                            contractId: 3,
+                            contractNumber: '3',
+                            funeralDateString: '2026-03-01'
+                        }
+                    ],
+                    workOrderId: 33,
                     workOrderMilestones: [
                         {
                             workOrderMilestoneId: 331,
+                            workOrderId: 33,
                             workOrderMilestoneDate: 20260310,
                             workOrderMilestoneDateString: '2026-03-10',
                             workOrderMilestoneDescription: 'Done',
@@ -268,9 +285,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
                             recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
                         }
                     ],
-                    workOrderContracts: [
-                        { contractId: 3, contractNumber: '3', funeralDateString: '2026-03-01' }
-                    ]
+                    workOrderNumber: 'WO-33'
                 }
             ],
             now
@@ -281,37 +296,40 @@ await describe('handlers.apiGet.workdayTVData', async () => {
         const now = new Date('2026-03-10T09:00:00');
         const responseData = await buildWorkdayTvData({
             getIncompletePastMilestonesCount: async () => 1,
-            getWorkOrdersByDate: async (workdayDateString) => {
+            async getWorkOrdersByDate(workdayDateString) {
                 if (workdayDateString !== '2026-03-10') {
                     return [];
                 }
                 return [
                     {
-                        workOrderId: 40,
                         workOrderCloseDate: null,
+                        workOrderId: 40,
                         workOrderMilestones: [
                             {
                                 workOrderMilestoneId: 401,
+                                workOrderId: 40,
+                                workOrderMilestoneCompletionDate: null,
                                 workOrderMilestoneDate: 20260309,
                                 workOrderMilestoneDateString: '2026-03-09',
                                 workOrderMilestoneDescription: 'Past incomplete',
-                                workOrderMilestoneCompletionDate: null,
                                 recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
                             },
                             {
                                 workOrderMilestoneId: 402,
+                                workOrderId: 40,
+                                workOrderMilestoneCompletionDate: 20260308,
                                 workOrderMilestoneDate: 20260308,
                                 workOrderMilestoneDateString: '2026-03-08',
                                 workOrderMilestoneDescription: 'Past complete',
-                                workOrderMilestoneCompletionDate: 20260308,
                                 recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
                             },
                             {
                                 workOrderMilestoneId: 403,
+                                workOrderId: 40,
+                                workOrderMilestoneCompletionDate: null,
                                 workOrderMilestoneDate: 20260310,
                                 workOrderMilestoneDateString: '2026-03-10',
                                 workOrderMilestoneDescription: 'Today incomplete',
-                                workOrderMilestoneCompletionDate: null,
                                 recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
                             }
                         ]
