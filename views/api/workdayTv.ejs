@@ -107,6 +107,22 @@
         font-size: 1.3rem;
       }
 
+      .contract-detail {
+        margin-top: 0.35rem;
+        display: grid;
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+        align-items: start;
+        column-gap: 0.4rem;
+      }
+
+      .contract-detail-icon {
+        text-align: center;
+      }
+
+      .contract-detail-value {
+        min-width: 0;
+      }
+
       .milestones {
         margin: 1rem 0 0;
         padding: 0;
@@ -119,6 +135,10 @@
         border-radius: 0.5rem;
         background-color: #374151;
         font-size: 1.55rem;
+        display: grid;
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+        align-items: start;
+        column-gap: 0.4rem;
       }
 
       .milestone.is-completed {
@@ -133,12 +153,16 @@
 
       .milestone-heading {
         display: flex;
-        align-items: center;
-        gap: 0.5rem;
+        align-items: baseline;
+        gap: 0.35rem;
+      }
+
+      .milestone-status-column {
+        padding-top: 0.1rem;
       }
 
       .milestone-status-icon {
-        width: 1.25rem;
+        width: 1.5rem;
         text-align: center;
       }
 

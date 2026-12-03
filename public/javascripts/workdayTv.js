@@ -60,11 +60,16 @@
         }
         return `<span class="milestone-status-icon ${iconStatusClass}"><i class="${iconClass}"></i></span>`;
     }
-    function renderContractDetail(label, value) {
+    function renderContractDetail(iconClass, title, value) {
         const safeValue = (value ?? '').trim();
         return safeValue === ''
             ? ''
-            : `<div><strong>${label}:</strong> ${escapeHtml(safeValue)}</div>`;
+            : `
+          <div class="contract-detail" title="${escapeHtml(title)}">
+            <span class="contract-detail-icon"><i class="${iconClass}" aria-label="${escapeHtml(title)}"></i></span>
+            <span class="contract-detail-value">${escapeHtml(safeValue)}</span>
+          </div>
+        `;
     }
     function renderContract(contract) {
         const deceasedNames = (contract.deceasedNames ?? [])
@@ -80,13 +85,13 @@
         return `
             <li class="contract">
               <div><strong>Contract #${escapeHtml(contract.contractNumber ?? '')}</strong></div>
-              ${renderContractDetail('Burial Site', burialSite)}
-              ${renderContractDetail('Deceased', deceasedNames)}
-              ${renderContractDetail('Funeral Home', contract.funeralHomeName ?? '')}
-              ${renderContractDetail('Funeral Director', contract.funeralDirectorName ?? '')}
-              ${renderContractDetail('Direction of Arrival', direction)}
-              ${renderContractDetail('Funeral Date / Time', funeralDateTime)}
-              ${renderContractDetail('Committal Type', contract.committalType ?? '')}
+              ${renderContractDetail('fa-solid fa-map-pin', 'Burial Site', burialSite)}
+              ${renderContractDetail('fa-solid fa-user', 'Deceased', deceasedNames)}
+              ${renderContractDetail('fa-solid fa-place-of-worship', 'Funeral Home', contract.funeralHomeName ?? '')}
+              ${renderContractDetail('fa-solid fa-user-tie', 'Funeral Director', contract.funeralDirectorName ?? '')}
+              ${renderContractDetail('fa-solid fa-compass', 'Direction of Arrival', direction)}
+              ${renderContractDetail('fa-regular fa-calendar-days', 'Service Date', funeralDateTime)}
+              ${renderContractDetail('fa-solid fa-flag', 'Committal Type', contract.committalType ?? '')}
             </li>
           `;
     }
@@ -102,8 +107,11 @@
             const milestoneItems = workOrder.workOrderMilestones
                 .map((milestone) => `
             <li class="milestone${milestone.isOverdue ? ' is-overdue' : ''}${milestone.isCompleted ? ' is-completed' : ''}">
-              <div class="milestone-heading">${getMilestoneIconHtml(milestone)}${getMilestoneHeading(milestone)}</div>
-              <div>${escapeHtml(milestone.workOrderMilestoneDescription)}</div>
+              <div class="milestone-status-column">${getMilestoneIconHtml(milestone)}</div>
+              <div class="milestone-content">
+                <div class="milestone-heading">${getMilestoneHeading(milestone)}</div>
+                <div>${escapeHtml(milestone.workOrderMilestoneDescription)}</div>
+              </div>
             </li>
           `)
                 .join('');
@@ -129,7 +137,7 @@
     }
     function autoScrollWorkOrders() {
         const workOrderElements = workOrdersElement.querySelectorAll('.work-order');
-        if (workOrderElements.length <= 1) {
+        if (workOrderElements.length <= 2) {
             workOrdersElement.scrollTo({ left: 0, behavior: 'auto' });
             autoScrollIndex = 0;
             return;
@@ -171,5 +179,5 @@
     setInterval(() => {
         void refreshData();
     }, 60_000);
-    setInterval(autoScrollWorkOrders, 5000);
+    setInterval(autoScrollWorkOrders, 9000);
 }
