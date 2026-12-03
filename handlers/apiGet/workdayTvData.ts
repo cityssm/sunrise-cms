@@ -35,6 +35,8 @@ type TvWorkOrder = {
     funeralHomeName?: string | null
     funeralTimePeriodString?: string
   }>
+  hasOutstandingMilestones: boolean
+  isCompleteAndClosed: boolean
   isRecentlyUpdated: boolean
   workOrderDescription?: string
   workOrderId: number
@@ -208,10 +210,15 @@ function toTvWorkOrders(
         dayMilestones
       )
 
+      const hasOutstandingMilestones = dayMilestones.some(
+        (milestone) => milestone.workOrderMilestoneCompletionDate === null
+      )
+
       const isRecentlyUpdated = latestUpdateTimeMillis >= refreshThresholdMillis
       const isClosed =
         workOrder.workOrderCloseDate !== null &&
         workOrder.workOrderCloseDate !== undefined
+      const isCompleteAndClosed = isClosed && !hasOutstandingMilestones
 
       const includeWorkOrder =
         visibleMilestones.length > 0 ||
@@ -239,6 +246,8 @@ function toTvWorkOrders(
           funeralHomeName: contract.funeralHomeName,
           funeralTimePeriodString: contract.funeralTimePeriodString
         })),
+        hasOutstandingMilestones,
+        isCompleteAndClosed,
         isRecentlyUpdated,
         workOrderDescription: workOrder.workOrderDescription,
         workOrderId: workOrder.workOrderId,

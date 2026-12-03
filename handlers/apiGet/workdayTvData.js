@@ -81,9 +81,11 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
             return ((milestone.recordUpdate_timeMillis ?? 0) >= refreshThresholdMillis);
         });
         const latestUpdateTimeMillis = getWorkOrderLatestUpdateTimeMillis(workOrder, dayMilestones);
+        const hasOutstandingMilestones = dayMilestones.some((milestone) => milestone.workOrderMilestoneCompletionDate === null);
         const isRecentlyUpdated = latestUpdateTimeMillis >= refreshThresholdMillis;
         const isClosed = workOrder.workOrderCloseDate !== null &&
             workOrder.workOrderCloseDate !== undefined;
+        const isCompleteAndClosed = isClosed && !hasOutstandingMilestones;
         const includeWorkOrder = visibleMilestones.length > 0 ||
             (!isClosed && dayMilestones.length === 0) ||
             (isRecentlyUpdated && !isClosed);
@@ -105,6 +107,8 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
                 funeralHomeName: contract.funeralHomeName,
                 funeralTimePeriodString: contract.funeralTimePeriodString
             })),
+            hasOutstandingMilestones,
+            isCompleteAndClosed,
             isRecentlyUpdated,
             workOrderDescription: workOrder.workOrderDescription,
             workOrderId: workOrder.workOrderId,

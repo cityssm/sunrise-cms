@@ -157,4 +157,46 @@ await describe('handlers.apiGet.workdayTVData', async () => {
         assert.strictEqual(responseData.workOrders[0].contracts[0].deceasedNames[0], 'Test Deceased');
         assert.strictEqual(responseData.workOrders[0].contracts[0].directionOfArrivalDescription, 'North Gate');
     });
+    await it('flags complete closed work orders and outstanding milestones', async () => {
+        const now = new Date('2026-03-10T09:00:00');
+        const responseData = await buildWorkdayTVData({
+            getWorkOrdersByDate: async () => [
+                {
+                    workOrderId: 20,
+                    workOrderCloseDate: 20260310,
+                    workOrderMilestones: [
+                        {
+                            workOrderMilestoneId: 201,
+                            workOrderMilestoneDate: 20260310,
+                            workOrderMilestoneDateString: '2026-03-10',
+                            workOrderMilestoneDescription: 'Done',
+                            workOrderMilestoneCompletionDate: 20260310,
+                            recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+                        }
+                    ]
+                },
+                {
+                    workOrderId: 21,
+                    workOrderCloseDate: null,
+                    workOrderMilestones: [
+                        {
+                            workOrderMilestoneId: 211,
+                            workOrderMilestoneDate: 20260310,
+                            workOrderMilestoneDateString: '2026-03-10',
+                            workOrderMilestoneDescription: 'Pending',
+                            workOrderMilestoneCompletionDate: null,
+                            recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+                        }
+                    ]
+                }
+            ],
+            now
+        });
+        const closedWorkOrder = responseData.workOrders.find((workOrder) => workOrder.workOrderId === 20);
+        const openWorkOrder = responseData.workOrders.find((workOrder) => workOrder.workOrderId === 21);
+        assert.strictEqual(closedWorkOrder?.isCompleteAndClosed, true);
+        assert.strictEqual(closedWorkOrder?.hasOutstandingMilestones, false);
+        assert.strictEqual(openWorkOrder?.isCompleteAndClosed, false);
+        assert.strictEqual(openWorkOrder?.hasOutstandingMilestones, true);
+    });
 });

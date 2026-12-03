@@ -137,9 +137,12 @@ declare const cityssm: CityssmGlobal
 
     for (const workOrder of workOrders) {
       const workOrderElement = document.createElement('article')
-      workOrderElement.className = `work-order${workOrder.isRecentlyUpdated ? ' is-updated' : ''}`
+      workOrderElement.className = `work-order${workOrder.isRecentlyUpdated && workOrder.hasOutstandingMilestones ? ' is-updated' : ''}`
 
       const title = (workOrder.workOrderNumber ?? '').trim()
+      const isCompleteAndClosedIcon = workOrder.isCompleteAndClosed
+        ? '<span class="work-order-complete-icon" title="Complete and Closed"><i class="fa-solid fa-check"></i></span>'
+        : ''
 
       const milestoneItems = workOrder.workOrderMilestones
         .map(
@@ -157,7 +160,10 @@ declare const cityssm: CityssmGlobal
         .join('')
 
       workOrderElement.innerHTML = /* html */ `
-              <h3 class="work-order-title">${escapeHtml(title === '' ? `Work Order #${workOrder.workOrderId}` : title)}</h3>
+              <div class="work-order-heading">
+                <h3 class="work-order-title">${escapeHtml(title === '' ? `Work Order #${workOrder.workOrderId}` : title)}</h3>
+                ${isCompleteAndClosedIcon}
+              </div>
               <p class="work-order-status">${escapeHtml(workOrder.workOrderStatus ?? '')}</p>
               <p class="work-order-description">${escapeHtml(workOrder.workOrderDescription ?? '')}</p>
               ${
