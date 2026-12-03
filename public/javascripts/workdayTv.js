@@ -46,6 +46,19 @@
         }
         return '';
     }
+    function getMilestoneIconHtml(milestone) {
+        let iconClass = 'fa-regular fa-square';
+        let iconStatusClass = '';
+        if (milestone.isCompleted) {
+            iconClass = 'fa-solid fa-check';
+            iconStatusClass = 'is-completed';
+        }
+        else if (milestone.isOverdue) {
+            iconClass = 'fa-solid fa-triangle-exclamation';
+            iconStatusClass = 'is-overdue';
+        }
+        return `<span class="milestone-status-icon ${iconStatusClass}"><i class="${iconClass}"></i></span>`;
+    }
     function renderContractDetail(label, value) {
         const safeValue = (value ?? '').trim();
         return safeValue === ''
@@ -85,7 +98,7 @@
             const milestoneItems = workOrder.workOrderMilestones
                 .map((milestone) => `
             <li class="milestone${milestone.isOverdue ? ' is-overdue' : ''}${milestone.isCompleted ? ' is-completed' : ''}">
-              <div>${getMilestoneHeading(milestone)}</div>
+              <div class="milestone-heading">${getMilestoneIconHtml(milestone)}${getMilestoneHeading(milestone)}</div>
               <div>${escapeHtml(milestone.workOrderMilestoneDescription)}</div>
             </li>
           `)
