@@ -158,6 +158,14 @@
         </li>
       `);
         }
+        if ((contract.funeralDirectorName ?? '') !== '') {
+            serviceDetailsHtml.push(`
+        <li title="Funeral Director">
+          <span class="fa-li"><i class="fa-solid fa-user-tie" aria-label="Funeral Director"></i></span>
+          ${cityssm.escapeHTML(contract.funeralDirectorName ?? '')}
+        </li>
+      `);
+        }
         if ((contract.directionOfArrival ?? '') !== '') {
             serviceDetailsHtml.push(`
         <li title="Direction of Arrival">

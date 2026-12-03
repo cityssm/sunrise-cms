@@ -322,7 +322,7 @@
                     <% } %>
                   </td>
                   <td>
-                    <% if (contract.funeralDateString || contract.funeralHomeName || (contract.directionOfArrival ?? '') !== '' || contract.committalType) { %>
+                    <% if (contract.funeralDateString || contract.funeralHomeName || (contract.funeralDirectorName ?? '') !== '' || (contract.directionOfArrival ?? '') !== '' || contract.committalType) { %>
                     <ul class="fa-ul ml-5">
                       <% if (contract.funeralDateString) { %>
                       <li title="Service Date">
@@ -339,6 +339,12 @@
                         <%= contract.funeralHomeName %>
                       </li>
                       <% } %>
+                        <% if ((contract.funeralDirectorName ?? '') !== '') { %>
+                        <li title="Funeral Director">
+                          <span class="fa-li"><i class="fa-solid fa-user-tie" aria-label="Funeral Director"></i></span>
+                          <%= contract.funeralDirectorName %>
+                        </li>
+                        <% } %>
                       <% if ((contract.directionOfArrival ?? '') !== '') { %>
                       <li title="Direction of Arrival">
                         <span class="fa-li"><i class="fa-solid fa-compass" aria-label="Direction of Arrival"></i></span>

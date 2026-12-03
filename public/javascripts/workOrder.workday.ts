@@ -3,16 +3,19 @@
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
+import type { DoAddWorkOrderCommentResponse } from '../../handlers/workOrdersPost/doAddWorkOrderComment.js'
 import type { DoCloseWorkdayWorkOrderResponse } from '../../handlers/workOrdersPost/doCloseWorkdayWorkOrder.js'
 import type { DoCompleteWorkdayWorkOrderMilestoneResponse } from '../../handlers/workOrdersPost/doCompleteWorkdayWorkOrderMilestone.js'
 import type { DoGetWorkdayReportResponse } from '../../handlers/workOrdersPost/doGetWorkdayReport.js'
 import type { DoReopenWorkdayWorkOrderMilestoneResponse } from '../../handlers/workOrdersPost/doReopenWorkdayWorkOrderMilestone.js'
 import type { DoUpdateWorkdayWorkOrderMilestoneTimeResponse } from '../../handlers/workOrdersPost/doUpdateWorkdayWorkOrderMilestoneTime.js'
+import type { DoUpdateWorkOrderResponse } from '../../handlers/workOrdersPost/doUpdateWorkOrder.js'
 import type {
   BurialSite,
   Contract,
   WorkOrder,
-  WorkOrderMilestone
+  WorkOrderMilestone,
+  WorkOrderStatus
 } from '../../types/record.types.js'
 
 import type { Sunrise } from './types.js'
@@ -26,6 +29,7 @@ declare const exports: {
   sunrise: Sunrise
 
   workdayDateString: string
+  workOrderStatuses: WorkOrderStatus[]
 }
 
 {
@@ -37,6 +41,7 @@ declare const exports: {
   const currentDateString = cityssm.dateToString(new Date())
 
   let workdayDate = cityssm.dateStringToDate(exports.workdayDateString)
+  let renderedWorkOrders: WorkOrder[] = []
 
   const cemeteryFilterElement = document.querySelector(
     '#filter--cemeteryId'
@@ -304,6 +309,128 @@ declare const exports: {
     })
   }
 
+  function updateWorkOrderStatus(changeEvent: Event): void {
+    const selectElement = changeEvent.currentTarget as HTMLSelectElement
+    const statusWorkOrderId = Math.trunc(
+      Number(selectElement.dataset.workOrderId ?? '')
+    )
+    const workOrder = renderedWorkOrders.find(
+      (currentWorkOrder) => currentWorkOrder.workOrderId === statusWorkOrderId
+    )
+
+    if (workOrder === undefined) {
+      return
+    }
+
+    cityssm.postJSON(
+      `${sunrise.urlPrefix}/work-orders/doUpdateWorkOrder`,
+      {
+        workOrderId: statusWorkOrderId,
+        workOrderNumber: workOrder.workOrderNumber ?? '',
+        workOrderDescription: workOrder.workOrderDescription ?? '',
+        workOrderTypeId: workOrder.workOrderTypeId ?? '',
+        workOrderOpenDateString: workOrder.workOrderOpenDateString ?? '',
+        workOrderStatusId: selectElement.value
+      },
+      (statusResponseJSON: DoUpdateWorkOrderResponse) => {
+        if (statusResponseJSON.success) {
+          workOrder.workOrderStatusId = Math.trunc(Number(selectElement.value))
+          workOrder.workOrderStatus = exports.workOrderStatuses.find(
+            (status) =>
+              status.workOrderStatusId ===
+              Math.trunc(Number(selectElement.value))
+          )?.workOrderStatus
+
+          bulmaJS.alert({
+            contextualColorName: 'success',
+            message: 'Work Order Status updated successfully.'
+          })
+
+          renderWorkOrders(
+            cityssm.dateToString(workdayDate),
+            renderedWorkOrders
+          )
+        } else {
+          bulmaJS.alert({
+            contextualColorName: 'danger',
+            title: 'Error Updating Work Order Status',
+            message: 'Please try again.'
+          })
+        }
+      }
+    )
+  }
+
+  function openAddWorkOrderComment(commentClickEvent: Event): void {
+    const buttonElement = commentClickEvent.currentTarget as HTMLElement
+    const commentWorkOrderId = Math.trunc(
+      Number(buttonElement.dataset.workOrderId ?? '')
+    )
+    let closeModalFunction: (() => void) | undefined
+
+    cityssm.openHtmlModal('workOrder-addComment', {
+      onshow(modalElement) {
+        ;(
+          modalElement.querySelector(
+            '#workOrderCommentAdd--workOrderId'
+          ) as HTMLInputElement
+        ).value = commentWorkOrderId.toString()
+
+        modalElement
+          .querySelector('form')
+          ?.addEventListener('submit', (submitEvent: SubmitEvent) => {
+            submitEvent.preventDefault()
+
+            cityssm.postJSON(
+              `${sunrise.urlPrefix}/work-orders/doAddWorkOrderComment`,
+              submitEvent.currentTarget as HTMLFormElement,
+              (commentResponseJSON: DoAddWorkOrderCommentResponse) => {
+                if (commentResponseJSON.success) {
+                  const workOrder = renderedWorkOrders.find(
+                    (currentWorkOrder) =>
+                      currentWorkOrder.workOrderId === commentWorkOrderId
+                  )
+                  if (workOrder !== undefined) {
+                    workOrder.workOrderComments =
+                      commentResponseJSON.workOrderComments
+                  }
+
+                  bulmaJS.alert({
+                    contextualColorName: 'success',
+                    message: 'Comment added successfully.'
+                  })
+
+                  renderWorkOrders(
+                    cityssm.dateToString(workdayDate),
+                    renderedWorkOrders
+                  )
+                  closeModalFunction?.()
+                } else {
+                  bulmaJS.alert({
+                    contextualColorName: 'danger',
+                    title: 'Error Adding Comment',
+                    message: commentResponseJSON.errorMessage
+                  })
+                }
+              }
+            )
+          })
+      },
+      onshown(modalElement, _closeModalFunction) {
+        bulmaJS.toggleHtmlClipped()
+        closeModalFunction = _closeModalFunction
+        ;(
+          modalElement.querySelector(
+            '#workOrderCommentAdd--comment'
+          ) as HTMLTextAreaElement
+        ).focus()
+      },
+      onremoved() {
+        bulmaJS.toggleHtmlClipped()
+      }
+    })
+  }
+
   function buildBurialSiteHtml(burialSite: BurialSite | Contract): string {
     return /* html */ `
       <li>
@@ -431,7 +558,13 @@ declare const exports: {
     const workOrderContracts = workOrder.workOrderContracts ?? []
 
     for (const contract of workOrderContracts) {
-      if (contract.funeralDate !== null) {
+      if (
+        contract.funeralDate !== null ||
+        (contract.funeralHomeName ?? '') !== '' ||
+        (contract.funeralDirectorName ?? '') !== '' ||
+        (contract.directionOfArrival ?? '') !== '' ||
+        (contract.committalType ?? '') !== ''
+      ) {
         workOrderElement.insertAdjacentHTML(
           'beforeend',
           /* html */ `
@@ -462,7 +595,8 @@ declare const exports: {
                   <div class="columns">
                     <div class="column">
                       <strong>Direction of Arrival</strong><br />
-                      ${cityssm.escapeHTML(contract.directionOfArrival ?? '')}
+                      ${cityssm.escapeHTML(contract.directionOfArrivalDescription ?? '')}
+                      <span class="tag">${cityssm.escapeHTML(contract.directionOfArrival ?? '')}</span>
                     </div>
                     <div class="column">
                       <strong>Committal Type</strong><br />
@@ -604,6 +738,7 @@ declare const exports: {
     workdayDateString: string,
     workOrders: WorkOrder[]
   ): void {
+    renderedWorkOrders = workOrders
     workdayContainer.replaceChildren()
 
     for (const workOrder of workOrders) {
@@ -654,6 +789,42 @@ declare const exports: {
               </div>
             </div>
             <div class="level-right">
+              ${
+                canUpdateThisWorkOrder
+                  ? /* html */ `
+                    <div class="level-item is-hidden-print">
+                      <div class="select is-small">
+                        <select
+                          class="select--work-order-status"
+                          data-work-order-id="${cityssm.escapeHTML(workOrder.workOrderId.toString())}"
+                          aria-label="Work Order Status"
+                        >
+                          ${exports.workOrderStatuses
+                            .map(
+                              (status) => /* html */ `
+                                <option
+                                  value="${status.workOrderStatusId}"
+                                  ${status.workOrderStatusId === workOrder.workOrderStatusId ? 'selected' : ''}
+                                >${cityssm.escapeHTML(status.workOrderStatus)}</option>
+                              `
+                            )
+                            .join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="level-item is-hidden-print">
+                      <button
+                        class="button is-small button--add-work-order-comment"
+                        data-work-order-id="${cityssm.escapeHTML(workOrder.workOrderId.toString())}"
+                        type="button"
+                      >
+                        <span class="icon is-small"><i class="fa-solid fa-comment"></i></span>
+                        <span>Add Comment</span>
+                      </button>
+                    </div>
+                  `
+                  : ''
+              }
               <div class="level-item">
                 <div class="tags has-addons">
                   <span class="tag is-dark">Progress</span>
@@ -682,8 +853,40 @@ declare const exports: {
               `
               : ''
           }
+          ${
+            (workOrder.workOrderComments ?? []).length > 0
+              ? /* html */ `
+                <div class="mt-3">
+                  <strong>Comments</strong>
+                  <ul class="mt-2">
+                    ${workOrder.workOrderComments
+                      ?.map(
+                        (comment) => /* html */ `
+                          <li>
+                            <span class="is-size-7 has-text-grey">
+                              ${cityssm.escapeHTML(comment.commentDateString ?? '')}
+                              ${cityssm.escapeHTML(comment.commentTime === 0 ? '' : (comment.commentTimePeriodString ?? ''))}
+                            </span><br />
+                            ${cityssm.escapeHTML(comment.comment ?? '')}
+                          </li>
+                        `
+                      )
+                      .join('')}
+                  </ul>
+                </div>
+              `
+              : ''
+          }
         </div>
       `
+
+      workOrderElement
+        .querySelector('.select--work-order-status')
+        ?.addEventListener('change', updateWorkOrderStatus)
+
+      workOrderElement
+        .querySelector('.button--add-work-order-comment')
+        ?.addEventListener('click', openAddWorkOrderComment)
 
       /*
        * Contracts

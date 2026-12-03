@@ -12,6 +12,7 @@ import closeWorkOrder from '../database/closeWorkOrder.js';
 import completeWorkOrderMilestone from '../database/completeWorkOrderMilestone.js';
 import deleteWorkOrderBurialSite from '../database/deleteWorkOrderBurialSite.js';
 import deleteWorkOrderContract from '../database/deleteWorkOrderContract.js';
+import getContracts from '../database/getContracts.js';
 import { getFuneralHomesWithCounts } from '../database/getFuneralHomes.js';
 import getWorkOrder from '../database/getWorkOrder.js';
 import getWorkOrderComments from '../database/getWorkOrderComments.js';
@@ -138,8 +139,9 @@ await describe('database/workOrders', async () => {
         let workOrderId;
         let workOrderCommentId;
         let workOrderMilestoneId;
+        let cemeteryId;
         before(() => {
-            const cemeteryId = addCemetery({
+            cemeteryId = addCemetery({
                 cemeteryKey: 'WO',
                 cemeteryName: 'Work Order Test Cemetery',
                 cemeteryDescription: '',
@@ -153,7 +155,9 @@ await describe('database/workOrders', async () => {
                 cemeteryPostalCode: '',
                 cemeteryProvince: '',
                 cemeteryPhoneNumber: '',
-                findagraveCemeteryId: ''
+                findagraveCemeteryId: '',
+                directionOfArrival_N: 'N',
+                directionOfArrivalDescription_N: 'Test North Arrival'
             }, testUser);
             const burialSiteResult = addBurialSite({
                 cemeteryId,
@@ -168,7 +172,8 @@ await describe('database/workOrders', async () => {
                 contractTypeId: 1,
                 contractEndDateString: '',
                 contractStartDateString: '2024-01-01',
-                funeralDirectorName: '',
+                funeralDirectorName: 'Test Funeral Director',
+                directionOfArrival: 'N',
                 purchaserName: 'Work Order Test Purchaser',
                 purchaserAddress1: '',
                 purchaserAddress2: '',
@@ -300,10 +305,25 @@ await describe('database/workOrders', async () => {
             assert.strictEqual(contract?.burialSiteId, burialSiteId);
             assert.strictEqual(contract?.burialSiteName, 'WO-WO-1-');
             assert.strictEqual(contract?.cemeteryName, 'Work Order Test Cemetery');
-            assert.strictEqual(contract?.funeralDirectorName, '');
+            assert.strictEqual(contract?.funeralDirectorName, 'Test Funeral Director');
+            assert.strictEqual(contract?.directionOfArrival, 'N');
+            assert.strictEqual(contract?.directionOfArrivalDescription, 'Test North Arrival');
             assert.strictEqual(contract?.funeralDateString, '');
             assert.strictEqual(contract?.funeralTimeString, '00:00');
             assert.strictEqual(contract?.committalType, null);
+        });
+        await it('includes arrival descriptions for work order contract views', async () => {
+            const result = await getContracts({ workOrderId: workOrderId.toString() }, {
+                limit: -1,
+                offset: 0,
+                includeFees: false,
+                includeInterments: true,
+                includeTransactions: false
+            }, database);
+            const contract = result.contracts[0];
+            assert.strictEqual(contract?.funeralDirectorName, 'Test Funeral Director');
+            assert.strictEqual(contract?.directionOfArrival, 'N');
+            assert.strictEqual(contract?.directionOfArrivalDescription, 'Test North Arrival');
         });
         await it('deletes the work order burial site', () => {
             const success = deleteWorkOrderBurialSite(workOrderId, burialSiteId, testUser);
