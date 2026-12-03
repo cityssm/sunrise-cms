@@ -115,7 +115,9 @@ describe('Contracts - Update', () => {
         cy.wait('@getConflictingMilestones');
         cy.get('.modal.is-active p[id^="workOrderCreate--workOrderMilestoneDateTimeMessage_"]')
             .first()
-            .should('contain.text', 'There are 2 potentially conflicting milestones')
+            .should(($message) => {
+            expect($message.text().replaceAll(/\s+/gu, ' ')).to.contain('There are 2 other milestones');
+        })
             .as('milestoneMessage');
         cy.get('.modal.is-active input[id^="workOrderCreate--workOrderMilestoneTimeString_"]')
             .first()
