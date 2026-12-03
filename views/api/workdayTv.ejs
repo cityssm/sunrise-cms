@@ -35,8 +35,7 @@
         gap: 1rem;
         overflow-x: auto;
         overflow-y: hidden;
-        scroll-behavior: smooth;
-        padding-bottom: 0.5rem;
+        padding: 0.75rem 0.75rem 1rem;
       }
 
       .work-order {
@@ -45,20 +44,20 @@
         background-color: #1f2937;
         border: 0.25rem solid #374151;
         border-radius: 0.75rem;
-        padding: 1rem;
+        padding: 1.5rem;
         animation: fadeIn 0.3s ease-in;
         box-sizing: border-box;
       }
 
       .work-order.is-updated {
         border-color: #f59e0b;
-        box-shadow: 0 0 0.75rem #f59e0b80;
+        box-shadow: 0 0 0.8rem #f59e0b66;
         animation: fadeIn 0.3s ease-in, pulseUpdated 1.6s ease-in-out infinite;
       }
 
       .work-order-title {
         margin: 0;
-        font-size: 1.7rem;
+        font-size: 2rem;
       }
 
       .work-order-heading {
@@ -70,20 +69,20 @@
 
       .work-order-complete-icon {
         color: #22c55e;
-        font-size: 1.5rem;
+        font-size: 1.8rem;
         line-height: 1;
       }
 
       .work-order-description {
         margin: 0.5rem 0 0;
         color: #e5e7eb;
-        font-size: 1.25rem;
+        font-size: 1.4rem;
       }
 
       .work-order-status {
         margin: 0.5rem 0 0;
         color: #bfdbfe;
-        font-size: 1.2rem;
+        font-size: 1.35rem;
         font-weight: bold;
       }
 
@@ -95,10 +94,10 @@
 
       .contract {
         margin: 0.5rem 0 0;
-        padding: 0.75rem;
+        padding: 1rem;
         border-radius: 0.5rem;
         background-color: #111827;
-        font-size: 1.05rem;
+        font-size: 1.2rem;
       }
 
       .milestones {
@@ -109,10 +108,10 @@
 
       .milestone {
         margin: 0.5rem 0 0;
-        padding: 0.75rem;
+        padding: 0.9rem;
         border-radius: 0.5rem;
         background-color: #374151;
-        font-size: 1.25rem;
+        font-size: 1.4rem;
       }
 
       .milestone.is-completed {
@@ -168,11 +167,13 @@
       @keyframes pulseUpdated {
         0%,
         100% {
-          transform: scale(1);
+          border-color: #f59e0b;
+          box-shadow: 0 0 0.8rem #f59e0b66;
         }
 
         50% {
-          transform: scale(1.02);
+          border-color: #fbbf24;
+          box-shadow: 0 0 1rem #f59e0b88;
         }
       }
 

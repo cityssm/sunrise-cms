@@ -5,6 +5,7 @@
     const emptyMessageElement = document.querySelector('#emptyMessage');
     const clockElement = document.querySelector('#clock');
     let autoScrollDirection = 1;
+    let autoScrollPauseLoops = 0;
     function escapeHtml(value) {
         return value.replaceAll(/[&<>"']/g, (character) => {
             switch (character) {
@@ -132,17 +133,24 @@
         if (scrollableWidth <= 0) {
             workOrdersElement.scrollLeft = 0;
             autoScrollDirection = 1;
+            autoScrollPauseLoops = 0;
             return;
         }
-        const step = 1;
+        if (autoScrollPauseLoops > 0) {
+            autoScrollPauseLoops -= 1;
+            return;
+        }
+        const step = 2;
         workOrdersElement.scrollLeft += step * autoScrollDirection;
         if (workOrdersElement.scrollLeft >= scrollableWidth) {
             workOrdersElement.scrollLeft = scrollableWidth;
             autoScrollDirection = -1;
+            autoScrollPauseLoops = 25;
         }
         else if (workOrdersElement.scrollLeft <= 0) {
             workOrdersElement.scrollLeft = 0;
             autoScrollDirection = 1;
+            autoScrollPauseLoops = 25;
         }
     }
     async function refreshData() {
@@ -165,5 +173,5 @@
     setInterval(() => {
         void refreshData();
     }, 60_000);
-    setInterval(autoScrollWorkOrders, 40);
+    setInterval(autoScrollWorkOrders, 30);
 }
