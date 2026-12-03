@@ -20,8 +20,7 @@ declare const cityssm: CityssmGlobal
     '#emptyMessage'
   ) as HTMLElement
   const clockElement = document.querySelector('#clock') as HTMLElement
-  let autoScrollDirection = 1
-  let autoScrollPauseLoops = 0
+  let autoScrollIndex = 0
 
   function escapeHtml(value: string): string {
     return value.replaceAll(/[&<>"']/g, (character) => {
@@ -185,34 +184,35 @@ declare const cityssm: CityssmGlobal
   }
 
   function autoScrollWorkOrders() {
+    const workOrderElements = workOrdersElement.querySelectorAll('.work-order')
+
+    if (workOrderElements.length <= 1) {
+      workOrdersElement.scrollTo({ left: 0, behavior: 'auto' })
+      autoScrollIndex = 0
+      return
+    }
+
     const scrollableWidth =
       workOrdersElement.scrollWidth - workOrdersElement.clientWidth
 
     if (scrollableWidth <= 0) {
-      workOrdersElement.scrollLeft = 0
-      autoScrollDirection = 1
-      autoScrollPauseLoops = 0
+      workOrdersElement.scrollTo({ left: 0, behavior: 'auto' })
+      autoScrollIndex = 0
       return
     }
 
-    if (autoScrollPauseLoops > 0) {
-      autoScrollPauseLoops -= 1
+    autoScrollIndex = (autoScrollIndex + 1) % workOrderElements.length
+
+    if (autoScrollIndex === 0) {
+      workOrdersElement.scrollTo({ left: 0, behavior: 'auto' })
       return
     }
 
-    const step = 2
-
-    workOrdersElement.scrollLeft += step * autoScrollDirection
-
-    if (workOrdersElement.scrollLeft >= scrollableWidth) {
-      workOrdersElement.scrollLeft = scrollableWidth
-      autoScrollDirection = -1
-      autoScrollPauseLoops = 25
-    } else if (workOrdersElement.scrollLeft <= 0) {
-      workOrdersElement.scrollLeft = 0
-      autoScrollDirection = 1
-      autoScrollPauseLoops = 25
-    }
+    const targetElement = workOrderElements[autoScrollIndex] as HTMLElement
+    workOrdersElement.scrollTo({
+      left: targetElement.offsetLeft - workOrdersElement.offsetLeft,
+      behavior: 'smooth'
+    })
   }
 
   async function refreshData() {
@@ -240,5 +240,5 @@ declare const cityssm: CityssmGlobal
     void refreshData()
   }, 60_000)
 
-  setInterval(autoScrollWorkOrders, 30)
+  setInterval(autoScrollWorkOrders, 5000)
 }

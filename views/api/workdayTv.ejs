@@ -22,10 +22,17 @@
         padding: 1.5rem;
       }
 
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
       h2 {
         margin: 0;
         color: #d1d5db;
-        font-size: 1.8rem;
+        font-size: 2rem;
       }
 
       #workOrders {
@@ -57,7 +64,7 @@
 
       .work-order-title {
         margin: 0;
-        font-size: 2rem;
+        font-size: 2.2rem;
       }
 
       .work-order-heading {
@@ -69,20 +76,20 @@
 
       .work-order-complete-icon {
         color: #22c55e;
-        font-size: 1.8rem;
+        font-size: 2rem;
         line-height: 1;
       }
 
       .work-order-description {
         margin: 0.5rem 0 0;
         color: #e5e7eb;
-        font-size: 1.4rem;
+        font-size: 1.5rem;
       }
 
       .work-order-status {
         margin: 0.5rem 0 0;
         color: #bfdbfe;
-        font-size: 1.35rem;
+        font-size: 1.45rem;
         font-weight: bold;
       }
 
@@ -97,7 +104,7 @@
         padding: 1rem;
         border-radius: 0.5rem;
         background-color: #111827;
-        font-size: 1.2rem;
+        font-size: 1.3rem;
       }
 
       .milestones {
@@ -111,7 +118,7 @@
         padding: 0.9rem;
         border-radius: 0.5rem;
         background-color: #374151;
-        font-size: 1.4rem;
+        font-size: 1.55rem;
       }
 
       .milestone.is-completed {
@@ -152,11 +159,10 @@
       }
 
       #clock {
-        position: fixed;
-        right: 1rem;
-        bottom: 1rem;
+        margin: 0;
         font-size: 2rem;
         color: #d1d5db;
+        white-space: nowrap;
       }
 
       #emptyMessage {
@@ -192,13 +198,12 @@
     <main>
       <header>
         <h2 id="dateLabel"></h2>
+        <p id="clock"></p>
       </header>
 
       <section id="workOrders"></section>
       <p id="emptyMessage" hidden>No work orders available for this day.</p>
     </main>
-
-    <p id="clock"></p>
 
     <script src="<%= urlPrefix %>/lib/cityssm-bulma-webapp-js/cityssm.js"></script>
     <script src="<%= urlPrefix %>/lib/fa/js/all.min.js"></script>

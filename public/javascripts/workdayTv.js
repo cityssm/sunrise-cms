@@ -4,8 +4,7 @@
     const workOrdersElement = document.querySelector('#workOrders');
     const emptyMessageElement = document.querySelector('#emptyMessage');
     const clockElement = document.querySelector('#clock');
-    let autoScrollDirection = 1;
-    let autoScrollPauseLoops = 0;
+    let autoScrollIndex = 0;
     function escapeHtml(value) {
         return value.replaceAll(/[&<>"']/g, (character) => {
             switch (character) {
@@ -129,29 +128,28 @@
         }
     }
     function autoScrollWorkOrders() {
+        const workOrderElements = workOrdersElement.querySelectorAll('.work-order');
+        if (workOrderElements.length <= 1) {
+            workOrdersElement.scrollTo({ left: 0, behavior: 'auto' });
+            autoScrollIndex = 0;
+            return;
+        }
         const scrollableWidth = workOrdersElement.scrollWidth - workOrdersElement.clientWidth;
         if (scrollableWidth <= 0) {
-            workOrdersElement.scrollLeft = 0;
-            autoScrollDirection = 1;
-            autoScrollPauseLoops = 0;
+            workOrdersElement.scrollTo({ left: 0, behavior: 'auto' });
+            autoScrollIndex = 0;
             return;
         }
-        if (autoScrollPauseLoops > 0) {
-            autoScrollPauseLoops -= 1;
+        autoScrollIndex = (autoScrollIndex + 1) % workOrderElements.length;
+        if (autoScrollIndex === 0) {
+            workOrdersElement.scrollTo({ left: 0, behavior: 'auto' });
             return;
         }
-        const step = 2;
-        workOrdersElement.scrollLeft += step * autoScrollDirection;
-        if (workOrdersElement.scrollLeft >= scrollableWidth) {
-            workOrdersElement.scrollLeft = scrollableWidth;
-            autoScrollDirection = -1;
-            autoScrollPauseLoops = 25;
-        }
-        else if (workOrdersElement.scrollLeft <= 0) {
-            workOrdersElement.scrollLeft = 0;
-            autoScrollDirection = 1;
-            autoScrollPauseLoops = 25;
-        }
+        const targetElement = workOrderElements[autoScrollIndex];
+        workOrdersElement.scrollTo({
+            left: targetElement.offsetLeft - workOrdersElement.offsetLeft,
+            behavior: 'smooth'
+        });
     }
     async function refreshData() {
         cityssm.postJSON(apiUrl, {}, (responseJson) => {
@@ -173,5 +171,5 @@
     setInterval(() => {
         void refreshData();
     }, 60_000);
-    setInterval(autoScrollWorkOrders, 30);
+    setInterval(autoScrollWorkOrders, 5000);
 }

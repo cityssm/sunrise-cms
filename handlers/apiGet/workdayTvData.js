@@ -90,9 +90,10 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
             .map((contract) => contract.funeralDateString ?? '')
             .filter((dateString) => dateString !== '')
             .toSorted((dateA, dateB) => dateA.localeCompare(dateB))[0] ?? '';
-        const includeWorkOrder = visibleMilestones.length > 0 ||
-            (!isClosed && dayMilestones.length === 0) ||
-            (isRecentlyUpdated && !isClosed);
+        const includeWorkOrder = !isCompleteAndClosed &&
+            (visibleMilestones.length > 0 ||
+                (!isClosed && dayMilestones.length === 0) ||
+                (isRecentlyUpdated && !isClosed));
         if (!includeWorkOrder) {
             return undefined;
         }
@@ -137,9 +138,6 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
     })
         .filter((workOrder) => workOrder !== undefined)
         .toSorted((workOrderA, workOrderB) => {
-        if (workOrderA.isCompleteAndClosed !== workOrderB.isCompleteAndClosed) {
-            return workOrderA.isCompleteAndClosed ? 1 : -1;
-        }
         const serviceDateA = workOrderA.serviceDateString === ''
             ? '9999-12-31'
             : workOrderA.serviceDateString;

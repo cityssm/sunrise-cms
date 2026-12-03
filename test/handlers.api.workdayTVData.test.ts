@@ -186,7 +186,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     )
   })
 
-  await it('flags complete closed work orders and outstanding milestones', async () => {
+  await it('does not include complete closed work orders', async () => {
     const now = new Date('2026-03-10T09:00:00')
 
     const responseData = await buildWorkdayTvData({
@@ -223,20 +223,19 @@ await describe('handlers.apiGet.workdayTVData', async () => {
       now
     })
 
-    const closedWorkOrder = responseData.workOrders.find(
-      (workOrder) => workOrder.workOrderId === 20
-    )
     const openWorkOrder = responseData.workOrders.find(
       (workOrder) => workOrder.workOrderId === 21
     )
 
-    assert.strictEqual(closedWorkOrder?.isCompleteAndClosed, true)
-    assert.strictEqual(closedWorkOrder?.hasOutstandingMilestones, false)
+    assert.strictEqual(
+      responseData.workOrders.some((workOrder) => workOrder.workOrderId === 20),
+      false
+    )
     assert.strictEqual(openWorkOrder?.isCompleteAndClosed, false)
     assert.strictEqual(openWorkOrder?.hasOutstandingMilestones, true)
   })
 
-  await it('orders by service date and places complete/closed work orders last', async () => {
+  await it('orders by service date for visible work orders', async () => {
     const now = new Date('2026-03-10T09:00:00')
 
     const responseData = await buildWorkdayTvData({
@@ -301,7 +300,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
 
     assert.deepStrictEqual(
       responseData.workOrders.map((workOrder) => workOrder.workOrderId),
-      [32, 31, 33]
+      [32, 31]
     )
   })
 })
