@@ -28,6 +28,63 @@ describe('Contracts - Update', () => {
     cy.get("a[href$='/contracts/new']").should('exist')
   })
 
+  it('Shows milestone conflicts in the new work order modal', () => {
+    cy.intercept('POST', '**/work-orders/doGetWorkOrderMilestones', {
+      body: {
+        statHolidayDateStrings: [],
+        workDayRanges: {},
+        workOrderMilestones: [
+          { workOrderMilestoneTimeString: '09:00' },
+          { workOrderMilestoneTimeString: '10:00' }
+        ]
+      },
+      statusCode: 200
+    }).as('getConflictingMilestones')
+
+    cy.visit('/contracts', {
+      retryOnNetworkFailure: true
+    }).wait(minimumNavigationDelayMillis)
+
+    cy.get('#container--searchResults tbody a')
+      .first()
+      .invoke('attr', 'href')
+      .then((contractUrl) => {
+        cy.visit(`${contractUrl}/edit`, {
+          retryOnNetworkFailure: true
+        })
+      })
+
+    cy.get('#button--createWorkOrder').click()
+
+    cy.get(
+      '#modal--contract-createWorkOrder input[id^="workOrderCreate--workOrderMilestoneId_"]'
+    )
+      .first()
+      .check()
+
+    cy.wait('@getConflictingMilestones')
+
+    cy.get(
+      '#modal--contract-createWorkOrder p[id^="workOrderCreate--workOrderMilestoneDateTimeMessage_"]'
+    )
+      .first()
+      .should('contain.text', 'There are 2 potentially conflicting milestones')
+      .as('milestoneMessage')
+
+    cy.get(
+      '#modal--contract-createWorkOrder input[id^="workOrderCreate--workOrderMilestoneTimeString_"]'
+    )
+      .first()
+      .invoke('val', '09:00')
+      .trigger('change')
+
+    cy.wait('@getConflictingMilestones')
+    cy.get('@milestoneMessage').should(
+      'contain.text',
+      '1 of these milestones is at the same time'
+    )
+  })
+
   it('Creates a New Contract', () => {
     cy.visit('/contracts/new', {
       retryOnNetworkFailure: true

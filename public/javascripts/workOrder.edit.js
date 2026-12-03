@@ -167,6 +167,10 @@
                   </div>
                 </div>
               </div>
+              <p
+                class="has-text-warning-dark is-size-7"
+                id="workOrderCreate--workOrderMilestoneDateTimeMessage_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+              ></p>
               <div class="control">
                 <textarea
                   class="textarea is-small"
@@ -181,9 +185,23 @@
           </div>
         </div>
       `;
+            const activeMilestoneCheckbox = milestoneElement.querySelector('input[type="checkbox"]');
+            activeMilestoneCheckbox?.addEventListener('change', toggleActiveMilestone);
+            activeMilestoneCheckbox?.addEventListener('change', () => {
+                if (activeMilestoneCheckbox.checked) {
+                    refreshCreateMilestoneDateTimeMessage(milestoneType.workOrderMilestoneTypeId);
+                }
+            });
             milestoneElement
-                .querySelector('input[type="checkbox"]')
-                ?.addEventListener('change', toggleActiveMilestone);
+                .querySelector(`#workOrderCreate--workOrderMilestoneDateString_${milestoneType.workOrderMilestoneTypeId}`)
+                ?.addEventListener('change', () => {
+                refreshCreateMilestoneDateTimeMessage(milestoneType.workOrderMilestoneTypeId);
+            });
+            milestoneElement
+                .querySelector(`#workOrderCreate--workOrderMilestoneTimeString_${milestoneType.workOrderMilestoneTypeId}`)
+                ?.addEventListener('change', () => {
+                refreshCreateMilestoneDateTimeMessage(milestoneType.workOrderMilestoneTypeId);
+            });
             milestonesPanelElement.append(milestoneElement);
         }
         bulmaJS.init(milestonesPanelElement);
@@ -390,6 +408,57 @@
         }
         workOrderMilestoneDateTimeMessageElement.textContent =
             warningMessages.join(' ');
+    }
+    function refreshCreateMilestoneDateTimeMessage(milestoneTypeId) {
+        const dateElement = document.querySelector(`#workOrderCreate--workOrderMilestoneDateString_${milestoneTypeId}`);
+        const timeElement = document.querySelector(`#workOrderCreate--workOrderMilestoneTimeString_${milestoneTypeId}`);
+        const messageElement = document.querySelector(`#workOrderCreate--workOrderMilestoneDateTimeMessage_${milestoneTypeId}`);
+        if (dateElement.value === '') {
+            messageElement.textContent = '';
+            return;
+        }
+        const dateValue = new Date(`${dateElement.value}T00:00:00`);
+        const timeRange = workOrderWorkDayRanges[dateValue.getDay()] === undefined
+            ? { endHour: 24, startHour: 0 }
+            : workOrderWorkDayRanges[dateValue.getDay()];
+        const setHour = timeElement.value === ''
+            ? -1
+            : Math.trunc(Number(timeElement.value.split(':', 1)[0]));
+        const hasWorkDayWarning = timeRange.startHour === -1 ||
+            (setHour !== -1 && setHour < timeRange.startHour) ||
+            timeRange.endHour === -1 ||
+            (setHour !== -1 && setHour >= timeRange.endHour);
+        const warningMessages = [];
+        if (hasWorkDayWarning) {
+            warningMessages.push('Milestone time is outside of regular work hours.');
+        }
+        if (workOrderStatHolidayDateStringSet.has(dateElement.value)) {
+            warningMessages.push('Milestone date falls on a configured stat holiday.');
+        }
+        messageElement.textContent = warningMessages.join(' ');
+        const milestoneDateString = dateElement.value;
+        const milestoneTimeString = timeElement.value;
+        cityssm.postJSON(`${sunrise.urlPrefix}/work-orders/doGetWorkOrderMilestones`, {
+            workOrderMilestoneDateFilter: 'date',
+            workOrderMilestoneDateString: milestoneDateString
+        }, (responseJSON) => {
+            if (dateElement.value !== milestoneDateString ||
+                timeElement.value !== milestoneTimeString) {
+                return;
+            }
+            const milestoneCount = responseJSON.workOrderMilestones.length;
+            const conflictMessages = [
+                `There ${milestoneCount === 1 ? 'is' : 'are'} ${milestoneCount} potentially conflicting milestone${milestoneCount === 1 ? '' : 's'} scheduled for this date.`
+            ];
+            if (milestoneTimeString !== '') {
+                const sameTimeMilestoneCount = responseJSON.workOrderMilestones.filter((milestone) => milestone.workOrderMilestoneTimeString === milestoneTimeString).length;
+                conflictMessages.push(`${sameTimeMilestoneCount} of these milestones ${sameTimeMilestoneCount === 1 ? 'is' : 'are'} at the same time.`);
+            }
+            messageElement.textContent = [
+                ...conflictMessages,
+                ...warningMessages
+            ].join(' ');
+        });
     }
     function editMilestone(clickEvent) {
         clickEvent.preventDefault();

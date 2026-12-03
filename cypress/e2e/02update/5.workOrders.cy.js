@@ -15,6 +15,58 @@ describe('Work Orders - Update', () => {
         cy.location('pathname').should('equal', '/work-orders');
         cy.get("a[href$='/work-orders/new']").should('exist');
     });
+    it('Shows milestone conflicts and schedule warnings when creating', () => {
+        cy.intercept('POST', '**/work-orders/doGetWorkOrderMilestones', {
+            body: {
+                statHolidayDateStrings: [],
+                workDayRanges: {},
+                workOrderMilestones: [
+                    { workOrderMilestoneTimeString: '09:00' },
+                    { workOrderMilestoneTimeString: '10:00' }
+                ]
+            },
+            statusCode: 200
+        }).as('getConflictingMilestones');
+        cy.visit('/work-orders/new', {
+            retryOnNetworkFailure: true
+        });
+        cy.get('#panel--milestones input[id^="workOrderCreate--workOrderMilestoneId_"]')
+            .first()
+            .check();
+        cy.wait('@getConflictingMilestones');
+        cy.get('#panel--milestones p[id^="workOrderCreate--workOrderMilestoneDateTimeMessage_"]')
+            .first()
+            .should('contain.text', 'There are 2 potentially conflicting milestones')
+            .as('milestoneMessage');
+        cy.get('#panel--milestones input[id^="workOrderCreate--workOrderMilestoneTimeString_"]')
+            .first()
+            .invoke('val', '09:00')
+            .trigger('change');
+        cy.wait('@getConflictingMilestones');
+        cy.get('@milestoneMessage').should('contain.text', '1 of these milestones is at the same time');
+        cy.get('#panel--milestones input[id^="workOrderCreate--workOrderMilestoneTimeString_"]')
+            .first()
+            .invoke('val', '00:00')
+            .trigger('change');
+        cy.wait('@getConflictingMilestones');
+        cy.get('@milestoneMessage').should('contain.text', 'Milestone time is outside of regular work hours');
+        cy.get('#panel--milestones')
+            .invoke('attr', 'data-work-order-stat-holiday-dates')
+            .then((dateStringsJson) => {
+            if (dateStringsJson === undefined) {
+                throw new Error('Missing stat holiday dates');
+            }
+            const dateStrings = JSON.parse(dateStringsJson);
+            expect(dateStrings).to.have.length.greaterThan(0);
+            return cy
+                .get('#panel--milestones input[id^="workOrderCreate--workOrderMilestoneDateString_"]')
+                .first()
+                .invoke('val', dateStrings[0])
+                .trigger('change');
+        });
+        cy.wait('@getConflictingMilestones');
+        cy.get('@milestoneMessage').should('contain.text', 'Milestone date falls on a configured stat holiday');
+    });
     it('Creates a New Work Order', () => {
         cy.visit('/work-orders/new', {
             retryOnNetworkFailure: true
