@@ -60,6 +60,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
 
     assert.strictEqual(responseData.workdayDateString, '2026-03-11')
     assert.strictEqual(responseData.workdayDateLabel, 'Tomorrow')
+    assert.strictEqual(responseData.hasTodayWorkdayDate, false)
     assert.strictEqual(responseData.workOrders.length, 1)
   })
 
@@ -302,5 +303,54 @@ await describe('handlers.apiGet.workdayTVData', async () => {
       responseData.workOrders.map((workOrder) => workOrder.workOrderId),
       [32, 31]
     )
+  })
+
+  await it('counts incomplete milestones from previous days', async () => {
+    const now = new Date('2026-03-10T09:00:00')
+
+    const responseData = await buildWorkdayTvData({
+      getWorkOrdersByDate: async (workdayDateString) => {
+        if (workdayDateString !== '2026-03-10') {
+          return []
+        }
+
+        return [
+          {
+            workOrderId: 40,
+            workOrderCloseDate: null,
+            workOrderMilestones: [
+              {
+                workOrderMilestoneId: 401,
+                workOrderMilestoneDate: 20260309,
+                workOrderMilestoneDateString: '2026-03-09',
+                workOrderMilestoneDescription: 'Past incomplete',
+                workOrderMilestoneCompletionDate: null,
+                recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+              },
+              {
+                workOrderMilestoneId: 402,
+                workOrderMilestoneDate: 20260308,
+                workOrderMilestoneDateString: '2026-03-08',
+                workOrderMilestoneDescription: 'Past complete',
+                workOrderMilestoneCompletionDate: 20260308,
+                recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+              },
+              {
+                workOrderMilestoneId: 403,
+                workOrderMilestoneDate: 20260310,
+                workOrderMilestoneDateString: '2026-03-10',
+                workOrderMilestoneDescription: 'Today incomplete',
+                workOrderMilestoneCompletionDate: null,
+                recordUpdate_timeMillis: now.getTime() - 10 * 60 * 1000
+              }
+            ]
+          } as WorkOrder
+        ]
+      },
+      now
+    })
+
+    assert.strictEqual(responseData.hasTodayWorkdayDate, true)
+    assert.strictEqual(responseData.incompletePastMilestonesCount, 1)
   })
 })

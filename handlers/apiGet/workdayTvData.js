@@ -56,6 +56,19 @@ function hasRemainingActivities(workOrders, workdayDateString) {
     }
     return false;
 }
+function countIncompletePastMilestones(workOrders, todayDateString) {
+    let count = 0;
+    for (const workOrder of workOrders) {
+        for (const milestone of workOrder.workOrderMilestones ?? []) {
+            if (milestone.workOrderMilestoneCompletionDate === null &&
+                milestone.workOrderMilestoneDateString !== undefined &&
+                milestone.workOrderMilestoneDateString < todayDateString) {
+                count += 1;
+            }
+        }
+    }
+    return count;
+}
 function getWorkdayDateLabel(workdayDateString, todayDateString) {
     if (workdayDateString === todayDateString) {
         return 'Today';
@@ -168,16 +181,22 @@ export async function buildWorkdayTvData(options = {}) {
     const today = new Date(now);
     today.setHours(0, 0, 0, 0);
     const todayDateString = dateToString(today);
+    let incompletePastMilestonesCount = 0;
     let fallbackResponse;
     for (let dayOffset = 0; dayOffset <= maxFutureDaysToCheck; dayOffset += 1) {
         const workdayDate = new Date(today);
         workdayDate.setDate(workdayDate.getDate() + dayOffset);
         const workdayDateString = dateToString(workdayDate);
         const workOrders = await getWorkOrdersByDate(workdayDateString, options.cemeteryId);
+        if (dayOffset === 0) {
+            incompletePastMilestonesCount = countIncompletePastMilestones(workOrders, todayDateString);
+        }
         const tvWorkOrders = toTvWorkOrders(workOrders, workdayDateString, now);
         const remainingActivities = hasRemainingActivities(workOrders, workdayDateString);
         const responseData = {
             generatedAtMillis: now.getTime(),
+            hasTodayWorkdayDate: workdayDateString === todayDateString,
+            incompletePastMilestonesCount,
             relevantMilestoneTimeLengthMillis: millisecondsInOneHour,
             workdayDateLabel: getWorkdayDateLabel(workdayDateString, todayDateString),
             workdayDateString,
@@ -193,6 +212,8 @@ export async function buildWorkdayTvData(options = {}) {
     }
     return (fallbackResponse ?? {
         generatedAtMillis: now.getTime(),
+        hasTodayWorkdayDate: true,
+        incompletePastMilestonesCount,
         relevantMilestoneTimeLengthMillis: millisecondsInOneHour,
         workdayDateLabel: 'Today',
         workdayDateString: todayDateString,

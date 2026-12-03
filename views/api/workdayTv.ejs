@@ -35,6 +35,20 @@
         font-size: 2rem;
       }
 
+      h2.is-not-today {
+        color: #fde68a;
+        text-shadow: 0 0 0.6rem #f59e0b66;
+      }
+
+      #pastMilestonesMessage {
+        margin: 0.75rem 0 0;
+        padding: 0.6rem 0.9rem;
+        border-radius: 0.5rem;
+        background-color: #7f1d1d;
+        color: #fee2e2;
+        font-size: 1.35rem;
+      }
+
       #workOrders {
         margin-top: 1.5rem;
         display: flex;
@@ -77,6 +91,13 @@
       .work-order-complete-icon {
         color: #22c55e;
         font-size: 2rem;
+        line-height: 1;
+      }
+
+      .work-order-index {
+        color: #bfdbfe;
+        font-size: 1.7rem;
+        font-weight: bold;
         line-height: 1;
       }
 
@@ -159,6 +180,7 @@
 
       .milestone-status-column {
         padding-top: 0.1rem;
+        padding-right: 0.35rem;
       }
 
       .milestone-status-icon {
@@ -224,6 +246,7 @@
         <h2 id="dateLabel"></h2>
         <p id="clock"></p>
       </header>
+      <p id="pastMilestonesMessage" hidden></p>
 
       <section id="workOrders"></section>
       <p id="emptyMessage" hidden>No work orders available for this day.</p>

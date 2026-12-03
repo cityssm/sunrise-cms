@@ -1,6 +1,7 @@
 {
     const apiUrl = globalThis.location.pathname.replace(/\/workdayTv\/?$/, '/workdayTvData');
     const dateLabelElement = document.querySelector('#dateLabel');
+    const pastMilestonesMessageElement = document.querySelector('#pastMilestonesMessage');
     const workOrdersElement = document.querySelector('#workOrders');
     const emptyMessageElement = document.querySelector('#emptyMessage');
     const clockElement = document.querySelector('#clock');
@@ -97,13 +98,13 @@
     }
     function renderWorkOrders(workOrders) {
         workOrdersElement.replaceChildren();
-        for (const workOrder of workOrders) {
+        for (const [workOrderIndex, workOrder] of workOrders.entries()) {
             const workOrderElement = document.createElement('article');
             workOrderElement.className = `work-order${workOrder.isRecentlyUpdated && workOrder.hasOutstandingMilestones ? ' is-updated' : ''}`;
             const title = (workOrder.workOrderNumber ?? '').trim();
-            const isCompleteAndClosedIcon = workOrder.isCompleteAndClosed
+            const workOrderIndexBadge = workOrder.isCompleteAndClosed
                 ? '<span class="work-order-complete-icon" title="Complete and Closed"><i class="fa-solid fa-check"></i></span>'
-                : '';
+                : `<span class="work-order-index">#${workOrderIndex + 1}</span>`;
             const milestoneItems = workOrder.workOrderMilestones
                 .map((milestone) => `
             <li class="milestone${milestone.isOverdue ? ' is-overdue' : ''}${milestone.isCompleted ? ' is-completed' : ''}">
@@ -121,7 +122,7 @@
             workOrderElement.innerHTML = `
               <div class="work-order-heading">
                 <h3 class="work-order-title">${escapeHtml(title === '' ? `Work Order #${workOrder.workOrderId}` : title)}</h3>
-                ${isCompleteAndClosedIcon}
+                ${workOrderIndexBadge}
               </div>
               <p class="work-order-status">${escapeHtml(workOrder.workOrderStatus ?? '')}</p>
               <p class="work-order-description">${escapeHtml(workOrder.workOrderDescription ?? '')}</p>
@@ -162,6 +163,13 @@
     async function refreshData() {
         cityssm.postJSON(apiUrl, {}, (responseJson) => {
             dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`;
+            dateLabelElement.classList.toggle('is-not-today', !responseJson.hasTodayWorkdayDate);
+            pastMilestonesMessageElement.hidden =
+                responseJson.incompletePastMilestonesCount === 0;
+            pastMilestonesMessageElement.textContent =
+                responseJson.incompletePastMilestonesCount === 1
+                    ? '1 incomplete milestone from a previous day.'
+                    : `${responseJson.incompletePastMilestonesCount.toString()} incomplete milestones from previous days.`;
             renderWorkOrders(responseJson.workOrders);
             emptyMessageElement.hidden = responseJson.workOrders.length > 0;
         });
