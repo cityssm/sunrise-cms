@@ -1,3 +1,3 @@
 export default function handler(request, response) {
-    response.render('api/workdayTV');
+    response.render('api/workdayTv');
 }
