@@ -179,6 +179,7 @@ async function addInclusions(workOrders, options, database) {
           c.funeralDate,
           c.funeralTime,
           c.directionOfArrival,
+          d.directionOfArrivalDescription,
           c.committalTypeId,
           cm.committalType,
           f.funeralHomeName
@@ -188,6 +189,8 @@ async function addInclusions(workOrders, options, database) {
           LEFT JOIN ContractTypes ct ON c.contractTypeId = ct.contractTypeId
           LEFT JOIN BurialSites b ON c.burialSiteId = b.burialSiteId
           LEFT JOIN Cemeteries cem ON b.cemeteryId = cem.cemeteryId
+          LEFT JOIN CemeteryDirectionsOfArrival d ON cem.cemeteryId = d.cemeteryId
+          AND c.directionOfArrival = d.directionOfArrival
           LEFT JOIN CommittalTypes cm ON c.committalTypeId = cm.committalTypeId
           LEFT JOIN FuneralHomes f ON c.funeralHomeId = f.funeralHomeId
         WHERE

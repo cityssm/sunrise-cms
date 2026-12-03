@@ -8,6 +8,7 @@ export default async function handler(request, response) {
         limit: -1,
         offset: 0,
         includeBurialSites: true,
+        includeComments: true,
         includeMilestones: true
     });
     const summaryResult = await getWorkOrders({
