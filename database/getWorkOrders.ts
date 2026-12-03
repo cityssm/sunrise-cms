@@ -284,7 +284,10 @@ async function addInclusions(
           c.funeralDate,
           c.funeralTime,
           c.directionOfArrival,
-          d.directionOfArrivalDescription,
+          COALESCE(
+            d.directionOfArrivalDescription,
+            pd.directionOfArrivalDescription
+          ) AS directionOfArrivalDescription,
           c.committalTypeId,
           cm.committalType,
           f.funeralHomeName
@@ -296,6 +299,8 @@ async function addInclusions(
           LEFT JOIN Cemeteries cem ON b.cemeteryId = cem.cemeteryId
           LEFT JOIN CemeteryDirectionsOfArrival d ON cem.cemeteryId = d.cemeteryId
           AND c.directionOfArrival = d.directionOfArrival
+          LEFT JOIN CemeteryDirectionsOfArrival pd ON cem.parentCemeteryId = pd.cemeteryId
+          AND c.directionOfArrival = pd.directionOfArrival
           LEFT JOIN CommittalTypes cm ON c.committalTypeId = cm.committalTypeId
           LEFT JOIN FuneralHomes f ON c.funeralHomeId = f.funeralHomeId
         WHERE

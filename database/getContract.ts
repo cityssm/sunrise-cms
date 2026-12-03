@@ -102,7 +102,10 @@ export default async function getContract(
         userFn_timeIntegerToString (c.funeralTime) AS funeralTimeString,
         userFn_timeIntegerToPeriodString (c.funeralTime) AS funeralTimePeriodString,
         c.directionOfArrival,
-        d.directionOfArrivalDescription,
+        COALESCE(
+          d.directionOfArrivalDescription,
+          pd.directionOfArrivalDescription
+        ) AS directionOfArrivalDescription,
         c.committalTypeId,
         ct.committalType,
         c.recordCreate_username,
@@ -118,6 +121,8 @@ export default async function getContract(
         LEFT JOIN Cemeteries cem ON b.cemeteryId = cem.cemeteryId
         LEFT JOIN CemeteryDirectionsOfArrival d ON b.cemeteryId = d.cemeteryId
         AND c.directionOfArrival = d.directionOfArrival
+        LEFT JOIN CemeteryDirectionsOfArrival pd ON cem.parentCemeteryId = pd.cemeteryId
+        AND c.directionOfArrival = pd.directionOfArrival
       WHERE
         c.recordDelete_timeMillis IS NULL
         AND c.contractId = ?
