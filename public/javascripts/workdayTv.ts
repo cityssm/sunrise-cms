@@ -2,6 +2,7 @@
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
 import type {
+  TvWorkOrder,
   TvWorkOrderMilestone,
   WorkdayTvDataResponse
 } from '../../handlers/apiGet/workdayTvData.js'
@@ -26,7 +27,7 @@ declare const cityssm: CityssmGlobal
   let autoScrollIndex = 0
 
   function escapeHtml(value: string): string {
-    return value.replaceAll(/[&<>"']/g, (character) => {
+    return value.replaceAll(/["&'<>]/g, (character) => {
       switch (character) {
         case '"': {
           return '&quot;'
@@ -109,64 +110,66 @@ declare const cityssm: CityssmGlobal
         `
   }
 
-  function renderContract(contract) {
+  function renderContract(contract: TvWorkOrder['contracts'][number]) {
     const deceasedNames = (contract.deceasedNames ?? [])
       .filter((name) => name.trim() !== '')
       .join(', ')
 
+    /* eslint-disable sonarjs/no-nested-conditional */
+
     const burialSite =
       (contract.burialSiteName ?? '').trim() === ''
         ? ''
-        : `${contract.burialSiteName ?? ''}${(contract.cemeteryName ?? '').trim() === '' ? '' : ` (${contract.cemeteryName ?? ''})`}`
+        : `${contract.burialSiteName ?? ''}
+            ${(contract.cemeteryName ?? '').trim() === '' ? '' : ` (${contract.cemeteryName ?? ''})`}`
 
     const direction =
       (contract.directionOfArrivalDescription ?? '').trim() === ''
         ? (contract.directionOfArrival ?? '')
-        : `${contract.directionOfArrivalDescription}${(contract.directionOfArrival ?? '').trim() === '' ? '' : ` (${contract.directionOfArrival})`}`
+        : `${contract.directionOfArrivalDescription}
+            ${(contract.directionOfArrival ?? '').trim() === '' ? '' : ` (${contract.directionOfArrival})`}`
+
+    /* eslint-enable sonarjs/no-nested-conditional */
 
     const funeralDateTime =
       `${contract.funeralDateString ?? ''} ${contract.funeralTimePeriodString ?? ''}`.trim()
 
-    return `
-            <li class="contract">
-              <div><strong>Contract #${escapeHtml(contract.contractNumber ?? '')}</strong></div>
-              ${renderContractDetail(
-                'fa-solid fa-map-pin',
-                'Burial Site',
-                burialSite
-              )}
-              ${renderContractDetail(
-                'fa-solid fa-user',
-                'Deceased',
-                deceasedNames
-              )}
-              ${renderContractDetail(
-                'fa-solid fa-place-of-worship',
-                'Funeral Home',
-                contract.funeralHomeName ?? ''
-              )}
-              ${renderContractDetail(
-                'fa-solid fa-user-tie',
-                'Funeral Director',
-                contract.funeralDirectorName ?? ''
-              )}
-              ${renderContractDetail(
-                'fa-solid fa-compass',
-                'Direction of Arrival',
-                direction
-              )}
-              ${renderContractDetail(
-                'fa-regular fa-calendar-days',
-                'Service Date',
-                funeralDateTime
-              )}
-              ${renderContractDetail(
-                'fa-solid fa-flag',
-                'Committal Type',
-                contract.committalType ?? ''
-              )}
-            </li>
-          `
+    return /* html */ `
+      <li class="contract">
+        <div><strong>Contract #${escapeHtml(contract.contractNumber ?? '')}</strong></div>
+        ${renderContractDetail(
+          'fa-solid fa-map-pin',
+          'Burial Site',
+          burialSite
+        )}
+        ${renderContractDetail('fa-solid fa-user', 'Deceased', deceasedNames)}
+        ${renderContractDetail(
+          'fa-solid fa-place-of-worship',
+          'Funeral Home',
+          contract.funeralHomeName ?? ''
+        )}
+        ${renderContractDetail(
+          'fa-solid fa-user-tie',
+          'Funeral Director',
+          contract.funeralDirectorName ?? ''
+        )}
+        ${renderContractDetail(
+          'fa-solid fa-compass',
+          'Direction of Arrival',
+          direction
+        )}
+        ${renderContractDetail(
+          'fa-regular fa-calendar-days',
+          'Service Date',
+          funeralDateTime
+        )}
+        ${renderContractDetail(
+          'fa-solid fa-flag',
+          'Committal Type',
+          contract.committalType ?? ''
+        )}
+      </li>
+    `
   }
 
   function renderWorkOrders(workOrders: WorkdayTvDataResponse['workOrders']) {
@@ -199,24 +202,25 @@ declare const cityssm: CityssmGlobal
         .map((contract) => renderContract(contract))
         .join('')
 
+      // eslint-disable-next-line browser-security/no-innerhtml
       workOrderElement.innerHTML = /* html */ `
-              <div class="work-order-heading">
-                <h3 class="work-order-title">${escapeHtml(title === '' ? `Work Order #${workOrder.workOrderId}` : title)}</h3>
-                ${workOrderIndexBadge}
-              </div>
-              <p class="work-order-status">${escapeHtml(workOrder.workOrderStatus ?? '')}</p>
-              <p class="work-order-description">${escapeHtml(workOrder.workOrderDescription ?? '')}</p>
-              ${
-                contractItems === ''
-                  ? ''
-                  : `<ul class="contracts">${contractItems}</ul>`
-              }
-              ${
-                workOrder.workOrderMilestones.length > 0
-                  ? `<ul class="milestones">${milestoneItems}</ul>`
-                  : '<p class="work-order-description">No individual milestones.</p>'
-              }
-            `
+        <div class="work-order-heading">
+          <h3 class="work-order-title">${escapeHtml(title === '' ? `Work Order #${workOrder.workOrderId}` : title)}</h3>
+          ${workOrderIndexBadge}
+        </div>
+        <p class="work-order-status">${escapeHtml(workOrder.workOrderStatus ?? '')}</p>
+        <p class="work-order-description">${escapeHtml(workOrder.workOrderDescription ?? '')}</p>
+        ${
+          contractItems === ''
+            ? ''
+            : `<ul class="contracts">${contractItems}</ul>`
+        }
+        ${
+          workOrder.workOrderMilestones.length > 0
+            ? `<ul class="milestones">${milestoneItems}</ul>`
+            : '<p class="work-order-description">No individual milestones.</p>'
+        }
+      `
 
       workOrdersElement.append(workOrderElement)
     }

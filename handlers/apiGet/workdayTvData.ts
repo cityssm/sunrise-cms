@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-magic-numbers */
 /* eslint-disable @typescript-eslint/no-restricted-types */
 
 import { type DateString, dateToString } from '@cityssm/utils-datetime'
@@ -20,7 +21,7 @@ export type TvWorkOrderMilestone = {
   workOrderMilestoneType?: string | null
 }
 
-type TvWorkOrder = {
+export type TvWorkOrder = {
   contracts: Array<{
     burialSiteName?: string
     cemeteryName?: string
@@ -111,11 +112,10 @@ function isMilestoneOverdue(
 
   const scheduledTimeMillis = getMilestoneScheduledTimeMillis(milestone)
 
-  if (scheduledTimeMillis === undefined) {
-    return false
-  }
-
-  return scheduledTimeMillis + millisecondsInOneHour < now.getTime()
+  return (
+    scheduledTimeMillis !== undefined &&
+    scheduledTimeMillis + millisecondsInOneHour < now.getTime()
+  )
 }
 
 function getWorkOrderLatestUpdateTimeMillis(
@@ -264,13 +264,13 @@ function toTvWorkOrders(
             sortKeyA.localeCompare(sortKeyB)
           )[0] ?? ''
 
-      const includeWorkOrder =
+      const shouldIncludeWorkOrder =
         !isCompleteAndClosed &&
         (visibleMilestones.length > 0 ||
           (!isClosed && dayMilestones.length === 0) ||
           (isRecentlyUpdated && !isClosed))
 
-      if (!includeWorkOrder) {
+      if (!shouldIncludeWorkOrder) {
         return undefined
       }
 
@@ -427,6 +427,7 @@ export async function buildWorkdayTvData(
 
     const workdayDateString = dateToString(workdayDate)
 
+    // eslint-disable-next-line no-await-in-loop
     const workOrders = await getWorkOrdersByDate(
       workdayDateString,
       options.cemeteryId
@@ -434,6 +435,7 @@ export async function buildWorkdayTvData(
 
     const tvWorkOrders = toTvWorkOrders(workOrders, workdayDateString, now)
 
+    // eslint-disable-next-line unicorn/consistent-boolean-name
     const remainingActivities = hasRemainingActivities(
       workOrders,
       workdayDateString

@@ -7,7 +7,7 @@
     const clockElement = document.querySelector('#clock');
     let autoScrollIndex = 0;
     function escapeHtml(value) {
-        return value.replaceAll(/[&<>"']/g, (character) => {
+        return value.replaceAll(/["&'<>]/g, (character) => {
             switch (character) {
                 case '"': {
                     return '&quot;';
@@ -78,23 +78,25 @@
             .join(', ');
         const burialSite = (contract.burialSiteName ?? '').trim() === ''
             ? ''
-            : `${contract.burialSiteName ?? ''}${(contract.cemeteryName ?? '').trim() === '' ? '' : ` (${contract.cemeteryName ?? ''})`}`;
+            : `${contract.burialSiteName ?? ''}
+            ${(contract.cemeteryName ?? '').trim() === '' ? '' : ` (${contract.cemeteryName ?? ''})`}`;
         const direction = (contract.directionOfArrivalDescription ?? '').trim() === ''
             ? (contract.directionOfArrival ?? '')
-            : `${contract.directionOfArrivalDescription}${(contract.directionOfArrival ?? '').trim() === '' ? '' : ` (${contract.directionOfArrival})`}`;
+            : `${contract.directionOfArrivalDescription}
+            ${(contract.directionOfArrival ?? '').trim() === '' ? '' : ` (${contract.directionOfArrival})`}`;
         const funeralDateTime = `${contract.funeralDateString ?? ''} ${contract.funeralTimePeriodString ?? ''}`.trim();
         return `
-            <li class="contract">
-              <div><strong>Contract #${escapeHtml(contract.contractNumber ?? '')}</strong></div>
-              ${renderContractDetail('fa-solid fa-map-pin', 'Burial Site', burialSite)}
-              ${renderContractDetail('fa-solid fa-user', 'Deceased', deceasedNames)}
-              ${renderContractDetail('fa-solid fa-place-of-worship', 'Funeral Home', contract.funeralHomeName ?? '')}
-              ${renderContractDetail('fa-solid fa-user-tie', 'Funeral Director', contract.funeralDirectorName ?? '')}
-              ${renderContractDetail('fa-solid fa-compass', 'Direction of Arrival', direction)}
-              ${renderContractDetail('fa-regular fa-calendar-days', 'Service Date', funeralDateTime)}
-              ${renderContractDetail('fa-solid fa-flag', 'Committal Type', contract.committalType ?? '')}
-            </li>
-          `;
+      <li class="contract">
+        <div><strong>Contract #${escapeHtml(contract.contractNumber ?? '')}</strong></div>
+        ${renderContractDetail('fa-solid fa-map-pin', 'Burial Site', burialSite)}
+        ${renderContractDetail('fa-solid fa-user', 'Deceased', deceasedNames)}
+        ${renderContractDetail('fa-solid fa-place-of-worship', 'Funeral Home', contract.funeralHomeName ?? '')}
+        ${renderContractDetail('fa-solid fa-user-tie', 'Funeral Director', contract.funeralDirectorName ?? '')}
+        ${renderContractDetail('fa-solid fa-compass', 'Direction of Arrival', direction)}
+        ${renderContractDetail('fa-regular fa-calendar-days', 'Service Date', funeralDateTime)}
+        ${renderContractDetail('fa-solid fa-flag', 'Committal Type', contract.committalType ?? '')}
+      </li>
+    `;
     }
     function renderWorkOrders(workOrders) {
         workOrdersElement.replaceChildren();
@@ -120,19 +122,19 @@
                 .map((contract) => renderContract(contract))
                 .join('');
             workOrderElement.innerHTML = `
-              <div class="work-order-heading">
-                <h3 class="work-order-title">${escapeHtml(title === '' ? `Work Order #${workOrder.workOrderId}` : title)}</h3>
-                ${workOrderIndexBadge}
-              </div>
-              <p class="work-order-status">${escapeHtml(workOrder.workOrderStatus ?? '')}</p>
-              <p class="work-order-description">${escapeHtml(workOrder.workOrderDescription ?? '')}</p>
-              ${contractItems === ''
+        <div class="work-order-heading">
+          <h3 class="work-order-title">${escapeHtml(title === '' ? `Work Order #${workOrder.workOrderId}` : title)}</h3>
+          ${workOrderIndexBadge}
+        </div>
+        <p class="work-order-status">${escapeHtml(workOrder.workOrderStatus ?? '')}</p>
+        <p class="work-order-description">${escapeHtml(workOrder.workOrderDescription ?? '')}</p>
+        ${contractItems === ''
                 ? ''
                 : `<ul class="contracts">${contractItems}</ul>`}
-              ${workOrder.workOrderMilestones.length > 0
+        ${workOrder.workOrderMilestones.length > 0
                 ? `<ul class="milestones">${milestoneItems}</ul>`
                 : '<p class="work-order-description">No individual milestones.</p>'}
-            `;
+      `;
             workOrdersElement.append(workOrderElement);
         }
     }

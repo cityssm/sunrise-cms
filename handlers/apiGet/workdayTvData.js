@@ -30,10 +30,8 @@ function isMilestoneOverdue(milestone, displayDateString, now) {
         return false;
     }
     const scheduledTimeMillis = getMilestoneScheduledTimeMillis(milestone);
-    if (scheduledTimeMillis === undefined) {
-        return false;
-    }
-    return scheduledTimeMillis + millisecondsInOneHour < now.getTime();
+    return (scheduledTimeMillis !== undefined &&
+        scheduledTimeMillis + millisecondsInOneHour < now.getTime());
 }
 function getWorkOrderLatestUpdateTimeMillis(workOrder, milestones) {
     let latestUpdate = workOrder.recordUpdate_timeMillis ?? 0;
@@ -113,11 +111,11 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
         })
             .filter((sortKey) => sortKey !== '')
             .toSorted((sortKeyA, sortKeyB) => sortKeyA.localeCompare(sortKeyB))[0] ?? '';
-        const includeWorkOrder = !isCompleteAndClosed &&
+        const shouldIncludeWorkOrder = !isCompleteAndClosed &&
             (visibleMilestones.length > 0 ||
                 (!isClosed && dayMilestones.length === 0) ||
                 (isRecentlyUpdated && !isClosed));
-        if (!includeWorkOrder) {
+        if (!shouldIncludeWorkOrder) {
             return undefined;
         }
         return {
