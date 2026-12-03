@@ -88,16 +88,20 @@
                 }
                 const milestoneCount = responseJSON.workOrderMilestones.length;
                 const conflictMessages = [
-                    `There ${milestoneCount === 1 ? 'is' : 'are'} ${milestoneCount} potentially conflicting milestone${milestoneCount === 1 ? '' : 's'} scheduled for this date.`
+                    `There ${milestoneCount === 1 ? 'is' : 'are'}
+              <a href="${sunrise.urlPrefix}/work-orders/workday?workdayDateString=${milestoneDateString}" target="_blank">
+                ${milestoneCount} other milestone${milestoneCount === 1 ? '' : 's'}
+              </a>
+              scheduled for this date.`
                 ];
                 if (milestoneTimeString !== '') {
                     const sameTimeMilestoneCount = responseJSON.workOrderMilestones.filter((milestone) => milestone.workOrderMilestoneTimeString === milestoneTimeString).length;
                     conflictMessages.push(`${sameTimeMilestoneCount} of these milestones ${sameTimeMilestoneCount === 1 ? 'is' : 'are'} at the same time.`);
                 }
-                messageElement.textContent = [
+                messageElement.innerHTML = [
                     ...conflictMessages,
                     ...warningMessages
-                ].join(' ');
+                ].join('<br />');
             });
         }
         cityssm.openHtmlModal('contract-createWorkOrder', {
@@ -202,7 +206,7 @@
                     </div>
                   </div>
                   <p
-                    class="has-text-warning-dark is-size-7"
+                    class="has-text-warning-dark is-size-7 mb-4"
                     id="workOrderCreate--workOrderMilestoneDateTimeMessage_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
                   ></p>
                   <div class="control">

@@ -264,7 +264,7 @@ declare const exports: {
                 </div>
               </div>
               <p
-                class="has-text-warning-dark is-size-7"
+                class="has-text-warning-dark is-size-7 mb-4"
                 id="workOrderCreate--workOrderMilestoneDateTimeMessage_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
               ></p>
               <div class="control">
@@ -726,8 +726,14 @@ declare const exports: {
         }
 
         const milestoneCount = responseJSON.workOrderMilestones.length
+
         const conflictMessages = [
-          `There ${milestoneCount === 1 ? 'is' : 'are'} ${milestoneCount} potentially conflicting milestone${milestoneCount === 1 ? '' : 's'} scheduled for this date.`
+          /* html */ `There ${milestoneCount === 1 ? 'is' : 'are'}
+            <a href="${sunrise.urlPrefix}/work-orders/workday?workdayDateString=${milestoneDateString}" target="_blank">
+              ${milestoneCount}
+              other milestone${milestoneCount === 1 ? '' : 's'}
+            </a>
+            scheduled for this date.`
         ]
 
         if (milestoneTimeString !== '') {
@@ -742,10 +748,11 @@ declare const exports: {
           )
         }
 
-        messageElement.textContent = [
+        // eslint-disable-next-line browser-security/no-innerhtml
+        messageElement.innerHTML = [
           ...conflictMessages,
           ...warningMessages
-        ].join(' ')
+        ].join('<br />')
       }
     )
   }
