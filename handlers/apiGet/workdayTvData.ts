@@ -243,32 +243,32 @@ function toTvWorkOrders(
         workOrder.workOrderCloseDate !== null &&
         workOrder.workOrderCloseDate !== undefined
       const isCompleteAndClosed = isClosed && !hasOutstandingMilestones
-      const serviceDateTimeSortKey = (workOrder.workOrderContracts ?? [])
-        .map((contract) => {
-          const funeralDateString = contract.funeralDateString ?? ''
+      const serviceDateTimeSortKey =
+        (workOrder.workOrderContracts ?? [])
+          .map((contract) => {
+            const funeralDateString = contract.funeralDateString ?? ''
 
-          if (funeralDateString === '') {
-            return ''
-          }
+            if (funeralDateString === '') {
+              return ''
+            }
 
-          const funeralTime = contract.funeralTime ?? 9999
-          const funeralTimeString = `${funeralTime}`
-            .padStart(4, '0')
-            .slice(0, 4)
+            const funeralTime = contract.funeralTime ?? 9999
+            const funeralTimeString = `${funeralTime}`
+              .padStart(4, '0')
+              .slice(0, 4)
 
-          return `${funeralDateString} ${funeralTimeString}`
-        })
-        .filter((sortKey) => sortKey !== '')
-        .toSorted((sortKeyA, sortKeyB) => sortKeyA.localeCompare(sortKeyB))[0] ??
-        ''
+            return `${funeralDateString} ${funeralTimeString}`
+          })
+          .filter((sortKey) => sortKey !== '')
+          .toSorted((sortKeyA, sortKeyB) =>
+            sortKeyA.localeCompare(sortKeyB)
+          )[0] ?? ''
 
       const includeWorkOrder =
         !isCompleteAndClosed &&
-        (
-        visibleMilestones.length > 0 ||
-        (!isClosed && dayMilestones.length === 0) ||
-        (isRecentlyUpdated && !isClosed)
-        )
+        (visibleMilestones.length > 0 ||
+          (!isClosed && dayMilestones.length === 0) ||
+          (isRecentlyUpdated && !isClosed))
 
       if (!includeWorkOrder) {
         return undefined
@@ -363,28 +363,28 @@ async function getWorkOrdersForDate(
       limit: -1,
       offset: 0
     }
-
-    async function getIncompletePastMilestonesCount(
-      todayDateString: DateString,
-      cemeteryId?: string
-    ): Promise<number> {
-      const result = await getWorkOrders(
-        {
-          cemeteryId,
-          workOrderOpenStatus: 'open'
-        },
-        {
-          includeMilestones: true,
-          limit: -1,
-          offset: 0
-        }
-      )
-
-      return countIncompletePastMilestones(result.workOrders, todayDateString)
-    }
   )
 
   return result.workOrders
+}
+
+async function getIncompletePastMilestonesCount(
+  todayDateString: DateString,
+  cemeteryId?: string
+): Promise<number> {
+  const result = await getWorkOrders(
+    {
+      cemeteryId,
+      workOrderOpenStatus: 'open'
+    },
+    {
+      includeMilestones: true,
+      limit: -1,
+      offset: 0
+    }
+  )
+
+  return countIncompletePastMilestones(result.workOrders, todayDateString)
 }
 
 export type BuildWorkdayTvDataOptions = {
@@ -406,6 +406,7 @@ export async function buildWorkdayTvData(
   const now = options.now ?? new Date()
   const getWorkOrdersByDate =
     options.getWorkOrdersByDate ?? getWorkOrdersForDate
+
   const getPastMilestonesCount =
     options.getIncompletePastMilestonesCount ?? getIncompletePastMilestonesCount
 
@@ -432,6 +433,7 @@ export async function buildWorkdayTvData(
     )
 
     const tvWorkOrders = toTvWorkOrders(workOrders, workdayDateString, now)
+
     const remainingActivities = hasRemainingActivities(
       workOrders,
       workdayDateString

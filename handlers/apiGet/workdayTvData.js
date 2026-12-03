@@ -112,8 +112,7 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
             return `${funeralDateString} ${funeralTimeString}`;
         })
             .filter((sortKey) => sortKey !== '')
-            .toSorted((sortKeyA, sortKeyB) => sortKeyA.localeCompare(sortKeyB))[0] ??
-            '';
+            .toSorted((sortKeyA, sortKeyB) => sortKeyA.localeCompare(sortKeyB))[0] ?? '';
         const includeWorkOrder = !isCompleteAndClosed &&
             (visibleMilestones.length > 0 ||
                 (!isClosed && dayMilestones.length === 0) ||

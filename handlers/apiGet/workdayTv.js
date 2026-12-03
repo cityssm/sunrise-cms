@@ -1,2 +1,3 @@
-import handler from './workdayTV.js';
-export default handler;
+export default function handler(request, response) {
+    response.render('api/workdayTv');
+}
