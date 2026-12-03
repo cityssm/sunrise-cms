@@ -53,6 +53,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     ])
 
     const responseData = await buildWorkdayTvData({
+      getIncompletePastMilestonesCount: async () => 0,
       getWorkOrdersByDate: async (workdayDateString) =>
         byDate.get(workdayDateString) ?? [],
       now
@@ -68,6 +69,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     const now = new Date('2026-03-10T11:30:00')
 
     const responseData = await buildWorkdayTvData({
+      getIncompletePastMilestonesCount: async () => 0,
       getWorkOrdersByDate: async () => [
         {
           recordUpdate_timeMillis: now.getTime() - 15 * 60 * 1000,
@@ -101,6 +103,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     const now = new Date('2026-03-10T16:00:00')
 
     const responseData = await buildWorkdayTvData({
+      getIncompletePastMilestonesCount: async () => 0,
       getWorkOrdersByDate: async () => [
         {
           workOrderId: 9,
@@ -140,6 +143,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     const now = new Date('2026-03-10T09:00:00')
 
     const responseData = await buildWorkdayTvData({
+      getIncompletePastMilestonesCount: async () => 0,
       getWorkOrdersByDate: async () => [
         {
           workOrderId: 12,
@@ -191,6 +195,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     const now = new Date('2026-03-10T09:00:00')
 
     const responseData = await buildWorkdayTvData({
+      getIncompletePastMilestonesCount: async () => 0,
       getWorkOrdersByDate: async () => [
         {
           workOrderId: 20,
@@ -240,6 +245,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     const now = new Date('2026-03-10T09:00:00')
 
     const responseData = await buildWorkdayTvData({
+      getIncompletePastMilestonesCount: async () => 0,
       getWorkOrdersByDate: async () => [
         {
           workOrderId: 31,
@@ -256,7 +262,12 @@ await describe('handlers.apiGet.workdayTVData', async () => {
             }
           ],
           workOrderContracts: [
-            { contractId: 1, contractNumber: '1', funeralDateString: '2026-03-12' }
+            {
+              contractId: 1,
+              contractNumber: '1',
+              funeralDateString: '2026-03-11',
+              funeralTime: 1300
+            }
           ]
         } as WorkOrder,
         {
@@ -274,7 +285,12 @@ await describe('handlers.apiGet.workdayTVData', async () => {
             }
           ],
           workOrderContracts: [
-            { contractId: 2, contractNumber: '2', funeralDateString: '2026-03-11' }
+            {
+              contractId: 2,
+              contractNumber: '2',
+              funeralDateString: '2026-03-11',
+              funeralTime: 900
+            }
           ]
         } as WorkOrder,
         {
@@ -309,6 +325,7 @@ await describe('handlers.apiGet.workdayTVData', async () => {
     const now = new Date('2026-03-10T09:00:00')
 
     const responseData = await buildWorkdayTvData({
+      getIncompletePastMilestonesCount: async () => 1,
       getWorkOrdersByDate: async (workdayDateString) => {
         if (workdayDateString !== '2026-03-10') {
           return []
