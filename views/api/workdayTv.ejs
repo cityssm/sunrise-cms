@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work Day TV Display</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        background-color: #111827;
+        color: #f9fafb;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+      }
+
+      main {
+        min-height: 100vh;
+        box-sizing: border-box;
+        padding: 1.5rem;
+      }
+
+      h2 {
+        margin: 0;
+        color: #d1d5db;
+        font-size: 1.8rem;
+      }
+
+      #workOrders {
+        margin-top: 1.5rem;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      }
+
+      .work-order {
+        background-color: #1f2937;
+        border: 0.25rem solid #374151;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        animation: fadeIn 0.3s ease-in;
+      }
+
+      .work-order.is-updated {
+        border-color: #f59e0b;
+        box-shadow: 0 0 0.75rem #f59e0b80;
+        animation: fadeIn 0.3s ease-in, pulseUpdated 1.6s ease-in-out infinite;
+      }
+
+      .work-order-title {
+        margin: 0;
+        font-size: 1.7rem;
+      }
+
+      .work-order-description {
+        margin: 0.5rem 0 0;
+        color: #e5e7eb;
+        font-size: 1.25rem;
+      }
+
+      .work-order-status {
+        margin: 0.5rem 0 0;
+        color: #bfdbfe;
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      .contracts {
+        margin: 0.75rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .contract {
+        margin: 0.5rem 0 0;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        background-color: #111827;
+        font-size: 1.05rem;
+      }
+
+      .milestones {
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .milestone {
+        margin: 0.5rem 0 0;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        background-color: #374151;
+        font-size: 1.25rem;
+      }
+
+      .milestone.is-completed {
+        color: #9ca3af;
+      }
+
+      .milestone.is-overdue {
+        background-color: #7f1d1d;
+        color: #fee2e2;
+      }
+
+      .milestone-time {
+        font-weight: bold;
+      }
+
+      .milestone-type {
+        color: #bfdbfe;
+      }
+
+      #clock {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        font-size: 2rem;
+        color: #d1d5db;
+      }
+
+      #emptyMessage {
+        margin-top: 2rem;
+        font-size: 1.6rem;
+      }
+
+      @keyframes pulseUpdated {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h2 id="dateLabel"></h2>
+      </header>
+
+      <section id="workOrders"></section>
+      <p id="emptyMessage" hidden>No work orders available for this day.</p>
+    </main>
+
+    <p id="clock"></p>
+
+    <script src="<%= urlPrefix %>/javascripts/workdayTv.js"></script>
+  </body>
+</html>

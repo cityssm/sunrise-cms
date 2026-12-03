@@ -1,0 +1,182 @@
+import { dateToString } from '@cityssm/utils-datetime';
+import getWorkOrders from '../../database/getWorkOrders.js';
+const millisecondsInOneHour = 60 * 60 * 1000;
+const maxFutureDaysToCheck = 30;
+function getLocalDateFromDateString(dateString) {
+    const [yearString, monthString, dayString] = dateString.split('-', 3);
+    return new Date(Number(yearString), Number(monthString) - 1, Number(dayString), 12);
+}
+function getMilestoneScheduledTimeMillis(milestone) {
+    if (milestone.workOrderMilestoneTime === undefined ||
+        milestone.workOrderMilestoneTime === null ||
+        milestone.workOrderMilestoneDateString === undefined) {
+        return undefined;
+    }
+    const hour = Math.trunc(milestone.workOrderMilestoneTime / 100);
+    const minute = milestone.workOrderMilestoneTime % 100;
+    const date = getLocalDateFromDateString(milestone.workOrderMilestoneDateString);
+    date.setHours(hour, minute, 0, 0);
+    return date.getTime();
+}
+function isMilestoneOverdue(milestone, displayDateString, now) {
+    if (milestone.workOrderMilestoneCompletionDate !== null) {
+        return false;
+    }
+    const todayDateString = dateToString(now);
+    if (displayDateString < todayDateString) {
+        return true;
+    }
+    if (displayDateString > todayDateString) {
+        return false;
+    }
+    const scheduledTimeMillis = getMilestoneScheduledTimeMillis(milestone);
+    if (scheduledTimeMillis === undefined) {
+        return false;
+    }
+    return scheduledTimeMillis + millisecondsInOneHour < now.getTime();
+}
+function getWorkOrderLatestUpdateTimeMillis(workOrder, milestones) {
+    let latestUpdate = workOrder.recordUpdate_timeMillis ?? 0;
+    for (const milestone of milestones) {
+        latestUpdate = Math.max(latestUpdate, milestone.recordUpdate_timeMillis ?? 0);
+    }
+    return latestUpdate;
+}
+function hasRemainingActivities(workOrders, workdayDateString) {
+    for (const workOrder of workOrders) {
+        if (workOrder.workOrderCloseDate !== null &&
+            workOrder.workOrderCloseDate !== undefined) {
+            continue;
+        }
+        const milestones = (workOrder.workOrderMilestones ?? []).filter((milestone) => milestone.workOrderMilestoneDateString === workdayDateString);
+        if (milestones.length === 0 ||
+            milestones.some((milestone) => milestone.workOrderMilestoneCompletionDate === null)) {
+            return true;
+        }
+    }
+    return false;
+}
+function getWorkdayDateLabel(workdayDateString, todayDateString) {
+    if (workdayDateString === todayDateString) {
+        return 'Today';
+    }
+    const tomorrowDate = getLocalDateFromDateString(todayDateString);
+    tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+    if (workdayDateString === dateToString(tomorrowDate)) {
+        return 'Tomorrow';
+    }
+    return new Intl.DateTimeFormat('en-CA', {
+        weekday: 'long'
+    }).format(getLocalDateFromDateString(workdayDateString));
+}
+function toTvWorkOrders(workOrders, workdayDateString, now) {
+    const refreshThresholdMillis = now.getTime() - millisecondsInOneHour;
+    return workOrders
+        .map((workOrder) => {
+        const dayMilestones = (workOrder.workOrderMilestones ?? []).filter((milestone) => milestone.workOrderMilestoneDateString === workdayDateString);
+        const visibleMilestones = dayMilestones.filter((milestone) => {
+            if (milestone.workOrderMilestoneCompletionDate === null) {
+                return true;
+            }
+            return ((milestone.recordUpdate_timeMillis ?? 0) >= refreshThresholdMillis);
+        });
+        const latestUpdateTimeMillis = getWorkOrderLatestUpdateTimeMillis(workOrder, dayMilestones);
+        const isRecentlyUpdated = latestUpdateTimeMillis >= refreshThresholdMillis;
+        const isClosed = workOrder.workOrderCloseDate !== null &&
+            workOrder.workOrderCloseDate !== undefined;
+        const includeWorkOrder = visibleMilestones.length > 0 ||
+            (!isClosed && dayMilestones.length === 0) ||
+            (isRecentlyUpdated && !isClosed);
+        if (!includeWorkOrder) {
+            return undefined;
+        }
+        return {
+            contracts: (workOrder.workOrderContracts ?? []).map((contract) => ({
+                burialSiteName: contract.burialSiteName,
+                cemeteryName: contract.cemeteryName,
+                committalType: contract.committalType,
+                contractId: contract.contractId,
+                contractNumber: contract.contractNumber,
+                deceasedNames: (contract.contractInterments ?? []).map((interment) => interment.deceasedName),
+                directionOfArrival: contract.directionOfArrival,
+                directionOfArrivalDescription: contract.directionOfArrivalDescription,
+                funeralDateString: contract.funeralDateString,
+                funeralDirectorName: contract.funeralDirectorName,
+                funeralHomeName: contract.funeralHomeName,
+                funeralTimePeriodString: contract.funeralTimePeriodString
+            })),
+            isRecentlyUpdated,
+            workOrderDescription: workOrder.workOrderDescription,
+            workOrderId: workOrder.workOrderId,
+            workOrderMilestones: visibleMilestones.map((milestone) => ({
+                isCompleted: milestone.workOrderMilestoneCompletionDate !== null,
+                isOverdue: isMilestoneOverdue(milestone, workdayDateString, now),
+                workOrderMilestoneDateString: milestone.workOrderMilestoneDateString ?? '',
+                workOrderMilestoneDescription: milestone.workOrderMilestoneDescription,
+                workOrderMilestoneId: milestone.workOrderMilestoneId,
+                workOrderMilestoneTimePeriodString: milestone.workOrderMilestoneTimePeriodString,
+                workOrderMilestoneTimeString: milestone.workOrderMilestoneTimeString,
+                workOrderMilestoneType: milestone.workOrderMilestoneType
+            })),
+            workOrderNumber: workOrder.workOrderNumber,
+            workOrderStatus: workOrder.workOrderStatus
+        };
+    })
+        .filter((workOrder) => workOrder !== undefined);
+}
+async function getWorkOrdersForDate(workdayDateString, cemeteryId) {
+    const result = await getWorkOrders({
+        cemeteryId,
+        workOrderMilestoneDateString: workdayDateString
+    }, {
+        includeBurialSites: true,
+        includeMilestones: true,
+        limit: -1,
+        offset: 0
+    });
+    return result.workOrders;
+}
+export async function buildWorkdayTvData(options = {}) {
+    const now = options.now ?? new Date();
+    const getWorkOrdersByDate = options.getWorkOrdersByDate ?? getWorkOrdersForDate;
+    const today = new Date(now);
+    today.setHours(0, 0, 0, 0);
+    const todayDateString = dateToString(today);
+    let fallbackResponse;
+    for (let dayOffset = 0; dayOffset <= maxFutureDaysToCheck; dayOffset += 1) {
+        const workdayDate = new Date(today);
+        workdayDate.setDate(workdayDate.getDate() + dayOffset);
+        const workdayDateString = dateToString(workdayDate);
+        const workOrders = await getWorkOrdersByDate(workdayDateString, options.cemeteryId);
+        const tvWorkOrders = toTvWorkOrders(workOrders, workdayDateString, now);
+        const remainingActivities = hasRemainingActivities(workOrders, workdayDateString);
+        const responseData = {
+            generatedAtMillis: now.getTime(),
+            relevantMilestoneTimeLengthMillis: millisecondsInOneHour,
+            workdayDateLabel: getWorkdayDateLabel(workdayDateString, todayDateString),
+            workdayDateString,
+            workOrders: tvWorkOrders
+        };
+        if (dayOffset === 0 && !remainingActivities) {
+            fallbackResponse = responseData;
+            continue;
+        }
+        if (tvWorkOrders.length > 0) {
+            return responseData;
+        }
+    }
+    return (fallbackResponse ?? {
+        generatedAtMillis: now.getTime(),
+        relevantMilestoneTimeLengthMillis: millisecondsInOneHour,
+        workdayDateLabel: 'Today',
+        workdayDateString: todayDateString,
+        workOrders: []
+    });
+}
+export default async function handler(request, response) {
+    const responseData = await buildWorkdayTvData({
+        cemeteryId: request.query.cemeteryId
+    });
+    response.setHeader('Cache-Control', 'no-store');
+    response.json(responseData);
+}

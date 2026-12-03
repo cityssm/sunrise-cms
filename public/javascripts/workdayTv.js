@@ -1,0 +1,130 @@
+{
+    const apiUrl = globalThis.location.pathname.replace(/\/workdayTv\/?$/, '/workdayTvData');
+    const dateLabelElement = document.querySelector('#dateLabel');
+    const workOrdersElement = document.querySelector('#workOrders');
+    const emptyMessageElement = document.querySelector('#emptyMessage');
+    const clockElement = document.querySelector('#clock');
+    function escapeHtml(value) {
+        return value.replaceAll(/[&<>"']/g, (character) => {
+            switch (character) {
+                case '"': {
+                    return '&quot;';
+                }
+                case '&': {
+                    return '&amp;';
+                }
+                case "'": {
+                    return '&#39;';
+                }
+                case '<': {
+                    return '&lt;';
+                }
+                case '>': {
+                    return '&gt;';
+                }
+                default: {
+                    return character;
+                }
+            }
+        });
+    }
+    function getMilestoneHeading(milestone) {
+        const timeText = (milestone.workOrderMilestoneTimePeriodString ??
+            milestone.workOrderMilestoneTimeString ??
+            '').trim();
+        const milestoneType = milestone.workOrderMilestoneType
+            ? `<span class="milestone-type">${escapeHtml(milestone.workOrderMilestoneType)}</span>`
+            : '';
+        if (milestoneType !== '' && timeText !== '') {
+            return `${milestoneType} · <span class="milestone-time">${escapeHtml(timeText)}</span>`;
+        }
+        if (milestoneType !== '') {
+            return milestoneType;
+        }
+        if (timeText !== '') {
+            return `<span class="milestone-time">${escapeHtml(timeText)}</span>`;
+        }
+        return '';
+    }
+    function renderContractDetail(label, value) {
+        const safeValue = (value ?? '').trim();
+        return safeValue === ''
+            ? ''
+            : `<div><strong>${label}:</strong> ${escapeHtml(safeValue)}</div>`;
+    }
+    function renderContract(contract) {
+        const deceasedNames = (contract.deceasedNames ?? [])
+            .filter((name) => name.trim() !== '')
+            .join(', ');
+        const burialSite = (contract.burialSiteName ?? '').trim() === ''
+            ? ''
+            : `${contract.burialSiteName ?? ''}${(contract.cemeteryName ?? '').trim() === '' ? '' : ` (${contract.cemeteryName ?? ''})`}`;
+        const direction = (contract.directionOfArrivalDescription ?? '').trim() === ''
+            ? (contract.directionOfArrival ?? '')
+            : `${contract.directionOfArrivalDescription}${(contract.directionOfArrival ?? '').trim() === '' ? '' : ` (${contract.directionOfArrival})`}`;
+        const funeralDateTime = `${contract.funeralDateString ?? ''} ${contract.funeralTimePeriodString ?? ''}`.trim();
+        return `
+            <li class="contract">
+              <div><strong>Contract #${escapeHtml(contract.contractNumber ?? '')}</strong></div>
+              ${renderContractDetail('Burial Site', burialSite)}
+              ${renderContractDetail('Deceased', deceasedNames)}
+              ${renderContractDetail('Funeral Home', contract.funeralHomeName ?? '')}
+              ${renderContractDetail('Funeral Director', contract.funeralDirectorName ?? '')}
+              ${renderContractDetail('Direction of Arrival', direction)}
+              ${renderContractDetail('Funeral Date / Time', funeralDateTime)}
+              ${renderContractDetail('Committal Type', contract.committalType ?? '')}
+            </li>
+          `;
+    }
+    function renderWorkOrders(workOrders) {
+        workOrdersElement.replaceChildren();
+        for (const workOrder of workOrders) {
+            const workOrderElement = document.createElement('article');
+            workOrderElement.className = `work-order${workOrder.isRecentlyUpdated ? ' is-updated' : ''}`;
+            const title = `${workOrder.workOrderNumber ?? ''}`.trim();
+            const milestoneItems = workOrder.workOrderMilestones
+                .map((milestone) => `
+            <li class="milestone${milestone.isOverdue ? ' is-overdue' : ''}${milestone.isCompleted ? ' is-completed' : ''}">
+              <div>${getMilestoneHeading(milestone)}</div>
+              <div>${escapeHtml(milestone.workOrderMilestoneDescription)}</div>
+            </li>
+          `)
+                .join('');
+            const contractItems = (workOrder.contracts ?? [])
+                .map((contract) => renderContract(contract))
+                .join('');
+            workOrderElement.innerHTML = `
+              <h3 class="work-order-title">${escapeHtml(title === '' ? `Work Order #${workOrder.workOrderId}` : title)}</h3>
+              <p class="work-order-status">${escapeHtml(workOrder.workOrderStatus ?? '')}</p>
+              <p class="work-order-description">${escapeHtml(workOrder.workOrderDescription ?? '')}</p>
+              ${contractItems === ''
+                ? ''
+                : `<ul class="contracts">${contractItems}</ul>`}
+              ${workOrder.workOrderMilestones.length > 0
+                ? `<ul class="milestones">${milestoneItems}</ul>`
+                : '<p class="work-order-description">No individual milestones.</p>'}
+            `;
+            workOrdersElement.append(workOrderElement);
+        }
+    }
+    async function refreshData() {
+        const response = await fetch(apiUrl);
+        const responseJson = (await response.json());
+        dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`;
+        renderWorkOrders(responseJson.workOrders);
+        emptyMessageElement.hidden = responseJson.workOrders.length > 0;
+    }
+    function updateClock() {
+        clockElement.textContent = new Date().toLocaleTimeString([], {
+            hour: 'numeric',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+    }
+    updateClock();
+    void refreshData();
+    setInterval(updateClock, 1000);
+    setInterval(() => {
+        void refreshData();
+    }, 60_000);
+}
