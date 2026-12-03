@@ -134,4 +134,55 @@ await describe('handlers.apiGet.workdayTVData', async () => {
       92
     )
   })
+
+  await it('includes status and contract details in the response', async () => {
+    const now = new Date('2026-03-10T09:00:00')
+
+    const responseData = await buildWorkdayTVData({
+      getWorkOrdersByDate: async () => [
+        {
+          workOrderId: 12,
+          workOrderNumber: 'WO-12',
+          workOrderStatus: 'Open',
+          workOrderMilestones: [
+            {
+              workOrderMilestoneId: 121,
+              workOrderMilestoneDate: 20260310,
+              workOrderMilestoneDateString: '2026-03-10',
+              workOrderMilestoneDescription: 'Pending task',
+              workOrderMilestoneCompletionDate: null,
+              recordUpdate_timeMillis: now.getTime() - 2 * 60 * 1000
+            }
+          ],
+          workOrderContracts: [
+            {
+              contractId: 1,
+              contractNumber: 'CN-1',
+              burialSiteName: 'A-1-2',
+              cemeteryName: 'North Cemetery',
+              funeralHomeName: 'Sunrise Funeral Home',
+              funeralDirectorName: 'Director Name',
+              directionOfArrival: 'N',
+              directionOfArrivalDescription: 'North Gate',
+              funeralDateString: '2026-03-10',
+              funeralTimePeriodString: '9:30 a.m.',
+              contractInterments: [{ deceasedName: 'Test Deceased' }]
+            }
+          ]
+        } as WorkOrder
+      ],
+      now
+    })
+
+    assert.strictEqual(responseData.workOrders[0].workOrderStatus, 'Open')
+    assert.strictEqual(responseData.workOrders[0].contracts.length, 1)
+    assert.strictEqual(
+      responseData.workOrders[0].contracts[0].deceasedNames[0],
+      'Test Deceased'
+    )
+    assert.strictEqual(
+      responseData.workOrders[0].contracts[0].directionOfArrivalDescription,
+      'North Gate'
+    )
+  })
 })

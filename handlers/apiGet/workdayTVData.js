@@ -92,6 +92,20 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
             return undefined;
         }
         return {
+            contracts: (workOrder.workOrderContracts ?? []).map((contract) => ({
+                burialSiteName: contract.burialSiteName,
+                cemeteryName: contract.cemeteryName,
+                committalType: contract.committalType,
+                contractId: contract.contractId,
+                contractNumber: contract.contractNumber,
+                deceasedNames: (contract.contractInterments ?? []).map((interment) => interment.deceasedName),
+                directionOfArrival: contract.directionOfArrival,
+                directionOfArrivalDescription: contract.directionOfArrivalDescription,
+                funeralDateString: contract.funeralDateString,
+                funeralDirectorName: contract.funeralDirectorName,
+                funeralHomeName: contract.funeralHomeName,
+                funeralTimePeriodString: contract.funeralTimePeriodString
+            })),
             isRecentlyUpdated,
             workOrderDescription: workOrder.workOrderDescription,
             workOrderId: workOrder.workOrderId,
@@ -106,7 +120,7 @@ function toTvWorkOrders(workOrders, workdayDateString, now) {
                 workOrderMilestoneType: milestone.workOrderMilestoneType
             })),
             workOrderNumber: workOrder.workOrderNumber,
-            workOrderType: workOrder.workOrderType
+            workOrderStatus: workOrder.workOrderStatus
         };
     })
         .filter((workOrder) => workOrder !== undefined);
@@ -116,6 +130,7 @@ async function getWorkOrdersForDate(workdayDateString, cemeteryId) {
         cemeteryId,
         workOrderMilestoneDateString: workdayDateString
     }, {
+        includeBurialSites: true,
         includeMilestones: true,
         limit: -1,
         offset: 0
