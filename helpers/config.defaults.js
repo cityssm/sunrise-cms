@@ -12,6 +12,7 @@ export const configDefaultValues = {
     'login.authentication': undefined,
     'login.domain': '',
     'reverseProxy.disableCompression': false,
+    'reverseProxy.disableCsrf': false,
     'reverseProxy.disableEtag': false,
     'reverseProxy.disableRateLimit': false,
     'reverseProxy.trafficIsForwarded': false,

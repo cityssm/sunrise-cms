@@ -199,15 +199,20 @@ export default async function getApp() {
             response.redirect(`${urlPrefix}/login`);
         }
     });
-    const { doubleCsrfProtection, generateCsrfToken } = doubleCsrf({
-        getSecret: (_request) => getCsrfSecret(),
-        getSessionIdentifier: (request) => request.session.id
-    });
-    app.use(doubleCsrfProtection);
-    app.use((request, response, next) => {
-        response.locals.csrfToken = generateCsrfToken(request, response);
-        next();
-    });
+    if (!configFunctions.getConfigProperty('reverseProxy.disableCsrf')) {
+        const { doubleCsrfProtection, generateCsrfToken } = doubleCsrf({
+            getSecret: (_request) => getCsrfSecret(),
+            getSessionIdentifier: (request) => request.session.id,
+            skipCsrfProtection(request) {
+                return request.path.startsWith(`${urlPrefix}/api/`);
+            }
+        });
+        app.use(doubleCsrfProtection);
+        app.use((request, response, next) => {
+            response.locals.csrfToken = generateCsrfToken(request, response);
+            next();
+        });
+    }
     app.get(`${urlPrefix}/`, sessionCheckHandler, (_request, response) => {
         response.redirect(`${urlPrefix}/dashboard`);
     });

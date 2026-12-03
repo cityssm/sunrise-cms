@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work Day TV Display</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        background-color: #111827;
+        color: #f9fafb;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+      }
+
+      main {
+        height: 100vh;
+        box-sizing: border-box;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      h2 {
+        margin: 0;
+        color: #d1d5db;
+        font-size: 2rem;
+      }
+
+      h2.is-not-today {
+        color: #fde68a;
+        text-shadow: 0 0 0.6rem #f59e0b66;
+      }
+
+      #pastMilestonesMessage {
+        margin: 0.75rem 0 0;
+        padding: 0.6rem 0.9rem;
+        border-radius: 0.5rem;
+        background-color: #7f1d1d;
+        color: #fee2e2;
+        font-size: 1.35rem;
+      }
+
+      #workOrders {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 1rem;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0.75rem 0.75rem 1rem;
+      }
+
+      .work-order {
+        flex: 0 0 calc(50vw - 2.5rem);
+        min-height: 100%;
+        background-color: #1f2937;
+        border: 0.25rem solid #374151;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        animation: fadeIn 0.3s ease-in;
+        box-sizing: border-box;
+        overflow-y: auto;
+      }
+
+      .work-order.is-updated {
+        border-color: #f59e0b;
+        box-shadow: 0 0 0.8rem #f59e0b66;
+        animation: fadeIn 0.3s ease-in, pulseUpdated 1.6s ease-in-out infinite;
+      }
+
+      .work-order-title {
+        margin: 0;
+        font-size: 2.2rem;
+      }
+
+      .work-order-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .work-order-complete-icon {
+        color: #22c55e;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .work-order-index {
+        color: #bfdbfe;
+        font-size: 1.7rem;
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      .work-order-description {
+        margin: 0.5rem 0 0;
+        color: #e5e7eb;
+        font-size: 1.5rem;
+      }
+
+      .work-order-status {
+        margin: 0.5rem 0 0;
+        color: #bfdbfe;
+        font-size: 1.45rem;
+        font-weight: bold;
+      }
+
+      .contracts {
+        margin: 0.75rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .contract {
+        margin: 0.5rem 0 0;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        background-color: #111827;
+        font-size: 1.3rem;
+      }
+
+      .contract-detail {
+        margin-top: 0.35rem;
+        display: grid;
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+        align-items: start;
+        column-gap: 0.4rem;
+      }
+
+      .contract-detail-icon {
+        text-align: center;
+      }
+
+      .contract-detail-value {
+        min-width: 0;
+      }
+
+      .milestones {
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .milestone {
+        margin: 0.5rem 0 0;
+        padding: 0.9rem;
+        border-radius: 0.5rem;
+        background-color: #374151;
+        font-size: 1.55rem;
+        display: grid;
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+        align-items: start;
+        column-gap: 0.4rem;
+      }
+
+      .milestone.is-completed {
+        background-color: #064e3b;
+        color: #d1fae5;
+      }
+
+      .milestone.is-overdue {
+        background-color: #7f1d1d;
+        color: #fee2e2;
+      }
+
+      .milestone-heading {
+        display: flex;
+        align-items: baseline;
+        gap: 0.35rem;
+      }
+
+      .milestone-status-column {
+        padding-top: 0.1rem;
+        padding-right: 0.75rem;
+      }
+
+      .milestone-status-icon {
+        width: 1.5rem;
+        text-align: center;
+      }
+
+      .milestone-status-icon.is-completed {
+        color: #22c55e;
+      }
+
+      .milestone-status-icon.is-overdue {
+        color: #fbbf24;
+      }
+
+      .milestone-time {
+        font-weight: bold;
+      }
+
+      .milestone-type {
+        color: #bfdbfe;
+      }
+
+      #clock {
+        margin: 0;
+        font-size: 2rem;
+        color: #d1d5db;
+        white-space: nowrap;
+      }
+
+      #emptyMessage {
+        margin-top: 2rem;
+        font-size: 1.6rem;
+      }
+
+      @keyframes pulseUpdated {
+        0%,
+        100% {
+          border-color: #f59e0b;
+          box-shadow: 0 0 0.8rem #f59e0b66;
+        }
+
+        50% {
+          border-color: #fbbf24;
+          box-shadow: 0 0 1rem #f59e0b88;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h2 id="dateLabel"></h2>
+        <p id="clock"></p>
+      </header>
+      <p id="pastMilestonesMessage" hidden></p>
+
+      <section id="workOrders"></section>
+      <p id="emptyMessage" hidden>No work orders available for this day.</p>
+    </main>
+
+    <script src="<%= urlPrefix %>/lib/cityssm-bulma-webapp-js/cityssm.js"></script>
+    <script src="<%= urlPrefix %>/lib/fa/js/all.min.js"></script>
+    <script src="<%= urlPrefix %>/javascripts/workdayTv.js"></script>
+  </body>
+</html>
