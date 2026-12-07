@@ -105,6 +105,14 @@
     </div>
 
     <div id="container--workday"></div>
+
+    <% if (user.userProperties.isAdmin) { %>
+    <p class="mt-6 is-size-7 has-text-centered is-hidden-print">
+      <a href="<%= urlPrefix %>/api/<%= user.userSettings.apiKey %>/workdayTv" target="_blank">
+        Workday Tv Display
+      </a>
+    </p>
+    <% } %>
   </div>
 </div>
 
