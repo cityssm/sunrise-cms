@@ -85,7 +85,7 @@
     "i18next-http-middleware": "^3.11.1",
     "ical-generator": "^11.1.4",
     "just-cartesian-product": "^4.2.0",
-    "leaflet": "^2.0.0-beta.5",
+    "leaflet": "^2.0.0-beta.6",
     "meow": "^14.1.0",
     "multer": "^2.5.0",
     "node-schedule": "^2.1.2",
