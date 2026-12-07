@@ -120,7 +120,9 @@ declare const exports: {
     )
   })
 
-  const actionFormElements = document.querySelectorAll<HTMLFormElement>('.statHolidayActionForm')
+  const actionFormElements = document.querySelectorAll<HTMLFormElement>(
+    '.statHolidayActionForm'
+  )
 
   for (const actionFormElement of actionFormElements) {
     actionFormElement.reset()
