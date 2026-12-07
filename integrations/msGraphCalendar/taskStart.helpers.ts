@@ -19,7 +19,9 @@ export function startMsGraphCalendarTask(): void {
     return
   }
 
-  const taskProcess = fork('./integrations/msGraphCalendar/syncCalendar.task.js')
+  const taskProcess = fork(
+    './integrations/msGraphCalendar/syncCalendar.task.js'
+  )
 
   taskProcess.on('exit', (code) => {
     debug(`SyncCalendar task exited with code ${code}`)
