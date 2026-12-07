@@ -79,7 +79,7 @@
     "express-rate-limit": "^8.7.5",
     "express-session": "^1.19.0",
     "http-errors": "^2.0.1",
-    "i18next": "^27.2.10",
+    "i18next": "^27.2.11",
     "i18next-fs-backend": "^2.7.3",
     "i18next-http-backend": "^4.1.2",
     "i18next-http-middleware": "^3.11.1",
