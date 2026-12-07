@@ -54,6 +54,7 @@
     });
     const actionFormElements = document.querySelectorAll('.statHolidayActionForm');
     for (const actionFormElement of actionFormElements) {
+        actionFormElement.reset();
         actionFormElement.addEventListener('submit', (formEvent) => {
             formEvent.preventDefault();
             const formElement = formEvent.currentTarget;

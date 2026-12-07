@@ -122,21 +122,24 @@
         <div class="panel">
           <h2 class="panel-heading">Additional Holiday Dates</h2>
           <div class="panel-block is-block">
-            <form class="field has-addons statHolidayActionForm" data-url="<%= urlPrefix %>/admin/doAddStatHolidayDate">
+            <form class="statHolidayActionForm" data-url="<%= urlPrefix %>/admin/doAddStatHolidayDate">
               <input name="settingKey" type="hidden" value="additionalDates" />
-              <div class="control is-expanded">
-                <input
-                  class="input"
-                  name="dateString"
-                  type="date"
-                  required
-                />
-              </div>
-              <div class="control">
-                <button class="button is-success" type="submit">
-                  <span class="icon"><i class="fa-solid fa-plus"></i></span>
-                  <span>Add Date</span>
-                </button>
+              <div class="field has-addons">
+                <div class="control is-expanded">
+                  <input
+                    class="input"
+                    name="dateString"
+                    type="date"
+                    value=""
+                    required
+                  />
+                </div>
+                <div class="control">
+                  <button class="button is-success" type="submit">
+                    <span class="icon"><i class="fa-solid fa-plus"></i></span>
+                    <span>Add Date</span>
+                  </button>
+                </div>
               </div>
             </form>
           </div>

@@ -120,9 +120,11 @@ declare const exports: {
     )
   })
 
-  const actionFormElements = document.querySelectorAll('.statHolidayActionForm')
+  const actionFormElements = document.querySelectorAll<HTMLFormElement>('.statHolidayActionForm')
 
   for (const actionFormElement of actionFormElements) {
+    actionFormElement.reset()
+
     actionFormElement.addEventListener('submit', (formEvent) => {
       formEvent.preventDefault()
 
