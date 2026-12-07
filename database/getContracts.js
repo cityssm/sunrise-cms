@@ -311,6 +311,11 @@ function buildWhereClause(filters) {
     `;
         sqlParameters.push(filters.serviceTypeId);
     }
+    if (filters.funeralDateStringOnOrAfter !== undefined &&
+        (filters.funeralDateStringOnOrAfter ?? '') !== '') {
+        sqlWhereClause += ' AND c.funeralDate >= ?';
+        sqlParameters.push(dateStringToInteger(filters.funeralDateStringOnOrAfter));
+    }
     if (filters.feeId !== undefined && (filters.feeId ?? '') !== '') {
         sqlWhereClause += `
       AND EXISTS (

@@ -1,6 +1,7 @@
 import getObjectDifference from '@cityssm/object-difference';
 import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { startMsGraphCalendarTask } from '../integrations/msGraphCalendar/taskStart.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
 export default function updateContractServiceType(updateForm, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
@@ -56,5 +57,6 @@ export default function updateContractServiceType(updateForm, user, connectedDat
     if (connectedDatabase === undefined) {
         database.close();
     }
+    startMsGraphCalendarTask();
     return info.changes > 0;
 }

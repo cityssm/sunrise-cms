@@ -1,6 +1,7 @@
 import getObjectDifference from '@cityssm/object-difference';
 import { dateStringToInteger, timeStringToInteger } from '@cityssm/utils-datetime';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { startMsGraphCalendarTask } from '../integrations/msGraphCalendar/taskStart.helpers.js';
 import addOrUpdateContractField from './addOrUpdateContractField.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
 import deleteContractField from './deleteContractField.js';
@@ -87,5 +88,6 @@ export default function updateContract(updateForm, user, connectedDatabase) {
     if (connectedDatabase === undefined) {
         database.close();
     }
+    startMsGraphCalendarTask();
     return result.changes > 0;
 }

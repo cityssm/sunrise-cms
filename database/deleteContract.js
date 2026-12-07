@@ -1,6 +1,7 @@
 import { dateToInteger } from '@cityssm/utils-datetime';
 import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { startMsGraphCalendarTask } from '../integrations/msGraphCalendar/taskStart.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
 export default function deleteContract(contractId, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
@@ -78,5 +79,6 @@ export default function deleteContract(contractId, user, connectedDatabase) {
     if (connectedDatabase === undefined) {
         database.close();
     }
+    startMsGraphCalendarTask();
     return true;
 }

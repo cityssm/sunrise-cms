@@ -260,7 +260,7 @@ export type Contract = DatabaseRecord & {
   funeralDate?: number | null
   funeralDateString?: '' | DateString
 
-  funeralTime?: number
+  funeralTime?: number | null
   funeralTimePeriodString?: string
   funeralTimeString?: TimeString
 

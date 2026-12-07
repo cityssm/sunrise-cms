@@ -5,6 +5,7 @@ import type {
   PlainTextAuthenticatorConfiguration
 } from '@cityssm/authentication-helper'
 import type { DynamicsGP } from '@cityssm/dynamics-gp'
+import type { MsGraphMailApiConfig } from '@cityssm/ms-graph-mail'
 import { hoursToMillis } from '@cityssm/to-millis'
 
 import type { NtfyTopic } from '../integrations/ntfy/types.js'
@@ -145,6 +146,14 @@ export const configDefaultValues = {
   'integrations.dynamicsGp.accountCodes': [] as string[],
   'integrations.dynamicsGp.itemNumbers': [] as string[],
   'integrations.dynamicsGp.trialBalanceCodes': [] as string[],
+
+  // MS Graph Calendar
+
+  'integrations.msGraphCalendar.integrationIsEnabled': false,
+
+  'integrations.msGraphCalendar.apiConfig': undefined as
+    MsGraphMailApiConfig | undefined,
+  'integrations.msGraphCalendar.calendarId': undefined as string | undefined,
 
   // Consigno Cloud
 

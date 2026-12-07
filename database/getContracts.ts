@@ -60,6 +60,7 @@ export type GetContractsFilters = {
   funeralDateString?: '' | DateString
   funeralTime?: '' | 'upcoming'
 
+  funeralDateStringOnOrAfter?: '' | DateString
   serviceTypeId?: number | string
 
   notWorkOrderId?: number | string
@@ -549,6 +550,16 @@ function buildWhereClause(filters: GetContractsFilters): {
       )
     `
     sqlParameters.push(filters.serviceTypeId)
+  }
+
+  if (
+    filters.funeralDateStringOnOrAfter !== undefined &&
+    (filters.funeralDateStringOnOrAfter ?? '') !== ''
+  ) {
+    sqlWhereClause += ' AND c.funeralDate >= ?'
+    sqlParameters.push(
+      dateStringToInteger(filters.funeralDateStringOnOrAfter as DateString)
+    )
   }
 
   if (filters.feeId !== undefined && (filters.feeId ?? '') !== '') {

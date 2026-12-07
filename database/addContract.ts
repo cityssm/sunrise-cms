@@ -13,6 +13,7 @@ import {
 import { DEBUG_NAMESPACE } from '../debug.config.js'
 import { isAuditLoggingEnabled } from '../helpers/config.helpers.js'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { startMsGraphCalendarTask } from '../integrations/msGraphCalendar/taskStart.helpers.js'
 
 import addContractInterment from './addContractInterment.js'
 import addFuneralHome from './addFuneralHome.js'
@@ -376,6 +377,10 @@ export default function addContract(
         user,
         database
       )
+    }
+
+    if (form.funeralDateString !== undefined && form.funeralDateString !== '') {
+      startMsGraphCalendarTask()
     }
 
     return contractId

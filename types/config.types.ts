@@ -6,6 +6,7 @@ import type {
 } from '@cityssm/authentication-helper'
 import type { ConsignoCloudAPIConfig } from '@cityssm/consigno-cloud-api'
 import type { DynamicsGP } from '@cityssm/dynamics-gp'
+import type { MsGraphMailApiConfig } from '@cityssm/ms-graph-mail'
 
 import type { NtfyTopic } from '../integrations/ntfy/types.js'
 
@@ -189,6 +190,14 @@ export type Config = {
       apiUrl?: string
 
       apiKey?: string
+    }
+
+    msGraphCalendar?: {
+      integrationIsEnabled: boolean
+
+      apiConfig?: MsGraphMailApiConfig
+
+      calendarId?: string
     }
 
     dynamicsGp?: {
