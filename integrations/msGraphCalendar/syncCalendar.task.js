@@ -42,7 +42,7 @@ async function syncCalendar() {
         }
         for (const contract of contracts.contracts) {
             const startDate = dateStringToDate(contract.funeralDateString, contract.funeralTimeString);
-            const subjectPieces = Array.from(contract.contractInterments ?? [], (interment) => `${interment.deceasedName} (${interment.intermentDepth ?? '(No Depth)'} - ${interment.intermentContainerType ?? '(No Container)'})`);
+            const subjectPieces = Array.from(contract.contractInterments ?? [], (interment) => `${interment.deceasedName} (${interment.intermentContainerType ?? 'No Container'}${(interment.intermentDepth ?? '') === '' ? '' : ` - ${interment.intermentDepth}`})`);
             const contractUrl = getAppUrl() + `/contracts/${contract.contractId}`;
             const eventBuilder = new MsGraphEventBuilder()
                 .withStartDate(startDate, timeZone)

@@ -91,7 +91,7 @@ async function syncCalendar() {
       const subjectPieces: string[] = Array.from(
         contract.contractInterments ?? [],
         (interment) =>
-          `${interment.deceasedName} (${interment.intermentDepth ?? '(No Depth)'} - ${interment.intermentContainerType ?? '(No Container)'})`
+          `${interment.deceasedName} (${interment.intermentContainerType ?? 'No Container'}${(interment.intermentDepth ?? '') === '' ? '' : ` - ${interment.intermentDepth}`})`
       )
 
       const contractUrl = getAppUrl() + `/contracts/${contract.contractId}`
