@@ -93,7 +93,9 @@ function assertProvinceColumnType(
     .prepare(`PRAGMA table_info(${tableName})`)
     .all() as Array<{ name: string; type: string }>
 
-  const provinceColumn = columns.find((columnRow) => columnRow.name === columnName)
+  const provinceColumn = columns.find(
+    (columnRow) => columnRow.name === columnName
+  )
 
   assert.notStrictEqual(
     provinceColumn,
