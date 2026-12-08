@@ -76,8 +76,6 @@ export const configDefaultValues = {
   'settings.longitudeMax': 180,
   'settings.longitudeMin': -180,
 
-  'settings.addressLabels': 'ca' as 'ca' | 'us',
-
   'settings.cemeteries.refreshImageChanges': false,
 
   'settings.burialSites.burialSiteNameSegments': {

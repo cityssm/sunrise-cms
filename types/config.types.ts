@@ -114,8 +114,6 @@ export type Config = {
      */
     longitudeMin?: number
 
-    addressLabels?: 'ca' | 'us'
-
     customizationsPath?: string
 
     fees: {
