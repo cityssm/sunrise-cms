@@ -23,8 +23,9 @@ declare const i18next: i18n
 declare const exports: {
   sunrise: Sunrise
 
-  addressLabels: 'ca' | 'us'
   countryDefault: string
+  postalCodeAlias: string
+  provinceAlias: string
 }
 
 {
@@ -434,21 +435,19 @@ declare const exports: {
     cityssm.openHtmlModal('contract-editInterment', {
       // eslint-disable-next-line complexity
       onshow(modalElement) {
-        if (exports.addressLabels === 'us') {
-          ;(
-            modalElement.querySelector(
-              'label[data-i18n="province"]'
-            ) as HTMLLabelElement
-          ).dataset.i18n = 'state'
-
-          ;(
-            modalElement.querySelector(
-              'label[data-i18n="postalCode"]'
-            ) as HTMLLabelElement
-          ).dataset.i18n = 'zipCode'
-        }
-
         exports.sunrise.localize(modalElement)
+
+        ;(
+          modalElement.querySelector(
+            'label[for$="--deceasedProvince"]'
+          ) as HTMLLabelElement
+        ).textContent = exports.provinceAlias
+
+        ;(
+          modalElement.querySelector(
+            'label[for$="--deceasedPostalCode"]'
+          ) as HTMLLabelElement
+        ).textContent = exports.postalCodeAlias
 
         modalElement
           .querySelector('#contractIntermentEdit--contractId')
@@ -898,21 +897,19 @@ declare const exports: {
 
       cityssm.openHtmlModal('contract-addInterment', {
         onshow(modalElement) {
-          if (exports.addressLabels === 'us') {
-            ;(
-              modalElement.querySelector(
-                'label[data-i18n="province"]'
-              ) as HTMLLabelElement
-            ).dataset.i18n = 'state'
-
-            ;(
-              modalElement.querySelector(
-                'label[data-i18n="postalCode"]'
-              ) as HTMLLabelElement
-            ).dataset.i18n = 'zipCode'
-          }
-
           exports.sunrise.localize(modalElement)
+
+          ;(
+            modalElement.querySelector(
+              'label[for$="--deceasedProvince"]'
+            ) as HTMLLabelElement
+          ).textContent = exports.provinceAlias
+
+          ;(
+            modalElement.querySelector(
+              'label[for$="--deceasedPostalCode"]'
+            ) as HTMLLabelElement
+          ).textContent = exports.postalCodeAlias
 
           modalElement
             .querySelector('#contractIntermentAdd--contractId')

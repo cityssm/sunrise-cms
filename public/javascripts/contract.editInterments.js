@@ -211,12 +211,9 @@
         }
         cityssm.openHtmlModal('contract-editInterment', {
             onshow(modalElement) {
-                if (exports.addressLabels === 'us') {
-                    ;
-                    modalElement.querySelector('label[data-i18n="province"]').dataset.i18n = 'state';
-                    modalElement.querySelector('label[data-i18n="postalCode"]').dataset.i18n = 'zipCode';
-                }
                 exports.sunrise.localize(modalElement);
+                modalElement.querySelector('label[for$="--deceasedProvince"]').textContent = exports.provinceAlias;
+                modalElement.querySelector('label[for$="--deceasedPostalCode"]').textContent = exports.postalCodeAlias;
                 modalElement
                     .querySelector('#contractIntermentEdit--contractId')
                     ?.setAttribute('value', contractId);
@@ -535,12 +532,9 @@
         }
         cityssm.openHtmlModal('contract-addInterment', {
             onshow(modalElement) {
-                if (exports.addressLabels === 'us') {
-                    ;
-                    modalElement.querySelector('label[data-i18n="province"]').dataset.i18n = 'state';
-                    modalElement.querySelector('label[data-i18n="postalCode"]').dataset.i18n = 'zipCode';
-                }
                 exports.sunrise.localize(modalElement);
+                modalElement.querySelector('label[for$="--deceasedProvince"]').textContent = exports.provinceAlias;
+                modalElement.querySelector('label[for$="--deceasedPostalCode"]').textContent = exports.postalCodeAlias;
                 modalElement
                     .querySelector('#contractIntermentAdd--contractId')
                     ?.setAttribute('value', contractId);

@@ -193,7 +193,7 @@
         <div class="column">
           <div class="field">
             <label class="label" for="funeralHome--funeralHomeProvince">
-              <%= configFunctions.getConfigProperty('settings.addressLabels') === 'us' ? t('state') : t('province') %>
+              <%= settingFunctions.getSettingValue('aliases.province') %>
             </label>
             <div class="control">
               <input
@@ -212,7 +212,7 @@
         <div class="column">
           <div class="field">
             <label class="label" for="funeralHome--funeralHomePostalCode">
-              <%= configFunctions.getConfigProperty('settings.addressLabels') === 'us' ? t('zipCode') : t('postalCode') %>
+              <%= settingFunctions.getSettingValue('aliases.postalCode') %>
             </label>
             <div class="control">
               <input
