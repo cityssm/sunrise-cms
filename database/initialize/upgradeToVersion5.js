@@ -4,7 +4,8 @@ import { sunriseDatabasePath } from '../../helpers/database.helpers.js';
 const debug = debuglog(`${DEBUG_NAMESPACE}:database:upgradeToVersion5`);
 export default function upgradeToVersion5(database) {
     const newVersion = 5;
-    const foreignKeysEnabled = database.prepare('PRAGMA foreign_keys').get().foreign_keys === 1;
+    const foreignKeysEnabled = database.prepare('PRAGMA foreign_keys').get()
+        .foreign_keys === 1;
     if (foreignKeysEnabled) {
         database.exec('PRAGMA foreign_keys = OFF');
     }
@@ -41,7 +42,28 @@ export default function upgradeToVersion5(database) {
       INSERT INTO
         Cemeteries_new
       SELECT
-        *
+        cemeteryId,
+        cemeteryName,
+        cemeteryKey,
+        cemeteryDescription,
+        cemeteryLatitude,
+        cemeteryLongitude,
+        cemeterySvg,
+        cemeteryAddress1,
+        cemeteryAddress2,
+        cemeteryCity,
+        cemeteryProvince,
+        cemeteryPostalCode,
+        cemeteryPhoneNumber,
+        parentCemeteryId,
+        findagraveCemeteryId,
+        isAvailableOnPortal,
+        recordCreate_username,
+        recordCreate_timeMillis,
+        recordUpdate_username,
+        recordUpdate_timeMillis,
+        recordDelete_username,
+        recordDelete_timeMillis
       FROM
         Cemeteries
     `);
@@ -74,7 +96,22 @@ export default function upgradeToVersion5(database) {
       INSERT INTO
         FuneralHomes_new
       SELECT
-        *
+        funeralHomeId,
+        funeralHomeName,
+        funeralHomeKey,
+        funeralHomeAddress1,
+        funeralHomeAddress2,
+        funeralHomeCity,
+        funeralHomeProvince,
+        funeralHomePostalCode,
+        funeralHomePhoneNumber,
+        isAvailableOnPortal,
+        recordCreate_username,
+        recordCreate_timeMillis,
+        recordUpdate_username,
+        recordUpdate_timeMillis,
+        recordDelete_username,
+        recordDelete_timeMillis
       FROM
         FuneralHomes
     `);
@@ -120,7 +157,34 @@ export default function upgradeToVersion5(database) {
       INSERT INTO
         Contracts_new
       SELECT
-        *
+        contractId,
+        contractNumber,
+        contractTypeId,
+        burialSiteId,
+        contractStartDate,
+        contractEndDate,
+        purchaserName,
+        purchaserAddress1,
+        purchaserAddress2,
+        purchaserCity,
+        purchaserProvince,
+        purchaserCountry,
+        purchaserPostalCode,
+        purchaserPhoneNumber,
+        purchaserEmail,
+        purchaserRelationship,
+        funeralHomeId,
+        funeralDirectorName,
+        funeralDate,
+        funeralTime,
+        committalTypeId,
+        directionOfArrival,
+        recordCreate_username,
+        recordCreate_timeMillis,
+        recordUpdate_username,
+        recordUpdate_timeMillis,
+        recordDelete_username,
+        recordDelete_timeMillis
       FROM
         Contracts
     `);
@@ -163,7 +227,31 @@ export default function upgradeToVersion5(database) {
       INSERT INTO
         ContractInterments_new
       SELECT
-        *
+        contractId,
+        intermentNumber,
+        deceasedName,
+        isCremated,
+        deceasedAddress1,
+        deceasedAddress2,
+        deceasedCity,
+        deceasedProvince,
+        deceasedCountry,
+        deceasedPostalCode,
+        birthDate,
+        birthPlace,
+        deathDate,
+        deathPlace,
+        deathAge,
+        deathAgePeriod,
+        intermentContainerTypeId,
+        intermentDepthId,
+        findagraveMemorialId,
+        recordCreate_username,
+        recordCreate_timeMillis,
+        recordUpdate_username,
+        recordUpdate_timeMillis,
+        recordDelete_username,
+        recordDelete_timeMillis
       FROM
         ContractInterments
     `);
