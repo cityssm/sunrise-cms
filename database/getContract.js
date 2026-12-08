@@ -16,7 +16,7 @@ export default async function getContract(contractId, connectedDatabase) {
     }, (dateInteger) => dateIntegerToString(dateInteger));
     database.function('userFn_timeIntegerToString', {
         deterministic: true
-    }, (timeInteger) => timeIntegerToString(timeInteger));
+    }, (timeInteger) => timeInteger === null ? null : timeIntegerToString(timeInteger));
     database.function('userFn_timeIntegerToPeriodString', {
         deterministic: true
     }, (timeInteger) => timeIntegerToPeriodString(timeInteger));

@@ -40,7 +40,7 @@ export default async function getContract(
       deterministic: true
     },
     (timeInteger: SQLOutputValue) =>
-      timeIntegerToString(timeInteger as number | null)
+      timeInteger === null ? null : timeIntegerToString(timeInteger as number)
   )
 
   database.function(
