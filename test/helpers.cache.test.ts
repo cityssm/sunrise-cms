@@ -401,6 +401,23 @@ await describe('helpers.cache', async () => {
         'Expected setting value to be a string'
       )
     })
+
+    await it('returns default province and postal code aliases', () => {
+      const provinceAlias = getCachedSettingValue('aliases.province')
+      const postalCodeAlias = getCachedSettingValue('aliases.postalCode')
+
+      assert.strictEqual(
+        provinceAlias,
+        'Province',
+        'Expected province alias default value'
+      )
+
+      assert.strictEqual(
+        postalCodeAlias,
+        'Postal Code',
+        'Expected postal code alias default value'
+      )
+    })
   })
 
   await describe('Work Order Types', async () => {

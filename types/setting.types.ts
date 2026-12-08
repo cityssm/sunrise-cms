@@ -2,6 +2,8 @@
 
 export type SettingKey =
   | 'aliases.externalReceiptNumber'
+  | 'aliases.postalCode'
+  | 'aliases.province'
   | 'aliases.workOrderCloseDate'
   | 'aliases.workOrderOpenDate'
   | 'application.csrfSecret'
@@ -55,6 +57,22 @@ export const settingProperties: SettingProperties[] = [
     description: 'The alias for the external receipt number.',
     type: 'string',
     defaultValue: 'Receipt Number',
+    isUserConfigurable: true
+  },
+  {
+    settingKey: 'aliases.province',
+    settingName: 'Aliases - Province',
+    description: 'The alias for the province field.',
+    type: 'string',
+    defaultValue: 'Province',
+    isUserConfigurable: true
+  },
+  {
+    settingKey: 'aliases.postalCode',
+    settingName: 'Aliases - Postal Code',
+    description: 'The alias for the postal code field.',
+    type: 'string',
+    defaultValue: 'Postal Code',
     isUserConfigurable: true
   },
   {
