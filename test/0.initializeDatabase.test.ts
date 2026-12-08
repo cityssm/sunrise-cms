@@ -6,8 +6,8 @@ import getBurialSiteTypes from '../database/getBurialSiteTypes.js'
 import getPaymentTypes from '../database/getPaymentTypes.js'
 import { initializeDatabase } from '../database/initialize/initializeDatabase.js'
 import {
-  getDatabaseConnection,
   sunriseDatabasePath as databasePath,
+  getDatabaseConnection,
   sunriseDatabasePathTesting,
   useTestDatabases
 } from '../helpers/database.helpers.js'
