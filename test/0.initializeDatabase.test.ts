@@ -7,6 +7,7 @@ import getPaymentTypes from '../database/getPaymentTypes.js'
 import { initializeDatabase } from '../database/initialize/initializeDatabase.js'
 import {
   sunriseDatabasePath as databasePath,
+  getDatabaseConnection,
   sunriseDatabasePathTesting,
   useTestDatabases
 } from '../helpers/database.helpers.js'
@@ -48,5 +49,63 @@ await describe('Initialize Database', async () => {
     )
 
     assert.notStrictEqual(getPaymentTypes().length, 0, 'No payment types found')
+
+    const database = getDatabaseConnection(true)
+
+    try {
+      assertProvinceColumnType(
+        database,
+        'Cemeteries',
+        'cemeteryProvince',
+        'VARCHAR(3)'
+      )
+      assertProvinceColumnType(
+        database,
+        'FuneralHomes',
+        'funeralHomeProvince',
+        'VARCHAR(3)'
+      )
+      assertProvinceColumnType(
+        database,
+        'Contracts',
+        'purchaserProvince',
+        'VARCHAR(3)'
+      )
+      assertProvinceColumnType(
+        database,
+        'ContractInterments',
+        'deceasedProvince',
+        'VARCHAR(3)'
+      )
+    } finally {
+      database.close()
+    }
   })
 })
+
+function assertProvinceColumnType(
+  database: ReturnType<typeof getDatabaseConnection>,
+  tableName: string,
+  columnName: string,
+  expectedType: string
+): void {
+  const columns = database
+    .prepare(`PRAGMA table_info(${tableName})`)
+    .all() as Array<{ name: string; type: string }>
+
+  const provinceColumn = columns.find(
+    (columnRow) => columnRow.name === columnName
+  )
+
+  assert.notStrictEqual(
+    provinceColumn,
+    undefined,
+    `${tableName}.${columnName} column was not found`
+  )
+
+  assert.strictEqual(
+    provinceColumn?.type,
+    expectedType,
+    `${tableName}.${columnName} should be ${expectedType}`
+  )
+}
