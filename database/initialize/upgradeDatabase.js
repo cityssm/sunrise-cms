@@ -21,5 +21,9 @@ export default async function upgradeDatabase(database) {
         const upgradeToVersion5 = await import('./upgradeToVersion5.js');
         currentVersion = upgradeToVersion5.default(database);
     }
+    if (currentVersion < 6) {
+        const upgradeToVersion6 = await import('./upgradeToVersion6.js');
+        currentVersion = upgradeToVersion6.default(database);
+    }
     return currentVersion;
 }

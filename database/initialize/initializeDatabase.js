@@ -129,7 +129,6 @@ const sqlCreateStatements = [
       crematedCapacity smallint,
       cemeteryId INTEGER,
       cemeterySvgId VARCHAR(100),
-      burialSiteImage VARCHAR(100) NOT NULL DEFAULT '',
       burialSiteLatitude DECIMAL(10, 8) CHECK (burialSiteLatitude BETWEEN -90 AND 90),
       burialSiteLongitude DECIMAL(11, 8) CHECK (burialSiteLongitude BETWEEN -180 AND 180),
       burialSiteStatusId INTEGER,
@@ -174,6 +173,19 @@ const sqlCreateStatements = [
   `,
     `
     CREATE INDEX IF NOT EXISTS idx_BurialSiteComments_datetime ON BurialSiteComments (burialSiteId, commentDate, commentTime)
+  `,
+    `
+    CREATE TABLE IF NOT EXISTS BurialSiteAttachments (
+      burialSiteAttachmentId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+      burialSiteId INTEGER NOT NULL,
+      attachmentTitle VARCHAR(100) NOT NULL,
+      attachmentDetails TEXT,
+      fileName VARCHAR(100) NOT NULL,
+      filePath VARCHAR(500) NOT NULL,
+      isThumbnail bit NOT NULL DEFAULT 0,
+      ${recordColumns},
+      FOREIGN KEY (burialSiteId) REFERENCES BurialSites (burialSiteId)
+    )
   `,
     `
     CREATE TABLE IF NOT EXISTS FuneralHomes (

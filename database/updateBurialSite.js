@@ -57,7 +57,6 @@ export default function updateBurialSite(updateForm, user) {
         crematedCapacity = ?,
         cemeteryId = ?,
         cemeterySvgId = ?,
-        burialSiteImage = ?,
         burialSiteLatitude = ?,
         burialSiteLongitude = ?,
         recordUpdate_username = ?,
@@ -73,7 +72,7 @@ export default function updateBurialSite(updateForm, user) {
         : updateForm.bodyCapacity, updateForm.crematedCapacity === undefined ||
         updateForm.crematedCapacity === ''
         ? null
-        : updateForm.crematedCapacity, updateForm.cemeteryId === '' ? null : updateForm.cemeteryId, updateForm.cemeterySvgId, updateForm.burialSiteImage, updateForm.burialSiteLatitude === ''
+        : updateForm.crematedCapacity, updateForm.cemeteryId === '' ? null : updateForm.cemeteryId, updateForm.cemeterySvgId, updateForm.burialSiteLatitude === ''
         ? null
         : updateForm.burialSiteLatitude, updateForm.burialSiteLongitude === ''
         ? null

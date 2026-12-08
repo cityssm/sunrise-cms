@@ -1,6 +1,7 @@
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import getBurialSiteComments from './getBurialSiteComments.js';
 import getBurialSiteFields from './getBurialSiteFields.js';
+import getBurialSiteAttachments from './getBurialSiteAttachments.js';
 import getContracts from './getContracts.js';
 export default async function getBurialSite(burialSiteId, shouldIncludeDeletedRecords = false, connectedDatabase) {
     return _getBurialSite('burialSiteId', burialSiteId, shouldIncludeDeletedRecords, connectedDatabase);
@@ -35,7 +36,6 @@ async function _getBurialSite(keyColumn, burialSiteIdOrName, shouldIncludeDelete
         c.cemeteryLongitude,
         c.cemeterySvg,
         b.cemeterySvgId,
-        b.burialSiteImage,
         b.burialSiteLatitude,
         b.burialSiteLongitude,
         b.recordCreate_username,
@@ -70,6 +70,7 @@ async function _getBurialSite(keyColumn, burialSiteIdOrName, shouldIncludeDelete
         burialSite.contracts = contracts.contracts;
         burialSite.burialSiteFields = getBurialSiteFields(burialSite.burialSiteId, database);
         burialSite.burialSiteComments = getBurialSiteComments(burialSite.burialSiteId, database);
+        burialSite.burialSiteAttachments = getBurialSiteAttachments(burialSite.burialSiteId, database);
     }
     if (connectedDatabase === undefined) {
         database.close();

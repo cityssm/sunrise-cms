@@ -621,11 +621,59 @@ async function cleanupContracts(user, database) {
     }
     return { inactivatedRecordCount, purgedRecordCount };
 }
-function cleanupBurialSites(user, database) {
+async function cleanupBurialSites(user, database) {
     const rightNowMillis = Date.now();
     const recordDeleteTimeMillisMin = getRecordDeleteTimeMillisMin();
     let inactivatedRecordCount = 0;
     let purgedRecordCount = 0;
+    inactivatedRecordCount += database
+        .prepare(`
+      UPDATE BurialSiteAttachments
+      SET
+        recordDelete_username = ?,
+        recordDelete_timeMillis = ?
+      WHERE
+        recordDelete_timeMillis IS NULL
+        AND burialSiteId IN (
+          SELECT
+            burialSiteId
+          FROM
+            BurialSites
+          WHERE
+            recordDelete_timeMillis IS NOT NULL
+        )
+    `)
+        .run(user.username, rightNowMillis).changes;
+    const burialSiteAttachmentsToPurge = database
+        .prepare(`
+      SELECT
+        burialSiteAttachmentId,
+        fileName,
+        filePath
+      FROM
+        BurialSiteAttachments
+      WHERE
+        recordDelete_timeMillis <= ?
+    `)
+        .all(recordDeleteTimeMillisMin);
+    for (const attachment of burialSiteAttachmentsToPurge) {
+        const fullFilePath = path.join(attachment.filePath, attachment.fileName);
+        try {
+            await fs.access(fullFilePath);
+            debug(`Deleting file: ${fullFilePath}`);
+            await fs.unlink(fullFilePath);
+            purgedRecordCount += database
+                .prepare(`
+          DELETE FROM BurialSiteAttachments
+          WHERE
+            burialSiteAttachmentId = ?
+        `)
+                .run(attachment.burialSiteAttachmentId).changes;
+        }
+        catch {
+            debug(`File not found for deletion: ${fullFilePath}`);
+        }
+    }
     inactivatedRecordCount += database
         .prepare(`
       UPDATE BurialSiteComments
@@ -707,6 +755,12 @@ function cleanupBurialSites(user, database) {
       DELETE FROM BurialSites
       WHERE
         recordDelete_timeMillis <= ?
+        AND burialSiteId NOT IN (
+          SELECT
+            burialSiteId
+          FROM
+            BurialSiteAttachments
+        )
         AND burialSiteId NOT IN (
           SELECT
             burialSiteId
@@ -868,7 +922,7 @@ export default async function cleanupDatabase(user) {
     const contractResult = await cleanupContracts(user, database);
     inactivatedRecordCount += contractResult.inactivatedRecordCount;
     purgedRecordCount += contractResult.purgedRecordCount;
-    const burialSiteResult = cleanupBurialSites(user, database);
+    const burialSiteResult = await cleanupBurialSites(user, database);
     inactivatedRecordCount += burialSiteResult.inactivatedRecordCount;
     purgedRecordCount += burialSiteResult.purgedRecordCount;
     const cemeteryResult = cleanupCemeteries(database);

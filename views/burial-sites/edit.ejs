@@ -581,24 +581,6 @@
               />
             </div>
           </div>
-          <div class="field">
-            <label class="label" for="burialSite--burialSiteImage">Image File</label>
-            <div class="control">
-              <div class="select is-fullwidth">
-                <select id="burialSite--burialSiteImage" name="burialSiteImage">
-                  <option value="">(Select a File)</option>
-                  <% for (const burialSiteImage of burialSiteImages) { %>
-                  <option
-                    data-selected="<%= (burialSite.burialSiteImage === burialSiteImage) ? 'selected' : '' %>"
-                    value="<%= burialSiteImage %>"
-                  >
-                    <%= burialSiteImage %>
-                  </option>
-                  <% } %>
-                </select>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -634,6 +616,32 @@
   </div>
   <div class="panel-block is-block" id="container--burialSiteComments" data-burial-site-comments="<%= JSON.stringify(burialSite.burialSiteComments) %>"></div>
 </div>
+
+<div class="panel">
+  <div class="panel-heading">
+    <div class="level is-mobile">
+      <div class="level-left">
+        <div class="level-item">
+          <h2 class="has-text-weight-bold is-size-5"><%= t('attachments') %></h2>
+        </div>
+      </div>
+      <div class="level-right">
+        <div class="level-item">
+          <button class="button is-small is-success is-hidden-print" id="button--uploadAttachment" type="button">
+            <span class="icon is-small"><i class="fa-solid fa-upload"></i></span>
+            <span><%= t('contracts.uploadAttachment') %></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="panel-block is-block"
+    id="container--burialSiteAttachments"
+    data-burial-site-attachments="<%= JSON.stringify(burialSite.burialSiteAttachments ?? []) %>"
+    data-max-attachment-file-size="<%- configFunctions.getConfigProperty('application.maxAttachmentFileSize') %>"
+  ></div>
+</div>
     
 <%- include('./_viewEdit-contracts', { isEdit: true }) %>
 <% } %>
@@ -647,6 +655,9 @@
 
 <% if (configFunctions.getConfigProperty('settings.auditLog.enabled') && !isCreate) { %>
 <script src="<%= urlPrefix %>/javascripts/record.auditLog.js"></script>
+<% } %>
+<% if (!isCreate) { %>
+<script src="<%= urlPrefix %>/javascripts/burialSite.editAttachments.js"></script>
 <% } %>
 <script src="<%= urlPrefix %>/javascripts/burialSite.edit.js"></script>
 

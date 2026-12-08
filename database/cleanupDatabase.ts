@@ -783,12 +783,80 @@ async function cleanupContracts(
   return { inactivatedRecordCount, purgedRecordCount }
 }
 
-function cleanupBurialSites(user: User, database: DatabaseSync): CleanupResult {
+async function cleanupBurialSites(
+  user: User,
+  database: DatabaseSync
+): Promise<CleanupResult> {
   const rightNowMillis = Date.now()
   const recordDeleteTimeMillisMin = getRecordDeleteTimeMillisMin()
 
   let inactivatedRecordCount = 0
   let purgedRecordCount = 0
+
+  /*
+   * Burial Site Attachments
+   */
+
+  inactivatedRecordCount += database
+    .prepare(/* sql */ `
+      UPDATE BurialSiteAttachments
+      SET
+        recordDelete_username = ?,
+        recordDelete_timeMillis = ?
+      WHERE
+        recordDelete_timeMillis IS NULL
+        AND burialSiteId IN (
+          SELECT
+            burialSiteId
+          FROM
+            BurialSites
+          WHERE
+            recordDelete_timeMillis IS NOT NULL
+        )
+    `)
+    .run(user.username, rightNowMillis).changes as number
+
+  const burialSiteAttachmentsToPurge = database
+    .prepare(/* sql */ `
+      SELECT
+        burialSiteAttachmentId,
+        fileName,
+        filePath
+      FROM
+        BurialSiteAttachments
+      WHERE
+        recordDelete_timeMillis <= ?
+    `)
+    .all(recordDeleteTimeMillisMin) as Array<{
+    burialSiteAttachmentId: number
+    fileName: string
+    filePath: string
+  }>
+
+  for (const attachment of burialSiteAttachmentsToPurge) {
+    const fullFilePath = path.join(attachment.filePath, attachment.fileName)
+
+    try {
+      // Test if file exists before deletion attempt
+      // eslint-disable-next-line no-await-in-loop
+      await fs.access(fullFilePath)
+
+      debug(`Deleting file: ${fullFilePath}`)
+
+      // eslint-disable-next-line no-await-in-loop, node-security/no-toctou-vulnerability
+      await fs.unlink(fullFilePath)
+
+      purgedRecordCount += database
+        .prepare(/* sql */ `
+          DELETE FROM BurialSiteAttachments
+          WHERE
+            burialSiteAttachmentId = ?
+        `)
+        .run(attachment.burialSiteAttachmentId).changes as number
+    } catch {
+      debug(`File not found for deletion: ${fullFilePath}`)
+    }
+  }
 
   /*
    * Burial Site Comments
@@ -890,6 +958,12 @@ function cleanupBurialSites(user: User, database: DatabaseSync): CleanupResult {
       DELETE FROM BurialSites
       WHERE
         recordDelete_timeMillis <= ?
+        AND burialSiteId NOT IN (
+          SELECT
+            burialSiteId
+          FROM
+            BurialSiteAttachments
+        )
         AND burialSiteId NOT IN (
           SELECT
             burialSiteId
@@ -1101,7 +1175,7 @@ export default async function cleanupDatabase(
 
   // Burial Sites
 
-  const burialSiteResult = cleanupBurialSites(user, database)
+  const burialSiteResult = await cleanupBurialSites(user, database)
 
   inactivatedRecordCount += burialSiteResult.inactivatedRecordCount
   purgedRecordCount += burialSiteResult.purgedRecordCount

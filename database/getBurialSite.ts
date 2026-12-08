@@ -5,6 +5,7 @@ import type { BurialSite } from '../types/record.types.js'
 
 import getBurialSiteComments from './getBurialSiteComments.js'
 import getBurialSiteFields from './getBurialSiteFields.js'
+import getBurialSiteAttachments from './getBurialSiteAttachments.js'
 import getContracts from './getContracts.js'
 
 export default async function getBurialSite(
@@ -66,7 +67,6 @@ async function _getBurialSite(
         c.cemeteryLongitude,
         c.cemeterySvg,
         b.cemeterySvgId,
-        b.burialSiteImage,
         b.burialSiteLatitude,
         b.burialSiteLongitude,
         b.recordCreate_username,
@@ -113,6 +113,11 @@ async function _getBurialSite(
     )
 
     burialSite.burialSiteComments = getBurialSiteComments(
+      burialSite.burialSiteId,
+      database
+    )
+
+    burialSite.burialSiteAttachments = getBurialSiteAttachments(
       burialSite.burialSiteId,
       database
     )
