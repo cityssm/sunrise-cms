@@ -19,10 +19,10 @@ import {
   addBurialSiteStatus,
   addPaymentType,
   addWorkOrderMilestoneType,
-  addWorkOrderStatus,
   addWorkOrderType
 } from '../addRecord.js'
 import addServiceType from '../addServiceType.js'
+import addWorkOrderStatus from '../addWorkOrderStatus.js'
 import getBurialSiteStatuses from '../getBurialSiteStatuses.js'
 import getBurialSiteTypes from '../getBurialSiteTypes.js'
 import getCommittalTypes from '../getCommittalTypes.js'

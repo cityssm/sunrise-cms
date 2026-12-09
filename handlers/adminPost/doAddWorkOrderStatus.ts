@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 
-import { addWorkOrderStatus } from '../../database/addRecord.js'
+import addWorkOrderStatus from '../../database/addWorkOrderStatus.js'
 import { getCachedWorkOrderStatuses } from '../../helpers/cache/workOrderStatuses.cache.js'
 import type { WorkOrderStatus } from '../../types/record.types.js'
 
@@ -10,17 +10,17 @@ export type DoAddWorkOrderStatusResponse = {
 }
 
 function sanitizeWorkOrderStatusIconClass(
-  workOrderStatusIconClass: string | undefined
+  workOrderStatusIconClass: string | undefined = ''
 ): string {
-  const iconClass = (workOrderStatusIconClass ?? '').trim()
+  const iconClass = workOrderStatusIconClass.trim()
   return iconClass === '' ? 'fa-circle' : iconClass
 }
 
 function sanitizeWorkOrderStatusColor(
-  workOrderStatusColor: string | undefined
+  workOrderStatusColor: string | undefined = ''
 ): string {
-  const color = (workOrderStatusColor ?? '').trim().replace(/^#/, '')
-  return /^[a-fA-F0-9]{6}$/.test(color) ? color : '000000'
+  const color = workOrderStatusColor.trim().replace(/^#/, '')
+  return /^[0-9a-f]{6}$/i.test(color) ? color : '000000'
 }
 
 export default function handler(

@@ -11,14 +11,12 @@ type RecordTable =
   | 'BurialSiteStatuses'
   | 'PaymentTypes'
   | 'WorkOrderMilestoneTypes'
-  | 'WorkOrderStatuses'
   | 'WorkOrderTypes'
 
 const recordNameColumns = new Map<RecordTable, string>([
   ['BurialSiteStatuses', 'burialSiteStatus'],
   ['PaymentTypes', 'paymentType'],
   ['WorkOrderMilestoneTypes', 'workOrderMilestoneType'],
-  ['WorkOrderStatuses', 'workOrderStatus'],
   ['WorkOrderTypes', 'workOrderType']
 ])
 
@@ -29,7 +27,6 @@ const recordAuditInfo = new Map<
       | 'burialSiteStatus'
       | 'paymentType'
       | 'workOrderMilestoneType'
-      | 'workOrderStatus'
       | 'workOrderType'
     recordIdColumn: string
   }
@@ -48,10 +45,6 @@ const recordAuditInfo = new Map<
       mainRecordType: 'workOrderMilestoneType',
       recordIdColumn: 'workOrderMilestoneTypeId'
     }
-  ],
-  [
-    'WorkOrderStatuses',
-    { mainRecordType: 'workOrderStatus', recordIdColumn: 'workOrderStatusId' }
   ],
   [
     'WorkOrderTypes',
@@ -208,76 +201,4 @@ export function addWorkOrderType(
     user,
     connectedDatabase
   )
-}
-
-export function addWorkOrderStatus(
-  workOrderStatus: string,
-  orderNumber: number | string,
-  workOrderStatusIconClass: string,
-  workOrderStatusColor: string,
-  user: User,
-  connectedDatabase?: DatabaseSync
-): number {
-  const database = connectedDatabase ?? getDatabaseConnection()
-  const rightNowMillis = Date.now()
-
-  const result = database
-    .prepare(/* sql */ `
-      INSERT INTO
-        WorkOrderStatuses (
-          workOrderStatus,
-          workOrderStatusIconClass,
-          workOrderStatusColor,
-          orderNumber,
-          recordCreate_username,
-          recordCreate_timeMillis,
-          recordUpdate_username,
-          recordUpdate_timeMillis
-        )
-      VALUES
-        (?, ?, ?, ?, ?, ?, ?, ?)
-    `)
-    .run(
-      workOrderStatus,
-      workOrderStatusIconClass,
-      workOrderStatusColor,
-      orderNumber === '' ? -1 : orderNumber,
-      user.username,
-      rightNowMillis,
-      user.username,
-      rightNowMillis
-    )
-
-  const recordId = result.lastInsertRowid as number
-
-  if (isAuditLoggingEnabled) {
-    const recordAfter = getAuditableRecords('WorkOrderStatuses', recordId, database)
-
-    createAuditLogEntries(
-      {
-        mainRecordId: recordId,
-        mainRecordType: 'workOrderStatus',
-        updateTable: 'WorkOrderStatuses'
-      },
-      [
-        {
-          property: '*',
-          type: 'created',
-
-          from: undefined,
-          to: recordAfter
-        }
-      ],
-      user,
-      database
-    )
-  }
-
-  if (connectedDatabase === undefined) {
-    database.close()
-  }
-
-  clearCacheByTableName('WorkOrderStatuses')
-
-  return recordId
 }

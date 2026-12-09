@@ -7,7 +7,6 @@ const recordNameColumns = new Map([
     ['BurialSiteStatuses', 'burialSiteStatus'],
     ['PaymentTypes', 'paymentType'],
     ['WorkOrderMilestoneTypes', 'workOrderMilestoneType'],
-    ['WorkOrderStatuses', 'workOrderStatus'],
     ['WorkOrderTypes', 'workOrderType']
 ]);
 const recordAuditInfo = new Map([
@@ -25,10 +24,6 @@ const recordAuditInfo = new Map([
             mainRecordType: 'workOrderMilestoneType',
             recordIdColumn: 'workOrderMilestoneTypeId'
         }
-    ],
-    [
-        'WorkOrderStatuses',
-        { mainRecordType: 'workOrderStatus', recordIdColumn: 'workOrderStatusId' }
     ],
     [
         'WorkOrderTypes',
@@ -105,46 +100,4 @@ export function addWorkOrderType(workOrderType, orderNumber, user, connectedData
         recordTable: 'WorkOrderTypes',
         orderNumber
     }, user, connectedDatabase);
-}
-export function addWorkOrderStatus(workOrderStatus, orderNumber, workOrderStatusIconClass, workOrderStatusColor, user, connectedDatabase) {
-    const database = connectedDatabase ?? getDatabaseConnection();
-    const rightNowMillis = Date.now();
-    const result = database
-        .prepare(`
-      INSERT INTO
-        WorkOrderStatuses (
-          workOrderStatus,
-          workOrderStatusIconClass,
-          workOrderStatusColor,
-          orderNumber,
-          recordCreate_username,
-          recordCreate_timeMillis,
-          recordUpdate_username,
-          recordUpdate_timeMillis
-        )
-      VALUES
-        (?, ?, ?, ?, ?, ?, ?, ?)
-    `)
-        .run(workOrderStatus, workOrderStatusIconClass, workOrderStatusColor, orderNumber === '' ? -1 : orderNumber, user.username, rightNowMillis, user.username, rightNowMillis);
-    const recordId = result.lastInsertRowid;
-    if (isAuditLoggingEnabled) {
-        const recordAfter = getAuditableRecords('WorkOrderStatuses', recordId, database);
-        createAuditLogEntries({
-            mainRecordId: recordId,
-            mainRecordType: 'workOrderStatus',
-            updateTable: 'WorkOrderStatuses'
-        }, [
-            {
-                property: '*',
-                type: 'created',
-                from: undefined,
-                to: recordAfter
-            }
-        ], user, database);
-    }
-    if (connectedDatabase === undefined) {
-        database.close();
-    }
-    clearCacheByTableName('WorkOrderStatuses');
-    return recordId;
 }
