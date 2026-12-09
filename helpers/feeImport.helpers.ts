@@ -86,7 +86,7 @@ export function parseFeeImportCsv(csv: string): FeeImportRow[] {
     header: true,
     skipEmptyLines: 'greedy',
     transformHeader(header) {
-      return (header.codePointAt(0) === 0xfe_ff ? header.slice(1) : header).trim()
+      return (header.startsWith('\u{FEFF}') ? header.slice(1) : header).trim()
     }
   })
 
