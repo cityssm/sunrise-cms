@@ -37,53 +37,52 @@
       </thead>
       <tbody>
         <tr>
-          <td colspan="4">
+          <td>
             <form id="form--addWorkOrderStatus">
-              <div class="field has-addons">
-                <div class="control is-expanded">
-                  <input
-                    class="input"
-                    name="workOrderStatus"
-                    type="text"
-                    maxlength="100"
-                    placeholder="New Work Order Status"
-                    required
-                  />
-                </div>
-                <div class="control is-expanded">
-                  <input
-                    class="input"
-                    name="workOrderStatusIconClass"
-                    type="text"
-                    maxlength="100"
-                    placeholder="fa-circle"
-                    value="fa-circle"
-                    required
-                  />
-                </div>
-                <div class="control is-expanded">
-                  <input
-                    class="input"
-                    name="workOrderStatusColor"
-                    type="text"
-                    maxlength="6"
-                    pattern="[A-Fa-f0-9]{6}"
-                    placeholder="000000"
-                    value="000000"
-                    required
-                  />
-                </div>
-                <div class="control">
-                  <button
-                    class="button is-success"
-                    type="submit"
-                    title="Add Work Order Status"
-                  >
-                    <span class="icon"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                </div>
-              </div>
+              <input
+                class="input"
+                name="workOrderStatus"
+                type="text"
+                maxlength="100"
+                placeholder="New Work Order Status"
+                required
+              />
             </form>
+          </td>
+          <td>
+            <input
+              class="input"
+              name="workOrderStatusIconClass"
+              type="text"
+              maxlength="100"
+              placeholder="fa-circle"
+              value="fa-circle"
+              required
+              form="form--addWorkOrderStatus"
+            />
+          </td>
+          <td>
+            <input
+              class="input"
+              name="workOrderStatusColor"
+              type="text"
+              maxlength="6"
+              pattern="[A-Fa-f0-9]{6}"
+              placeholder="000000"
+              value="000000"
+              required
+              form="form--addWorkOrderStatus"
+            />
+          </td>
+          <td class="has-text-centered">
+            <button
+              class="button is-success"
+              type="submit"
+              title="Add Work Order Status"
+              form="form--addWorkOrderStatus"
+            >
+              <span class="icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
           </td>
         </tr>
       </tbody>

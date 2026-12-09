@@ -35,30 +35,27 @@
       </thead>
       <tbody>
         <tr>
-          <td colspan="2">
+          <td>
             <form id="form--addBurialSiteStatus">
-              <div class="field has-addons">
-                <div class="control is-expanded">
-                  <input
-                    class="input"
-                    name="burialSiteStatus"
-                    type="text"
-                    maxlength="100"
-                    placeholder="New Burial Site Status"
-                    required
-                  />
-                </div>
-                <div class="control">
-                  <button
-                    class="button is-success"
-                    type="submit"
-                    title="Add Status"
-                  >
-                    <span class="icon"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                </div>
-              </div>
+              <input
+                class="input"
+                name="burialSiteStatus"
+                type="text"
+                maxlength="100"
+                placeholder="New Burial Site Status"
+                required
+              />
             </form>
+          </td>
+          <td class="has-text-centered">
+            <button
+              class="button is-success"
+              type="submit"
+              title="Add Status"
+              form="form--addBurialSiteStatus"
+            >
+              <span class="icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
           </td>
         </tr>
       </tbody>

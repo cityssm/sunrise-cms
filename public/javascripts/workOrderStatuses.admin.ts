@@ -167,69 +167,69 @@ declare const exports: {
 
     for (const workOrderStatus of workOrderStatuses) {
       const tableRowElement = document.createElement('tr')
+      const formId = `form--workOrderStatus-${workOrderStatus.workOrderStatusId.toString()}`
 
       tableRowElement.dataset.workOrderStatusId =
         workOrderStatus.workOrderStatusId.toString()
 
       tableRowElement.innerHTML = /* html */ `
         <td>
-          <form>
+          <form id="${cityssm.escapeHTML(formId)}">
             <input
               name="workOrderStatusId"
               type="hidden"
               value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusId.toString())}"
             />
-            <div class="field has-addons">
-              <div class="control is-expanded">
-                <input
-                  class="input"
-                  name="workOrderStatus"
-                  type="text"
-                  value="${cityssm.escapeHTML(workOrderStatus.workOrderStatus)}"
-                  maxlength="100"
-                  aria-label="Work Order Status"
-                  required
-                />
-              </div>
-              <div class="control is-expanded">
-                <input
-                  class="input"
-                  name="workOrderStatusIconClass"
-                  type="text"
-                  value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusIconClass)}"
-                  maxlength="100"
-                  placeholder="fa-circle"
-                  aria-label="Work Order Status Icon Class"
-                  required
-                />
-              </div>
-              <div class="control is-expanded">
-                <input
-                  class="input"
-                  name="workOrderStatusColor"
-                  type="text"
-                  value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusColor)}"
-                  maxlength="6"
-                  pattern="[A-Fa-f0-9]{6}"
-                  placeholder="000000"
-                  aria-label="Work Order Status Color"
-                  required
-                />
-              </div>
-              <div class="control">
-                <button
-                  class="button is-success"
-                  type="submit"
-                  aria-label="Save"
-                >
-                  <span class="icon"><i class="fa-solid fa-save"></i></span>
-                </button>
-              </div>
-            </div>
+            <input
+              class="input"
+              name="workOrderStatus"
+              type="text"
+              value="${cityssm.escapeHTML(workOrderStatus.workOrderStatus)}"
+              maxlength="100"
+              aria-label="Work Order Status"
+              required
+            />
           </form>
+        </td>
+        <td>
+          <input
+            class="input"
+            name="workOrderStatusIconClass"
+            type="text"
+            value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusIconClass)}"
+            maxlength="100"
+            placeholder="fa-circle"
+            aria-label="Work Order Status Icon Class"
+            required
+            form="${cityssm.escapeHTML(formId)}"
+          />
+        </td>
+        <td>
+          <input
+            class="input"
+            name="workOrderStatusColor"
+            type="text"
+            value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusColor)}"
+            maxlength="6"
+            pattern="[A-Fa-f0-9]{6}"
+            placeholder="000000"
+            aria-label="Work Order Status Color"
+            required
+            form="${cityssm.escapeHTML(formId)}"
+          />
         </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
+            <div class="control">
+              <button
+                class="button is-success"
+                type="submit"
+                aria-label="Save"
+                form="${cityssm.escapeHTML(formId)}"
+              >
+                <span class="icon"><i class="fa-solid fa-save"></i></span>
+              </button>
+            </div>
             <div class="control">
               ${sunrise.getMoveUpDownButtonFieldHtml(
                 'button--moveWorkOrderStatusUp',
