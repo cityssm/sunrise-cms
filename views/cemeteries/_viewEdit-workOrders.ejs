@@ -15,6 +15,7 @@
     <table class="table is-fullwidth is-striped is-hoverable">
       <thead>
         <tr>
+          <th class="has-width-1"><span class="is-sr-only">Status</span></th>
           <th>Work Order</th>
           <th>Description</th>
           <th>Contracts / Recipients</th>
@@ -24,6 +25,9 @@
       <tbody>
         <% for (const workOrder of relatedOpenWorkOrders) { %>
         <tr>
+          <td class="has-text-centered">
+            <%- include('../work-orders/_status-icon', { workOrder }) %>
+          </td>
           <td>
             <a class="has-text-weight-bold" href="<%= urlPrefix %>/work-orders/<%= workOrder.workOrderId %>">
               <%= workOrder.workOrderNumber %>

@@ -1,0 +1,16 @@
+<%
+const workOrderStatusIconClass = ((workOrder.workOrderStatusIconClass ?? '')
+  .split(/\s+/)
+  .filter((token) => /^fa-[a-zA-Z0-9-]+$/.test(token))
+  .join(' ')) || 'fa-circle'
+const workOrderStatusColor = /^[a-fA-F0-9]{6}$/.test(workOrder.workOrderStatusColor ?? '')
+  ? workOrder.workOrderStatusColor
+  : '000000'
+%>
+<span
+  class="icon is-small"
+  title="<%= workOrder.workOrderStatus ?? '' %>"
+  style="color:#<%= workOrderStatusColor %>"
+>
+  <i class="fa-solid <%= workOrderStatusIconClass %>"></i>
+</span>

@@ -44,6 +44,7 @@ const workOrderCloseDateAlias = settingFunctions.getSettingValue("aliases.workOr
     <table class="table is-fullwidth is-striped is-hoverable">
       <thead>
         <tr>
+          <th class="has-width-1"><span class="is-sr-only">Status</span></th>
           <th>Work Order Number</th>
           <th>Description</th>
           <th>Date</th>
@@ -53,6 +54,9 @@ const workOrderCloseDateAlias = settingFunctions.getSettingValue("aliases.workOr
       <tbody>
         <% for (const workOrder of contract.workOrders) { %>
         <tr>
+          <td class="has-text-centered">
+            <%- include('../work-orders/_status-icon', { workOrder }) %>
+          </td>
           <td>
             <a class="has-text-weight-bold" href="<%= urlPrefix %>/work-orders/<%= workOrder.workOrderId %>">
               <%= workOrder.workOrderNumber %>
