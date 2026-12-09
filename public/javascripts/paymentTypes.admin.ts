@@ -170,44 +170,42 @@ declare const exports: {
 
     for (const paymentType of paymentTypes) {
       const tableRowElement = document.createElement('tr')
+      const formId = `form--paymentType-${paymentType.paymentTypeId.toString()}`
 
       tableRowElement.dataset.paymentTypeId =
         paymentType.paymentTypeId.toString()
 
       tableRowElement.innerHTML = /* html */ `
         <td>
-          <form>
+          <form id="${cityssm.escapeHTML(formId)}">
             <input
               name="paymentTypeId"
               type="hidden"
               value="${cityssm.escapeHTML(paymentType.paymentTypeId.toString())}"
             />
-            <div class="field has-addons">
-              <div class="control is-expanded">
-                <input
-                  class="input"
-                  name="paymentType"
-                  type="text"
-                  value="${cityssm.escapeHTML(paymentType.paymentType)}"
-                  maxlength="100"
-                  aria-label="Payment Type"
-                  required
-                />
-              </div>
-              <div class="control">
-                <button
-                  class="button is-success"
-                  type="submit"
-                  aria-label="Save"
-                >
-                  <span class="icon"><i class="fa-solid fa-save"></i></span>
-                </button>
-              </div>
-            </div>
+            <input
+              class="input"
+              name="paymentType"
+              type="text"
+              value="${cityssm.escapeHTML(paymentType.paymentType)}"
+              maxlength="100"
+              aria-label="Payment Type"
+              required
+            />
           </form>
         </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
+            <div class="control">
+              <button
+                class="button is-success"
+                type="submit"
+                aria-label="Save"
+                form="${cityssm.escapeHTML(formId)}"
+              >
+                <span class="icon"><i class="fa-solid fa-save"></i></span>
+              </button>
+            </div>
             <div class="control">
               ${sunrise.getMoveUpDownButtonFieldHtml(
                 'button--movePaymentTypeUp',

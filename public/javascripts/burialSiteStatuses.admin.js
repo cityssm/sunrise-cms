@@ -101,36 +101,38 @@
         containerElement.replaceChildren();
         for (const burialSiteStatus of burialSiteStatuses) {
             const tableRowElement = document.createElement('tr');
+            const formId = `form--burialSiteStatus-${burialSiteStatus.burialSiteStatusId.toString()}`;
             tableRowElement.dataset.burialSiteStatusId =
                 burialSiteStatus.burialSiteStatusId.toString();
             tableRowElement.innerHTML = `
         <td>
-          <form>
+          <form id="${cityssm.escapeHTML(formId)}">
             <input name="burialSiteStatusId" type="hidden"
               value="${cityssm.escapeHTML(burialSiteStatus.burialSiteStatusId.toString())}"
             />
-            <div class="field has-addons">
-              <div class="control is-expanded">
-                <input
-                  class="input"
-                  name="burialSiteStatus"
-                  type="text"
-                  value="${cityssm.escapeHTML(burialSiteStatus.burialSiteStatus)}"
-                  maxlength="100"
-                  aria-label="Burial Site Status"
-                  required
-                />
-              </div>
-              <div class="control">
-                <button class="button is-success" type="submit" aria-label="Save">
-                  <span class="icon"><i class="fa-solid fa-save"></i></span>
-                </button>
-              </div>
-            </div>
+            <input
+              class="input"
+              name="burialSiteStatus"
+              type="text"
+              value="${cityssm.escapeHTML(burialSiteStatus.burialSiteStatus)}"
+              maxlength="100"
+              aria-label="Burial Site Status"
+              required
+            />
           </form>
         </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
+            <div class="control">
+              <button
+                class="button is-success"
+                type="submit"
+                aria-label="Save"
+                form="${cityssm.escapeHTML(formId)}"
+              >
+                <span class="icon"><i class="fa-solid fa-save"></i></span>
+              </button>
+            </div>
             <div class="control">
               ${sunrise.getMoveUpDownButtonFieldHtml('button--moveBurialSiteStatusUp', 'button--moveBurialSiteStatusDown', false)}
             </div>

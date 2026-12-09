@@ -169,37 +169,39 @@ declare const exports: {
 
     for (const workOrderMilestoneType of workOrderMilestoneTypes) {
       const tableRowElement = document.createElement('tr')
+      const formId = `form--workOrderMilestoneType-${workOrderMilestoneType.workOrderMilestoneTypeId.toString()}`
 
       tableRowElement.dataset.workOrderMilestoneTypeId =
         workOrderMilestoneType.workOrderMilestoneTypeId.toString()
 
       tableRowElement.innerHTML = /* html */ `
         <td>
-          <form>
+          <form id="${cityssm.escapeHTML(formId)}">
             <input name="workOrderMilestoneTypeId" type="hidden"
               value="${cityssm.escapeHTML(workOrderMilestoneType.workOrderMilestoneTypeId.toString())}" />
-            <div class="field has-addons">
-              <div class="control is-expanded">
-                <input
-                  class="input"
-                  name="workOrderMilestoneType"
-                  type="text"
-                  value="${cityssm.escapeHTML(workOrderMilestoneType.workOrderMilestoneType)}"
-                  maxlength="100"
-                  aria-label="Work Order Milestone Type"
-                  required
-                />
-              </div>
-              <div class="control">
-                <button class="button is-success" type="submit" aria-label="Save">
-                  <span class="icon"><i class="fa-solid fa-save"></i></span>
-                </button>
-              </div>
-            </div>
+            <input
+              class="input"
+              name="workOrderMilestoneType"
+              type="text"
+              value="${cityssm.escapeHTML(workOrderMilestoneType.workOrderMilestoneType)}"
+              maxlength="100"
+              aria-label="Work Order Milestone Type"
+              required
+            />
           </form>
         </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
+            <div class="control">
+              <button
+                class="button is-success"
+                type="submit"
+                aria-label="Save"
+                form="${cityssm.escapeHTML(formId)}"
+              >
+                <span class="icon"><i class="fa-solid fa-save"></i></span>
+              </button>
+            </div>
             <div class="control">
               ${sunrise.getMoveUpDownButtonFieldHtml(
                 'button--moveWorkOrderMilestoneTypeUp',
