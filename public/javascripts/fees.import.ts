@@ -48,14 +48,14 @@ declare const exports: {
         tableRow.classList.add('has-background-danger-light')
       }
 
-      const skipCell = tableRow.insertCell()
-      const skipInput = document.createElement('input')
-      skipInput.type = 'checkbox'
-      skipInput.checked = row.skip ?? false
-      skipInput.addEventListener('change', () => {
-        row.skip = skipInput.checked
+      const includeCell = tableRow.insertCell()
+      const includeInput = document.createElement('input')
+      includeInput.type = 'checkbox'
+      includeInput.checked = !(row.skip ?? false)
+      includeInput.addEventListener('change', () => {
+        row.skip = !includeInput.checked
       })
-      skipCell.append(skipInput)
+      includeCell.append(includeInput)
 
       const categoryInput = addInput(tableRow.insertCell(), 'feeCategory')
       categoryInput.value = row.feeCategory

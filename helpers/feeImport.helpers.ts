@@ -35,7 +35,15 @@ function normalizeBoolean(value: unknown): '' | '1' {
       ? `${value}`.trim().toLowerCase()
       : ''
 
-  return ['1', 'on', 'true', 'y', 'yes'].includes(normalizedValue) ? '1' : ''
+  if (['1', 'on', 'true', 'y', 'yes'].includes(normalizedValue)) {
+    return '1'
+  }
+
+  if (['0', 'false', 'n', 'no', 'off'].includes(normalizedValue)) {
+    return ''
+  }
+
+  return ''
 }
 
 export function validateFeeImportRow(row: FeeImportRow): FeeImportRow {

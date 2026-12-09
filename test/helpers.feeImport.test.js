@@ -56,6 +56,41 @@ describe('Fee import helpers', () => {
     assert.deepEqual(row.errors, [])
   })
 
+  it('accepts true and false values case-insensitively', () => {
+    const trueRow = validateFeeImportRow({
+      errors: [],
+      feeAccount: '',
+      feeAmount: '100',
+      feeCategory: 'Services',
+      feeDescription: '',
+      feeName: 'Case True',
+      includeQuantity: 'TrUe',
+      isGroupedFee: 'TRUE',
+      quantityUnit: '',
+      rowNumber: 2,
+      taxPercentage: ''
+    })
+
+    const falseRow = validateFeeImportRow({
+      errors: [],
+      feeAccount: '',
+      feeAmount: '100',
+      feeCategory: 'Services',
+      feeDescription: '',
+      feeName: 'Case False',
+      includeQuantity: 'faLsE',
+      isGroupedFee: 'FALSE',
+      quantityUnit: '',
+      rowNumber: 3,
+      taxPercentage: ''
+    })
+
+    assert.equal(trueRow.includeQuantity, '1')
+    assert.equal(trueRow.isGroupedFee, '1')
+    assert.equal(falseRow.includeQuantity, '')
+    assert.equal(falseRow.isGroupedFee, '')
+  })
+
   it('reports required and invalid numeric fields', () => {
     const row = validateFeeImportRow({
       errors: [],
