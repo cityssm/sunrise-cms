@@ -17,6 +17,8 @@ const baseSql = `
     userFn_dateIntegerToString (w.workOrderCloseDate) AS workOrderCloseDateString,
     w.workOrderStatusId,
     s.workOrderStatus,
+    s.workOrderStatusIconClass,
+    s.workOrderStatusColor,
     w.recordCreate_username,
     w.recordCreate_timeMillis,
     w.recordUpdate_username,

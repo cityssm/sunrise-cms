@@ -30,6 +30,85 @@ declare const exports: {
     containerElement.dataset.workOrderStatuses ?? '[]'
   ) as WorkOrderStatus[]
 
+  function getSafeIconClass(iconClassString: string): string {
+    const iconClass = iconClassString
+      .split(/\s+/)
+      .filter((token) => /^fa-[-0-9A-Za-z]+$/.test(token))
+      .join(' ')
+
+    return iconClass === '' ? 'fa-circle' : iconClass
+  }
+
+  function getSafeColorValue(colorString: string): string {
+    const color = colorString.trim().replace(/^#/, '')
+    return /^[0-9a-f]{6}$/i.test(color) ? color : '000000'
+  }
+
+  function setStatusPreview(
+    iconContainerElement: HTMLElement,
+    iconClassInput: HTMLInputElement,
+    colorInput: HTMLInputElement
+  ): void {
+    const color = getSafeColorValue(colorInput.value)
+    const iconElement = document.createElement('i')
+    iconElement.className = `fa-solid ${getSafeIconClass(iconClassInput.value)}`
+    iconElement.style.color = `#${color}`
+    iconElement.setAttribute('aria-hidden', 'true')
+
+    iconContainerElement.replaceChildren(iconElement)
+  }
+
+  function wireStatusPreview(tableRowElement: ParentNode): void {
+    const iconClassInput = tableRowElement.querySelector<HTMLInputElement>(
+      "input[name='workOrderStatusIconClass']"
+    )
+    const colorInput = tableRowElement.querySelector<HTMLInputElement>(
+      "input[name='workOrderStatusColor']"
+    )
+    const iconContainerElement = tableRowElement.querySelector<HTMLElement>(
+      '.iconPreview--workOrderStatus'
+    )
+
+    if (
+      iconClassInput === null ||
+      colorInput === null ||
+      iconContainerElement === null
+    ) {
+      return
+    }
+
+    const updatePreview = (): void => {
+      setStatusPreview(iconContainerElement, iconClassInput, colorInput)
+    }
+
+    iconClassInput.addEventListener('input', updatePreview, { passive: true })
+    colorInput.addEventListener('input', updatePreview, { passive: true })
+
+    updatePreview()
+  }
+
+  function refreshStatusPreview(tableRowElement: ParentNode): void {
+    const iconClassInput = tableRowElement.querySelector<HTMLInputElement>(
+      "input[name='workOrderStatusIconClass']"
+    )
+    const colorInput = tableRowElement.querySelector<HTMLInputElement>(
+      "input[name='workOrderStatusColor']"
+    )
+    const iconContainerElement = tableRowElement.querySelector<HTMLElement>(
+      '.iconPreview--workOrderStatus'
+    )
+
+    if (
+      iconClassInput === null ||
+      colorInput === null ||
+      iconContainerElement === null
+    ) {
+      return
+    }
+
+    setStatusPreview(iconContainerElement, iconClassInput, colorInput)
+  }
+
   function updateWorkOrderStatus(submitEvent: SubmitEvent): void {
     submitEvent.preventDefault()
 
@@ -152,7 +231,7 @@ declare const exports: {
     if (workOrderStatuses.length === 0) {
       containerElement.innerHTML = /* html */ `
         <tr>
-          <td colspan="2">
+          <td colspan="5">
             <div class="message is-warning">
               <p class="message-body">There are no active work order statuses.</p>
             </div>
@@ -167,44 +246,71 @@ declare const exports: {
 
     for (const workOrderStatus of workOrderStatuses) {
       const tableRowElement = document.createElement('tr')
+      const formId = `form--workOrderStatus-${workOrderStatus.workOrderStatusId.toString()}`
 
       tableRowElement.dataset.workOrderStatusId =
         workOrderStatus.workOrderStatusId.toString()
 
       tableRowElement.innerHTML = /* html */ `
         <td>
-          <form>
+          <form id="${cityssm.escapeHTML(formId)}">
             <input
               name="workOrderStatusId"
               type="hidden"
               value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusId.toString())}"
             />
-            <div class="field has-addons">
-              <div class="control is-expanded">
-                <input
-                  class="input"
-                  name="workOrderStatus"
-                  type="text"
-                  value="${cityssm.escapeHTML(workOrderStatus.workOrderStatus)}"
-                  maxlength="100"
-                  aria-label="Work Order Status"
-                  required
-                />
-              </div>
-              <div class="control">
-                <button
-                  class="button is-success"
-                  type="submit"
-                  aria-label="Save"
-                >
-                  <span class="icon"><i class="fa-solid fa-save"></i></span>
-                </button>
-              </div>
-            </div>
+            <input
+              class="input"
+              name="workOrderStatus"
+              type="text"
+              value="${cityssm.escapeHTML(workOrderStatus.workOrderStatus)}"
+              maxlength="100"
+              aria-label="Work Order Status"
+              required
+            />
           </form>
+        </td>
+        <td>
+          <input
+            class="input"
+            name="workOrderStatusIconClass"
+            type="text"
+            value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusIconClass)}"
+            maxlength="100"
+            placeholder="fa-circle"
+            aria-label="Work Order Status Icon Class"
+            required
+            form="${cityssm.escapeHTML(formId)}"
+          />
+        </td>
+        <td>
+          <input
+            class="input"
+            name="workOrderStatusColor"
+            type="color"
+            value="#${cityssm.escapeHTML(getSafeColorValue(workOrderStatus.workOrderStatusColor))}"
+            aria-label="Work Order Status Color"
+            required
+            form="${cityssm.escapeHTML(formId)}"
+          />
+        </td>
+        <td class="has-text-centered">
+          <span class="icon iconPreview--workOrderStatus">
+            <i class="fa-solid fa-circle" aria-hidden="true"></i>
+          </span>
         </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
+            <div class="control">
+              <button
+                class="button is-success"
+                type="submit"
+                aria-label="Save"
+                form="${cityssm.escapeHTML(formId)}"
+              >
+                <span class="icon"><i class="fa-solid fa-save"></i></span>
+              </button>
+            </div>
             <div class="control">
               ${sunrise.getMoveUpDownButtonFieldHtml(
                 'button--moveWorkOrderStatusUp',
@@ -238,13 +344,17 @@ declare const exports: {
         .querySelector('.button--deleteWorkOrderStatus')
         ?.addEventListener('click', deleteWorkOrderStatus)
 
+      wireStatusPreview(tableRowElement)
+
       containerElement.append(tableRowElement)
     }
   }
 
-  ;(
-    document.querySelector('#form--addWorkOrderStatus') as HTMLFormElement
-  ).addEventListener('submit', (submitEvent: SubmitEvent) => {
+  const addWorkOrderStatusFormElement = document.querySelector(
+    '#form--addWorkOrderStatus'
+  ) as HTMLFormElement
+
+  addWorkOrderStatusFormElement.addEventListener('submit', (submitEvent) => {
     submitEvent.preventDefault()
 
     const formElement = submitEvent.currentTarget as HTMLFormElement
@@ -259,9 +369,14 @@ declare const exports: {
 
         formElement.reset()
         formElement.querySelector('input')?.focus()
+        refreshStatusPreview(formElement.closest('tr') as HTMLTableRowElement)
       }
     )
   })
+
+  wireStatusPreview(
+    addWorkOrderStatusFormElement.closest('tr') as HTMLTableRowElement
+  )
 
   renderWorkOrderStatuses()
 }

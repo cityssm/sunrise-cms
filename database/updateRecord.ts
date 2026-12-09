@@ -12,7 +12,6 @@ type RecordTable =
   | 'BurialSiteStatuses'
   | 'PaymentTypes'
   | 'WorkOrderMilestoneTypes'
-  | 'WorkOrderStatuses'
   | 'WorkOrderTypes'
 
 const recordNameIdColumns = new Map<RecordTable, string[]>([
@@ -22,7 +21,6 @@ const recordNameIdColumns = new Map<RecordTable, string[]>([
     'WorkOrderMilestoneTypes',
     ['workOrderMilestoneType', 'workOrderMilestoneTypeId']
   ],
-  ['WorkOrderStatuses', ['workOrderStatus', 'workOrderStatusId']],
   ['WorkOrderTypes', ['workOrderType', 'workOrderTypeId']]
 ])
 
@@ -33,7 +31,6 @@ const recordAuditInfo = new Map<
       | 'burialSiteStatus'
       | 'paymentType'
       | 'workOrderMilestoneType'
-      | 'workOrderStatus'
       | 'workOrderType'
     recordIdColumn: string
   }
@@ -188,23 +185,6 @@ export function updatePaymentType(
       recordId: paymentTypeId,
       recordName: paymentType,
       recordTable: 'PaymentTypes'
-    },
-    user,
-    connectedDatabase
-  )
-}
-
-export function updateWorkOrderStatus(
-  workOrderStatusId: number | string,
-  workOrderStatus: string,
-  user: User,
-  connectedDatabase?: DatabaseSync
-): boolean {
-  return updateRecord(
-    {
-      recordId: workOrderStatusId,
-      recordName: workOrderStatus,
-      recordTable: 'WorkOrderStatuses'
     },
     user,
     connectedDatabase

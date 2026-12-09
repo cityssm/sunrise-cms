@@ -581,6 +581,8 @@ export type WorkOrder = DatabaseRecord & {
   workOrderCloseDateString?: string
 
   workOrderStatus?: string
+  workOrderStatusColor?: string
+  workOrderStatusIconClass?: string
   workOrderStatusId?: number
 
   workOrderMilestoneCount?: number
@@ -654,6 +656,8 @@ export type WorkOrderType = DatabaseRecord & {
 export type WorkOrderStatus = DatabaseRecord & {
   workOrderStatus: string
   workOrderStatusId: number
+  workOrderStatusColor: string
+  workOrderStatusIconClass: string
 
   orderNumber?: number
 }

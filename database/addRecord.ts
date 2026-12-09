@@ -11,14 +11,12 @@ type RecordTable =
   | 'BurialSiteStatuses'
   | 'PaymentTypes'
   | 'WorkOrderMilestoneTypes'
-  | 'WorkOrderStatuses'
   | 'WorkOrderTypes'
 
 const recordNameColumns = new Map<RecordTable, string>([
   ['BurialSiteStatuses', 'burialSiteStatus'],
   ['PaymentTypes', 'paymentType'],
   ['WorkOrderMilestoneTypes', 'workOrderMilestoneType'],
-  ['WorkOrderStatuses', 'workOrderStatus'],
   ['WorkOrderTypes', 'workOrderType']
 ])
 
@@ -29,7 +27,6 @@ const recordAuditInfo = new Map<
       | 'burialSiteStatus'
       | 'paymentType'
       | 'workOrderMilestoneType'
-      | 'workOrderStatus'
       | 'workOrderType'
     recordIdColumn: string
   }
@@ -48,10 +45,6 @@ const recordAuditInfo = new Map<
       mainRecordType: 'workOrderMilestoneType',
       recordIdColumn: 'workOrderMilestoneTypeId'
     }
-  ],
-  [
-    'WorkOrderStatuses',
-    { mainRecordType: 'workOrderStatus', recordIdColumn: 'workOrderStatusId' }
   ],
   [
     'WorkOrderTypes',
@@ -202,24 +195,6 @@ export function addWorkOrderType(
     {
       recordName: workOrderType,
       recordTable: 'WorkOrderTypes',
-
-      orderNumber
-    },
-    user,
-    connectedDatabase
-  )
-}
-
-export function addWorkOrderStatus(
-  workOrderStatus: string,
-  orderNumber: number | string,
-  user: User,
-  connectedDatabase?: DatabaseSync
-): number {
-  return addRecord(
-    {
-      recordName: workOrderStatus,
-      recordTable: 'WorkOrderStatuses',
 
       orderNumber
     },

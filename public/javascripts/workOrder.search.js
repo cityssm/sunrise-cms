@@ -2,10 +2,26 @@
     const { sunrise } = exports;
     const searchResultsContainerElement = document.querySelector('#container--searchResults');
     const workOrderPrints = JSON.parse(searchResultsContainerElement.dataset.workOrderPrints ?? '[]');
+    const workOrderStatuses = JSON.parse(searchResultsContainerElement.dataset.workOrderStatuses ?? '[]');
     const searchFilterFormElement = document.querySelector('#form--searchFilters');
     const limitElement = document.querySelector('#searchFilter--limit');
     const offsetElement = document.querySelector('#searchFilter--offset');
     const hasWorkOrderTypeFilter = document.querySelector('#searchFilter--workOrderTypeId') !== null;
+    function getWorkOrderStatusIconHtml(workOrder) {
+        const workOrderStatus = workOrderStatuses.find((status) => status.workOrderStatusId === workOrder.workOrderStatusId);
+        const iconClass = (workOrderStatus?.workOrderStatusIconClass ?? '')
+            .split(/\s+/)
+            .filter((token) => /^fa-[-0-9A-Za-z]+$/.test(token))
+            .join(' ');
+        const statusColor = /^[0-9a-f]{6}$/i.test(workOrderStatus?.workOrderStatusColor ?? '')
+            ? (workOrderStatus?.workOrderStatusColor ?? '000000')
+            : '000000';
+        return `
+      <span class="icon is-small" title="${cityssm.escapeHTML(workOrder.workOrderStatus ?? '')}" style="color:#${cityssm.escapeHTML(statusColor)}">
+        <i class="fa-solid ${cityssm.escapeHTML(iconClass === '' ? 'fa-circle' : iconClass)}"></i>
+      </span>
+    `;
+    }
     function buildRelatedLiHtml(workOrder) {
         let relatedHtml = '';
         const workOrderBurialSites = workOrder.workOrderBurialSites ?? [];
@@ -69,31 +85,9 @@
             const relatedHtml = buildRelatedLiHtml(workOrder);
             const resultsRowElement = document.createElement('tr');
             resultsRowElement.classList.add('avoid-page-break');
-            let statusIconHtml;
-            if ((workOrder.workOrderMilestoneOverdueCount ?? 0) > 0) {
-                statusIconHtml = `
-          <span class="icon is-small has-text-warning-light" title="${cityssm.escapeHTML(workOrder.workOrderMilestoneOverdueCount?.toString() ?? '0')} Overdue Milestones">
-            <i class="fa-solid fa-triangle-exclamation" data-fa-glow="10" style="--fa-glow-color:var(--bulma-text)"></i>
-          </span>
-        `;
-            }
-            else if (workOrder.workOrderCloseDate === null) {
-                statusIconHtml = `
-          <span class="icon is-small has-text-success" title="Open">
-            <i class="fa-solid fa-play" data-fa-glow="10" style="--fa-glow-color:var(--bulma-text)"></i>
-          </span>
-        `;
-            }
-            else {
-                statusIconHtml = `
-          <span class="icon is-small has-text-grey-light" title="Closed">
-            <i class="fa-solid fa-stop" data-fa-glow="10" style="--fa-glow-color:var(--bulma-text)"></i>
-          </span>
-        `;
-            }
             resultsRowElement.insertAdjacentHTML('beforeend', `
           <td class="has-text-centered">
-            ${statusIconHtml}<br />
+            ${getWorkOrderStatusIconHtml(workOrder)}<br />
             <span class="is-size-7" title="Work Order Status">
               ${cityssm.escapeHTML(workOrder.workOrderStatus ?? '')}
             </span>

@@ -35,30 +35,27 @@
       </thead>
       <tbody>
         <tr>
-          <td colspan="2">
+          <td>
             <form id="form--addWorkOrderMilestoneType">
-              <div class="field has-addons">
-                <div class="control is-expanded">
-                  <input
-                    class="input"
-                    name="workOrderMilestoneType"
-                    type="text"
-                    maxlength="100"
-                    placeholder="New Milestone Type"
-                    required
-                  />
-                </div>
-                <div class="control">
-                  <button
-                    class="button is-success"
-                    type="submit"
-                    title="Add Work Order Milestone Type"
-                  >
-                    <span class="icon"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                </div>
-              </div>
+              <input
+                class="input"
+                name="workOrderMilestoneType"
+                type="text"
+                maxlength="100"
+                placeholder="New Milestone Type"
+                required
+              />
             </form>
+          </td>
+          <td>
+            <button
+              class="button is-success"
+              type="submit"
+              title="Add Work Order Milestone Type"
+              form="form--addWorkOrderMilestoneType"
+            >
+              <span class="icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
           </td>
         </tr>
       </tbody>

@@ -30,35 +30,64 @@
       <thead>
         <tr>
           <th>Work Order Status</th>
+          <th>Icon Class</th>
+          <th>Color</th>
+          <th class="has-text-centered has-width-1">Preview</th>
           <th class="has-text-centered has-width-1">Options</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td colspan="2">
+          <td>
             <form id="form--addWorkOrderStatus">
-              <div class="field has-addons">
-                <div class="control is-expanded">
-                  <input
-                    class="input"
-                    name="workOrderStatus"
-                    type="text"
-                    maxlength="100"
-                    placeholder="New Work Order Status"
-                    required
-                  />
-                </div>
-                <div class="control">
-                  <button
-                    class="button is-success"
-                    type="submit"
-                    title="Add Work Order Status"
-                  >
-                    <span class="icon"><i class="fa-solid fa-plus"></i></span>
-                  </button>
-                </div>
-              </div>
+              <input
+                class="input"
+                name="workOrderStatus"
+                type="text"
+                maxlength="100"
+                placeholder="New Work Order Status"
+                required
+              />
             </form>
+          </td>
+          <td>
+            <input
+              class="input"
+              name="workOrderStatusIconClass"
+              type="text"
+              value="fa-circle"
+              maxlength="100"
+              placeholder="fa-circle"
+              form="form--addWorkOrderStatus"
+              required
+            />
+          </td>
+          <td>
+            <input
+              class="input"
+              name="workOrderStatusColor"
+              type="color"
+              value="#000000"
+              form="form--addWorkOrderStatus"
+              required
+            />
+          </td>
+          <td class="has-text-centered">
+            <p class="mb-1">
+              <span class="icon iconPreview--workOrderStatus" id="iconPreview--addWorkOrderStatus" style="color:#000000">
+                <i class="fa-solid fa-circle" aria-hidden="true"></i>
+              </span>
+            </p>
+          </td>
+          <td>
+            <button
+              class="button is-success"
+              type="submit"
+              title="Add Work Order Status"
+              form="form--addWorkOrderStatus"
+            >
+              <span class="icon"><i class="fa-solid fa-plus"></i></span>
+            </button>
           </td>
         </tr>
       </tbody>
