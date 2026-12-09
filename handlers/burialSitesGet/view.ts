@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express'
 
 import getBurialSite from '../../database/getBurialSite.js'
+import getWorkOrders from '../../database/getWorkOrders.js'
 import {
   getNextBurialSiteId,
   getPreviousBurialSiteId
@@ -24,11 +25,30 @@ export default async function handler(
   }
 
   const isBurialSiteDeleted = burialSite.recordDelete_timeMillis !== null
+  const relatedOpenWorkOrders = isBurialSiteDeleted
+    ? []
+    : (
+        await getWorkOrders(
+          {
+            burialSiteId: burialSite.burialSiteId,
+            workOrderOpenStatus: 'open'
+          },
+          {
+            limit: -1,
+            offset: 0,
+
+            includeBurialSites: true,
+            includeComments: false,
+            includeMilestones: true
+          }
+        )
+      ).workOrders
 
   response.render('burial-sites/view', {
     headTitle: burialSite.burialSiteName,
 
-    burialSite
+    burialSite,
+    relatedOpenWorkOrders
   })
 
   if (!isBurialSiteDeleted) {
