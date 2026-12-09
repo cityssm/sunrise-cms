@@ -17,10 +17,10 @@ export type DoGetWorkOrderMilestonesResponse = {
   workOrderMilestones: WorkOrderMilestone[]
 }
 
-export default async function handler(
+export default function handler(
   request: Request,
   response: Response<DoGetWorkOrderMilestonesResponse>
-): Promise<void> {
+): void {
   const workOrderMilestones = getWorkOrderMilestones(
     request.body as WorkOrderMilestoneFilters,
     {

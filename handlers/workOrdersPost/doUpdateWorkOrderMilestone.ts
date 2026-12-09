@@ -26,14 +26,14 @@ export type DoUpdateWorkOrderMilestoneResponse =
       workOrderMilestones: WorkOrderMilestone[]
     }
 
-export default async function handler(
+export default function handler(
   request: Request<
     unknown,
     unknown,
     UpdateWorkOrderMilestoneForm & { workOrderId: string }
   >,
   response: Response<DoUpdateWorkOrderMilestoneResponse>
-): Promise<void> {
+): void {
   let database: DatabaseSync | undefined
 
   try {

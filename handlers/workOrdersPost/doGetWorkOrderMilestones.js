@@ -2,7 +2,7 @@ import { dateToString } from '@cityssm/utils-datetime';
 import getWorkOrderMilestones from '../../database/getWorkOrderMilestones.js';
 import { getWorkOrderWorkDayRanges } from '../../helpers/settings.helpers.js';
 import { getUpcomingStatHolidays, getWorkOrderStatHolidaySettings } from '../../helpers/statHolidays.helpers.js';
-export default async function handler(request, response) {
+export default function handler(request, response) {
     const workOrderMilestones = getWorkOrderMilestones(request.body, {
         includeWorkOrders: true,
         orderBy: 'date'

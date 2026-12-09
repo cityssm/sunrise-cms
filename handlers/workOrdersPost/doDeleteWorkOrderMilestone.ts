@@ -17,14 +17,14 @@ export type DoDeleteWorkOrderMilestoneResponse =
   | { errorMessage: string; success: false }
   | { success: true; workOrderMilestones: WorkOrderMilestone[] }
 
-export default async function handler(
+export default function handler(
   request: Request<
     unknown,
     unknown,
     { workOrderId: string; workOrderMilestoneId: string }
   >,
   response: Response<DoDeleteWorkOrderMilestoneResponse>
-): Promise<void> {
+): void {
   let database: DatabaseSync | undefined
 
   try {

@@ -4,7 +4,7 @@ import updateWorkOrderMilestone from '../../database/updateWorkOrderMilestone.js
 import { DEBUG_NAMESPACE } from '../../debug.config.js';
 import { getDatabaseConnection } from '../../helpers/database.helpers.js';
 const debug = debuglog(`${DEBUG_NAMESPACE}:handlers:workOrders:doUpdateWorkOrderMilestone`);
-export default async function handler(request, response) {
+export default function handler(request, response) {
     let database;
     try {
         database = getDatabaseConnection();

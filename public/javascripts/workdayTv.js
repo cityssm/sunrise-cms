@@ -162,7 +162,7 @@
             left: targetElement.offsetLeft - workOrdersElement.offsetLeft
         });
     }
-    async function refreshData() {
+    function refreshData() {
         cityssm.postJSON(apiUrl, {}, (responseJson) => {
             dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`;
             dateLabelElement.classList.toggle('is-not-today', !responseJson.hasTodayWorkdayDate);
@@ -184,12 +184,12 @@
         });
     }
     updateClock();
-    void refreshData();
+    refreshData();
     setInterval(updateClock, 1000);
     const dataRefreshInterval = 60_000;
     const autoScrollInterval = 9000;
     setInterval(() => {
-        void refreshData();
+        refreshData();
     }, dataRefreshInterval);
     setInterval(autoScrollWorkOrders, autoScrollInterval);
 }

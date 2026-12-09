@@ -258,7 +258,7 @@ declare const cityssm: CityssmGlobal
     })
   }
 
-  async function refreshData() {
+  function refreshData() {
     cityssm.postJSON(apiUrl, {}, (responseJson: WorkdayTvDataResponse) => {
       dateLabelElement.textContent = `${responseJson.workdayDateLabel} · ${responseJson.workdayDateString}`
       dateLabelElement.classList.toggle(
@@ -287,7 +287,7 @@ declare const cityssm: CityssmGlobal
   }
 
   updateClock()
-  void refreshData()
+  refreshData()
 
   setInterval(updateClock, 1000)
 
@@ -295,7 +295,7 @@ declare const cityssm: CityssmGlobal
   const autoScrollInterval = 9000
 
   setInterval(() => {
-    void refreshData()
+    refreshData()
   }, dataRefreshInterval)
 
   setInterval(autoScrollWorkOrders, autoScrollInterval)
