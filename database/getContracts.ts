@@ -32,6 +32,7 @@ import getContractTransactions from './getContractTransactions.js'
 
 export type GetContractsFilters = {
   contractNumber?: string
+  searchValue?: string
 
   feeId?: number | string
   fees?: '' | 'hasFees' | 'noFees'
@@ -390,6 +391,41 @@ function buildWhereClause(filters: GetContractsFilters): {
 } {
   let sqlWhereClause = ' where c.recordDelete_timeMillis IS NULL'
   const sqlParameters: SQLInputValue[] = []
+
+  /*
+   * General Search
+   */
+
+  if (
+    filters.searchValue !== undefined &&
+    (filters.searchValue ?? '').trim() !== ''
+  ) {
+    const usedPieces = new Set<string>()
+
+    for (const searchPiece of filters.searchValue.toLowerCase().split(' ')) {
+      if (searchPiece === '' || usedPieces.has(searchPiece)) {
+        continue
+      }
+
+      usedPieces.add(searchPiece)
+      sqlWhereClause += /* sql */ `
+        AND (
+          INSTR(LOWER(c.contractNumber), ?) > 0
+          OR INSTR(LOWER(IFNULL(b.burialSiteName, '')), ?) > 0
+          OR INSTR(LOWER(IFNULL(c.purchaserName, '')), ?) > 0
+          OR c.contractId IN (
+            SELECT
+              contractId
+            FROM
+              ContractInterments ci
+            WHERE
+              INSTR(LOWER(IFNULL(ci.deceasedName, '')), ?) > 0
+          )
+        )
+      `
+      sqlParameters.push(searchPiece, searchPiece, searchPiece, searchPiece)
+    }
+  }
 
   /*
    * Contract Number

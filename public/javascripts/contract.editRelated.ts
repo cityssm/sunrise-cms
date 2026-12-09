@@ -295,6 +295,12 @@ declare const exports: {
               anchorElement.className = 'panel-block is-block is-size-7'
               anchorElement.dataset.contractId = contract.contractId.toString()
 
+              const contractEndDateHtml =
+                '<br />' +
+                ((contract.contractEndDateString ?? '') === ''
+                  ? '<span class="has-text-grey">(No End Date)</span>'
+                  : cityssm.escapeHTML(contract.contractEndDateString ?? ''))
+
               // eslint-disable-next-line browser-security/no-innerhtml
               anchorElement.innerHTML = /* html */ `
                 <div class="columns">
@@ -306,14 +312,14 @@ declare const exports: {
                     #${cityssm.escapeHTML(contract.contractNumber)}
                   </div>
                   <div class="column">
-                    ${cityssm.escapeHTML(contract.contractStartDateString)}
+                    ${cityssm.escapeHTML(contract.burialSiteName ?? '(No Burial Site)')}
                   </div>
                   <div class="column">
-                    ${
-                      contract.contractEndDateString
-                        ? cityssm.escapeHTML(contract.contractEndDateString)
-                        : '<span class="has-text-grey">(No End Date)</span>'
-                    }
+                    <span title="Contract Start Date">
+                      <i class="fa-solid fa-play"></i>
+                      ${cityssm.escapeHTML(contract.contractStartDateString)}
+                    </span>
+                    ${contractEndDateIsAvailable ? contractEndDateHtml : ''}
                   </div>
                   <div class="column">
                     ${intermentsHtml}
@@ -344,15 +350,15 @@ declare const exports: {
             ) as HTMLInputElement
           ).value = contractId
 
-          const burialSiteNameElement = formElement.querySelector(
-            '#relatedContractSelect--burialSiteName'
+          const searchValueElement = formElement.querySelector(
+            '#relatedContractSelect--searchValue'
           ) as HTMLInputElement
 
           const burialSiteIdElement = document.querySelector(
             '#contract--burialSiteId'
           ) as HTMLInputElement
 
-          burialSiteNameElement.value =
+          searchValueElement.value =
             burialSiteIdElement.value === ''
               ? ''
               : (
@@ -361,7 +367,7 @@ declare const exports: {
                   ) as HTMLInputElement
                 ).value
 
-          burialSiteNameElement.addEventListener('change', loadContracts)
+          searchValueElement.addEventListener('change', loadContracts)
 
           loadContracts()
         },
@@ -369,10 +375,6 @@ declare const exports: {
           bulmaJS.toggleHtmlClipped()
 
           closeModalFunction = _closeModalFunction
-
-          _modalElement
-            .querySelector('#relatedContractSelect--burialSiteNameSearchType')
-            ?.addEventListener('change', loadContracts)
 
           formElement?.addEventListener('submit', loadContracts)
         },

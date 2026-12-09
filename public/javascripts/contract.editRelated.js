@@ -201,6 +201,10 @@
                     const anchorElement = document.createElement('a');
                     anchorElement.className = 'panel-block is-block is-size-7';
                     anchorElement.dataset.contractId = contract.contractId.toString();
+                    const contractEndDateHtml = '<br />' +
+                        ((contract.contractEndDateString ?? '') === ''
+                            ? '<span class="has-text-grey">(No End Date)</span>'
+                            : cityssm.escapeHTML(contract.contractEndDateString ?? ''));
                     anchorElement.innerHTML = `
                 <div class="columns">
                   <div class="column is-narrow">
@@ -211,12 +215,14 @@
                     #${cityssm.escapeHTML(contract.contractNumber)}
                   </div>
                   <div class="column">
-                    ${cityssm.escapeHTML(contract.contractStartDateString)}
+                    ${cityssm.escapeHTML(contract.burialSiteName ?? '(No Burial Site)')}
                   </div>
                   <div class="column">
-                    ${contract.contractEndDateString
-                        ? cityssm.escapeHTML(contract.contractEndDateString)
-                        : '<span class="has-text-grey">(No End Date)</span>'}
+                    <span title="Contract Start Date">
+                      <i class="fa-solid fa-play"></i>
+                      ${cityssm.escapeHTML(contract.contractStartDateString)}
+                    </span>
+                    ${contractEndDateIsAvailable ? contractEndDateHtml : ''}
                   </div>
                   <div class="column">
                     ${intermentsHtml}
@@ -234,21 +240,18 @@
                 formElement = modalElement.querySelector('form');
                 formElement.querySelector('#relatedContractSelect--notContractId').value = contractId;
                 formElement.querySelector('#relatedContractSelect--notRelatedContractId').value = contractId;
-                const burialSiteNameElement = formElement.querySelector('#relatedContractSelect--burialSiteName');
+                const searchValueElement = formElement.querySelector('#relatedContractSelect--searchValue');
                 const burialSiteIdElement = document.querySelector('#contract--burialSiteId');
-                burialSiteNameElement.value =
+                searchValueElement.value =
                     burialSiteIdElement.value === ''
                         ? ''
                         : document.querySelector('#contract--burialSiteName').value;
-                burialSiteNameElement.addEventListener('change', loadContracts);
+                searchValueElement.addEventListener('change', loadContracts);
                 loadContracts();
             },
             onshown(_modalElement, _closeModalFunction) {
                 bulmaJS.toggleHtmlClipped();
                 closeModalFunction = _closeModalFunction;
-                _modalElement
-                    .querySelector('#relatedContractSelect--burialSiteNameSearchType')
-                    ?.addEventListener('change', loadContracts);
                 formElement?.addEventListener('submit', loadContracts);
             },
             onremoved() {

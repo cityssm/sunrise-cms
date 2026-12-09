@@ -152,6 +152,14 @@ await describe('database/contracts', async () => {
       }
     })
 
+    await it('executes with general search value', async () => {
+      try {
+        await getContracts({ searchValue: 'test' }, options, database)
+      } catch (error) {
+        assert.fail(`getContracts() threw an error: ${error}`)
+      }
+    })
+
     await it('executes with burialSiteId filter', async () => {
       try {
         await getContracts({ burialSiteId: '1' }, options, database)
