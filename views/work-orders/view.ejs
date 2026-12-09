@@ -185,6 +185,8 @@
 
 <div class="columns is-desktop">
   <div class="column">
+    <% const workOrderStatusIconClass = ((workOrder.workOrderStatusIconClass ?? '').split(/\s+/).filter((token) => /^fa-[a-zA-Z0-9-]+$/.test(token)).join(' ') || 'fa-circle') %>
+    <% const workOrderStatusColor = /^[a-fA-F0-9]{6}$/.test(workOrder.workOrderStatusColor ?? '') ? workOrder.workOrderStatusColor : '000000' %>
     <div class="panel">
       <div class="panel-block is-block">
         <div class="columns">
@@ -195,6 +197,9 @@
             </p>
             <p class="mb-2">
               <strong><%= t('workOrders.workOrderStatus') %></strong><br />
+              <span class="icon mr-1" style="color:#<%= workOrderStatusColor %>">
+                <i class="fa-solid <%= workOrderStatusIconClass %>"></i>
+              </span>
               <%= workOrder.workOrderStatus %>
             </p>
             <p>

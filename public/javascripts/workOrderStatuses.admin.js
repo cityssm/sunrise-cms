@@ -2,6 +2,46 @@
     const { sunrise } = exports;
     const containerElement = document.querySelector('#container--workOrderStatuses');
     let workOrderStatuses = JSON.parse(containerElement.dataset.workOrderStatuses ?? '[]');
+    function getSafeIconClass(iconClassString) {
+        const iconClass = iconClassString
+            .split(/\s+/)
+            .filter((token) => /^fa-[a-zA-Z0-9-]+$/.test(token))
+            .join(' ');
+        return iconClass === '' ? 'fa-circle' : iconClass;
+    }
+    function getSafeColorValue(colorString) {
+        const color = colorString.trim().replace(/^#/, '');
+        return /^[a-fA-F0-9]{6}$/.test(color) ? color : '000000';
+    }
+    function setStatusPreview(iconElement, iconClassInput, colorInput) {
+        iconElement.className = `fa-solid ${getSafeIconClass(iconClassInput.value)}`;
+        iconElement.style.color = `#${getSafeColorValue(colorInput.value)}`;
+    }
+    function wireStatusPreview(tableRowElement) {
+        const iconClassInput = tableRowElement.querySelector("input[name='workOrderStatusIconClass']");
+        const colorInput = tableRowElement.querySelector("input[name='workOrderStatusColor']");
+        const iconElement = tableRowElement.querySelector('.iconPreview--workOrderStatus');
+        if (iconClassInput === null ||
+            colorInput === null ||
+            iconElement === null) {
+            return;
+        }
+        const updatePreview = () => setStatusPreview(iconElement, iconClassInput, colorInput);
+        iconClassInput.addEventListener('input', updatePreview, { passive: true });
+        colorInput.addEventListener('input', updatePreview, { passive: true });
+        updatePreview();
+    }
+    function refreshStatusPreview(tableRowElement) {
+        const iconClassInput = tableRowElement.querySelector("input[name='workOrderStatusIconClass']");
+        const colorInput = tableRowElement.querySelector("input[name='workOrderStatusColor']");
+        const iconElement = tableRowElement.querySelector('.iconPreview--workOrderStatus');
+        if (iconClassInput === null ||
+            colorInput === null ||
+            iconElement === null) {
+            return;
+        }
+        setStatusPreview(iconElement, iconClassInput, colorInput);
+    }
     function updateWorkOrderStatus(submitEvent) {
         submitEvent.preventDefault();
         cityssm.postJSON(`${sunrise.urlPrefix}/admin/doUpdateWorkOrderStatus`, submitEvent.currentTarget, (responseJSON) => {
@@ -140,11 +180,8 @@
           <input
             class="input"
             name="workOrderStatusColor"
-            type="text"
-            value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusColor)}"
-            maxlength="6"
-            pattern="[A-Fa-f0-9]{6}"
-            placeholder="000000"
+            type="color"
+            value="#${cityssm.escapeHTML(getSafeColorValue(workOrderStatus.workOrderStatusColor))}"
             aria-label="Work Order Status Color"
             required
             form="${cityssm.escapeHTML(formId)}"
@@ -152,6 +189,11 @@
         </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
+            <div class="control">
+              <span class="icon">
+                <i class="fa-solid fa-circle iconPreview--workOrderStatus" aria-hidden="true"></i>
+              </span>
+            </div>
             <div class="control">
               <button
                 class="button is-success"
@@ -186,11 +228,12 @@
             tableRowElement
                 .querySelector('.button--deleteWorkOrderStatus')
                 ?.addEventListener('click', deleteWorkOrderStatus);
+            wireStatusPreview(tableRowElement);
             containerElement.append(tableRowElement);
         }
     }
-    ;
-    document.querySelector('#form--addWorkOrderStatus').addEventListener('submit', (submitEvent) => {
+    const addWorkOrderStatusFormElement = document.querySelector('#form--addWorkOrderStatus');
+    addWorkOrderStatusFormElement.addEventListener('submit', (submitEvent) => {
         submitEvent.preventDefault();
         const formElement = submitEvent.currentTarget;
         cityssm.postJSON(`${sunrise.urlPrefix}/admin/doAddWorkOrderStatus`, formElement, (responseJSON) => {
@@ -198,7 +241,9 @@
             renderWorkOrderStatuses();
             formElement.reset();
             formElement.querySelector('input')?.focus();
+            refreshStatusPreview(formElement.closest('tr'));
         });
     });
+    wireStatusPreview(addWorkOrderStatusFormElement.closest('tr'));
     renderWorkOrderStatuses();
 }

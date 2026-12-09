@@ -65,16 +65,19 @@
             <input
               class="input"
               name="workOrderStatusColor"
-              type="text"
-              maxlength="6"
-              pattern="[A-Fa-f0-9]{6}"
+              type="color"
               placeholder="000000"
-              value="000000"
+              value="#000000"
               required
               form="form--addWorkOrderStatus"
             />
           </td>
           <td class="has-text-centered">
+            <p class="mb-1">
+              <span class="icon">
+                <i class="fa-solid fa-circle" id="iconPreview--addWorkOrderStatus" style="color:#000000"></i>
+              </span>
+            </p>
             <button
               class="button is-success"
               type="submit"
