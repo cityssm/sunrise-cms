@@ -113,12 +113,60 @@ export function updatePaymentType(paymentTypeId, paymentType, user, connectedDat
         recordTable: 'PaymentTypes'
     }, user, connectedDatabase);
 }
-export function updateWorkOrderStatus(workOrderStatusId, workOrderStatus, user, connectedDatabase) {
-    return updateRecord({
-        recordId: workOrderStatusId,
-        recordName: workOrderStatus,
-        recordTable: 'WorkOrderStatuses'
-    }, user, connectedDatabase);
+export function updateWorkOrderStatus(workOrderStatusId, workOrderStatus, workOrderStatusIconClass, workOrderStatusColor, user, connectedDatabase) {
+    const database = connectedDatabase ?? getDatabaseConnection();
+    const recordBefore = isAuditLoggingEnabled
+        ? database
+            .prepare(`
+          SELECT
+            *
+          FROM
+            WorkOrderStatuses
+          WHERE
+            workOrderStatusId = ?
+            AND recordDelete_timeMillis IS NULL
+        `)
+            .get(workOrderStatusId)
+        : undefined;
+    const result = database
+        .prepare(`
+      UPDATE WorkOrderStatuses
+      SET
+        workOrderStatus = ?,
+        workOrderStatusIconClass = ?,
+        workOrderStatusColor = ?,
+        recordUpdate_username = ?,
+        recordUpdate_timeMillis = ?
+      WHERE
+        recordDelete_timeMillis IS NULL
+        AND workOrderStatusId = ?
+    `)
+        .run(workOrderStatus, workOrderStatusIconClass, workOrderStatusColor, user.username, Date.now(), workOrderStatusId);
+    if (isAuditLoggingEnabled && result.changes > 0) {
+        const recordAfter = database
+            .prepare(`
+        SELECT
+          *
+        FROM
+          WorkOrderStatuses
+        WHERE
+          workOrderStatusId = ?
+      `)
+            .get(workOrderStatusId);
+        const differences = getObjectDifference(recordBefore, recordAfter);
+        if (differences.length > 0) {
+            createAuditLogEntries({
+                mainRecordId: workOrderStatusId,
+                mainRecordType: 'workOrderStatus',
+                updateTable: 'WorkOrderStatuses'
+            }, differences, user, database);
+        }
+    }
+    if (connectedDatabase === undefined) {
+        database.close();
+    }
+    clearCacheByTableName('WorkOrderStatuses');
+    return result.changes > 0;
 }
 export function updateWorkOrderType(workOrderTypeId, workOrderType, user, connectedDatabase) {
     return updateRecord({

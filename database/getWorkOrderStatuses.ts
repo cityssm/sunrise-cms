@@ -15,6 +15,8 @@ export default function getWorkOrderStatuses(
       SELECT
         workOrderStatusId,
         workOrderStatus,
+        workOrderStatusIconClass,
+        workOrderStatusColor,
         orderNumber
       FROM
         WorkOrderStatuses

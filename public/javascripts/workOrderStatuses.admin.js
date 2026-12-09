@@ -89,7 +89,7 @@
         if (workOrderStatuses.length === 0) {
             containerElement.innerHTML = `
         <tr>
-          <td colspan="2">
+          <td colspan="4">
             <div class="message is-warning">
               <p class="message-body">There are no active work order statuses.</p>
             </div>
@@ -120,6 +120,31 @@
                   value="${cityssm.escapeHTML(workOrderStatus.workOrderStatus)}"
                   maxlength="100"
                   aria-label="Work Order Status"
+                  required
+                />
+              </div>
+              <div class="control is-expanded">
+                <input
+                  class="input"
+                  name="workOrderStatusIconClass"
+                  type="text"
+                  value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusIconClass)}"
+                  maxlength="100"
+                  placeholder="fa-circle"
+                  aria-label="Work Order Status Icon Class"
+                  required
+                />
+              </div>
+              <div class="control is-expanded">
+                <input
+                  class="input"
+                  name="workOrderStatusColor"
+                  type="text"
+                  value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusColor)}"
+                  maxlength="6"
+                  pattern="[A-Fa-f0-9]{6}"
+                  placeholder="000000"
+                  aria-label="Work Order Status Color"
                   required
                 />
               </div>

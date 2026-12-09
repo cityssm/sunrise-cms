@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 import addBurialSite from '../database/addBurialSite.js';
 import addCemetery from '../database/addCemetery.js';
 import addContract from '../database/addContract.js';
+import { addWorkOrderStatus } from '../database/addRecord.js';
 import addWorkOrder from '../database/addWorkOrder.js';
 import addWorkOrderBurialSite from '../database/addWorkOrderBurialSite.js';
 import addWorkOrderComment from '../database/addWorkOrderComment.js';
@@ -17,12 +18,14 @@ import { getFuneralHomesWithCounts } from '../database/getFuneralHomes.js';
 import getWorkOrder from '../database/getWorkOrder.js';
 import getWorkOrderComments from '../database/getWorkOrderComments.js';
 import getWorkOrderMilestones from '../database/getWorkOrderMilestones.js';
+import getWorkOrderStatuses from '../database/getWorkOrderStatuses.js';
 import getWorkOrders from '../database/getWorkOrders.js';
 import reopenWorkOrder from '../database/reopenWorkOrder.js';
 import reopenWorkOrderMilestone from '../database/reopenWorkOrderMilestone.js';
 import updateWorkOrder from '../database/updateWorkOrder.js';
 import updateWorkOrderComment from '../database/updateWorkOrderComment.js';
 import updateWorkOrderMilestone from '../database/updateWorkOrderMilestone.js';
+import { updateWorkOrderStatus } from '../database/updateRecord.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 const testUser = {
     username: 'testUser',
@@ -131,6 +134,22 @@ await describe('database/workOrders', async () => {
             if (firstFuneralHome !== undefined) {
                 assert.strictEqual(typeof firstFuneralHome.openWorkOrderCount, 'number', 'Expected openWorkOrderCount to be a number');
             }
+        });
+    });
+    await describe('Work Order Status Settings', async () => {
+        let workOrderStatusId;
+        await it('adds a work order status with icon and color', () => {
+            workOrderStatusId = addWorkOrderStatus('Status Style Test', -1, 'fa-hourglass', '112233', testUser, database);
+            const workOrderStatus = getWorkOrderStatuses(database).find((status) => status.workOrderStatusId === workOrderStatusId);
+            assert.strictEqual(workOrderStatus?.workOrderStatusIconClass, 'fa-hourglass');
+            assert.strictEqual(workOrderStatus?.workOrderStatusColor, '112233');
+        });
+        await it('updates a work order status icon and color', () => {
+            const success = updateWorkOrderStatus(workOrderStatusId, 'Status Style Test Updated', 'fa-bell', '445566', testUser, database);
+            assert.ok(success, 'Expected updateWorkOrderStatus() to succeed');
+            const workOrderStatus = getWorkOrderStatuses(database).find((status) => status.workOrderStatusId === workOrderStatusId);
+            assert.strictEqual(workOrderStatus?.workOrderStatusIconClass, 'fa-bell');
+            assert.strictEqual(workOrderStatus?.workOrderStatusColor, '445566');
         });
     });
     await describe('Work Order Workflow', async () => {

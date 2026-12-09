@@ -639,6 +639,8 @@ const sqlCreateStatements = [
     CREATE TABLE IF NOT EXISTS WorkOrderStatuses (
       workOrderStatusId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
       workOrderStatus VARCHAR(100) NOT NULL,
+      workOrderStatusIconClass VARCHAR(100) NOT NULL DEFAULT 'fa-circle',
+      workOrderStatusColor CHAR(6) NOT NULL DEFAULT '000000',
       orderNumber smallint NOT NULL DEFAULT 0,
       ${recordColumns}
     )
@@ -1329,11 +1331,46 @@ export function initializeData(connectedDatabase?: DatabaseSync): void {
 
   if (workOrderStatuses.length === 0) {
     debug('No work order statuses found, adding default statuses.')
-    addWorkOrderStatus('Entered', 1, initializingUser, connectedDatabase)
-    addWorkOrderStatus('Scheduled', 2, initializingUser, connectedDatabase)
-    addWorkOrderStatus('Revised', 3, initializingUser, connectedDatabase)
-    addWorkOrderStatus('No Show', 4, initializingUser, connectedDatabase)
-    addWorkOrderStatus('Cancelled', 5, initializingUser, connectedDatabase)
+    addWorkOrderStatus(
+      'Entered',
+      1,
+      'fa-circle',
+      '000000',
+      initializingUser,
+      connectedDatabase
+    )
+    addWorkOrderStatus(
+      'Scheduled',
+      2,
+      'fa-circle',
+      '000000',
+      initializingUser,
+      connectedDatabase
+    )
+    addWorkOrderStatus(
+      'Revised',
+      3,
+      'fa-circle',
+      '000000',
+      initializingUser,
+      connectedDatabase
+    )
+    addWorkOrderStatus(
+      'No Show',
+      4,
+      'fa-circle',
+      '000000',
+      initializingUser,
+      connectedDatabase
+    )
+    addWorkOrderStatus(
+      'Cancelled',
+      5,
+      'fa-circle',
+      '000000',
+      initializingUser,
+      connectedDatabase
+    )
   }
 
   // Work Order Milestone Types

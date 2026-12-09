@@ -7,6 +7,8 @@ export default function getWorkOrderStatuses(connectedDatabase) {
       SELECT
         workOrderStatusId,
         workOrderStatus,
+        workOrderStatusIconClass,
+        workOrderStatusColor,
         orderNumber
       FROM
         WorkOrderStatuses

@@ -9,17 +9,38 @@ export type DoUpdateWorkOrderStatusResponse = {
   workOrderStatuses: WorkOrderStatus[]
 }
 
+function sanitizeWorkOrderStatusIconClass(
+  workOrderStatusIconClass: string | undefined
+): string {
+  const iconClass = (workOrderStatusIconClass ?? '').trim()
+  return iconClass === '' ? 'fa-circle' : iconClass
+}
+
+function sanitizeWorkOrderStatusColor(
+  workOrderStatusColor: string | undefined
+): string {
+  const color = (workOrderStatusColor ?? '').trim().replace(/^#/, '')
+  return /^[a-fA-F0-9]{6}$/.test(color) ? color : '000000'
+}
+
 export default function handler(
   request: Request<
     unknown,
     unknown,
-    { workOrderStatus: string; workOrderStatusId: string }
+    {
+      workOrderStatus: string
+      workOrderStatusColor?: string
+      workOrderStatusIconClass?: string
+      workOrderStatusId: string
+    }
   >,
   response: Response<DoUpdateWorkOrderStatusResponse>
 ): void {
   const success = updateWorkOrderStatus(
     request.body.workOrderStatusId,
     request.body.workOrderStatus,
+    sanitizeWorkOrderStatusIconClass(request.body.workOrderStatusIconClass),
+    sanitizeWorkOrderStatusColor(request.body.workOrderStatusColor),
     request.session.user as User
   )
 

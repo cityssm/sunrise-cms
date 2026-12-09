@@ -30,12 +30,14 @@
       <thead>
         <tr>
           <th>Work Order Status</th>
+          <th>Icon Class</th>
+          <th>Color</th>
           <th class="has-text-centered has-width-1">Options</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td colspan="2">
+          <td colspan="4">
             <form id="form--addWorkOrderStatus">
               <div class="field has-addons">
                 <div class="control is-expanded">
@@ -45,6 +47,29 @@
                     type="text"
                     maxlength="100"
                     placeholder="New Work Order Status"
+                    required
+                  />
+                </div>
+                <div class="control is-expanded">
+                  <input
+                    class="input"
+                    name="workOrderStatusIconClass"
+                    type="text"
+                    maxlength="100"
+                    placeholder="fa-circle"
+                    value="fa-circle"
+                    required
+                  />
+                </div>
+                <div class="control is-expanded">
+                  <input
+                    class="input"
+                    name="workOrderStatusColor"
+                    type="text"
+                    maxlength="6"
+                    pattern="[A-Fa-f0-9]{6}"
+                    placeholder="000000"
+                    value="000000"
                     required
                   />
                 </div>
