@@ -5,13 +5,13 @@
     function getSafeIconClass(iconClassString) {
         const iconClass = iconClassString
             .split(/\s+/)
-            .filter((token) => /^fa-[a-zA-Z0-9-]+$/.test(token))
+            .filter((token) => /^fa-[-0-9A-Za-z]+$/.test(token))
             .join(' ');
         return iconClass === '' ? 'fa-circle' : iconClass;
     }
     function getSafeColorValue(colorString) {
         const color = colorString.trim().replace(/^#/, '');
-        return /^[a-fA-F0-9]{6}$/.test(color) ? color : '000000';
+        return /^[0-9a-f]{6}$/i.test(color) ? color : '000000';
     }
     function setStatusPreview(iconContainerElement, iconClassInput, colorInput) {
         const color = getSafeColorValue(colorInput.value);
@@ -30,7 +30,9 @@
             iconContainerElement === null) {
             return;
         }
-        const updatePreview = () => setStatusPreview(iconContainerElement, iconClassInput, colorInput);
+        const updatePreview = () => {
+            setStatusPreview(iconContainerElement, iconClassInput, colorInput);
+        };
         iconClassInput.addEventListener('input', updatePreview, { passive: true });
         colorInput.addEventListener('input', updatePreview, { passive: true });
         updatePreview();

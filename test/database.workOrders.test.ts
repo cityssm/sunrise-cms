@@ -6,12 +6,12 @@ import { after, before, describe, it } from 'node:test'
 import addBurialSite from '../database/addBurialSite.js'
 import addCemetery from '../database/addCemetery.js'
 import addContract from '../database/addContract.js'
-import { addWorkOrderStatus } from '../database/addRecord.js'
 import addWorkOrder from '../database/addWorkOrder.js'
 import addWorkOrderBurialSite from '../database/addWorkOrderBurialSite.js'
 import addWorkOrderComment from '../database/addWorkOrderComment.js'
 import addWorkOrderContract from '../database/addWorkOrderContract.js'
 import addWorkOrderMilestone from '../database/addWorkOrderMilestone.js'
+import addWorkOrderStatus from '../database/addWorkOrderStatus.js'
 import closeWorkOrder from '../database/closeWorkOrder.js'
 import completeWorkOrderMilestone from '../database/completeWorkOrderMilestone.js'
 import deleteWorkOrderBurialSite from '../database/deleteWorkOrderBurialSite.js'
@@ -21,16 +21,16 @@ import { getFuneralHomesWithCounts } from '../database/getFuneralHomes.js'
 import getWorkOrder from '../database/getWorkOrder.js'
 import getWorkOrderComments from '../database/getWorkOrderComments.js'
 import getWorkOrderMilestones from '../database/getWorkOrderMilestones.js'
-import getWorkOrderStatuses from '../database/getWorkOrderStatuses.js'
 import getWorkOrders, {
   type GetWorkOrdersOptions
 } from '../database/getWorkOrders.js'
+import getWorkOrderStatuses from '../database/getWorkOrderStatuses.js'
 import reopenWorkOrder from '../database/reopenWorkOrder.js'
 import reopenWorkOrderMilestone from '../database/reopenWorkOrderMilestone.js'
 import updateWorkOrder from '../database/updateWorkOrder.js'
 import updateWorkOrderComment from '../database/updateWorkOrderComment.js'
 import updateWorkOrderMilestone from '../database/updateWorkOrderMilestone.js'
-import { updateWorkOrderStatus } from '../database/updateRecord.js'
+import updateWorkOrderStatus from '../database/updateWorkOrderStatus.js'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'
 
 const testUser: User = {
@@ -219,7 +219,10 @@ await describe('database/workOrders', async () => {
         (status) => status.workOrderStatusId === workOrderStatusId
       )
 
-      assert.strictEqual(workOrderStatus?.workOrderStatusIconClass, 'fa-hourglass')
+      assert.strictEqual(
+        workOrderStatus?.workOrderStatusIconClass,
+        'fa-hourglass'
+      )
       assert.strictEqual(workOrderStatus?.workOrderStatusColor, '112233')
     })
 

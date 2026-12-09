@@ -14,14 +14,18 @@ export default function upgradeToVersion7(database: DatabaseSync): 7 {
   try {
     database.exec('BEGIN')
 
-    if (!hasTableColumn(database, 'WorkOrderStatuses', 'workOrderStatusIconClass')) {
+    if (
+      !hasTableColumn(database, 'WorkOrderStatuses', 'workOrderStatusIconClass')
+    ) {
       database.exec(/* sql */ `
         ALTER TABLE WorkOrderStatuses
         ADD COLUMN workOrderStatusIconClass VARCHAR(100) NOT NULL DEFAULT 'fa-circle'
       `)
     }
 
-    if (!hasTableColumn(database, 'WorkOrderStatuses', 'workOrderStatusColor')) {
+    if (
+      !hasTableColumn(database, 'WorkOrderStatuses', 'workOrderStatusColor')
+    ) {
       database.exec(/* sql */ `
         ALTER TABLE WorkOrderStatuses
         ADD COLUMN workOrderStatusColor CHAR(6) NOT NULL DEFAULT '000000'

@@ -11,9 +11,9 @@
         const workOrderStatus = workOrderStatuses.find((status) => status.workOrderStatusId === workOrder.workOrderStatusId);
         const iconClass = (workOrderStatus?.workOrderStatusIconClass ?? '')
             .split(/\s+/)
-            .filter((token) => /^fa-[a-zA-Z0-9-]+$/.test(token))
+            .filter((token) => /^fa-[-0-9A-Za-z]+$/.test(token))
             .join(' ');
-        const statusColor = /^[a-fA-F0-9]{6}$/.test(workOrderStatus?.workOrderStatusColor ?? '')
+        const statusColor = /^[0-9a-f]{6}$/i.test(workOrderStatus?.workOrderStatusColor ?? '')
             ? (workOrderStatus?.workOrderStatusColor ?? '000000')
             : '000000';
         return `

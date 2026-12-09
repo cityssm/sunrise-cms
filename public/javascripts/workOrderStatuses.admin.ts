@@ -33,7 +33,7 @@ declare const exports: {
   function getSafeIconClass(iconClassString: string): string {
     const iconClass = iconClassString
       .split(/\s+/)
-      .filter((token) => /^fa-[a-zA-Z0-9-]+$/.test(token))
+      .filter((token) => /^fa-[-0-9A-Za-z]+$/.test(token))
       .join(' ')
 
     return iconClass === '' ? 'fa-circle' : iconClass
@@ -41,7 +41,7 @@ declare const exports: {
 
   function getSafeColorValue(colorString: string): string {
     const color = colorString.trim().replace(/^#/, '')
-    return /^[a-fA-F0-9]{6}$/.test(color) ? color : '000000'
+    return /^[0-9a-f]{6}$/i.test(color) ? color : '000000'
   }
 
   function setStatusPreview(
@@ -77,8 +77,9 @@ declare const exports: {
       return
     }
 
-    const updatePreview = (): void =>
+    const updatePreview = (): void => {
       setStatusPreview(iconContainerElement, iconClassInput, colorInput)
+    }
 
     iconClassInput.addEventListener('input', updatePreview, { passive: true })
     colorInput.addEventListener('input', updatePreview, { passive: true })
@@ -373,7 +374,9 @@ declare const exports: {
     )
   })
 
-  wireStatusPreview(addWorkOrderStatusFormElement.closest('tr') as HTMLTableRowElement)
+  wireStatusPreview(
+    addWorkOrderStatusFormElement.closest('tr') as HTMLTableRowElement
+  )
 
   renderWorkOrderStatuses()
 }

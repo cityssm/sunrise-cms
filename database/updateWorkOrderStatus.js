@@ -1,8 +1,8 @@
-import getObjectDifference from "@cityssm/object-difference";
-import { clearCacheByTableName } from "../helpers/cache.helpers.js";
-import { isAuditLoggingEnabled } from "../helpers/config.helpers.js";
-import { getDatabaseConnection } from "../helpers/database.helpers.js";
-import createAuditLogEntries from "./createAuditLogEntries.js";
+import getObjectDifference from '@cityssm/object-difference';
+import { clearCacheByTableName } from '../helpers/cache.helpers.js';
+import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
+import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import createAuditLogEntries from './createAuditLogEntries.js';
 export default function updateWorkOrderStatus(workOrderStatusId, workOrderStatus, workOrderStatusIconClass, workOrderStatusColor, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
     const recordBefore = isAuditLoggingEnabled
