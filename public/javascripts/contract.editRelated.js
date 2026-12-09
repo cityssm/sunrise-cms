@@ -234,21 +234,18 @@
                 formElement = modalElement.querySelector('form');
                 formElement.querySelector('#relatedContractSelect--notContractId').value = contractId;
                 formElement.querySelector('#relatedContractSelect--notRelatedContractId').value = contractId;
-                const burialSiteNameElement = formElement.querySelector('#relatedContractSelect--burialSiteName');
+                const searchValueElement = formElement.querySelector('#relatedContractSelect--searchValue');
                 const burialSiteIdElement = document.querySelector('#contract--burialSiteId');
-                burialSiteNameElement.value =
+                searchValueElement.value =
                     burialSiteIdElement.value === ''
                         ? ''
                         : document.querySelector('#contract--burialSiteName').value;
-                burialSiteNameElement.addEventListener('change', loadContracts);
+                searchValueElement.addEventListener('change', loadContracts);
                 loadContracts();
             },
             onshown(_modalElement, _closeModalFunction) {
                 bulmaJS.toggleHtmlClipped();
                 closeModalFunction = _closeModalFunction;
-                _modalElement
-                    .querySelector('#relatedContractSelect--burialSiteNameSearchType')
-                    ?.addEventListener('change', loadContracts);
                 formElement?.addEventListener('submit', loadContracts);
             },
             onremoved() {

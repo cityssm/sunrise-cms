@@ -222,6 +222,31 @@ async function addInclusions(contracts, options, database) {
 function buildWhereClause(filters) {
     let sqlWhereClause = ' where c.recordDelete_timeMillis IS NULL';
     const sqlParameters = [];
+    if (filters.searchValue !== undefined &&
+        (filters.searchValue ?? '').trim() !== '') {
+        const usedPieces = new Set();
+        for (const searchPiece of filters.searchValue
+            .toLowerCase()
+            .split(' ')) {
+            if (searchPiece === '' || usedPieces.has(searchPiece)) {
+                continue;
+            }
+            usedPieces.add(searchPiece);
+            sqlWhereClause += `
+        AND (
+          instr(lower(c.contractNumber), ?) > 0
+          OR instr(lower(IFNULL(b.burialSiteName, '')), ?) > 0
+          OR instr(lower(IFNULL(c.purchaserName, '')), ?) > 0
+          OR c.contractId IN (
+            SELECT contractId
+            FROM ContractInterments ci
+            WHERE instr(lower(IFNULL(ci.deceasedName, '')), ?) > 0
+          )
+        )
+      `;
+            sqlParameters.push(searchPiece, searchPiece, searchPiece, searchPiece);
+        }
+    }
     if (filters.contractNumber !== undefined &&
         (filters.contractNumber ?? '') !== '') {
         sqlWhereClause += " AND c.contractNumber LIKE '%' || ? || '%'";

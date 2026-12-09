@@ -34,32 +34,21 @@
             name="notRelatedContractId"
             type="hidden"
           />
-          <label class="label" for="relatedContractSelect--burialSiteName">
-            Burial Site
+          <label class="label" for="relatedContractSelect--searchValue">
+            Search by Burial Site, Name, or Contract Number
           </label>
-          <div class="field has-addons">
-            <div class="control has-icons-left">
-              <div class="select">
-                <select
-                  id="relatedContractSelect--burialSiteNameSearchType"
-                  name="burialSiteNameSearchType"
-                  aria-label="Burial Site Filter Type"
-                >
-                  <option value="">contains</option>
-                  <option value="startsWith">starts with</option>
-                  <option value="endsWith">ends with</option>
-                </select>
-              </div>
+          <div class="field">
+            <div class="control is-expanded has-icons-left">
+              <input
+                class="input"
+                id="relatedContractSelect--searchValue"
+                name="searchValue"
+                type="search"
+                autocomplete="off"
+              />
               <span class="icon is-small is-left">
                 <i class="fa-solid fa-search"></i>
               </span>
-            </div>
-            <div class="control is-expanded">
-              <input
-                class="input"
-                id="relatedContractSelect--burialSiteName"
-                name="burialSiteName"
-              />
             </div>
           </div>
         </form>

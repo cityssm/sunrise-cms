@@ -344,15 +344,15 @@ declare const exports: {
             ) as HTMLInputElement
           ).value = contractId
 
-          const burialSiteNameElement = formElement.querySelector(
-            '#relatedContractSelect--burialSiteName'
+          const searchValueElement = formElement.querySelector(
+            '#relatedContractSelect--searchValue'
           ) as HTMLInputElement
 
           const burialSiteIdElement = document.querySelector(
             '#contract--burialSiteId'
           ) as HTMLInputElement
 
-          burialSiteNameElement.value =
+          searchValueElement.value =
             burialSiteIdElement.value === ''
               ? ''
               : (
@@ -361,7 +361,7 @@ declare const exports: {
                   ) as HTMLInputElement
                 ).value
 
-          burialSiteNameElement.addEventListener('change', loadContracts)
+          searchValueElement.addEventListener('change', loadContracts)
 
           loadContracts()
         },
@@ -369,10 +369,6 @@ declare const exports: {
           bulmaJS.toggleHtmlClipped()
 
           closeModalFunction = _closeModalFunction
-
-          _modalElement
-            .querySelector('#relatedContractSelect--burialSiteNameSearchType')
-            ?.addEventListener('change', loadContracts)
 
           formElement?.addEventListener('submit', loadContracts)
         },
