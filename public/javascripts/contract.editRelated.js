@@ -201,6 +201,10 @@
                     const anchorElement = document.createElement('a');
                     anchorElement.className = 'panel-block is-block is-size-7';
                     anchorElement.dataset.contractId = contract.contractId.toString();
+                    const contractEndDateHtml = '<br />' +
+                        ((contract.contractEndDateString ?? '') === ''
+                            ? '<span class="has-text-grey">(No End Date)</span>'
+                            : cityssm.escapeHTML(contract.contractEndDateString ?? ''));
                     anchorElement.innerHTML = `
                 <div class="columns">
                   <div class="column is-narrow">
@@ -211,12 +215,14 @@
                     #${cityssm.escapeHTML(contract.contractNumber)}
                   </div>
                   <div class="column">
-                    ${cityssm.escapeHTML(contract.contractStartDateString)}
+                    ${cityssm.escapeHTML(contract.burialSiteName ?? '(No Burial Site)')}
                   </div>
                   <div class="column">
-                    ${contract.contractEndDateString
-                        ? cityssm.escapeHTML(contract.contractEndDateString)
-                        : '<span class="has-text-grey">(No End Date)</span>'}
+                    <span title="Contract Start Date">
+                      <i class="fa-solid fa-play"></i>
+                      ${cityssm.escapeHTML(contract.contractStartDateString)}
+                    </span>
+                    ${contractEndDateIsAvailable ? contractEndDateHtml : ''}
                   </div>
                   <div class="column">
                     ${intermentsHtml}
