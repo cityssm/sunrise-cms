@@ -54,7 +54,8 @@ declare const exports: {
     `
 
     for (const attachment of attachments) {
-      const burialSiteAttachmentId = attachment.burialSiteAttachmentId.toString()
+      const burialSiteAttachmentId =
+        attachment.burialSiteAttachmentId.toString()
       const attachmentDate = new Date(attachment.recordCreate_timeMillis ?? 0)
 
       const rowElement = document.createElement('tr')
@@ -180,17 +181,20 @@ declare const exports: {
         /* eslint-disable unicorn/prefer-await */
 
         // eslint-disable-next-line promise/catch-or-return
-        fetch(`${sunrise.urlPrefix}/burial-sites/doUploadBurialSiteAttachment`, {
-          method: 'POST',
+        fetch(
+          `${sunrise.urlPrefix}/burial-sites/doUploadBurialSiteAttachment`,
+          {
+            method: 'POST',
 
-          body: formData,
-          headers: {
-            'x-csrf-token':
-              document
-                .querySelector('meta[name="csrf-token"]')
-                ?.getAttribute('content') ?? ''
+            body: formData,
+            headers: {
+              'x-csrf-token':
+                document
+                  .querySelector('meta[name="csrf-token"]')
+                  ?.getAttribute('content') ?? ''
+            }
           }
-        })
+        )
           // eslint-disable-next-line @typescript-eslint/no-unsafe-return
           .then(async (response) => response.json())
           .then((responseJSON: DoUploadBurialSiteAttachmentResponse) => {
@@ -338,7 +342,7 @@ declare const exports: {
           modalElement.querySelector(
             '#burialSiteAttachmentEdit--isThumbnail'
           ) as HTMLInputElement
-        ).checked = Boolean(attachment.isThumbnail)
+        ).checked = attachment.isThumbnail
       },
 
       onshown(modalElement, closeModalFunction) {

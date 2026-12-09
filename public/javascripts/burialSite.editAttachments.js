@@ -213,7 +213,7 @@
                     ?.setAttribute('value', String(attachment.burialSiteAttachmentId));
                 modalElement.querySelector('#burialSiteAttachmentEdit--attachmentTitle').value = attachment.attachmentTitle;
                 modalElement.querySelector('#burialSiteAttachmentEdit--attachmentDetails').value = attachment.attachmentDetails;
-                modalElement.querySelector('#burialSiteAttachmentEdit--isThumbnail').checked = Boolean(attachment.isThumbnail);
+                modalElement.querySelector('#burialSiteAttachmentEdit--isThumbnail').checked = attachment.isThumbnail;
             },
             onshown(modalElement, closeModalFunction) {
                 bulmaJS.toggleHtmlClipped();
