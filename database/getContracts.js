@@ -225,22 +225,23 @@ function buildWhereClause(filters) {
     if (filters.searchValue !== undefined &&
         (filters.searchValue ?? '').trim() !== '') {
         const usedPieces = new Set();
-        for (const searchPiece of filters.searchValue
-            .toLowerCase()
-            .split(' ')) {
+        for (const searchPiece of filters.searchValue.toLowerCase().split(' ')) {
             if (searchPiece === '' || usedPieces.has(searchPiece)) {
                 continue;
             }
             usedPieces.add(searchPiece);
             sqlWhereClause += `
         AND (
-          instr(lower(c.contractNumber), ?) > 0
-          OR instr(lower(IFNULL(b.burialSiteName, '')), ?) > 0
-          OR instr(lower(IFNULL(c.purchaserName, '')), ?) > 0
+          INSTR(LOWER(c.contractNumber), ?) > 0
+          OR INSTR(LOWER(IFNULL(b.burialSiteName, '')), ?) > 0
+          OR INSTR(LOWER(IFNULL(c.purchaserName, '')), ?) > 0
           OR c.contractId IN (
-            SELECT contractId
-            FROM ContractInterments ci
-            WHERE instr(lower(IFNULL(ci.deceasedName, '')), ?) > 0
+            SELECT
+              contractId
+            FROM
+              ContractInterments ci
+            WHERE
+              INSTR(LOWER(IFNULL(ci.deceasedName, '')), ?) > 0
           )
         )
       `;

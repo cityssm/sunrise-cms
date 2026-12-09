@@ -402,9 +402,7 @@ function buildWhereClause(filters: GetContractsFilters): {
   ) {
     const usedPieces = new Set<string>()
 
-    for (const searchPiece of filters.searchValue
-      .toLowerCase()
-      .split(' ')) {
+    for (const searchPiece of filters.searchValue.toLowerCase().split(' ')) {
       if (searchPiece === '' || usedPieces.has(searchPiece)) {
         continue
       }
@@ -412,13 +410,16 @@ function buildWhereClause(filters: GetContractsFilters): {
       usedPieces.add(searchPiece)
       sqlWhereClause += /* sql */ `
         AND (
-          instr(lower(c.contractNumber), ?) > 0
-          OR instr(lower(IFNULL(b.burialSiteName, '')), ?) > 0
-          OR instr(lower(IFNULL(c.purchaserName, '')), ?) > 0
+          INSTR(LOWER(c.contractNumber), ?) > 0
+          OR INSTR(LOWER(IFNULL(b.burialSiteName, '')), ?) > 0
+          OR INSTR(LOWER(IFNULL(c.purchaserName, '')), ?) > 0
           OR c.contractId IN (
-            SELECT contractId
-            FROM ContractInterments ci
-            WHERE instr(lower(IFNULL(ci.deceasedName, '')), ?) > 0
+            SELECT
+              contractId
+            FROM
+              ContractInterments ci
+            WHERE
+              INSTR(LOWER(IFNULL(ci.deceasedName, '')), ?) > 0
           )
         )
       `
