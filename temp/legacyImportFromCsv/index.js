@@ -61,6 +61,7 @@ function purgeTables() {
         'RelatedContracts',
         'Contracts',
         'FuneralHomes',
+        'BurialSiteAttachments',
         'BurialSiteFields',
         'BurialSiteComments',
         'BurialSites',

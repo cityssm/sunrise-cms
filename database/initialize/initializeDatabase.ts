@@ -1331,43 +1331,48 @@ export function initializeData(connectedDatabase?: DatabaseSync): void {
 
   if (workOrderStatuses.length === 0) {
     debug('No work order statuses found, adding default statuses.')
+
     addWorkOrderStatus(
       'Entered',
       1,
-      'fa-circle',
-      '000000',
+      'fa-star',
+      'ff8040',
       initializingUser,
       connectedDatabase
     )
+
     addWorkOrderStatus(
       'Scheduled',
       2,
-      'fa-circle',
-      '000000',
+      'fa-calendar-check',
+      '00aa00',
       initializingUser,
       connectedDatabase
     )
+
     addWorkOrderStatus(
       'Revised',
       3,
-      'fa-circle',
-      '000000',
+      'fa-pencil',
+      '0080ff',
       initializingUser,
       connectedDatabase
     )
+
     addWorkOrderStatus(
       'No Show',
       4,
-      'fa-circle',
-      '000000',
+      'fa-hand',
+      'e10000',
       initializingUser,
       connectedDatabase
     )
+
     addWorkOrderStatus(
       'Cancelled',
       5,
-      'fa-circle',
-      '000000',
+      'fa-ban',
+      'e10000',
       initializingUser,
       connectedDatabase
     )
