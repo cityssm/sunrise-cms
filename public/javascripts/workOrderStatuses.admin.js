@@ -13,20 +13,24 @@
         const color = colorString.trim().replace(/^#/, '');
         return /^[a-fA-F0-9]{6}$/.test(color) ? color : '000000';
     }
-    function setStatusPreview(iconElement, iconClassInput, colorInput) {
+    function setStatusPreview(iconContainerElement, iconClassInput, colorInput) {
+        const color = getSafeColorValue(colorInput.value);
+        const iconElement = document.createElement('i');
         iconElement.className = `fa-solid ${getSafeIconClass(iconClassInput.value)}`;
-        iconElement.style.color = `#${getSafeColorValue(colorInput.value)}`;
+        iconElement.style.color = `#${color}`;
+        iconElement.setAttribute('aria-hidden', 'true');
+        iconContainerElement.replaceChildren(iconElement);
     }
     function wireStatusPreview(tableRowElement) {
         const iconClassInput = tableRowElement.querySelector("input[name='workOrderStatusIconClass']");
         const colorInput = tableRowElement.querySelector("input[name='workOrderStatusColor']");
-        const iconElement = tableRowElement.querySelector('.iconPreview--workOrderStatus');
+        const iconContainerElement = tableRowElement.querySelector('.iconPreview--workOrderStatus');
         if (iconClassInput === null ||
             colorInput === null ||
-            iconElement === null) {
+            iconContainerElement === null) {
             return;
         }
-        const updatePreview = () => setStatusPreview(iconElement, iconClassInput, colorInput);
+        const updatePreview = () => setStatusPreview(iconContainerElement, iconClassInput, colorInput);
         iconClassInput.addEventListener('input', updatePreview, { passive: true });
         colorInput.addEventListener('input', updatePreview, { passive: true });
         updatePreview();
@@ -34,13 +38,13 @@
     function refreshStatusPreview(tableRowElement) {
         const iconClassInput = tableRowElement.querySelector("input[name='workOrderStatusIconClass']");
         const colorInput = tableRowElement.querySelector("input[name='workOrderStatusColor']");
-        const iconElement = tableRowElement.querySelector('.iconPreview--workOrderStatus');
+        const iconContainerElement = tableRowElement.querySelector('.iconPreview--workOrderStatus');
         if (iconClassInput === null ||
             colorInput === null ||
-            iconElement === null) {
+            iconContainerElement === null) {
             return;
         }
-        setStatusPreview(iconElement, iconClassInput, colorInput);
+        setStatusPreview(iconContainerElement, iconClassInput, colorInput);
     }
     function updateWorkOrderStatus(submitEvent) {
         submitEvent.preventDefault();
@@ -129,7 +133,7 @@
         if (workOrderStatuses.length === 0) {
             containerElement.innerHTML = `
         <tr>
-          <td colspan="4">
+          <td colspan="5">
             <div class="message is-warning">
               <p class="message-body">There are no active work order statuses.</p>
             </div>
@@ -187,13 +191,13 @@
             form="${cityssm.escapeHTML(formId)}"
           />
         </td>
+        <td class="has-text-centered">
+          <span class="icon iconPreview--workOrderStatus">
+            <i class="fa-solid fa-circle" aria-hidden="true"></i>
+          </span>
+        </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
-            <div class="control">
-              <span class="icon">
-                <i class="fa-solid fa-circle iconPreview--workOrderStatus" aria-hidden="true"></i>
-              </span>
-            </div>
             <div class="control">
               <button
                 class="button is-success"
