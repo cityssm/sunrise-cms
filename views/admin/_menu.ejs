@@ -19,6 +19,18 @@
           </div>
         </div>
       </a>
+      <% if (headTitle === t('admin:feeManagement') || headTitle === 'Fee Import') { %>
+      <ul>
+        <li>
+          <a
+            class="<%= (headTitle === 'Fee Import' ? 'is-active' : '') %>"
+            href="<%= urlPrefix %>/admin/fees/import"
+          >
+            Import Fees
+          </a>
+        </li>
+      </ul>
+      <% } %>
     </li>
     <li>
       <a class="<%= (headTitle === t('admin:contractTypeManagement') ? 'is-active' : '') %>"
