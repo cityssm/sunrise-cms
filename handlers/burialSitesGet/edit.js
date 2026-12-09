@@ -1,4 +1,5 @@
 import getBurialSite from '../../database/getBurialSite.js';
+import getWorkOrders from '../../database/getWorkOrders.js';
 import { getCachedBurialSiteStatuses } from '../../helpers/cache/burialSiteStatuses.cache.js';
 import { getCachedBurialSiteTypes } from '../../helpers/cache/burialSiteTypes.cache.js';
 import { getCachedCemeteries } from '../../helpers/cache/cemeteries.cache.js';
@@ -12,10 +13,21 @@ export default async function handler(request, response) {
     const cemeteries = getCachedCemeteries();
     const burialSiteTypes = getCachedBurialSiteTypes();
     const burialSiteStatuses = getCachedBurialSiteStatuses();
+    const relatedOpenWorkOrders = await getWorkOrders({
+        burialSiteId: burialSite.burialSiteId,
+        workOrderOpenStatus: 'open'
+    }, {
+        limit: -1,
+        offset: 0,
+        includeBurialSites: true,
+        includeComments: false,
+        includeMilestones: true
+    });
     response.render('burial-sites/edit', {
         headTitle: burialSite.burialSiteName,
         burialSite,
         isCreate: false,
+        relatedOpenWorkOrders,
         burialSiteStatuses,
         burialSiteTypes,
         cemeteries

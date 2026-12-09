@@ -514,12 +514,17 @@ await describe('database/workOrders', async () => {
           burialSiteId,
           workOrderOpenStatus: 'open'
         },
-        options,
+        {
+          limit: -1,
+          offset: 0
+        },
         database
       )
 
       assert.ok(
-        result.workOrders.some((workOrder) => workOrder.workOrderId === workOrderId)
+        result.workOrders.some(
+          (workOrder) => workOrder.workOrderId === workOrderId
+        )
       )
     })
 
@@ -589,12 +594,17 @@ await describe('database/workOrders', async () => {
           burialSiteId,
           workOrderOpenStatus: 'open'
         },
-        options,
+        {
+          limit: -1,
+          offset: 0
+        },
         database
       )
 
       assert.ok(
-        result.workOrders.some((workOrder) => workOrder.workOrderId === workOrderId)
+        result.workOrders.some(
+          (workOrder) => workOrder.workOrderId === workOrderId
+        )
       )
     })
 

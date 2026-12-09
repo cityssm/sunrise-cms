@@ -312,6 +312,16 @@ await describe('database/workOrders', async () => {
             }, testUser);
             assert.ok(success, 'Expected addWorkOrderContract() to succeed');
         });
+        await it('filters work orders by an exact burial site', async () => {
+            const result = await getWorkOrders({
+                burialSiteId,
+                workOrderOpenStatus: 'open'
+            }, {
+                limit: -1,
+                offset: 0
+            }, database);
+            assert.ok(result.workOrders.some((workOrder) => workOrder.workOrderId === workOrderId));
+        });
         await it('includes related contract details for the workday report', async () => {
             const result = await getWorkOrders({ contractId: contractId.toString() }, {
                 limit: -1,
@@ -347,6 +357,16 @@ await describe('database/workOrders', async () => {
         await it('deletes the work order burial site', () => {
             const success = deleteWorkOrderBurialSite(workOrderId, burialSiteId, testUser);
             assert.ok(success, 'Expected deleteWorkOrderBurialSite() to succeed');
+        });
+        await it('filters burial sites linked through contracts', async () => {
+            const result = await getWorkOrders({
+                burialSiteId,
+                workOrderOpenStatus: 'open'
+            }, {
+                limit: -1,
+                offset: 0
+            }, database);
+            assert.ok(result.workOrders.some((workOrder) => workOrder.workOrderId === workOrderId));
         });
         await it('deletes the work order contract', () => {
             const success = deleteWorkOrderContract(workOrderId, contractId, testUser);

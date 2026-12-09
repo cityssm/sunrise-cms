@@ -25,24 +25,23 @@ export default async function handler(
   }
 
   const isBurialSiteDeleted = burialSite.recordDelete_timeMillis !== null
-  const relatedOpenWorkOrders = isBurialSiteDeleted
-    ? []
-    : (
-        await getWorkOrders(
-          {
-            burialSiteId: burialSite.burialSiteId,
-            workOrderOpenStatus: 'open'
-          },
-          {
-            limit: -1,
-            offset: 0,
+  const workOrdersResult = isBurialSiteDeleted
+    ? { workOrders: [] }
+    : await getWorkOrders(
+        {
+          burialSiteId: burialSite.burialSiteId,
+          workOrderOpenStatus: 'open'
+        },
+        {
+          limit: -1,
+          offset: 0,
 
-            includeBurialSites: true,
-            includeComments: false,
-            includeMilestones: true
-          }
-        )
-      ).workOrders
+          includeBurialSites: true,
+          includeComments: false,
+          includeMilestones: true
+        }
+      )
+  const relatedOpenWorkOrders = workOrdersResult.workOrders
 
   response.render('burial-sites/view', {
     headTitle: burialSite.burialSiteName,

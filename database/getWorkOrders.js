@@ -45,6 +45,8 @@ export default async function getWorkOrders(filters, options, connectedDatabase)
           userFn_dateIntegerToString (w.workOrderCloseDate) AS workOrderCloseDateString,
           w.workOrderStatusId,
           s.workOrderStatus,
+          s.workOrderStatusColor,
+          s.workOrderStatusIconClass,
           IFNULL(m.workOrderMilestoneCount, 0) AS workOrderMilestoneCount,
           IFNULL(m.workOrderMilestoneCompletionCount, 0) AS workOrderMilestoneCompletionCount,
           IFNULL(m.workOrderMilestoneOverdueCount, 0) AS workOrderMilestoneOverdueCount,
@@ -316,6 +318,32 @@ function buildWhereClause(filters) {
       )
     `;
         sqlParameters.push(...deceasedNameFilters.sqlParameters);
+    }
+    if ((filters.burialSiteId ?? '') !== '') {
+        sqlWhereClause += `
+      AND (
+        w.workOrderId IN (
+          SELECT
+            workOrderId
+          FROM
+            WorkOrderBurialSites
+          WHERE
+            recordDelete_timeMillis IS NULL
+            AND burialSiteId = ?
+        )
+        OR w.workOrderId IN (
+          SELECT
+            workOrderId
+          FROM
+            WorkOrderContracts wc
+            LEFT JOIN Contracts c ON wc.contractId = c.contractId
+          WHERE
+            wc.recordDelete_timeMillis IS NULL
+            AND c.burialSiteId = ?
+        )
+      )
+    `;
+        sqlParameters.push(filters.burialSiteId ?? '', filters.burialSiteId ?? '');
     }
     const burialSiteNameFilters = getBurialSiteNameWhereClause(filters.burialSiteName, '', 'l');
     if (burialSiteNameFilters.sqlParameters.length > 0) {
