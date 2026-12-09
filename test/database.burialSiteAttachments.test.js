@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { after, describe, it } from 'node:test';
-import addBurialSiteAttachment from '../database/addBurialSiteAttachment.js';
 import addBurialSite from '../database/addBurialSite.js';
+import addBurialSiteAttachment from '../database/addBurialSiteAttachment.js';
 import addCemetery from '../database/addCemetery.js';
 import { deleteRecord } from '../database/deleteRecord.js';
 import getBurialSite from '../database/getBurialSite.js';
@@ -86,7 +86,8 @@ await describe('database/burialSiteAttachments', async () => {
         }, testUser, database);
         let attachments = getBurialSiteAttachments(burialSiteKeys.burialSiteId, database);
         assert.strictEqual(attachments.length, 2);
-        assert.strictEqual(attachments.filter((attachment) => Boolean(attachment.isThumbnail)).length, 1, 'Expected exactly one thumbnail attachment after add');
+        assert.strictEqual(attachments.filter((attachment) => Boolean(attachment.isThumbnail))
+            .length, 1, 'Expected exactly one thumbnail attachment after add');
         assert.strictEqual(attachments[0].burialSiteAttachmentId, secondAttachmentId, 'Expected newest thumbnail to be first in the list');
         const isUpdated = updateBurialSiteAttachment(thumbnailAttachmentId, {
             attachmentTitle: 'Attachment A Updated',
@@ -95,7 +96,8 @@ await describe('database/burialSiteAttachments', async () => {
         }, testUser, database);
         assert.ok(isUpdated);
         attachments = getBurialSiteAttachments(burialSiteKeys.burialSiteId, database);
-        assert.strictEqual(attachments.filter((attachment) => Boolean(attachment.isThumbnail)).length, 1, 'Expected exactly one thumbnail attachment after update');
+        assert.strictEqual(attachments.filter((attachment) => Boolean(attachment.isThumbnail))
+            .length, 1, 'Expected exactly one thumbnail attachment after update');
         assert.strictEqual(attachments[0].burialSiteAttachmentId, thumbnailAttachmentId, 'Expected updated thumbnail attachment to be first in the list');
         const burialSite = await getBurialSite(burialSiteKeys.burialSiteId, false, database);
         assert.notStrictEqual(burialSite, undefined);

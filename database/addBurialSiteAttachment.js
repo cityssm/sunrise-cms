@@ -2,7 +2,7 @@ import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
 function normalizeThumbnailValue(value) {
-    return value === true || value === 1 || value === '1' || value === 'on';
+    return [1, '1', 'on', true].includes(value);
 }
 export default function addBurialSiteAttachment(attachment, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();

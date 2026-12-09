@@ -9,7 +9,7 @@ export default function getBurialSiteAttachment(
 ): BurialSiteAttachment | undefined {
   const database = connectedDatabase ?? getDatabaseConnection()
 
-  const attachment = database
+  const attachment: unknown = database
     .prepare(/* sql */ `
       SELECT
         burialSiteAttachmentId,
@@ -26,11 +26,11 @@ export default function getBurialSiteAttachment(
         recordDelete_timeMillis IS NULL
         AND burialSiteAttachmentId = ?
     `)
-    .get(burialSiteAttachmentId) as unknown as BurialSiteAttachment
+    .get(burialSiteAttachmentId)
 
   if (connectedDatabase === undefined) {
     database.close()
   }
 
-  return attachment
+  return attachment as BurialSiteAttachment | undefined
 }

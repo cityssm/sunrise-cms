@@ -6,7 +6,7 @@ import { getDatabaseConnection } from '../helpers/database.helpers.js'
 import createAuditLogEntries from './createAuditLogEntries.js'
 
 function normalizeThumbnailValue(value: unknown): boolean {
-  return value === true || value === 1 || value === '1' || value === 'on'
+  return ([1, '1', 'on', true] as unknown[]).includes(value)
 }
 
 export default function addBurialSiteAttachment(

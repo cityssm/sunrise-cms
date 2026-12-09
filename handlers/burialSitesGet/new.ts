@@ -8,10 +8,7 @@ import { getCachedCemeteries } from '../../helpers/cache/cemeteries.cache.js'
 import { i18next } from '../../helpers/i18n.helpers.js'
 import type { BurialSite } from '../../types/record.types.js'
 
-export default function handler(
-  request: Request,
-  response: Response
-): void {
+export default function handler(request: Request, response: Response): void {
   const burialSite: BurialSite = {
     burialSiteId: -1,
 

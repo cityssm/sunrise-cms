@@ -31,6 +31,7 @@ export default async function handler(
   )
 
   const attachment = getBurialSiteAttachment(burialSiteAttachmentId)
+
   if (attachment === undefined) {
     response.json({
       errorMessage: 'Attachment not found.',

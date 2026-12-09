@@ -9,7 +9,9 @@ export default function handler(
   request: Request<{ attachmentId: string }>,
   response: Response
 ): void {
-  const burialSiteAttachment = getBurialSiteAttachment(request.params.attachmentId)
+  const burialSiteAttachment = getBurialSiteAttachment(
+    request.params.attachmentId
+  )
 
   if (burialSiteAttachment === undefined) {
     response.status(404).send()

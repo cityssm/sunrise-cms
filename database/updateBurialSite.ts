@@ -133,12 +133,12 @@ export default function updateBurialSite(
 
       updateForm.crematedCapacity === undefined ||
         updateForm.crematedCapacity === ''
-          ? null
-          : updateForm.crematedCapacity,
-        updateForm.cemeteryId === '' ? null : updateForm.cemeteryId,
-        updateForm.cemeterySvgId,
+        ? null
+        : updateForm.crematedCapacity,
+      updateForm.cemeteryId === '' ? null : updateForm.cemeteryId,
+      updateForm.cemeterySvgId,
 
-        updateForm.burialSiteLatitude === ''
+      updateForm.burialSiteLatitude === ''
         ? null
         : updateForm.burialSiteLatitude,
 

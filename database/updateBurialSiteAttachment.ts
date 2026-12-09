@@ -8,7 +8,7 @@ import { getDatabaseConnection } from '../helpers/database.helpers.js'
 import createAuditLogEntries from './createAuditLogEntries.js'
 
 function normalizeThumbnailValue(value: unknown): boolean {
-  return value === true || value === 1 || value === '1' || value === 'on'
+  return ([1, '1', 'on', true] as unknown[]).includes(value)
 }
 
 export default function updateBurialSiteAttachment(
@@ -51,7 +51,8 @@ export default function updateBurialSiteAttachment(
         burialSiteAttachmentId = ?
         AND recordDelete_timeMillis IS NULL
     `)
-    .get(burialSiteAttachmentId) as { burialSiteId: number | string } | undefined
+    .get(burialSiteAttachmentId) as
+    { burialSiteId: number | string } | undefined
 
   if (existingAttachment === undefined) {
     if (connectedDatabase === undefined) {
@@ -61,7 +62,7 @@ export default function updateBurialSiteAttachment(
     return false
   }
 
-  const burialSiteId = existingAttachment.burialSiteId
+  const { burialSiteId } = existingAttachment
 
   if (isThumbnail) {
     database

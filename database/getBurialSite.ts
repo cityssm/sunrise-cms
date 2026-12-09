@@ -3,9 +3,9 @@ import type { DatabaseSync } from 'node:sqlite'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'
 import type { BurialSite } from '../types/record.types.js'
 
+import getBurialSiteAttachments from './getBurialSiteAttachments.js'
 import getBurialSiteComments from './getBurialSiteComments.js'
 import getBurialSiteFields from './getBurialSiteFields.js'
-import getBurialSiteAttachments from './getBurialSiteAttachments.js'
 import getContracts from './getContracts.js'
 
 export default async function getBurialSite(

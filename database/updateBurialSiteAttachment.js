@@ -3,7 +3,7 @@ import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
 function normalizeThumbnailValue(value) {
-    return value === true || value === 1 || value === '1' || value === 'on';
+    return [1, '1', 'on', true].includes(value);
 }
 export default function updateBurialSiteAttachment(burialSiteAttachmentId, attachment, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
@@ -39,7 +39,7 @@ export default function updateBurialSiteAttachment(burialSiteAttachmentId, attac
         }
         return false;
     }
-    const burialSiteId = existingAttachment.burialSiteId;
+    const { burialSiteId } = existingAttachment;
     if (isThumbnail) {
         database
             .prepare(`
