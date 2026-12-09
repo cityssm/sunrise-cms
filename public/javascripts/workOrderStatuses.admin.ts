@@ -30,6 +30,79 @@ declare const exports: {
     containerElement.dataset.workOrderStatuses ?? '[]'
   ) as WorkOrderStatus[]
 
+  function getSafeIconClass(iconClassString: string): string {
+    const iconClass = iconClassString
+      .split(/\s+/)
+      .filter((token) => /^fa-[a-zA-Z0-9-]+$/.test(token))
+      .join(' ')
+
+    return iconClass === '' ? 'fa-circle' : iconClass
+  }
+
+  function getSafeColorValue(colorString: string): string {
+    const color = colorString.trim().replace(/^#/, '')
+    return /^[a-fA-F0-9]{6}$/.test(color) ? color : '000000'
+  }
+
+  function setStatusPreview(
+    iconElement: HTMLElement,
+    iconClassInput: HTMLInputElement,
+    colorInput: HTMLInputElement
+  ): void {
+    iconElement.className = `fa-solid ${getSafeIconClass(iconClassInput.value)}`
+    iconElement.style.color = `#${getSafeColorValue(colorInput.value)}`
+  }
+
+  function wireStatusPreview(tableRowElement: ParentNode): void {
+    const iconClassInput = tableRowElement.querySelector<HTMLInputElement>(
+      "input[name='workOrderStatusIconClass']"
+    )
+    const colorInput = tableRowElement.querySelector<HTMLInputElement>(
+      "input[name='workOrderStatusColor']"
+    )
+    const iconElement = tableRowElement.querySelector<HTMLElement>(
+      '.iconPreview--workOrderStatus'
+    )
+
+    if (
+      iconClassInput === null ||
+      colorInput === null ||
+      iconElement === null
+    ) {
+      return
+    }
+
+    const updatePreview = (): void =>
+      setStatusPreview(iconElement, iconClassInput, colorInput)
+
+    iconClassInput.addEventListener('input', updatePreview, { passive: true })
+    colorInput.addEventListener('input', updatePreview, { passive: true })
+
+    updatePreview()
+  }
+
+  function refreshStatusPreview(tableRowElement: ParentNode): void {
+    const iconClassInput = tableRowElement.querySelector<HTMLInputElement>(
+      "input[name='workOrderStatusIconClass']"
+    )
+    const colorInput = tableRowElement.querySelector<HTMLInputElement>(
+      "input[name='workOrderStatusColor']"
+    )
+    const iconElement = tableRowElement.querySelector<HTMLElement>(
+      '.iconPreview--workOrderStatus'
+    )
+
+    if (
+      iconClassInput === null ||
+      colorInput === null ||
+      iconElement === null
+    ) {
+      return
+    }
+
+    setStatusPreview(iconElement, iconClassInput, colorInput)
+  }
+
   function updateWorkOrderStatus(submitEvent: SubmitEvent): void {
     submitEvent.preventDefault()
 
@@ -208,11 +281,8 @@ declare const exports: {
           <input
             class="input"
             name="workOrderStatusColor"
-            type="text"
-            value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusColor)}"
-            maxlength="6"
-            pattern="[A-Fa-f0-9]{6}"
-            placeholder="000000"
+            type="color"
+            value="#${cityssm.escapeHTML(getSafeColorValue(workOrderStatus.workOrderStatusColor))}"
             aria-label="Work Order Status Color"
             required
             form="${cityssm.escapeHTML(formId)}"
@@ -220,6 +290,11 @@ declare const exports: {
         </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
+            <div class="control">
+              <span class="icon">
+                <i class="fa-solid fa-circle iconPreview--workOrderStatus" aria-hidden="true"></i>
+              </span>
+            </div>
             <div class="control">
               <button
                 class="button is-success"
@@ -263,13 +338,17 @@ declare const exports: {
         .querySelector('.button--deleteWorkOrderStatus')
         ?.addEventListener('click', deleteWorkOrderStatus)
 
+      wireStatusPreview(tableRowElement)
+
       containerElement.append(tableRowElement)
     }
   }
 
-  ;(
-    document.querySelector('#form--addWorkOrderStatus') as HTMLFormElement
-  ).addEventListener('submit', (submitEvent: SubmitEvent) => {
+  const addWorkOrderStatusFormElement = document.querySelector(
+    '#form--addWorkOrderStatus'
+  ) as HTMLFormElement
+
+  addWorkOrderStatusFormElement.addEventListener('submit', (submitEvent) => {
     submitEvent.preventDefault()
 
     const formElement = submitEvent.currentTarget as HTMLFormElement
@@ -284,9 +363,12 @@ declare const exports: {
 
         formElement.reset()
         formElement.querySelector('input')?.focus()
+        refreshStatusPreview(formElement.closest('tr') as HTMLTableRowElement)
       }
     )
   })
+
+  wireStatusPreview(addWorkOrderStatusFormElement.closest('tr') as HTMLTableRowElement)
 
   renderWorkOrderStatuses()
 }
