@@ -95,7 +95,7 @@
     "papaparse": "^5.7.1",
     "sanitize-filename": "^1.6.5",
     "session-file-store": "^1.5.0",
-    "sunrise-cms-customizations": "^0.0.2",
+    "sunrise-cms-customizations": "^0.0.3",
     "sunrise-cms-shared": "^0.0.11",
     "tcp-port-used": "^1.0.3"
   },
@@ -116,7 +116,7 @@
     "@types/tcp-port-used": "^1.0.4",
     "axe-core": "^4.14.1",
     "cspell-cli": "^10.5.0",
-    "cypress": "^16.5.0",
+    "cypress": "^16.5.1",
     "cypress-axe": "^1.7.0",
     "editorconfig-checker": "^7.0.0",
     "eslint-config-cityssm": "^62.2.0",
@@ -131,12 +131,12 @@
   },
   "overrides": {
     "cypress-axe": {
-      "cypress": "16.5.0"
+      "cypress": "16.5.1"
     }
   },
   "allowScripts": {
     "@cityssm/pdf-puppeteer@8.0.0": true,
-    "cypress@16.5.0": true,
+    "cypress@16.5.1": true,
     "puppeteer@25.19.0": true,
     "registry-js@1.16.1": true,
     "win-version-info@6.0.1": true
