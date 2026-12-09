@@ -8,7 +8,7 @@ import { deleteRecord } from './deleteRecord.js'
 
 export default function importFees(
   rows: FeeImportRow[],
-  deleteExistingFees: boolean,
+  shouldDeleteExistingFees: boolean,
   user: User,
   database: DatabaseSync
 ): void {
@@ -17,11 +17,9 @@ export default function importFees(
   database.exec('BEGIN')
 
   try {
-    if (deleteExistingFees) {
+    if (shouldDeleteExistingFees) {
       const activeFees = database
-        .prepare(
-          'SELECT feeId FROM Fees WHERE recordDelete_timeMillis IS NULL'
-        )
+        .prepare('SELECT feeId FROM Fees WHERE recordDelete_timeMillis IS NULL')
         .all() as Array<{ feeId: number }>
 
       for (const fee of activeFees) {
@@ -35,24 +33,22 @@ export default function importFees(
         .all() as Array<{ feeCategoryId: number }>
 
       for (const feeCategory of activeFeeCategories) {
-        deleteRecord(
-          'FeeCategories',
-          feeCategory.feeCategoryId,
-          user,
-          database
-        )
+        deleteRecord('FeeCategories', feeCategory.feeCategoryId, user, database)
       }
     }
 
     const categoryIds = new Map<string, number>()
-    let categoryOrderNumber = deleteExistingFees
+    let categoryOrderNumber = shouldDeleteExistingFees
       ? 0
       : (
           database
             .prepare(/* sql */ `
-              SELECT IFNULL(MAX(orderNumber), -1) + 1 AS orderNumber
-              FROM FeeCategories
-              WHERE recordDelete_timeMillis IS NULL
+              SELECT
+                IFNULL(MAX(orderNumber), -1) + 1 AS orderNumber
+              FROM
+                FeeCategories
+              WHERE
+                recordDelete_timeMillis IS NULL
             `)
             .get() as { orderNumber: number }
         ).orderNumber
@@ -64,7 +60,7 @@ export default function importFees(
         feeCategoryId = addFeeCategory(
           {
             feeCategory: row.feeCategory,
-            isGroupedFee: row.isGroupedFee,
+            isGroupedFee: row.isGroupedFee === '1' ? '1' : undefined,
             orderNumber: categoryOrderNumber
           },
           user,

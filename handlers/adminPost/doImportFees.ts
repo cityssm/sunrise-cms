@@ -8,8 +8,12 @@ import {
 } from '../../helpers/feeImport.helpers.js'
 
 export default function handler(request: Request, response: Response): void {
-  const submittedRows = Array.isArray(request.body.rows)
-    ? (request.body.rows as FeeImportRow[])
+  const body = request.body as {
+    deleteExistingFees?: boolean | string
+    rows?: unknown
+  }
+  const submittedRows = Array.isArray(body.rows)
+    ? (body.rows as FeeImportRow[])
     : []
   const rows = submittedRows.map((row) => validateFeeImportRow(row))
 
@@ -18,10 +22,10 @@ export default function handler(request: Request, response: Response): void {
     rows.some((row) => !(row.skip ?? false) && row.errors.length > 0)
   ) {
     response.status(400).json({
-      success: false,
       errorMessage:
         'Include at least one row and correct or skip all rows with errors before importing.',
-      rows
+      rows,
+      success: false
     })
     return
   }
@@ -31,8 +35,7 @@ export default function handler(request: Request, response: Response): void {
   try {
     importFees(
       rows,
-      request.body.deleteExistingFees === true ||
-        request.body.deleteExistingFees === '1',
+      body.deleteExistingFees === true || body.deleteExistingFees === '1',
       request.session.user as User,
       database
     )

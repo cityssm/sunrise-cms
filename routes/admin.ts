@@ -51,10 +51,9 @@ import handler_doDeleteUser from '../handlers/adminPost/doDeleteUser.js'
 import handler_doDeleteWorkOrderMilestoneType from '../handlers/adminPost/doDeleteWorkOrderMilestoneType.js'
 import handler_doDeleteWorkOrderStatus from '../handlers/adminPost/doDeleteWorkOrderStatus.js'
 import handler_doDeleteWorkOrderType from '../handlers/adminPost/doDeleteWorkOrderType.js'
-import handler_doImportFees from '../handlers/adminPost/doImportFees.js'
-import handler_doPreviewFeeImport from '../handlers/adminPost/doPreviewFeeImport.js'
 import handler_doGetAuditLog from '../handlers/adminPost/doGetAuditLog.js'
 import handler_doGetStatHolidayLocationOptions from '../handlers/adminPost/doGetStatHolidayLocationOptions.js'
+import handler_doImportFees from '../handlers/adminPost/doImportFees.js'
 import handler_doMoveBurialSiteStatusDown from '../handlers/adminPost/doMoveBurialSiteStatusDown.js'
 import handler_doMoveBurialSiteStatusUp from '../handlers/adminPost/doMoveBurialSiteStatusUp.js'
 import handler_doMoveBurialSiteTypeDown from '../handlers/adminPost/doMoveBurialSiteTypeDown.js'
@@ -87,6 +86,7 @@ import handler_doMoveWorkOrderStatusDown from '../handlers/adminPost/doMoveWorkO
 import handler_doMoveWorkOrderStatusUp from '../handlers/adminPost/doMoveWorkOrderStatusUp.js'
 import handler_doMoveWorkOrderTypeDown from '../handlers/adminPost/doMoveWorkOrderTypeDown.js'
 import handler_doMoveWorkOrderTypeUp from '../handlers/adminPost/doMoveWorkOrderTypeUp.js'
+import handler_doPreviewFeeImport from '../handlers/adminPost/doPreviewFeeImport.js'
 import handler_doPurgeAuditLog from '../handlers/adminPost/doPurgeAuditLog.js'
 import handler_doRemoveStatHolidayDate from '../handlers/adminPost/doRemoveStatHolidayDate.js'
 import handler_doToggleUserPermission from '../handlers/adminPost/doToggleUserPermission.js'
@@ -115,11 +115,11 @@ export default function getAdminRouter(): Router {
   // eslint-disable-next-line new-cap
   const router = Router()
   const csvUpload = multer({
-    storage: multer.memoryStorage(),
     limits: {
       // eslint-disable-next-line @typescript-eslint/no-magic-numbers
       fileSize: 5 * 1024 * 1024
-    }
+    },
+    storage: multer.memoryStorage()
   })
 
   /*

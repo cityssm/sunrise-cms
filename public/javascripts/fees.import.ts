@@ -70,10 +70,7 @@ declare const exports: {
       const nameInput = addInput(tableRow.insertCell(), 'feeName')
       nameInput.value = row.feeName
 
-      const descriptionInput = addInput(
-        tableRow.insertCell(),
-        'feeDescription'
-      )
+      const descriptionInput = addInput(tableRow.insertCell(), 'feeDescription')
       descriptionInput.value = row.feeDescription
 
       const accountInput = addInput(tableRow.insertCell(), 'feeAccount')
@@ -89,11 +86,7 @@ declare const exports: {
       const unitInput = addInput(tableRow.insertCell(), 'quantityUnit')
       unitInput.value = row.quantityUnit
 
-      const amountInput = addInput(
-        tableRow.insertCell(),
-        'feeAmount',
-        'number'
-      )
+      const amountInput = addInput(tableRow.insertCell(), 'feeAmount', 'number')
       amountInput.step = '0.01'
       amountInput.value = row.feeAmount
 
@@ -119,14 +112,14 @@ declare const exports: {
 
     const formData = new FormData(uploadForm)
     void fetch(`${sunrise.urlPrefix}/admin/fees/import/preview`, {
-      method: 'POST',
+      body: formData,
       headers: {
         'x-csrf-token':
           document
             .querySelector('meta[name="csrf-token"]')
             ?.getAttribute('content') ?? ''
       },
-      body: formData
+      method: 'POST'
     })
       .then(async (response) => {
         const result = (await response.json()) as {
@@ -138,12 +131,13 @@ declare const exports: {
         if (!result.success) {
           uploadErrorElement.textContent =
             result.errorMessage ?? 'Unable to preview this CSV file.'
-          return
+          return undefined
         }
 
         rows = result.rows ?? []
         renderRows()
         previewContainer.classList.remove('is-hidden')
+        return undefined
       })
       .catch(() => {
         uploadErrorElement.textContent = 'Unable to preview this CSV file.'
@@ -158,25 +152,29 @@ declare const exports: {
     const rowElements = rowsElement.querySelectorAll('tr')
 
     rowElements.forEach((rowElement, index) => {
-      rowElement.querySelectorAll<HTMLInputElement>('[data-property]').forEach(
-        (input) => {
+      rowElement
+        .querySelectorAll<HTMLInputElement>('[data-property]')
+        .forEach((input) => {
           const property = input.dataset.property as keyof FeeImportRow
+          let inputValue = input.value
+          if (input.type === 'checkbox') {
+            inputValue = input.checked ? '1' : ''
+          }
+
           ;(rows[index] as unknown as Record<string, unknown>)[property] =
-            input.type === 'checkbox'
-              ? input.checked
-                ? '1'
-                : ''
-              : input.value
-        }
-      )
+            inputValue
+        })
     })
 
-    const deleteExistingFees = (
+    const isDeleteExistingFees = (
       document.querySelector('#feeImport--deleteExisting') as HTMLInputElement
     ).checked
 
     void fetch(`${sunrise.urlPrefix}/admin/fees/import/doImport`, {
-      method: 'POST',
+      body: JSON.stringify({
+        deleteExistingFees: isDeleteExistingFees,
+        rows
+      }),
       headers: {
         'Content-Type': 'application/json',
         'x-csrf-token':
@@ -184,15 +182,12 @@ declare const exports: {
             .querySelector('meta[name="csrf-token"]')
             ?.getAttribute('content') ?? ''
       },
-      body: JSON.stringify({
-        deleteExistingFees,
-        rows
-      })
+      method: 'POST'
     })
       .then(async (response) => {
         if (response.redirected) {
-          window.location.assign(response.url)
-          return
+          globalThis.location.assign(response.url)
+          return undefined
         }
 
         const result = (await response.json()) as {
@@ -203,8 +198,10 @@ declare const exports: {
           rows = result.rows
           renderRows()
         }
+
         importErrorElement.textContent =
           result.errorMessage ?? 'Unable to import the fees.'
+        return undefined
       })
       .catch(() => {
         importErrorElement.textContent = 'Unable to import the fees.'

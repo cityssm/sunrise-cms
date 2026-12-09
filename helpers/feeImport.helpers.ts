@@ -28,23 +28,26 @@ export type FeeImportRow = {
 }
 
 function normalizeBoolean(value: unknown): '' | '1' {
-  const normalizedValue = String(value ?? '')
-    .trim()
-    .toLowerCase()
+  const normalizedValue =
+    typeof value === 'string' ||
+    typeof value === 'number' ||
+    typeof value === 'boolean'
+      ? `${value}`.trim().toLowerCase()
+      : ''
 
-  return ['1', 'true', 'yes', 'y', 'on'].includes(normalizedValue) ? '1' : ''
+  return ['1', 'on', 'true', 'y', 'yes'].includes(normalizedValue) ? '1' : ''
 }
 
 export function validateFeeImportRow(row: FeeImportRow): FeeImportRow {
   const errors: string[] = []
 
-  row.feeCategory = String(row.feeCategory ?? '').trim()
-  row.feeName = String(row.feeName ?? '').trim()
-  row.feeDescription = String(row.feeDescription ?? '').trim()
-  row.feeAccount = String(row.feeAccount ?? '').trim()
-  row.quantityUnit = String(row.quantityUnit ?? '').trim()
-  row.feeAmount = String(row.feeAmount ?? '').trim()
-  row.taxPercentage = String(row.taxPercentage ?? '').trim()
+  row.feeCategory = normalizeText(row.feeCategory)
+  row.feeName = normalizeText(row.feeName)
+  row.feeDescription = normalizeText(row.feeDescription)
+  row.feeAccount = normalizeText(row.feeAccount)
+  row.quantityUnit = normalizeText(row.quantityUnit)
+  row.feeAmount = normalizeText(row.feeAmount)
+  row.taxPercentage = normalizeText(row.taxPercentage)
   row.isGroupedFee = normalizeBoolean(row.isGroupedFee)
   row.includeQuantity = normalizeBoolean(row.includeQuantity)
 
@@ -60,10 +63,7 @@ export function validateFeeImportRow(row: FeeImportRow): FeeImportRow {
     errors.push('Fee amount must be a number.')
   }
 
-  if (
-    row.taxPercentage !== '' &&
-    !Number.isFinite(Number(row.taxPercentage))
-  ) {
+  if (row.taxPercentage !== '' && !Number.isFinite(Number(row.taxPercentage))) {
     errors.push('Tax percentage must be a number.')
   }
 
@@ -73,35 +73,58 @@ export function validateFeeImportRow(row: FeeImportRow): FeeImportRow {
   }
 }
 
+function normalizeText(value: unknown): string {
+  return typeof value === 'string' ||
+    typeof value === 'number' ||
+    typeof value === 'boolean'
+    ? `${value}`.trim()
+    : ''
+}
+
 export function parseFeeImportCsv(csv: string): FeeImportRow[] {
   const result = Papa.parse<Record<string, string>>(csv, {
     header: true,
     skipEmptyLines: 'greedy',
     transformHeader(header) {
-      return header.replace(/^\uFEFF/, '').trim()
+      return (header.codePointAt(0) === 0xfe_ff ? header.slice(1) : header).trim()
     }
   })
 
-  const rows = result.data.map((data, index) =>
-    validateFeeImportRow({
+  const rows = result.data.map((data, index) => {
+    const {
+      feeAccount = '',
+      feeAmount = '',
+      feeCategory = '',
+      feeDescription = '',
+      feeName = '',
+      includeQuantity = '',
+      isGroupedFee = '',
+      quantityUnit = '',
+      taxPercentage = ''
+    } = data
+
+    return validateFeeImportRow({
       errors: [],
-      feeAccount: data.feeAccount ?? '',
-      feeAmount: data.feeAmount ?? '',
-      feeCategory: data.feeCategory ?? '',
-      feeDescription: data.feeDescription ?? '',
-      feeName: data.feeName ?? '',
-      includeQuantity: normalizeBoolean(data.includeQuantity),
-      isGroupedFee: normalizeBoolean(data.isGroupedFee),
-      quantityUnit: data.quantityUnit ?? '',
+      feeAccount,
+      feeAmount,
+      feeCategory,
+      feeDescription,
+      feeName,
+      includeQuantity: normalizeBoolean(includeQuantity),
+      isGroupedFee: normalizeBoolean(isGroupedFee),
+      quantityUnit,
       rowNumber: index + 2,
-      taxPercentage: data.taxPercentage ?? ''
+      taxPercentage
     })
-  )
+  })
 
   for (const parseError of result.errors) {
     const rowIndex = parseError.row ?? 0
-    const row = rows[Math.max(0, Math.min(rowIndex, rows.length - 1))]
-    row?.errors.push(parseError.message)
+    if (rows.length > 0) {
+      rows[Math.max(0, Math.min(rowIndex, rows.length - 1))].errors.push(
+        parseError.message
+      )
+    }
   }
 
   return rows

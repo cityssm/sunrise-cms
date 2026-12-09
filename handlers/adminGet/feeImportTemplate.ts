@@ -7,5 +7,5 @@ export default function handler(_request: Request, response: Response): void {
   response
     .attachment('fees-import-template.csv')
     .type('text/csv')
-    .send(Papa.unparse({ fields: [...feeImportColumnNames], data: [] }))
+    .send(Papa.unparse({ data: [], fields: [...feeImportColumnNames] }))
 }
