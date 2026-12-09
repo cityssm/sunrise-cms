@@ -139,9 +139,10 @@ export default function upgradeToVersion2(database: DatabaseSync): 2 {
   )
 
   if (!hasPaymentTypeId) {
-    database.exec(
-      `ALTER TABLE ContractTransactions ADD COLUMN paymentTypeId INTEGER REFERENCES PaymentTypes (paymentTypeId)`
-    )
+    database.exec(/* sql */ `
+      ALTER TABLE ContractTransactions
+      ADD COLUMN paymentTypeId INTEGER REFERENCES PaymentTypes (paymentTypeId)
+    `)
   }
 
   if (hasIsInvoiced) {

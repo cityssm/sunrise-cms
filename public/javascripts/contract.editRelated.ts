@@ -295,11 +295,14 @@ declare const exports: {
               anchorElement.className = 'panel-block is-block is-size-7'
               anchorElement.dataset.contractId = contract.contractId.toString()
 
-              const contractEndDateHtml =
-                '<br />' +
-                ((contract.contractEndDateString ?? '') === ''
-                  ? '<span class="has-text-grey">(No End Date)</span>'
-                  : cityssm.escapeHTML(contract.contractEndDateString ?? ''))
+              const contractEndDateHtml = /* html */ `
+                <br />
+                ${
+                  (contract.contractEndDateString ?? '') === ''
+                    ? '<span class="has-text-grey">(No End Date)</span>'
+                    : cityssm.escapeHTML(contract.contractEndDateString ?? '')
+                }
+              `
 
               // eslint-disable-next-line browser-security/no-innerhtml
               anchorElement.innerHTML = /* html */ `

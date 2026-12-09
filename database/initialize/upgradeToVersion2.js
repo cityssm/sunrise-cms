@@ -113,7 +113,10 @@ export default function upgradeToVersion2(database) {
     const hasPaymentTypeId = hasTableColumn(database, 'ContractTransactions', 'paymentTypeId');
     const hasIsInvoiced = hasTableColumn(database, 'ContractTransactions', 'isInvoiced');
     if (!hasPaymentTypeId) {
-        database.exec(`ALTER TABLE ContractTransactions ADD COLUMN paymentTypeId INTEGER REFERENCES PaymentTypes (paymentTypeId)`);
+        database.exec(`
+      ALTER TABLE ContractTransactions
+      ADD COLUMN paymentTypeId INTEGER REFERENCES PaymentTypes (paymentTypeId)
+    `);
     }
     if (hasIsInvoiced) {
         database

@@ -94,7 +94,7 @@ async function syncCalendar() {
           `${interment.deceasedName} (${interment.intermentContainerType ?? 'No Container'}${(interment.intermentDepth ?? '') === '' ? '' : ` - ${interment.intermentDepth}`})`
       )
 
-      const contractUrl = getAppUrl() + `/contracts/${contract.contractId}`
+      const contractUrl = `${getAppUrl()}/contracts/${contract.contractId}`
 
       const eventBuilder = new MsGraphEventBuilder()
         .withStartDate(startDate, timeZone)
@@ -126,7 +126,7 @@ async function syncCalendar() {
           database
         )) as BurialSite
 
-        const url = getAppUrl() + `/burial-sites/${burialSite.burialSiteId}`
+        const url = `${getAppUrl()}/burial-sites/${burialSite.burialSiteId}`
 
         const burialSiteLocation: Partial<MsGraphEventLocation> = {
           displayName: burialSite.burialSiteName,
@@ -157,7 +157,7 @@ async function syncCalendar() {
         ) {
           const cemetery = cemeteryCache.get(burialSite.cemeteryId) as Cemetery
 
-          const cemeteryUrl = getAppUrl() + `/cemeteries/${cemetery.cemeteryId}`
+          const cemeteryUrl = `${getAppUrl()}/cemeteries/${cemetery.cemeteryId}`
 
           const cemeteryLocation: Partial<MsGraphEventLocation> = {
             displayName: cemetery.cemeteryName ?? '(No Cemetery Name)',

@@ -201,10 +201,12 @@
                     const anchorElement = document.createElement('a');
                     anchorElement.className = 'panel-block is-block is-size-7';
                     anchorElement.dataset.contractId = contract.contractId.toString();
-                    const contractEndDateHtml = '<br />' +
-                        ((contract.contractEndDateString ?? '') === ''
-                            ? '<span class="has-text-grey">(No End Date)</span>'
-                            : cityssm.escapeHTML(contract.contractEndDateString ?? ''));
+                    const contractEndDateHtml = `
+                <br />
+                ${(contract.contractEndDateString ?? '') === ''
+                        ? '<span class="has-text-grey">(No End Date)</span>'
+                        : cityssm.escapeHTML(contract.contractEndDateString ?? '')}
+              `;
                     anchorElement.innerHTML = `
                 <div class="columns">
                   <div class="column is-narrow">

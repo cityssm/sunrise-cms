@@ -43,7 +43,7 @@ async function syncCalendar() {
         for (const contract of contracts.contracts) {
             const startDate = dateStringToDate(contract.funeralDateString, contract.funeralTimeString);
             const subjectPieces = Array.from(contract.contractInterments ?? [], (interment) => `${interment.deceasedName} (${interment.intermentContainerType ?? 'No Container'}${(interment.intermentDepth ?? '') === '' ? '' : ` - ${interment.intermentDepth}`})`);
-            const contractUrl = getAppUrl() + `/contracts/${contract.contractId}`;
+            const contractUrl = `${getAppUrl()}/contracts/${contract.contractId}`;
             const eventBuilder = new MsGraphEventBuilder()
                 .withStartDate(startDate, timeZone)
                 .withSubject(subjectPieces.join(', '))
@@ -64,7 +64,7 @@ async function syncCalendar() {
             if (contract.burialSiteId !== null &&
                 contract.burialSiteId !== undefined) {
                 const burialSite = (await getBurialSite(contract.burialSiteId, true, database));
-                const url = getAppUrl() + `/burial-sites/${burialSite.burialSiteId}`;
+                const url = `${getAppUrl()}/burial-sites/${burialSite.burialSiteId}`;
                 const burialSiteLocation = {
                     displayName: burialSite.burialSiteName,
                     locationUri: url
@@ -84,7 +84,7 @@ async function syncCalendar() {
                 if (burialSite.cemeteryId !== null &&
                     cemeteryCache.has(burialSite.cemeteryId)) {
                     const cemetery = cemeteryCache.get(burialSite.cemeteryId);
-                    const cemeteryUrl = getAppUrl() + `/cemeteries/${cemetery.cemeteryId}`;
+                    const cemeteryUrl = `${getAppUrl()}/cemeteries/${cemetery.cemeteryId}`;
                     const cemeteryLocation = {
                         displayName: cemetery.cemeteryName ?? '(No Cemetery Name)',
                         locationUri: cemeteryUrl,
