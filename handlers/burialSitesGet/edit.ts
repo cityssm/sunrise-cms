@@ -5,7 +5,6 @@ import { getCachedBurialSiteStatuses } from '../../helpers/cache/burialSiteStatu
 import { getCachedBurialSiteTypes } from '../../helpers/cache/burialSiteTypes.cache.js'
 import { getCachedCemeteries } from '../../helpers/cache/cemeteries.cache.js'
 import { getConfigProperty } from '../../helpers/config.helpers.js'
-import { getBurialSiteImages } from '../../helpers/images.helpers.js'
 
 export default async function handler(
   request: Request<{ burialSiteId: string }>,
@@ -21,7 +20,6 @@ export default async function handler(
   }
 
   const cemeteries = getCachedCemeteries()
-  const burialSiteImages = await getBurialSiteImages()
   const burialSiteTypes = getCachedBurialSiteTypes()
   const burialSiteStatuses = getCachedBurialSiteStatuses()
 
@@ -31,7 +29,6 @@ export default async function handler(
     burialSite,
     isCreate: false,
 
-    burialSiteImages,
     burialSiteStatuses,
     burialSiteTypes,
     cemeteries

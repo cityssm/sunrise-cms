@@ -12,6 +12,7 @@ import { startSyncDataToPortalTask } from '../integrations/portal/taskStart.help
 import createAuditLogEntries from './createAuditLogEntries.js'
 
 type RecordTable =
+  | 'BurialSiteAttachments'
   | 'BurialSiteComments'
   | 'BurialSiteStatuses'
   | 'BurialSiteTypeFields'
@@ -34,6 +35,7 @@ type RecordTable =
   | 'WorkOrderTypes'
 
 const recordIdColumns = new Map<RecordTable, string>([
+  ['BurialSiteAttachments', 'burialSiteAttachmentId'],
   ['BurialSiteComments', 'burialSiteCommentId'],
   ['BurialSiteStatuses', 'burialSiteStatusId'],
   ['BurialSiteTypeFields', 'burialSiteTypeFieldId'],
@@ -114,6 +116,7 @@ const configTableAuditInfo = new Map<
 ])
 
 type ChildRecordTable =
+  | 'BurialSiteAttachments'
   | 'BurialSiteComments'
   | 'ContractAttachments'
   | 'ContractComments'
@@ -127,6 +130,10 @@ const childTableAuditInfo = new Map<
     parentIdColumn: string
   }
 >([
+  [
+    'BurialSiteAttachments',
+    { mainRecordType: 'burialSite', parentIdColumn: 'burialSiteId' }
+  ],
   [
     'BurialSiteComments',
     { mainRecordType: 'burialSite', parentIdColumn: 'burialSiteId' }

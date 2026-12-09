@@ -25,6 +25,7 @@ type MainRecordType =
   | 'workOrderType'
 
 type UpdateTable =
+  | 'BurialSiteAttachments'
   | 'BurialSiteComments'
   | 'BurialSites'
   | 'BurialSiteStatuses'

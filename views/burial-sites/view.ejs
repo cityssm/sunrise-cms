@@ -254,9 +254,10 @@
         </div>
       </div>
       <div class="panel-block is-block">
-        <% if (burialSite.burialSiteImage) { %>
+        <% const thumbnailAttachment = burialSite.burialSiteAttachments.find((attachment) => attachment.isThumbnail); %>
+        <% if (thumbnailAttachment) { %>
         <div class="image">
-          <img src="<%= urlPrefix %>/public-internal/images/burialSites/<%= burialSite.burialSiteImage %>" alt="Burial Site" />
+          <img src="<%= urlPrefix %>/burial-sites/attachment/<%= thumbnailAttachment.burialSiteAttachmentId %>" alt="Burial Site" />
         </div>
         <% } else if (burialSite.cemeterySvg) { %>
         <% const imageURL = urlPrefix + "/public-internal/images/cemeteries/" + burialSite.cemeterySvg %>
@@ -272,6 +273,63 @@
     </div>
   </div>
 </div>
+
+<% if (burialSite.burialSiteAttachments.length > 0) { %>
+<div class="panel">
+  <div class="panel-heading">
+    <div class="level is-mobile">
+      <div class="level-left">
+        <div class="level-item">
+          <h2 class="has-text-weight-bold"><%= t('attachments') %></h2>
+        </div>
+      </div>
+      <div class="level-right">
+        <div class="level-item">
+          <i class="fa-solid fa-paperclip"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-block is-block">
+    <table class="table is-fullwidth is-striped is-hoverable">
+      <thead>
+        <tr>
+          <th><%= t('title') %></th>
+          <th><%= t('contracts.details') %></th>
+          <th><%= t('contracts.uploaded') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const attachment of burialSite.burialSiteAttachments) { %>
+        <tr>
+          <td>
+            <a
+              class="has-text-weight-bold"
+              href="<%= urlPrefix %>/burial-sites/attachment/<%= attachment.burialSiteAttachmentId %>"
+              download
+              target="_blank"
+            >
+              <%= attachment.attachmentTitle === '' ? attachment.fileName : attachment.attachmentTitle %>
+            </a>
+            <% if (attachment.isThumbnail) { %>
+            <span class="tag is-info is-light ml-1">Thumbnail</span>
+            <% } %>
+            <br />
+            <small class="has-text-grey"><%= attachment.fileName %></small>
+          </td>
+          <td><%= attachment.attachmentDetails %></td>
+          <td>
+            <% const attachmentDate = new Date(attachment.recordCreate_timeMillis); %>
+            <%= dateTimeFunctions.dateToString(attachmentDate) %>
+            <%= dateTimeFunctions.dateToTimeString(attachmentDate) %>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<% } %>
 
 
 <% if (burialSite.burialSiteComments.length > 0) { %>

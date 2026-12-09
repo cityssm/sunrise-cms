@@ -52,7 +52,6 @@ export default function addBurialSite(burialSiteForm, user, connectedDatabase) {
             crematedCapacity,
             cemeteryId,
             cemeterySvgId,
-            burialSiteImage,
             burialSiteLatitude,
             burialSiteLongitude,
             recordCreate_username,
@@ -62,7 +61,6 @@ export default function addBurialSite(burialSiteForm, user, connectedDatabase) {
           )
         VALUES
           (
-            ?,
             ?,
             ?,
             ?,
@@ -91,7 +89,7 @@ export default function addBurialSite(burialSiteForm, user, connectedDatabase) {
             : burialSiteForm.bodyCapacity, burialSiteForm.crematedCapacity === undefined ||
             burialSiteForm.crematedCapacity === ''
             ? null
-            : burialSiteForm.crematedCapacity, burialSiteForm.cemeteryId === '' ? null : burialSiteForm.cemeteryId, burialSiteForm.cemeterySvgId ?? null, burialSiteForm.burialSiteImage ?? '', burialSiteForm.burialSiteLatitude === undefined ||
+            : burialSiteForm.crematedCapacity, burialSiteForm.cemeteryId === '' ? null : burialSiteForm.cemeteryId, burialSiteForm.cemeterySvgId ?? null, burialSiteForm.burialSiteLatitude === undefined ||
             burialSiteForm.burialSiteLatitude === ''
             ? null
             : burialSiteForm.burialSiteLatitude, burialSiteForm.burialSiteLongitude === undefined ||

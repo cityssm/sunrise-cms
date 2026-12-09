@@ -1,5 +1,7 @@
 import { Router } from 'express'
+import multer from 'multer'
 
+import handler_attachment from '../handlers/burialSitesGet/attachment.js'
 import handler_creator from '../handlers/burialSitesGet/creator.js'
 import handler_edit from '../handlers/burialSitesGet/edit.js'
 import handler_gpsCapture from '../handlers/burialSitesGet/gpsCapture.js'
@@ -12,6 +14,7 @@ import handler_view from '../handlers/burialSitesGet/view.js'
 import handler_doAddBurialSiteComment from '../handlers/burialSitesPost/doAddBurialSiteComment.js'
 import handler_doCreateBurialSite from '../handlers/burialSitesPost/doCreateBurialSite.js'
 import handler_doDeleteBurialSite from '../handlers/burialSitesPost/doDeleteBurialSite.js'
+import handler_doDeleteBurialSiteAttachment from '../handlers/burialSitesPost/doDeleteBurialSiteAttachment.js'
 import handler_doDeleteBurialSiteComment from '../handlers/burialSitesPost/doDeleteBurialSiteComment.js'
 import handler_doGetBurialSiteNamesByRange from '../handlers/burialSitesPost/doGetBurialSiteNamesByRange.js'
 import handler_doGetBurialSitesForMap from '../handlers/burialSitesPost/doGetBurialSitesForMap.js'
@@ -20,8 +23,10 @@ import handler_doRestoreBurialSite from '../handlers/burialSitesPost/doRestoreBu
 import handler_doSearchBurialSites from '../handlers/burialSitesPost/doSearchBurialSites.js'
 import handler_doSearchBurialSitesForGps from '../handlers/burialSitesPost/doSearchBurialSitesForGps.js'
 import handler_doUpdateBurialSite from '../handlers/burialSitesPost/doUpdateBurialSite.js'
+import handler_doUpdateBurialSiteAttachment from '../handlers/burialSitesPost/doUpdateBurialSiteAttachment.js'
 import handler_doUpdateBurialSiteComment from '../handlers/burialSitesPost/doUpdateBurialSiteComment.js'
 import handler_doUpdateBurialSiteLatitudeLongitude from '../handlers/burialSitesPost/doUpdateBurialSiteLatitudeLongitude.js'
+import handler_doUploadBurialSiteAttachment from '../handlers/burialSitesPost/doUploadBurialSiteAttachment.js'
 import handler_doGetRecordAuditLog from '../handlers/commonPost/doGetRecordAuditLog.js'
 import {
   adminPostHandler,
@@ -133,6 +138,39 @@ export default function getBurialSitesRouter(): Router {
       '/doDeleteBurialSiteComment',
       updateCemeteriesPostHandler,
       handler_doDeleteBurialSiteComment
+    )
+
+  /*
+   * Burial Site Attachments
+   */
+
+  const upload = multer({
+    storage: multer.memoryStorage(),
+
+    limits: {
+      fileSize:
+        // eslint-disable-next-line @typescript-eslint/no-magic-numbers
+        getConfigProperty('application.maxAttachmentFileSize') * 1024 * 1024
+    }
+  })
+
+  router
+    .get('/attachment/:attachmentId', handler_attachment)
+    .post(
+      '/doUploadBurialSiteAttachment',
+      updateCemeteriesPostHandler,
+      upload.single('file'),
+      handler_doUploadBurialSiteAttachment
+    )
+    .post(
+      '/doUpdateBurialSiteAttachment',
+      updateCemeteriesPostHandler,
+      handler_doUpdateBurialSiteAttachment
+    )
+    .post(
+      '/doDeleteBurialSiteAttachment',
+      updateCemeteriesPostHandler,
+      handler_doDeleteBurialSiteAttachment
     )
 
   if (getConfigProperty('settings.auditLog.enabled')) {

@@ -4,6 +4,7 @@ import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import { startSyncDataToPortalTask } from '../integrations/portal/taskStart.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
 const recordIdColumns = new Map([
+    ['BurialSiteAttachments', 'burialSiteAttachmentId'],
     ['BurialSiteComments', 'burialSiteCommentId'],
     ['BurialSiteStatuses', 'burialSiteStatusId'],
     ['BurialSiteTypeFields', 'burialSiteTypeFieldId'],
@@ -52,6 +53,10 @@ const configTableAuditInfo = new Map([
     ['WorkOrderTypes', { mainRecordType: 'workOrderType' }]
 ]);
 const childTableAuditInfo = new Map([
+    [
+        'BurialSiteAttachments',
+        { mainRecordType: 'burialSite', parentIdColumn: 'burialSiteId' }
+    ],
     [
         'BurialSiteComments',
         { mainRecordType: 'burialSite', parentIdColumn: 'burialSiteId' }

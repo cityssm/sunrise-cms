@@ -28,7 +28,6 @@ export type UpdateBurialSiteForm = BurialSiteFieldsForm & {
   bodyCapacity?: number | string
   crematedCapacity?: number | string
 
-  burialSiteImage: string
   cemeteryId: number | string
   cemeterySvgId: string
 
@@ -107,7 +106,6 @@ export default function updateBurialSite(
         crematedCapacity = ?,
         cemeteryId = ?,
         cemeterySvgId = ?,
-        burialSiteImage = ?,
         burialSiteLatitude = ?,
         burialSiteLongitude = ?,
         recordUpdate_username = ?,
@@ -137,10 +135,8 @@ export default function updateBurialSite(
         updateForm.crematedCapacity === ''
         ? null
         : updateForm.crematedCapacity,
-
       updateForm.cemeteryId === '' ? null : updateForm.cemeteryId,
       updateForm.cemeterySvgId,
-      updateForm.burialSiteImage,
 
       updateForm.burialSiteLatitude === ''
         ? null

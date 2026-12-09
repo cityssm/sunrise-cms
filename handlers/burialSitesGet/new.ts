@@ -6,13 +6,9 @@ import { getCachedBurialSiteStatuses } from '../../helpers/cache/burialSiteStatu
 import { getCachedBurialSiteTypes } from '../../helpers/cache/burialSiteTypes.cache.js'
 import { getCachedCemeteries } from '../../helpers/cache/cemeteries.cache.js'
 import { i18next } from '../../helpers/i18n.helpers.js'
-import { getBurialSiteImages } from '../../helpers/images.helpers.js'
 import type { BurialSite } from '../../types/record.types.js'
 
-export default async function handler(
-  request: Request,
-  response: Response
-): Promise<void> {
+export default function handler(request: Request, response: Response): void {
   const burialSite: BurialSite = {
     burialSiteId: -1,
 
@@ -53,7 +49,6 @@ export default async function handler(
     }
   }
 
-  const burialSiteImages = await getBurialSiteImages()
   const burialSiteTypes = getCachedBurialSiteTypes()
   const burialSiteStatuses = getCachedBurialSiteStatuses()
 
@@ -65,7 +60,6 @@ export default async function handler(
     burialSite,
     isCreate: true,
 
-    burialSiteImages,
     burialSiteStatuses,
     burialSiteTypes,
     cemeteries

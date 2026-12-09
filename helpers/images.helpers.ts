@@ -11,68 +11,9 @@ import { getConfigProperty } from './config.helpers.js'
 const debug = debuglog(`${DEBUG_NAMESPACE}:helpers:images`)
 
 const cache: {
-  burialSiteImages: string[] | undefined
   cemeterySvgs: string[] | undefined
 } = {
-  burialSiteImages: undefined,
   cemeterySvgs: undefined
-}
-
-/*
- * Burial Site Images
- */
-
-const burialSiteImagesFolder = path.join(
-  getConfigProperty('settings.customizationsPath'),
-  'public-internal',
-  'images',
-  'burialSites'
-)
-
-const burialSiteImageFileExtensions = ['jpg', 'jpeg', 'png']
-
-export async function getBurialSiteImages(): Promise<string[]> {
-  if (cache.burialSiteImages === undefined) {
-    try {
-      const files = await fs.readdir(burialSiteImagesFolder)
-
-      const images: string[] = []
-
-      for (const file of files) {
-        const lowerCaseFileName = file.toLowerCase()
-
-        for (const fileExtension of burialSiteImageFileExtensions) {
-          if (lowerCaseFileName.endsWith(`.${fileExtension}`)) {
-            images.push(file)
-          }
-        }
-      }
-
-      cache.burialSiteImages = images
-    } catch (error) {
-      debug('Error reading burial site images folder:', error)
-      cache.burialSiteImages = []
-    }
-  }
-
-  return cache.burialSiteImages
-}
-
-function clearCachedBurialSiteImages(): void {
-  debug('Burial site images folder changed.')
-  cache.burialSiteImages = undefined
-}
-
-if (getConfigProperty('settings.burialSites.refreshImageChanges')) {
-  debug('Burial site images watcher enabled.')
-
-  const burialSitesWatcher = chokidar.watch(burialSiteImagesFolder, {
-    ignoreInitial: true,
-    persistent: true
-  })
-
-  burialSitesWatcher.on('add', clearCachedBurialSiteImages)
-  burialSitesWatcher.on('unlink', clearCachedBurialSiteImages)
 }
 
 /*

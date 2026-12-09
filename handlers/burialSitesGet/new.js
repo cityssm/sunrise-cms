@@ -2,8 +2,7 @@ import { getCachedBurialSiteStatuses } from '../../helpers/cache/burialSiteStatu
 import { getCachedBurialSiteTypes } from '../../helpers/cache/burialSiteTypes.cache.js';
 import { getCachedCemeteries } from '../../helpers/cache/cemeteries.cache.js';
 import { i18next } from '../../helpers/i18n.helpers.js';
-import { getBurialSiteImages } from '../../helpers/images.helpers.js';
-export default async function handler(request, response) {
+export default function handler(request, response) {
     const burialSite = {
         burialSiteId: -1,
         burialSiteName: '',
@@ -31,7 +30,6 @@ export default async function handler(request, response) {
             burialSite.cemeteryKey = cemetery.cemeteryKey;
         }
     }
-    const burialSiteImages = await getBurialSiteImages();
     const burialSiteTypes = getCachedBurialSiteTypes();
     const burialSiteStatuses = getCachedBurialSiteStatuses();
     response.render('burial-sites/edit', {
@@ -40,7 +38,6 @@ export default async function handler(request, response) {
         }),
         burialSite,
         isCreate: true,
-        burialSiteImages,
         burialSiteStatuses,
         burialSiteTypes,
         cemeteries

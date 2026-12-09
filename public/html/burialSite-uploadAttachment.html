@@ -1,0 +1,112 @@
+<div class="modal" role="dialog" aria-label="Upload Attachment">
+  <div class="modal-background"></div>
+  <div class="modal-card">
+    <div class="modal-card-head">
+      <h3 class="modal-card-title">Upload Attachment</h3>
+      <button
+        class="delete is-close-modal-button"
+        type="button"
+        aria-label="close"
+      ></button>
+    </div>
+    <section class="modal-card-body">
+      <form id="form--burialSiteAttachmentUpload" method="post">
+        <input
+          id="burialSiteAttachmentUpload--burialSiteId"
+          name="burialSiteId"
+          type="hidden"
+          value=""
+        />
+        <div class="field">
+          <label class="label" for="burialSiteAttachmentUpload--file">
+            File
+          </label>
+          <div class="control">
+            <input
+              class="input"
+              id="burialSiteAttachmentUpload--file"
+              name="file"
+              type="file"
+              accept=".pdf, .doc, .docx, .jpg, .jpeg, .png, .gif, .txt, .csv, .xls, .xlsx"
+              required
+            />
+          </div>
+          <p class="help">
+            Maximum file size:
+            <span id="burialSiteAttachmentUpload--maxAttachmentFileSize">
+              -
+            </span>
+            MB. Supported formats: PDF, Word documents, images, text files,
+            spreadsheets.
+          </p>
+        </div>
+        <div class="field">
+          <label
+            class="label"
+            for="burialSiteAttachmentUpload--attachmentTitle"
+          >
+            Title
+          </label>
+          <div class="control">
+            <input
+              class="input"
+              id="burialSiteAttachmentUpload--attachmentTitle"
+              name="attachmentTitle"
+              type="text"
+              maxlength="100"
+              placeholder="Leave blank to use filename"
+            />
+          </div>
+        </div>
+        <div class="field">
+          <label
+            class="label"
+            for="burialSiteAttachmentUpload--attachmentDetails"
+          >
+            Details
+          </label>
+          <div class="control">
+            <textarea
+              class="textarea"
+              id="burialSiteAttachmentUpload--attachmentDetails"
+              name="attachmentDetails"
+              maxlength="500"
+              placeholder="Additional details about this attachment"
+            ></textarea>
+          </div>
+        </div>
+        <div class="field">
+          <div class="control">
+            <label
+              class="checkbox"
+              for="burialSiteAttachmentUpload--isThumbnail"
+            >
+              <input
+                id="burialSiteAttachmentUpload--isThumbnail"
+                name="isThumbnail"
+                type="checkbox"
+                value="1"
+              />
+              Use as burial site thumbnail image
+            </label>
+          </div>
+        </div>
+      </form>
+    </section>
+    <div class="modal-card-foot is-justify-content-right">
+      <div class="buttons">
+        <button
+          class="button is-success"
+          type="submit"
+          form="form--burialSiteAttachmentUpload"
+        >
+          <span class="icon"><i class="fa-solid fa-upload"></i></span>
+          <span>Upload</span>
+        </button>
+        <button class="button is-close-modal-button" type="button">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

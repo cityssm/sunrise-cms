@@ -45,14 +45,13 @@ export type BurialSite = DatabaseRecord & {
   cemeteryLatitude?: number | null
   cemeteryLongitude?: number | null
 
-  burialSiteImage?: string
-
   burialSiteLatitude: number | null
   burialSiteLongitude: number | null
 
   burialSiteStatus?: string
   burialSiteStatusId?: number | null
 
+  burialSiteAttachments?: BurialSiteAttachment[]
   burialSiteFields?: BurialSiteField[]
 
   contractCount?: number
@@ -75,6 +74,20 @@ export type BurialSiteComment = DatabaseRecord & {
   commentTimeString?: string
 
   comment?: string
+}
+
+export type BurialSiteAttachment = DatabaseRecord & {
+  burialSiteAttachmentId: number
+
+  burialSiteId?: number
+
+  attachmentDetails: string
+  attachmentTitle: string
+
+  fileName: string
+  filePath?: string
+
+  isThumbnail: boolean
 }
 
 export type BurialSiteField = BurialSiteTypeField &
