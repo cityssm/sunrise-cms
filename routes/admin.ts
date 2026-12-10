@@ -1,11 +1,14 @@
 /* eslint-disable express-security/require-route-authentication -- Authentication set in app */
 
 import { Router } from 'express'
+import multer from 'multer'
 
 import handler_auditLog from '../handlers/adminGet/auditLog.js'
 import handler_burialSiteTypes from '../handlers/adminGet/burialSiteTypes.js'
 import handler_contractTypes from '../handlers/adminGet/contractTypes.js'
 import handler_database from '../handlers/adminGet/database.js'
+import handler_feeImport from '../handlers/adminGet/feeImport.js'
+import handler_feeImportTemplate from '../handlers/adminGet/feeImportTemplate.js'
 import handler_fees from '../handlers/adminGet/fees.js'
 import handler_settings from '../handlers/adminGet/settings.js'
 import handler_statHolidays from '../handlers/adminGet/statHolidays.js'
@@ -50,6 +53,7 @@ import handler_doDeleteWorkOrderStatus from '../handlers/adminPost/doDeleteWorkO
 import handler_doDeleteWorkOrderType from '../handlers/adminPost/doDeleteWorkOrderType.js'
 import handler_doGetAuditLog from '../handlers/adminPost/doGetAuditLog.js'
 import handler_doGetStatHolidayLocationOptions from '../handlers/adminPost/doGetStatHolidayLocationOptions.js'
+import handler_doImportFees from '../handlers/adminPost/doImportFees.js'
 import handler_doMoveBurialSiteStatusDown from '../handlers/adminPost/doMoveBurialSiteStatusDown.js'
 import handler_doMoveBurialSiteStatusUp from '../handlers/adminPost/doMoveBurialSiteStatusUp.js'
 import handler_doMoveBurialSiteTypeDown from '../handlers/adminPost/doMoveBurialSiteTypeDown.js'
@@ -82,6 +86,7 @@ import handler_doMoveWorkOrderStatusDown from '../handlers/adminPost/doMoveWorkO
 import handler_doMoveWorkOrderStatusUp from '../handlers/adminPost/doMoveWorkOrderStatusUp.js'
 import handler_doMoveWorkOrderTypeDown from '../handlers/adminPost/doMoveWorkOrderTypeDown.js'
 import handler_doMoveWorkOrderTypeUp from '../handlers/adminPost/doMoveWorkOrderTypeUp.js'
+import handler_doPreviewFeeImport from '../handlers/adminPost/doPreviewFeeImport.js'
 import handler_doPurgeAuditLog from '../handlers/adminPost/doPurgeAuditLog.js'
 import handler_doRemoveStatHolidayDate from '../handlers/adminPost/doRemoveStatHolidayDate.js'
 import handler_doToggleUserPermission from '../handlers/adminPost/doToggleUserPermission.js'
@@ -109,6 +114,13 @@ import { getConfigProperty } from '../helpers/config.helpers.js'
 export default function getAdminRouter(): Router {
   // eslint-disable-next-line new-cap
   const router = Router()
+  const csvUpload = multer({
+    limits: {
+      // eslint-disable-next-line @typescript-eslint/no-magic-numbers
+      fileSize: 5 * 1024 * 1024
+    },
+    storage: multer.memoryStorage()
+  })
 
   /*
    * Fees
@@ -116,6 +128,14 @@ export default function getAdminRouter(): Router {
 
   router
     .get('/fees', handler_fees)
+    .get('/fees/import', handler_feeImport)
+    .get('/fees/import/template', handler_feeImportTemplate)
+    .post(
+      '/fees/import/preview',
+      csvUpload.single('file'),
+      handler_doPreviewFeeImport
+    )
+    .post('/fees/import/doImport', handler_doImportFees)
     .post('/doAddFeeCategory', handler_doAddFeeCategory)
     .post('/doUpdateFeeCategory', handler_doUpdateFeeCategory)
     .post('/doMoveFeeCategoryUp', handler_doMoveFeeCategoryUp)
