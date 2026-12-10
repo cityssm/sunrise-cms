@@ -93,8 +93,10 @@ export function parseFeeImportCsv(csv: string): FeeImportRow[] {
   const result = Papa.parse<Record<string, string>>(csv, {
     header: true,
     skipEmptyLines: 'greedy',
+
     transformHeader(header) {
-      return (header.startsWith('\u{FEFF}') ? header.slice(1) : header).trim()
+      // Remove BOM character if present and trim the header
+      return header.trim()
     }
   })
 

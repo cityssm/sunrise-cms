@@ -64,7 +64,7 @@ export function parseFeeImportCsv(csv) {
         header: true,
         skipEmptyLines: 'greedy',
         transformHeader(header) {
-            return (header.startsWith('\u{FEFF}') ? header.slice(1) : header).trim();
+            return header.trim();
         }
     });
     const rows = result.data.map((data, index) => {
