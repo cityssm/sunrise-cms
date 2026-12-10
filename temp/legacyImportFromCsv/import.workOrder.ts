@@ -206,7 +206,6 @@ export default async function importFromWorkOrderCSV(): Promise<void> {
               burialSiteStatusId: importIds.occupiedBurialSiteStatusId,
               burialSiteTypeId,
 
-              burialSiteImage: '',
               burialSiteLatitude: '',
               burialSiteLongitude: ''
             },

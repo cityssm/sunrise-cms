@@ -123,7 +123,6 @@ export default async function importFromMasterCSV(): Promise<void> {
                     burialSiteStatusId: importIds.availableBurialSiteStatusId,
                     burialSiteTypeId,
 
-                    burialSiteImage: '',
                     cemeteryId,
                     cemeterySvgId: '',
 

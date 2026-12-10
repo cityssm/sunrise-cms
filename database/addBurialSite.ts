@@ -25,7 +25,6 @@ export type AddBurialSiteForm = BurialSiteFieldsForm & {
   bodyCapacity?: number | string
   crematedCapacity?: number | string
 
-  burialSiteImage?: string
   cemeteryId: number | string
   cemeterySvgId?: string
 

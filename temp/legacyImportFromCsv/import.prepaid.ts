@@ -121,9 +121,7 @@ export default async function importFromPrepaidCSV(): Promise<void> {
                   : burialSiteName,
 
                 burialSiteLatitude: '',
-                burialSiteLongitude: '',
-
-                burialSiteImage: ''
+                burialSiteLongitude: ''
               },
               user,
               database
