@@ -221,69 +221,69 @@ declare const exports: {
       })
   })
 
-  ;(
-    document.querySelector('#button--feeImport') as HTMLButtonElement
-  ).addEventListener('click', () => {
-    importErrorElement.textContent = ''
+  document
+    .querySelector('#button--feeImport')
+    ?.addEventListener('click', () => {
+      importErrorElement.textContent = ''
 
-    const rowElements = rowsElement.querySelectorAll('tr')
+      const rowElements = rowsElement.querySelectorAll('tr')
 
-    rowElements.forEach((rowElement, index) => {
-      rowElement
-        .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-          '[data-property]'
-        )
-        .forEach((input) => {
-          const property = input.dataset.property as keyof FeeImportRow
-          let inputValue = input.value
-          if (input.type === 'checkbox') {
-            inputValue = (input as HTMLInputElement).checked ? '1' : ''
+      rowElements.forEach((rowElement, index) => {
+        rowElement
+          .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+            '[data-property]'
+          )
+          .forEach((input) => {
+            const property = input.dataset.property as keyof FeeImportRow
+            let inputValue = input.value
+            if (input.type === 'checkbox') {
+              inputValue = (input as HTMLInputElement).checked ? '1' : ''
+            }
+
+            ;(rows[index] as unknown as Record<string, unknown>)[property] =
+              inputValue
+          })
+      })
+
+      const isDeleteExistingFees = (
+        document.querySelector('#feeImport--deleteExisting') as HTMLInputElement
+      ).checked
+
+      void fetch(`${sunrise.urlPrefix}/admin/fees/import/doImport`, {
+        body: JSON.stringify({
+          deleteExistingFees: isDeleteExistingFees,
+          rows
+        }),
+        headers: {
+          'Content-Type': 'application/json',
+          'x-csrf-token':
+            document
+              .querySelector('meta[name="csrf-token"]')
+              ?.getAttribute('content') ?? ''
+        },
+        method: 'POST'
+      })
+        .then(async (response) => {
+          if (response.redirected) {
+            globalThis.location.assign(response.url)
+            return undefined
           }
 
-          ;(rows[index] as unknown as Record<string, unknown>)[property] =
-            inputValue
+          const result = (await response.json()) as {
+            errorMessage?: string
+            rows?: FeeImportRow[]
+          }
+          if (result.rows !== undefined) {
+            rows = result.rows
+            renderRows()
+          }
+
+          importErrorElement.textContent =
+            result.errorMessage ?? 'Unable to import the fees.'
+          return undefined
+        })
+        .catch(() => {
+          importErrorElement.textContent = 'Unable to import the fees.'
         })
     })
-
-    const isDeleteExistingFees = (
-      document.querySelector('#feeImport--deleteExisting') as HTMLInputElement
-    ).checked
-
-    void fetch(`${sunrise.urlPrefix}/admin/fees/import/doImport`, {
-      body: JSON.stringify({
-        deleteExistingFees: isDeleteExistingFees,
-        rows
-      }),
-      headers: {
-        'Content-Type': 'application/json',
-        'x-csrf-token':
-          document
-            .querySelector('meta[name="csrf-token"]')
-            ?.getAttribute('content') ?? ''
-      },
-      method: 'POST'
-    })
-      .then(async (response) => {
-        if (response.redirected) {
-          globalThis.location.assign(response.url)
-          return undefined
-        }
-
-        const result = (await response.json()) as {
-          errorMessage?: string
-          rows?: FeeImportRow[]
-        }
-        if (result.rows !== undefined) {
-          rows = result.rows
-          renderRows()
-        }
-
-        importErrorElement.textContent =
-          result.errorMessage ?? 'Unable to import the fees.'
-        return undefined
-      })
-      .catch(() => {
-        importErrorElement.textContent = 'Unable to import the fees.'
-      })
-  })
 }

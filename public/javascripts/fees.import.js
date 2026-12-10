@@ -130,7 +130,9 @@
             uploadErrorElement.textContent = 'Unable to preview this CSV file.';
         });
     });
-    document.querySelector('#button--feeImport').addEventListener('click', () => {
+    document
+        .querySelector('#button--feeImport')
+        ?.addEventListener('click', () => {
         importErrorElement.textContent = '';
         const rowElements = rowsElement.querySelectorAll('tr');
         rowElements.forEach((rowElement, index) => {
