@@ -32,7 +32,7 @@ describe('Admin - Config Table Management', () => {
         it('Adds a new work order type', () => {
             cy.fixture('configTables.json').then((configTables) => {
                 cy.intercept('/admin/doAddWorkOrderType').as('addWorkOrderType');
-                cy.get('#form--addWorkOrderType input[name="workOrderType"]').type(configTables.workOrderType);
+                cy.get('button[form="form--addWorkOrderType"][type="submit"]').type(configTables.workOrderType);
                 cy.get('#form--addWorkOrderType button[type="submit"]')
                     .click()
                     .wait('@addWorkOrderType');
@@ -82,7 +82,7 @@ describe('Admin - Config Table Management', () => {
         it('Adds a new work order milestone type', () => {
             cy.fixture('configTables.json').then((configTables) => {
                 cy.intercept('/admin/doAddWorkOrderMilestoneType').as('addWorkOrderMilestoneType');
-                cy.get('#form--addWorkOrderMilestoneType input[name="workOrderMilestoneType"]').type(configTables.workOrderMilestoneType);
+                cy.get('button[form="form--addWorkOrderMilestoneType"][type="submit"]').type(configTables.workOrderMilestoneType);
                 cy.get('#form--addWorkOrderMilestoneType button[type="submit"]')
                     .click()
                     .wait('@addWorkOrderMilestoneType');
@@ -133,7 +133,7 @@ describe('Admin - Config Table Management', () => {
             cy.fixture('configTables.json').then((configTables) => {
                 cy.intercept('/admin/doAddBurialSiteStatus').as('addBurialSiteStatus');
                 cy.get('#form--addBurialSiteStatus input[name="burialSiteStatus"]').type(configTables.burialSiteStatus);
-                cy.get('#form--addBurialSiteStatus button[type="submit"]')
+                cy.get('button[form="form--addBurialSiteStatus"][type="submit"]')
                     .click()
                     .wait('@addBurialSiteStatus');
                 cy.get(firstBurialSiteStatusInputSelector).should('have.value', configTables.burialSiteStatus);
