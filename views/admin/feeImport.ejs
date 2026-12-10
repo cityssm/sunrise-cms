@@ -34,7 +34,13 @@
       <form id="form--feeImportUpload">
         <div class="field has-addons">
           <div class="control is-expanded">
-            <input class="input" type="file" name="file" accept=".csv,text/csv" required />
+            <input
+              class="input"
+              name="file"
+              type="file"
+              accept=".csv,text/csv"
+              required
+            />
           </div>
           <div class="control">
             <button class="button is-info" type="submit">
@@ -55,13 +61,15 @@
           <table class="table is-fullwidth is-striped is-narrow">
             <thead>
               <tr>
-                <th>Include</th>
+                <th title="Include Record in Import">
+                  <i class="fa-solid fa-save"></i>
+                </th>
                 <th>Category</th>
-                <th>Grouped</th>
                 <th>Fee Name</th>
-                <th>Description</th>
                 <th>Account</th>
-                <th>Quantity</th>
+                <th title="Include Quantity">
+                  <i class="fa-solid fa-calculator"></i>
+                </th>
                 <th>Unit</th>
                 <th>Amount</th>
                 <th>Tax %</th>

@@ -8,18 +8,23 @@ declare const exports: {
 
 {
   const { sunrise } = exports
+
   const uploadForm = document.querySelector(
     '#form--feeImportUpload'
   ) as HTMLFormElement
+
   const previewContainer = document.querySelector(
     '#container--feeImportPreview'
   ) as HTMLElement
+
   const rowsElement = document.querySelector(
     '#table--feeImportRows'
   ) as HTMLTableSectionElement
+
   const uploadErrorElement = document.querySelector(
     '#feeImport--uploadError'
   ) as HTMLElement
+
   const importErrorElement = document.querySelector(
     '#feeImport--error'
   ) as HTMLElement
@@ -27,15 +32,21 @@ declare const exports: {
   let rows: FeeImportRow[] = []
 
   function addInput(
-    cell: HTMLTableCellElement,
+    containerElement: HTMLElement,
     property: keyof FeeImportRow,
     type = 'text'
   ): HTMLInputElement {
     const input = document.createElement('input')
-    input.className = 'input is-small'
+
+    if (type !== 'checkbox') {
+      input.className = 'input is-small'
+    }
+
     input.type = type
     input.dataset.property = property
-    cell.append(input)
+
+    containerElement.append(input)
+
     return input
   }
 
@@ -48,45 +59,109 @@ declare const exports: {
         tableRow.classList.add('has-background-danger-light')
       }
 
+      // Include
+
       const includeCell = tableRow.insertCell()
+      includeCell.className = 'has-text-centered'
+
       const includeInput = document.createElement('input')
       includeInput.type = 'checkbox'
       includeInput.checked = !(row.skip ?? false)
       includeInput.addEventListener('change', () => {
         row.skip = !includeInput.checked
       })
+
       includeCell.append(includeInput)
 
-      const categoryInput = addInput(tableRow.insertCell(), 'feeCategory')
-      categoryInput.value = row.feeCategory
+      // Category
 
-      const groupedInput = addInput(
-        tableRow.insertCell(),
-        'isGroupedFee',
-        'checkbox'
-      )
-      groupedInput.checked = row.isGroupedFee === '1'
+      const categoryCell = tableRow.insertCell()
 
-      const nameInput = addInput(tableRow.insertCell(), 'feeName')
-      nameInput.value = row.feeName
+      categoryCell.innerHTML = /* html */ `<textarea
+          class="textarea is-small"
+          data-property="feeCategory"
+          maxlength="100"
+          placeholder="Category"
+          rows="2"
+          required
+        ></textarea>
+        <label class="checkbox is-size-7">
+          <input data-property="isGroupedFee" type="checkbox" />
+          Grouped Fee
+        </label>`
 
-      const descriptionInput = addInput(tableRow.insertCell(), 'feeDescription')
-      descriptionInput.value = row.feeDescription
+      ;(categoryCell.querySelector('textarea') as HTMLTextAreaElement).value =
+        row.feeCategory
+
+      if (row.isGroupedFee === '1') {
+        ;(
+          categoryCell.querySelector(
+            'input[type="checkbox"]'
+          ) as HTMLInputElement
+        ).checked = true
+      }
+
+      // Fee Name and Description
+
+      const feeNameCell = tableRow.insertCell()
+
+      feeNameCell.innerHTML = /* html */ `<textarea
+          class="textarea is-small"
+          data-property="feeName"
+          maxlength="100"
+          placeholder="Fee Name"
+          rows="2"
+          required
+        ></textarea>
+        <div class="field mt-1">
+          <div class="control has-icons-left">
+            <input
+              class="input is-small"
+              data-property="feeDescription"
+              type="text"
+              placeholder="Description"
+            />
+            <span class="icon is-small is-left">
+              <i class="fa-solid fa-info-circle"></i>
+            </span>
+          </div>
+        </div>`
+
+      ;(feeNameCell.querySelector('textarea') as HTMLTextAreaElement).value =
+        row.feeName
+
+      ;(
+        feeNameCell.querySelector(
+          'input[data-property="feeDescription"]'
+        ) as HTMLInputElement
+      ).value = row.feeDescription
 
       const accountInput = addInput(tableRow.insertCell(), 'feeAccount')
+      accountInput.maxLength = 20
       accountInput.value = row.feeAccount
 
+      // Quantity
+
+      const quantityCell = tableRow.insertCell()
+      quantityCell.className = 'has-text-centered'
+
       const quantityInput = addInput(
-        tableRow.insertCell(),
+        quantityCell,
         'includeQuantity',
         'checkbox'
       )
       quantityInput.checked = row.includeQuantity === '1'
 
+      // Unit
+
       const unitInput = addInput(tableRow.insertCell(), 'quantityUnit')
       unitInput.value = row.quantityUnit
 
+      // Amount
+
       const amountInput = addInput(tableRow.insertCell(), 'feeAmount', 'number')
+      amountInput.min = '0'
+      amountInput.max = '999999.99'
       amountInput.step = '0.01'
       amountInput.value = row.feeAmount
 
@@ -95,6 +170,8 @@ declare const exports: {
         'taxPercentage',
         'number'
       )
+      taxInput.min = '0'
+      taxInput.max = '100'
       taxInput.step = '0.01'
       taxInput.value = row.taxPercentage
 
@@ -153,12 +230,14 @@ declare const exports: {
 
     rowElements.forEach((rowElement, index) => {
       rowElement
-        .querySelectorAll<HTMLInputElement>('[data-property]')
+        .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+          '[data-property]'
+        )
         .forEach((input) => {
           const property = input.dataset.property as keyof FeeImportRow
           let inputValue = input.value
           if (input.type === 'checkbox') {
-            inputValue = input.checked ? '1' : ''
+            inputValue = (input as HTMLInputElement).checked ? '1' : ''
           }
 
           ;(rows[index] as unknown as Record<string, unknown>)[property] =

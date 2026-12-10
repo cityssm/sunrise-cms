@@ -6,12 +6,14 @@
     const uploadErrorElement = document.querySelector('#feeImport--uploadError');
     const importErrorElement = document.querySelector('#feeImport--error');
     let rows = [];
-    function addInput(cell, property, type = 'text') {
+    function addInput(containerElement, property, type = 'text') {
         const input = document.createElement('input');
-        input.className = 'input is-small';
+        if (type !== 'checkbox') {
+            input.className = 'input is-small';
+        }
         input.type = type;
         input.dataset.property = property;
-        cell.append(input);
+        containerElement.append(input);
         return input;
     }
     function renderRows() {
@@ -22,6 +24,7 @@
                 tableRow.classList.add('has-background-danger-light');
             }
             const includeCell = tableRow.insertCell();
+            includeCell.className = 'has-text-centered';
             const includeInput = document.createElement('input');
             includeInput.type = 'checkbox';
             includeInput.checked = !(row.skip ?? false);
@@ -29,24 +32,67 @@
                 row.skip = !includeInput.checked;
             });
             includeCell.append(includeInput);
-            const categoryInput = addInput(tableRow.insertCell(), 'feeCategory');
-            categoryInput.value = row.feeCategory;
-            const groupedInput = addInput(tableRow.insertCell(), 'isGroupedFee', 'checkbox');
-            groupedInput.checked = row.isGroupedFee === '1';
-            const nameInput = addInput(tableRow.insertCell(), 'feeName');
-            nameInput.value = row.feeName;
-            const descriptionInput = addInput(tableRow.insertCell(), 'feeDescription');
-            descriptionInput.value = row.feeDescription;
+            const categoryCell = tableRow.insertCell();
+            categoryCell.innerHTML = `<textarea
+          class="textarea is-small"
+          data-property="feeCategory"
+          maxlength="100"
+          placeholder="Category"
+          rows="2"
+          required
+        ></textarea>
+        <label class="checkbox is-size-7">
+          <input data-property="isGroupedFee" type="checkbox" />
+          Grouped Fee
+        </label>`;
+            categoryCell.querySelector('textarea').value =
+                row.feeCategory;
+            if (row.isGroupedFee === '1') {
+                ;
+                categoryCell.querySelector('input[type="checkbox"]').checked = true;
+            }
+            const feeNameCell = tableRow.insertCell();
+            feeNameCell.innerHTML = `<textarea
+          class="textarea is-small"
+          data-property="feeName"
+          maxlength="100"
+          placeholder="Fee Name"
+          rows="2"
+          required
+        ></textarea>
+        <div class="field mt-1">
+          <div class="control has-icons-left">
+            <input
+              class="input is-small"
+              data-property="feeDescription"
+              type="text"
+              placeholder="Description"
+            />
+            <span class="icon is-small is-left">
+              <i class="fa-solid fa-info-circle"></i>
+            </span>
+          </div>
+        </div>`;
+            feeNameCell.querySelector('textarea').value =
+                row.feeName;
+            feeNameCell.querySelector('input[data-property="feeDescription"]').value = row.feeDescription;
             const accountInput = addInput(tableRow.insertCell(), 'feeAccount');
+            accountInput.maxLength = 20;
             accountInput.value = row.feeAccount;
-            const quantityInput = addInput(tableRow.insertCell(), 'includeQuantity', 'checkbox');
+            const quantityCell = tableRow.insertCell();
+            quantityCell.className = 'has-text-centered';
+            const quantityInput = addInput(quantityCell, 'includeQuantity', 'checkbox');
             quantityInput.checked = row.includeQuantity === '1';
             const unitInput = addInput(tableRow.insertCell(), 'quantityUnit');
             unitInput.value = row.quantityUnit;
             const amountInput = addInput(tableRow.insertCell(), 'feeAmount', 'number');
+            amountInput.min = '0';
+            amountInput.max = '999999.99';
             amountInput.step = '0.01';
             amountInput.value = row.feeAmount;
             const taxInput = addInput(tableRow.insertCell(), 'taxPercentage', 'number');
+            taxInput.min = '0';
+            taxInput.max = '100';
             taxInput.step = '0.01';
             taxInput.value = row.taxPercentage;
             const errorCell = tableRow.insertCell();
