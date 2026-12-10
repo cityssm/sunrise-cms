@@ -176,10 +176,10 @@
             type="text"
             value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusIconClass)}"
             maxlength="100"
-            placeholder="fa-circle"
             aria-label="Work Order Status Icon Class"
-            required
+            placeholder="fa-circle"
             form="${cityssm.escapeHTML(formId)}"
+            required
           />
         </td>
         <td>
@@ -189,8 +189,8 @@
             type="color"
             value="#${cityssm.escapeHTML(getSafeColorValue(workOrderStatus.workOrderStatusColor))}"
             aria-label="Work Order Status Color"
-            required
             form="${cityssm.escapeHTML(formId)}"
+            required
           />
         </td>
         <td class="has-text-centered">
