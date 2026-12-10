@@ -68,7 +68,7 @@ export function parseFeeImportCsv(csv) {
         }
     });
     const rows = result.data.map((data, index) => {
-        const { feeAccount = '', feeAmount = '', feeCategory = '', feeDescription = '', feeName = '', includeQuantity = '', isGroupedFee = '', quantityUnit = '', taxPercentage = '' } = data;
+        const { feeAccount = '', feeAmount = '', feeCategory = '', feeDescription = '', feeName = '', includeQuantity = '1', isGroupedFee = '0', quantityUnit = '', taxPercentage = '' } = data;
         return validateFeeImportRow({
             errors: [],
             feeAccount,

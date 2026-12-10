@@ -107,8 +107,8 @@ export function parseFeeImportCsv(csv: string): FeeImportRow[] {
       feeCategory = '',
       feeDescription = '',
       feeName = '',
-      includeQuantity = '',
-      isGroupedFee = '',
+      includeQuantity = '1',
+      isGroupedFee = '0',
       quantityUnit = '',
       taxPercentage = ''
     } = data
