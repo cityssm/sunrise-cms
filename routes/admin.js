@@ -117,10 +117,6 @@ export default function getAdminRouter() {
     });
     router
         .get('/fees', handler_fees)
-        .get('/fees/import', handler_feeImport)
-        .get('/fees/import/template', handler_feeImportTemplate)
-        .post('/fees/import/preview', csvUpload.single('file'), handler_doPreviewFeeImport)
-        .post('/fees/import/doImport', handler_doImportFees)
         .post('/doAddFeeCategory', handler_doAddFeeCategory)
         .post('/doUpdateFeeCategory', handler_doUpdateFeeCategory)
         .post('/doMoveFeeCategoryUp', handler_doMoveFeeCategoryUp)
@@ -132,6 +128,11 @@ export default function getAdminRouter() {
         .post('/doMoveFeeUp', handler_doMoveFeeUp)
         .post('/doMoveFeeDown', handler_doMoveFeeDown)
         .post('/doDeleteFee', handler_doDeleteFee);
+    router
+        .get('/fees/import', handler_feeImport)
+        .get('/fees/import/template', handler_feeImportTemplate)
+        .post('/fees/import/preview', csvUpload.single('file'), handler_doPreviewFeeImport)
+        .post('/fees/import/doImport', handler_doImportFees);
     router
         .get('/contract-types', handler_contractTypes)
         .post('/doAddContractType', handler_doAddContractType)
