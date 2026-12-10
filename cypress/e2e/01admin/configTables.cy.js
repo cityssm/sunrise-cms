@@ -32,8 +32,8 @@ describe('Admin - Config Table Management', () => {
         it('Adds a new work order type', () => {
             cy.fixture('configTables.json').then((configTables) => {
                 cy.intercept('/admin/doAddWorkOrderType').as('addWorkOrderType');
-                cy.get('button[form="form--addWorkOrderType"][type="submit"]').type(configTables.workOrderType);
-                cy.get('#form--addWorkOrderType button[type="submit"]')
+                cy.get('#form--addWorkOrderType input[name="workOrderType"]').type(configTables.workOrderType);
+                cy.get('button[form="form--addWorkOrderType"][type="submit"]')
                     .click()
                     .wait('@addWorkOrderType');
                 cy.get(firstWorkOrderTypeInputSelector).should('have.value', configTables.workOrderType);
@@ -82,8 +82,8 @@ describe('Admin - Config Table Management', () => {
         it('Adds a new work order milestone type', () => {
             cy.fixture('configTables.json').then((configTables) => {
                 cy.intercept('/admin/doAddWorkOrderMilestoneType').as('addWorkOrderMilestoneType');
-                cy.get('button[form="form--addWorkOrderMilestoneType"][type="submit"]').type(configTables.workOrderMilestoneType);
-                cy.get('#form--addWorkOrderMilestoneType button[type="submit"]')
+                cy.get('#form--addWorkOrderMilestoneType input[name="workOrderMilestoneType"]').type(configTables.workOrderMilestoneType);
+                cy.get('button[form="form--addWorkOrderMilestoneType"][type="submit"]')
                     .click()
                     .wait('@addWorkOrderMilestoneType');
                 cy.get(firstWorkOrderMilestoneTypeInputSelector).should('have.value', configTables.workOrderMilestoneType);

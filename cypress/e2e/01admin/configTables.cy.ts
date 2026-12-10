@@ -57,11 +57,11 @@ describe('Admin - Config Table Management', () => {
       cy.fixture('configTables.json').then((configTables) => {
         cy.intercept('/admin/doAddWorkOrderType').as('addWorkOrderType')
 
-        cy.get('button[form="form--addWorkOrderType"][type="submit"]').type(
+        cy.get('#form--addWorkOrderType input[name="workOrderType"]').type(
           configTables.workOrderType
         )
 
-        cy.get('#form--addWorkOrderType button[type="submit"]')
+        cy.get('button[form="form--addWorkOrderType"][type="submit"]')
           .click()
           .wait('@addWorkOrderType')
 
@@ -143,10 +143,10 @@ describe('Admin - Config Table Management', () => {
         )
 
         cy.get(
-          'button[form="form--addWorkOrderMilestoneType"][type="submit"]'
+          '#form--addWorkOrderMilestoneType input[name="workOrderMilestoneType"]'
         ).type(configTables.workOrderMilestoneType)
 
-        cy.get('#form--addWorkOrderMilestoneType button[type="submit"]')
+        cy.get('button[form="form--addWorkOrderMilestoneType"][type="submit"]')
           .click()
           .wait('@addWorkOrderMilestoneType')
 
