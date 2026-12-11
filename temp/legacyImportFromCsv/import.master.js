@@ -69,7 +69,6 @@ export default async function importFromMasterCSV() {
                                 burialSiteNameSegment4,
                                 burialSiteStatusId: importIds.availableBurialSiteStatusId,
                                 burialSiteTypeId,
-                                burialSiteImage: '',
                                 cemeteryId,
                                 cemeterySvgId: '',
                                 burialSiteLatitude: '',

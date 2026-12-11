@@ -114,7 +114,6 @@ export default async function importFromWorkOrderCSV() {
                             : burialSiteName,
                         burialSiteStatusId: importIds.occupiedBurialSiteStatusId,
                         burialSiteTypeId,
-                        burialSiteImage: '',
                         burialSiteLatitude: '',
                         burialSiteLongitude: ''
                     }, user, database);

@@ -77,8 +77,7 @@ export default async function importFromPrepaidCSV() {
                                 ? burialSiteName.split(',', 1)[0]
                                 : burialSiteName,
                             burialSiteLatitude: '',
-                            burialSiteLongitude: '',
-                            burialSiteImage: ''
+                            burialSiteLongitude: ''
                         }, user, database);
                         burialSite = await getBurialSite(burialSiteKeys.burialSiteId, true, database);
                     }
