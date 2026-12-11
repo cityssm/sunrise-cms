@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { debuglog } from 'node:util';
 import { abuseCheck, clearAbuse, shutdown as shutdownAbuseCheck } from '@cityssm/express-abuse-points';
+import { SqliteSessionStore } from '@cityssm/sqlite-session-store';
 import { millisecondsInOneHour, millisecondsInOneMinute, minutesToMillis } from '@cityssm/to-millis';
 import * as dateTimeFunctions from '@cityssm/utils-datetime';
 import compression from 'compression';
@@ -8,11 +9,10 @@ import cookieParser from 'cookie-parser';
 import { doubleCsrf } from 'csrf-csrf';
 import exitHook from 'exit-hook';
 import express from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import session from 'express-session';
 import createError from 'http-errors';
 import * as i18nextMiddleware from 'i18next-http-middleware';
-import sessionFileStore from 'session-file-store';
 import { DEBUG_NAMESPACE } from '../debug.config.js';
 import * as permissionHandlers from '../handlers/permissions.js';
 import { getSafeRedirectUrl } from '../helpers/authentication.helpers.js';
@@ -102,9 +102,9 @@ export default async function getApp() {
         .use(`${urlPrefix}/lib/i18next/i18next.min.js`, express.static('node_modules/i18next/dist/umd/i18next.min.js'))
         .use(`${urlPrefix}/lib/i18next-http-backend/i18nextHttpBackend.min.js`, express.static('node_modules/i18next-http-backend/i18nextHttpBackend.min.js'))
         .use(`${urlPrefix}/lib/leaflet`, express.static('node_modules/leaflet/dist'));
-    const FileStoreSession = sessionFileStore(session);
-    const sessionsDirectory = path.join('data', 'sessions');
-    const sessionDebug = debuglog(`${DEBUG_NAMESPACE}:session`);
+    const sqliteSessionStore = new SqliteSessionStore({
+        databaseFilePath: path.join('data', 'sessions.db')
+    });
     app.use(session({
         name: sessionCookieName,
         cookie: {
@@ -113,14 +113,7 @@ export default async function getApp() {
             secure: configFunctions.getConfigProperty('session.secure')
         },
         secret: getSessionSecret(),
-        store: new FileStoreSession({
-            logFn: sessionDebug,
-            fileExtension: '.json',
-            path: sessionsDirectory,
-            reapAsync: true,
-            reapSyncFallback: true,
-            retries: 20
-        }),
+        store: sqliteSessionStore,
         resave: true,
         rolling: true,
         saveUninitialized: false

@@ -7,6 +7,7 @@ import {
   clearAbuse,
   shutdown as shutdownAbuseCheck
 } from '@cityssm/express-abuse-points'
+import { SqliteSessionStore } from '@cityssm/sqlite-session-store'
 import {
   millisecondsInOneHour,
   millisecondsInOneMinute,
@@ -18,11 +19,10 @@ import cookieParser from 'cookie-parser'
 import { doubleCsrf } from 'csrf-csrf'
 import exitHook from 'exit-hook'
 import express from 'express'
-import rateLimit from 'express-rate-limit'
+import { rateLimit } from 'express-rate-limit'
 import session from 'express-session'
 import createError, { type HttpError } from 'http-errors'
 import * as i18nextMiddleware from 'i18next-http-middleware'
-import sessionFileStore from 'session-file-store'
 
 import { DEBUG_NAMESPACE } from '../debug.config.js'
 import * as permissionHandlers from '../handlers/permissions.js'
@@ -217,13 +217,9 @@ export default async function getApp(): Promise<express.Express> {
    * SESSION MANAGEMENT
    */
 
-  // eslint-disable-next-line @typescript-eslint/naming-convention
-  const FileStoreSession = sessionFileStore(session)
-
-  // Initialize sessions directory
-  const sessionsDirectory = path.join('data', 'sessions')
-
-  const sessionDebug = debuglog(`${DEBUG_NAMESPACE}:session`)
+  const sqliteSessionStore = new SqliteSessionStore({
+    databaseFilePath: path.join('data', 'sessions.db')
+  })
 
   app.use(
     session({
@@ -236,18 +232,7 @@ export default async function getApp(): Promise<express.Express> {
       },
 
       secret: getSessionSecret(),
-
-      store: new FileStoreSession({
-        logFn: sessionDebug,
-
-        fileExtension: '.json',
-        path: sessionsDirectory,
-
-        reapAsync: true,
-        reapSyncFallback: true,
-
-        retries: 20
-      }),
+      store: sqliteSessionStore,
 
       resave: true,
       rolling: true,
