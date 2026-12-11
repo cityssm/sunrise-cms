@@ -346,7 +346,7 @@
         for (const contract of workOrderContracts) {
             if (contract.funeralDate !== null ||
                 (contract.funeralHomeName ?? '') !== '' ||
-                (contract.funeralDirectorName ?? '') !== '' ||
+                contract.funeralDirectorName !== '' ||
                 (contract.directionOfArrival ?? '') !== '' ||
                 (contract.committalType ?? '') !== '') {
                 workOrderElement.insertAdjacentHTML('beforeend', `
