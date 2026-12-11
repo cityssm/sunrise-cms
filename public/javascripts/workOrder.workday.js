@@ -376,7 +376,10 @@
                     <div class="column">
                       <strong>Direction of Arrival</strong><br />
                       ${cityssm.escapeHTML(contract.directionOfArrivalDescription ?? '')}
-                      <span class="tag">${cityssm.escapeHTML(contract.directionOfArrival ?? '')}</span>
+                      ${(contract.directionOfArrival ?? '') === ''
+                    ? ''
+                    : `<span class="tag">${cityssm.escapeHTML(contract.directionOfArrival ?? '')}</span>`}
+
                     </div>
                     <div class="column">
                       <strong>Committal Type</strong><br />
