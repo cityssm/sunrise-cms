@@ -6,7 +6,12 @@ import type { Request, Response } from 'express'
 import getBurialSiteAttachment from '../../database/getBurialSiteAttachment.js'
 
 export default function handler(
-  request: Request<{ attachmentId: string }, unknown, unknown,{ inline?: '1' | '0' }>,
+  request: Request<
+    { attachmentId: string },
+    unknown,
+    unknown,
+    { inline?: '0' | '1' }
+  >,
   response: Response
 ): void {
   const burialSiteAttachment = getBurialSiteAttachment(

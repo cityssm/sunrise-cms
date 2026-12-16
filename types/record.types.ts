@@ -658,6 +658,7 @@ export type WorkOrderType = DatabaseRecord & {
 export type WorkOrderStatus = DatabaseRecord & {
   workOrderStatus: string
   workOrderStatusId: number
+
   workOrderStatusColor: string
   workOrderStatusIconClass: string
 

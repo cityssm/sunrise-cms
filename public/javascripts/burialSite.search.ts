@@ -160,6 +160,7 @@ declare const exports: {
                     <img
                       src="${sunrise.getBurialSiteAttachmentUrl(burialSite.burialSiteAttachmentId, true)}"
                       alt="Thumbnail"
+                      loading="lazy"
                     />
                   </a>
                 `

@@ -257,7 +257,7 @@
         <% const thumbnailAttachment = burialSite.burialSiteAttachments.find((attachment) => attachment.isThumbnail); %>
         <% if (thumbnailAttachment) { %>
         <div class="image">
-          <img src="<%= urlPrefix %>/burial-sites/attachment/<%= thumbnailAttachment.burialSiteAttachmentId %>" alt="Burial Site" />
+          <img src="<%= urlPrefix %>/burial-sites/attachment/<%= thumbnailAttachment.burialSiteAttachmentId %>?inline=1" alt="Burial Site" />
         </div>
         <% } else if (burialSite.cemeterySvg) { %>
         <% const imageURL = urlPrefix + "/public-internal/images/cemeteries/" + burialSite.cemeterySvg %>
