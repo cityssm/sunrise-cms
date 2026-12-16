@@ -6,7 +6,7 @@ import type { Request, Response } from 'express'
 import getBurialSiteAttachment from '../../database/getBurialSiteAttachment.js'
 
 export default function handler(
-  request: Request<{ attachmentId: string }>,
+  request: Request<{ attachmentId: string }, unknown, unknown,{ inline?: '1' | '0' }>,
   response: Response
 ): void {
   const burialSiteAttachment = getBurialSiteAttachment(
@@ -25,7 +25,7 @@ export default function handler(
     ),
     {
       headers: {
-        'Content-Disposition': `attachment; filename="${burialSiteAttachment.fileName}"`
+        'Content-Disposition': `${request.query.inline === '1' ? 'inline' : 'attachment'}; filename="${burialSiteAttachment.fileName}"`
       },
       root: process.cwd()
     }

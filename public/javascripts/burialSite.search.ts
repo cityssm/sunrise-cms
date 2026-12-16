@@ -154,9 +154,14 @@ declare const exports: {
               burialSite.burialSiteAttachmentId === undefined
                 ? ''
                 : /* html */ `
-                  <div class="image is-128x128">
-                    <img src="${sunrise.getBurialSiteAttachmentUrl(burialSite.burialSiteAttachmentId, true)}" alt="Thumbnail" />
-                  </div>
+                  <a class="image is-128x128"
+                    href="${sunrise.getBurialSiteAttachmentUrl(burialSite.burialSiteAttachmentId, true)}"
+                  >
+                    <img
+                      src="${sunrise.getBurialSiteAttachmentUrl(burialSite.burialSiteAttachmentId, true)}"
+                      alt="Thumbnail"
+                    />
+                  </a>
                 `
             }
           </td>

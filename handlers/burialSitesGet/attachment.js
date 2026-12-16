@@ -9,7 +9,7 @@ export default function handler(request, response) {
     }
     response.sendFile(path.join(burialSiteAttachment.filePath ?? '', burialSiteAttachment.fileName), {
         headers: {
-            'Content-Disposition': `attachment; filename="${burialSiteAttachment.fileName}"`
+            'Content-Disposition': `${request.query.inline === '1' ? 'inline' : 'attachment'}; filename="${burialSiteAttachment.fileName}"`
         },
         root: process.cwd()
     });
