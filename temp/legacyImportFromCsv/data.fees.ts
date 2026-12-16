@@ -42,9 +42,12 @@ export function getFeeIdByFeeDescription(
 
   if (feeId === undefined) {
     if (feeCategoryId === 0) {
-      feeCategoryId = addFeeCategory({
-        feeCategory: 'Legacy Fees'
-      }, user)
+      feeCategoryId = addFeeCategory(
+        {
+          feeCategory: 'Legacy Fees'
+        },
+        user
+      )
     }
 
     feeId = addFee(
