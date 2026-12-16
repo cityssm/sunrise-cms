@@ -24,6 +24,8 @@ function purgeConfigTables() {
         'ContractTypes',
         'IntermentContainerTypes',
         'IntermentDepths',
+        'Fees',
+        'FeeCategories',
         'PaymentTypes',
         'WorkOrderMilestoneTypes',
         'WorkOrderStatuses',

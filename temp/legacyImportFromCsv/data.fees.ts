@@ -1,4 +1,5 @@
 import addFee from '../../database/addFee.js'
+import addFeeCategory from '../../database/addFeeCategory.js'
 import { getDatabaseConnection } from '../../helpers/database.helpers.js'
 
 let feeCategoryId = 0
@@ -40,6 +41,12 @@ export function getFeeIdByFeeDescription(
   let feeId = feeCache.get(feeDescription)
 
   if (feeId === undefined) {
+    if (feeCategoryId === 0) {
+      feeCategoryId = addFeeCategory({
+        feeCategory: 'Legacy Fees'
+      }, user)
+    }
+
     feeId = addFee(
       {
         feeName: feeDescription.slice(9),
