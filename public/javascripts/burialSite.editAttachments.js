@@ -29,7 +29,12 @@
             const attachmentDate = new Date(attachment.recordCreate_timeMillis ?? 0);
             const rowElement = document.createElement('tr');
             const thumbnailTag = attachment.isThumbnail
-                ? '<span class="tag is-info is-light ml-1">Thumbnail</span>'
+                ? `<span class="tag is-info is-light ml-1">
+            <span class="icon is-small">
+              <i class="fa-solid fa-image"></i>
+            </span>
+            <span>Thumbnail</span>
+          </span>`
                 : '';
             rowElement.insertAdjacentHTML('beforeend', `
           <td>

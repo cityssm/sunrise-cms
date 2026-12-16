@@ -73,6 +73,7 @@ export default function getBurialSites(filters, options, connectedDatabase) {
           ${shouldIncludeContractCount
             ? ', IFNULL(c.contractCount, 0) as contractCount'
             : ''}
+          ${options.includeThumbnail ? ', a.burialSiteAttachmentId' : ''}
         FROM
           BurialSites b
           LEFT JOIN BurialSiteTypes t ON b.burialSiteTypeId = t.burialSiteTypeId
@@ -129,6 +130,12 @@ export default function getBurialSites(filters, options, connectedDatabase) {
                   GROUP BY
                     burialSiteId
                 ) c ON b.burialSiteId = c.burialSiteId
+              `
+            : ''}
+          ${options.includeThumbnail
+            ? `
+                LEFT JOIN BurialSiteAttachments a ON b.burialSiteId = a.burialSiteId
+                AND a.isThumbnail = 1
               `
             : ''}
           ${sqlWhereClause}

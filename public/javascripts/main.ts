@@ -439,6 +439,13 @@ declare const exports: {
     return getRecordUrl('work-orders', workOrderId, isEditLink, hasTimestamp)
   }
 
+  function getBurialSiteAttachmentUrl(
+    burialSiteAttachmentId: number | string,
+    isInline = false
+  ): string {
+    return `${urlPrefix}/burial-sites/attachment/${burialSiteAttachmentId.toString()}?inline=${isInline ? '1' : '0'}`
+  }
+
   /*
    * Date Fields
    */
@@ -527,6 +534,8 @@ declare const exports: {
     getContractUrl,
     getFuneralHomeUrl,
     getWorkOrderUrl,
+
+    getBurialSiteAttachmentUrl,
 
     initializeMinDateUpdate
   }

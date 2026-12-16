@@ -3,7 +3,8 @@ export default function handler(request, response) {
     const result = getBurialSites(request.body, {
         limit: request.body.limit,
         offset: request.body.offset,
-        includeContractCount: true
+        includeContractCount: true,
+        includeThumbnail: true
     });
     for (const burialSite of result.burialSites) {
         burialSite.setBodyCapacity =

@@ -145,6 +145,24 @@ declare const exports: {
         `
       )
 
+      tableRowElement.insertAdjacentHTML(
+        'beforeend',
+        /* html */ `
+          <td class="has-width-1 has-text-right">
+            ${
+              burialSite.burialSiteAttachmentId === null ||
+              burialSite.burialSiteAttachmentId === undefined
+                ? ''
+                : /* html */ `
+                  <div class="image is-128x128">
+                    <img src="${sunrise.getBurialSiteAttachmentUrl(burialSite.burialSiteAttachmentId, true)}" alt="Thumbnail" />
+                  </div>
+                `
+            }
+          </td>
+        `
+      )
+
       resultsTbodyElement.append(tableRowElement)
     }
 
@@ -156,6 +174,9 @@ declare const exports: {
             <th>Cemetery</th>
             <th>Used Capacity</th>
             <th>Status</th>
+            <th>
+              <span class="is-sr-only">Thumbnail</span>
+            </th>
           </tr>
         </thead>
       </table>

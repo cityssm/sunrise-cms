@@ -32,6 +32,7 @@ export type GetBurialSitesOptions = {
   offset: number | string
 
   includeContractCount?: boolean
+  includeThumbnail?: boolean
   shouldIncludeDeletedRecords?: boolean
 }
 
@@ -127,6 +128,7 @@ export default function getBurialSites(
           ${shouldIncludeContractCount
             ? ', IFNULL(c.contractCount, 0) as contractCount'
             : ''}
+          ${options.includeThumbnail ? ', a.burialSiteAttachmentId' : ''}
         FROM
           BurialSites b
           LEFT JOIN BurialSiteTypes t ON b.burialSiteTypeId = t.burialSiteTypeId
@@ -183,6 +185,12 @@ export default function getBurialSites(
                   GROUP BY
                     burialSiteId
                 ) c ON b.burialSiteId = c.burialSiteId
+              `
+            : ''}
+          ${options.includeThumbnail
+            ? /* sql */ `
+                LEFT JOIN BurialSiteAttachments a ON b.burialSiteId = a.burialSiteId
+                AND a.isThumbnail = 1
               `
             : ''}
           ${sqlWhereClause}

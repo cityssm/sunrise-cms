@@ -312,7 +312,12 @@
               <%= attachment.attachmentTitle === '' ? attachment.fileName : attachment.attachmentTitle %>
             </a>
             <% if (attachment.isThumbnail) { %>
-            <span class="tag is-info is-light ml-1">Thumbnail</span>
+            <span class="tag is-info is-light ml-1">
+              <span class="icon is-small">
+                <i class="fa-solid fa-image"></i>
+              </span>
+              <span>Thumbnail</span>
+            </span>
             <% } %>
             <br />
             <small class="has-text-grey"><%= attachment.fileName %></small>

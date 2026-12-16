@@ -51,7 +51,9 @@ export type BurialSite = DatabaseRecord & {
   burialSiteStatus?: string
   burialSiteStatusId?: number | null
 
+  burialSiteAttachmentId?: number | null
   burialSiteAttachments?: BurialSiteAttachment[]
+
   burialSiteFields?: BurialSiteField[]
 
   contractCount?: number

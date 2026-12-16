@@ -84,6 +84,11 @@ export type Sunrise = {
     hasTimestamp?: boolean
   ) => string
 
+  getBurialSiteAttachmentUrl: (
+    burialSiteAttachmentId: number | string,
+    isInline?: boolean
+  ) => string
+
   initializeMinDateUpdate: (
     minDateElement: HTMLInputElement,
     valueDateElement: HTMLInputElement

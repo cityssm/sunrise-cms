@@ -61,7 +61,12 @@ declare const exports: {
       const rowElement = document.createElement('tr')
 
       const thumbnailTag = attachment.isThumbnail
-        ? '<span class="tag is-info is-light ml-1">Thumbnail</span>'
+        ? /* html */ `<span class="tag is-info is-light ml-1">
+            <span class="icon is-small">
+              <i class="fa-solid fa-image"></i>
+            </span>
+            <span>Thumbnail</span>
+          </span>`
         : ''
 
       // eslint-disable-next-line browser-security/no-innerhtml

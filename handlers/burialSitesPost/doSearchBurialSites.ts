@@ -24,7 +24,8 @@ export default function handler(
     limit: request.body.limit,
     offset: request.body.offset,
 
-    includeContractCount: true
+    includeContractCount: true,
+    includeThumbnail: true
   })
 
   for (const burialSite of result.burialSites) {

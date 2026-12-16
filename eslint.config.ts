@@ -14,6 +14,8 @@ const escapedMethods = [
   'sunrise.getFuneralHomeUrl',
   'sunrise.getWorkOrderUrl',
 
+  'sunrise.getBurialSiteAttachmentUrl',
+
   'buildBurialSiteHtml',
   'buildCapacityTagHtml',
   'buildFuneralHomeAddressHtml'

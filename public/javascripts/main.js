@@ -248,6 +248,9 @@
     function getWorkOrderUrl(workOrderId = '', isEditLink = false, hasTimestamp = false) {
         return getRecordUrl('work-orders', workOrderId, isEditLink, hasTimestamp);
     }
+    function getBurialSiteAttachmentUrl(burialSiteAttachmentId, isInline = false) {
+        return `${urlPrefix}/burial-sites/attachment/${burialSiteAttachmentId.toString()}?inline=${isInline ? '1' : '0'}`;
+    }
     function initializeMinDateUpdate(minDateElement, valueDateElement) {
         valueDateElement.min = minDateElement.value;
         minDateElement.addEventListener('change', () => {
@@ -301,6 +304,7 @@
         getContractUrl,
         getFuneralHomeUrl,
         getWorkOrderUrl,
+        getBurialSiteAttachmentUrl,
         initializeMinDateUpdate
     };
     exports.sunrise = sunrise;
