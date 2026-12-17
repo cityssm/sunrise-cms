@@ -3,6 +3,7 @@ const recordIdColumns = new Map([
     ['BurialSiteTypeFields', 'burialSiteTypeFieldId'],
     ['BurialSiteTypes', 'burialSiteTypeId'],
     ['CommittalTypes', 'committalTypeId'],
+    ['CommentTypes', 'commentTypeId'],
     ['ContractTypeFields', 'contractTypeFieldId'],
     ['ContractTypes', 'contractTypeId'],
     ['FeeCategories', 'feeCategoryId'],

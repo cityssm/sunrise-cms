@@ -4,6 +4,7 @@ import * as cacheFunctions from '../helpers/cache.helpers.js';
 import { getCachedBurialSiteStatusByBurialSiteStatus, getCachedBurialSiteStatusById, getCachedBurialSiteStatuses } from '../helpers/cache/burialSiteStatuses.cache.js';
 import { getCachedBurialSiteTypeById, getCachedBurialSiteTypes, getCachedBurialSiteTypesByBurialSiteType } from '../helpers/cache/burialSiteTypes.cache.js';
 import { getCachedCommittalTypeById, getCachedCommittalTypes } from '../helpers/cache/committalTypes.cache.js';
+import { getCachedCommentTypes } from '../helpers/cache/commentTypes.cache.js';
 import { getCachedContractTypeByContractType, getCachedContractTypeById, getCachedContractTypes } from '../helpers/cache/contractTypes.cache.js';
 import { getCachedIntermentContainerTypeById, getCachedIntermentContainerTypes } from '../helpers/cache/intermentContainerTypes.cache.js';
 import { getCachedIntermentDepthById, getCachedIntermentDepths } from '../helpers/cache/intermentDepths.cache.js';
@@ -68,6 +69,13 @@ await describe('helpers.cache', async () => {
                 const byId = getCachedCommittalTypeById(committalType.committalTypeId);
                 assert.strictEqual(committalType.committalTypeId, byId?.committalTypeId, 'Expected committal type ID to match');
             }
+        });
+        await describe('Comment Types', async () => {
+            await it('returns Comment Types', () => {
+                cacheFunctions.clearCacheByTableName('CommentTypes');
+                const commentTypes = getCachedCommentTypes();
+                assert.ok(Array.isArray(commentTypes), 'Expected comment types to be an array');
+            });
         });
         await it('returns undefined with a bad committalTypeId', () => {
             const byBadId = getCachedCommittalTypeById(badId);

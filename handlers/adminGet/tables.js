@@ -1,4 +1,5 @@
 import { getCachedBurialSiteStatuses } from '../../helpers/cache/burialSiteStatuses.cache.js';
+import { getCachedCommentTypes } from '../../helpers/cache/commentTypes.cache.js';
 import { getCachedCommittalTypes } from '../../helpers/cache/committalTypes.cache.js';
 import { getCachedIntermentContainerTypes } from '../../helpers/cache/intermentContainerTypes.cache.js';
 import { getCachedIntermentDepths } from '../../helpers/cache/intermentDepths.cache.js';
@@ -10,6 +11,7 @@ import { getCachedWorkOrderTypes } from '../../helpers/cache/workOrderTypes.cach
 import { i18next } from '../../helpers/i18n.helpers.js';
 export default function handler(_request, response) {
     const burialSiteStatuses = getCachedBurialSiteStatuses();
+    const commentTypes = getCachedCommentTypes();
     const committalTypes = getCachedCommittalTypes();
     const intermentContainerTypes = getCachedIntermentContainerTypes();
     const intermentDepths = getCachedIntermentDepths();
@@ -23,6 +25,7 @@ export default function handler(_request, response) {
             lng: response.locals.lng
         }),
         burialSiteStatuses,
+        commentTypes,
         committalTypes,
         intermentContainerTypes,
         intermentDepths,

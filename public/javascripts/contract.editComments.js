@@ -2,7 +2,21 @@
     const { sunrise } = exports;
     const contractId = document.querySelector('#contract--contractId').value;
     const containerElement = document.querySelector('#container--contractComments');
+    const commentTypes = JSON.parse(containerElement.dataset.commentTypes ?? '[]');
     let contractComments = JSON.parse(containerElement.dataset.contractComments ?? '[]');
+    function populateCommentTypeOptions(selectElement, selectedCommentTypeId = null) {
+        const optionsHtml = [
+            '<option value="">(No Type)</option>',
+            ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+          ${cityssm.escapeHTML(commentType.commentType)}
+        </option>`)
+        ];
+        selectElement.innerHTML = optionsHtml.join('');
+        selectElement.value =
+            selectedCommentTypeId === null || selectedCommentTypeId === undefined
+                ? ''
+                : selectedCommentTypeId.toString();
+    }
     function openEditContractComment(clickEvent) {
         const contractCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
             .contractCommentId ?? ''));
@@ -47,6 +61,7 @@
                         ? currentDateString
                         : contractComment.commentDateString;
                 modalElement.querySelector('#contractCommentEdit--commentTimeString').value = contractComment.commentTimeString;
+                populateCommentTypeOptions(modalElement.querySelector('#contractCommentEdit--commentTypeId'), contractComment.commentTypeId);
             },
             onshown(modalElement, closeModalFunction) {
                 bulmaJS.toggleHtmlClipped();
@@ -127,7 +142,12 @@
                 : contractComment.commentTimePeriodString)}
           </span>
         </td>
-        <td>${cityssm.escapeHTML(contractComment.comment)}</td>
+        <td>
+          ${contractComment.commentType
+                ? `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(contractComment.commentType)}</span><br />`
+                : ''}
+          ${cityssm.escapeHTML(contractComment.comment)}
+        </td>
         <td class="is-hidden-print">
           <div class="buttons are-small is-justify-content-end">
             <button class="button is-info is-light button--edit" type="button">
@@ -178,6 +198,7 @@
             onshow(modalElement) {
                 sunrise.populateAliases(modalElement);
                 modalElement.querySelector('#contractCommentAdd--contractId').value = contractId;
+                populateCommentTypeOptions(modalElement.querySelector('#contractCommentAdd--commentTypeId'));
             },
             onshown(modalElement, closeModalFunction) {
                 bulmaJS.toggleHtmlClipped();

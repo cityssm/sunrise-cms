@@ -232,7 +232,21 @@
         });
     });
     const commentsContainerElement = document.querySelector('#container--burialSiteComments');
+    const commentTypes = JSON.parse(commentsContainerElement?.dataset.commentTypes ?? '[]');
     let burialSiteComments = JSON.parse(commentsContainerElement?.dataset.burialSiteComments ?? '[]');
+    function populateCommentTypeOptions(selectElement, selectedCommentTypeId = null) {
+        const optionsHtml = [
+            '<option value="">(No Type)</option>',
+            ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+          ${cityssm.escapeHTML(commentType.commentType)}
+        </option>`)
+        ];
+        selectElement.innerHTML = optionsHtml.join('');
+        selectElement.value =
+            selectedCommentTypeId === null || selectedCommentTypeId === undefined
+                ? ''
+                : selectedCommentTypeId.toString();
+    }
     function openEditBurialSiteComment(clickEvent) {
         const burialSiteCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
             .burialSiteCommentId ?? ''));
@@ -275,6 +289,7 @@
                         ? currentDateString
                         : (burialSiteComment.commentDateString ?? '');
                 modalElement.querySelector('#burialSiteCommentEdit--commentTimeString').value = burialSiteComment.commentTimeString ?? '';
+                populateCommentTypeOptions(modalElement.querySelector('#burialSiteCommentEdit--commentTypeId'), burialSiteComment.commentTypeId);
             },
             onshown(modalElement, closeModalFunction) {
                 bulmaJS.toggleHtmlClipped();
@@ -359,6 +374,9 @@
                 : ` ${burialSiteComment.commentTimePeriodString}`)}
         </td>
         <td>
+          ${burialSiteComment.commentType
+                ? `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(burialSiteComment.commentType)}</span><br />`
+                : ''}
           ${cityssm.escapeHTML(burialSiteComment.comment ?? '')}
         </td>
         <td class="is-hidden-print">
@@ -406,6 +424,7 @@
                 modalElement
                     .querySelector('#burialSiteCommentAdd--burialSiteId')
                     ?.setAttribute('value', burialSiteId);
+                populateCommentTypeOptions(modalElement.querySelector('#burialSiteCommentAdd--commentTypeId'));
                 modalElement
                     .querySelector('form')
                     ?.addEventListener('submit', doAddComment);

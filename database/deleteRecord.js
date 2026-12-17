@@ -10,12 +10,14 @@ const recordIdColumns = new Map([
     ['BurialSiteTypeFields', 'burialSiteTypeFieldId'],
     ['BurialSiteTypes', 'burialSiteTypeId'],
     ['CommittalTypes', 'committalTypeId'],
+    ['CommentTypes', 'commentTypeId'],
     ['ContractAttachments', 'contractAttachmentId'],
     ['ContractComments', 'contractCommentId'],
     ['ContractTypeFields', 'contractTypeFieldId'],
     ['ContractTypes', 'contractTypeId'],
     ['FeeCategories', 'feeCategoryId'],
     ['Fees', 'feeId'],
+    ['FuneralHomeComments', 'funeralHomeCommentId'],
     ['IntermentContainerTypes', 'intermentContainerTypeId'],
     ['IntermentDepths', 'intermentDepthId'],
     ['PaymentTypes', 'paymentTypeId'],
@@ -43,6 +45,7 @@ const configTableAuditInfo = new Map([
     ['BurialSiteStatuses', { mainRecordType: 'burialSiteStatus' }],
     ['BurialSiteTypes', { mainRecordType: 'burialSiteType' }],
     ['CommittalTypes', { mainRecordType: 'committalType' }],
+    ['CommentTypes', { mainRecordType: 'commentType' }],
     ['ContractTypes', { mainRecordType: 'contractType' }],
     ['Fees', { mainRecordType: 'fee' }],
     ['IntermentContainerTypes', { mainRecordType: 'intermentContainerType' }],
@@ -68,6 +71,10 @@ const childTableAuditInfo = new Map([
     [
         'ContractComments',
         { mainRecordType: 'contract', parentIdColumn: 'contractId' }
+    ],
+    [
+        'FuneralHomeComments',
+        { mainRecordType: 'funeralHome', parentIdColumn: 'funeralHomeId' }
     ],
     [
         'WorkOrderComments',

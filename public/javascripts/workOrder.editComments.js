@@ -2,7 +2,21 @@
     const { sunrise } = exports;
     const workOrderId = document.querySelector('#workOrderEdit--workOrderId').value;
     const containerElement = document.querySelector('#container--workOrderComments');
+    const commentTypes = JSON.parse(containerElement.dataset.commentTypes ?? '[]');
     let workOrderComments = JSON.parse(containerElement.dataset.workOrderComments ?? '[]');
+    function populateCommentTypeOptions(selectElement, selectedCommentTypeId = null) {
+        const optionsHtml = [
+            '<option value="">(No Type)</option>',
+            ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+          ${cityssm.escapeHTML(commentType.commentType)}
+        </option>`)
+        ];
+        selectElement.innerHTML = optionsHtml.join('');
+        selectElement.value =
+            selectedCommentTypeId === null || selectedCommentTypeId === undefined
+                ? ''
+                : selectedCommentTypeId.toString();
+    }
     function openEditWorkOrderComment(clickEvent) {
         const workOrderCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
             .workOrderCommentId ?? ''));
@@ -41,6 +55,7 @@
                         ? currentDateString
                         : (workOrderComment.commentDateString ?? '');
                 modalElement.querySelector('#workOrderCommentEdit--commentTimeString').value = workOrderComment.commentTimeString ?? '';
+                populateCommentTypeOptions(modalElement.querySelector('#workOrderCommentEdit--commentTypeId'), workOrderComment.commentTypeId);
             },
             onshown(modalElement, closeModalFunction) {
                 bulmaJS.toggleHtmlClipped();
@@ -122,6 +137,9 @@
                 : ` ${workOrderComment.commentTimePeriodString ?? ''}`)}
         </td>
         <td>
+          ${workOrderComment.commentType
+                ? `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(workOrderComment.commentType)}</span><br />`
+                : ''}
           ${cityssm.escapeHTML(workOrderComment.comment ?? '')}
         </td>
         <td class="is-hidden-print">
@@ -163,6 +181,7 @@
             onshow(modalElement) {
                 sunrise.populateAliases(modalElement);
                 modalElement.querySelector('#workOrderCommentAdd--workOrderId').value = workOrderId;
+                populateCommentTypeOptions(modalElement.querySelector('#workOrderCommentAdd--commentTypeId'));
                 modalElement
                     .querySelector('form')
                     ?.addEventListener('submit', doAddComment);

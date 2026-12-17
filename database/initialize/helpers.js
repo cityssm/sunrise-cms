@@ -1,4 +1,4 @@
-export const currentUserVersion = 8;
+export const currentUserVersion = 9;
 export function getCurrentUserVersion(database) {
     const row = database.prepare('PRAGMA user_version').get();
     return row?.user_version ?? 0;

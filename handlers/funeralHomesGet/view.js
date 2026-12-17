@@ -3,6 +3,7 @@ import getContracts from '../../database/getContracts.js';
 import getFuneralHome from '../../database/getFuneralHome.js';
 import getWorkOrders from '../../database/getWorkOrders.js';
 import { DEBUG_NAMESPACE } from '../../debug.config.js';
+import { getCachedCommentTypes } from '../../helpers/cache/commentTypes.cache.js';
 import { getConfigProperty } from '../../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../../helpers/database.helpers.js';
 const debug = debuglog(`${DEBUG_NAMESPACE}:handlers:funeralHomes:view`);
@@ -36,10 +37,12 @@ export default async function handler(request, response) {
             includeComments: false,
             includeMilestones: true
         }, database);
+            const commentTypes = getCachedCommentTypes().filter((commentType) => commentType.canCommentOnFuneralHomes);
         response.render('funeral-homes/view', {
             headTitle: funeralHome.funeralHomeName,
             funeralHome,
             contracts: contracts.contracts,
+            commentTypes,
             relatedOpenWorkOrders: relatedOpenWorkOrders.workOrders
         });
     }
