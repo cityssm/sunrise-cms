@@ -26,6 +26,7 @@ import getContractMetadataByContractId from '../database/getContractMetadataByCo
 import getContracts, {
   type GetContractsOptions
 } from '../database/getContracts.js'
+import getContractTransactionReport from '../database/getContractTransactionReport.js'
 import getContractTransactions from '../database/getContractTransactions.js'
 import getNextContractId from '../database/getNextContractId.js'
 import getPreviousContractId from '../database/getPreviousContractId.js'
@@ -33,6 +34,7 @@ import updateContract from '../database/updateContract.js'
 import updateContractComment from '../database/updateContractComment.js'
 import updateContractInterment from '../database/updateContractInterment.js'
 import updateContractTransaction from '../database/updateContractTransaction.js'
+import updateContractTransactionDetails from '../database/updateContractTransactionDetails.js'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'
 
 const testUser: User = {
@@ -597,6 +599,85 @@ await describe('database/contracts', async () => {
       assert.ok(
         isTransactionUpdated,
         'Expected updateContractTransaction() to succeed'
+      )
+    })
+
+    await it('filters the contract transaction report', () => {
+      const report = getContractTransactionReport(
+        {
+          transactionYear: 2024,
+          transactionMonth: 1,
+          transactionDay: 2,
+          paymentTypeId: 2,
+          externalReceiptNumber: 'rec002'
+        },
+        {
+          limit: 10,
+          offset: 0
+        }
+      )
+
+      const transaction = report.transactions.find(
+        (possibleTransaction) =>
+          possibleTransaction.contractId === contractId &&
+          possibleTransaction.transactionIndex === transactionIndex
+      )
+
+      assert.ok(transaction)
+      assert.notStrictEqual(transaction.contractNumber, '')
+      assert.strictEqual(transaction.paymentTypeId, 2)
+      assert.strictEqual(transaction.transactionDateString, '2024-01-02')
+    })
+
+    await it('filters the contract transaction report for blank receipts', () => {
+      const report = getContractTransactionReport(
+        {
+          receiptNumberIsBlank: true
+        },
+        {
+          limit: 100,
+          offset: 0
+        }
+      )
+
+      assert.ok(
+        report.transactions.every(
+          (transaction) =>
+            (transaction.externalReceiptNumber ?? '').trim() === ''
+        )
+      )
+    })
+
+    await it('updates only editable transaction report details', async () => {
+      const isTransactionUpdated = updateContractTransactionDetails(
+        {
+          contractId,
+          externalReceiptNumber: 'REPORT-001',
+          paymentTypeId: 1,
+          transactionIndex,
+          transactionNote: 'Updated from transaction report'
+        },
+        testUser,
+        database
+      )
+
+      const transactions = await getContractTransactions(
+        contractId,
+        { includeIntegrations: false },
+        database
+      )
+      const transaction = transactions.find(
+        (possibleTransaction) =>
+          possibleTransaction.transactionIndex === transactionIndex
+      )
+
+      assert.ok(isTransactionUpdated)
+      assert.strictEqual(transaction?.transactionAmount, 200)
+      assert.strictEqual(transaction?.transactionDateString, '2024-01-02')
+      assert.strictEqual(transaction?.externalReceiptNumber, 'REPORT-001')
+      assert.strictEqual(
+        transaction?.transactionNote,
+        'Updated from transaction report'
       )
     })
 

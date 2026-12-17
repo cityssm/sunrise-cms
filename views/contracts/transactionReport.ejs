@@ -1,0 +1,227 @@
+<%- include('../_header'); -%>
+
+<div class="columns is-mobile">
+  <div class="column is-narrow is-hidden-print">
+    <%- include('_menu'); -%>
+  </div>
+  <div class="column">
+    <nav class="breadcrumb">
+      <ul>
+        <li><a href="<%= urlPrefix %>/dashboard"><%= t('home') %></a></li>
+        <li class="is-active">
+          <a href="#" aria-current="page">
+            <span class="icon is-small">
+              <i class="fa-solid fa-money-check-dollar"></i>
+            </span>
+            <span><%= t('contracts.transactionReport') %></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <form id="form--searchFilters">
+      <input
+        id="searchFilter--offset"
+        name="offset"
+        type="hidden"
+        value="0"
+      />
+
+      <div class="columns is-vcentered is-mobile">
+        <div class="column">
+          <h1 class="title is-1"><%= t('contracts.transactionReport') %></h1>
+        </div>
+        <div class="column has-text-right is-narrow">
+          <div class="field has-addons">
+            <div class="control">
+              <label class="button is-small is-static has-text-grey-dark" for="searchFilter--limit">
+                <%= t('results') %>
+              </label>
+            </div>
+            <div class="control">
+              <div class="select is-small">
+                <select id="searchFilter--limit" name="limit" aria-label="<%= t('results') %>">
+                  <option value="50" selected>50</option>
+                  <option value="100">100</option>
+                  <option value="250">250</option>
+                  <option value="500">500</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-block is-block">
+          <div class="columns">
+            <div class="column">
+              <div class="field">
+                <label class="label" for="searchFilter--transactionYear"><%= t('contracts.transactionYear') %></label>
+                <div class="control">
+                  <input
+                    class="input"
+                    id="searchFilter--transactionYear"
+                    name="transactionYear"
+                    type="number"
+                    min="1"
+                    max="9999"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="column">
+              <div class="field">
+                <label class="label" for="searchFilter--transactionMonth"><%= t('contracts.transactionMonth') %></label>
+                <div class="control">
+                  <div class="select is-fullwidth">
+                    <select id="searchFilter--transactionMonth" name="transactionMonth">
+                      <option value=""><%= t('all') %></option>
+                      <% for (let month = 1; month <= 12; month += 1) { %>
+                      <option value="<%= month %>"><%= t(`month.${month}`) %></option>
+                      <% } %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="column">
+              <div class="field">
+                <label class="label" for="searchFilter--transactionDay"><%= t('contracts.transactionDay') %></label>
+                <div class="control">
+                  <div class="select is-fullwidth">
+                    <select id="searchFilter--transactionDay" name="transactionDay">
+                      <option value=""><%= t('all') %></option>
+                      <% for (let day = 1; day <= 31; day += 1) { %>
+                      <option value="<%= day %>"><%= day %></option>
+                      <% } %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="columns">
+            <div class="column">
+              <div class="field">
+                <label class="label" for="searchFilter--paymentTypeId"><%= t('contracts.paymentType') %></label>
+                <div class="control">
+                  <div class="select is-fullwidth">
+                    <select id="searchFilter--paymentTypeId" name="paymentTypeId">
+                      <option value=""><%= t('all') %></option>
+                      <% for (const paymentType of paymentTypes) { %>
+                      <option value="<%= paymentType.paymentTypeId %>"><%= paymentType.paymentType %></option>
+                      <% } %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="column">
+              <div class="field">
+                <label class="label" for="searchFilter--externalReceiptNumber"><%= t('contracts.receiptNumber') %></label>
+                <div class="control has-icons-left">
+                  <input
+                    class="input"
+                    id="searchFilter--externalReceiptNumber"
+                    name="externalReceiptNumber"
+                    type="search"
+                    autocomplete="off"
+                  />
+                  <span class="icon is-small is-left"><i class="fa-solid fa-search"></i></span>
+                </div>
+              </div>
+              <label class="checkbox">
+                <input
+                  id="searchFilter--receiptNumberIsBlank"
+                  name="receiptNumberIsBlank"
+                  type="checkbox"
+                  value="1"
+                />
+                <%= t('contracts.blankReceiptNumber') %>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div
+      class="mt-5"
+      id="container--transactionReport"
+      data-can-update-transactions="<%= user.userProperties.canUpdateTransactions ? '1' : '0' %>"
+    ></div>
+  </div>
+</div>
+
+<% if (user.userProperties.canUpdateTransactions) { %>
+<div
+  class="modal"
+  id="modal--transactionReportEdit"
+  role="dialog"
+  aria-label="<%= t('contracts.editTransaction') %>"
+>
+  <div class="modal-background"></div>
+  <div class="modal-card">
+    <div class="modal-card-head">
+      <h2 class="modal-card-title"><%= t('contracts.editTransaction') %></h2>
+      <button class="delete is-close-modal-button" type="button" aria-label="close"></button>
+    </div>
+    <section class="modal-card-body">
+      <p class="mb-4" id="transactionReportEdit--transactionDetails"></p>
+      <form id="form--transactionReportEdit">
+        <input id="transactionReportEdit--contractId" name="contractId" type="hidden" />
+        <input id="transactionReportEdit--transactionIndex" name="transactionIndex" type="hidden" />
+        <div class="field">
+          <label class="label" for="transactionReportEdit--paymentTypeId"><%= t('contracts.paymentType') %></label>
+          <div class="control">
+            <div class="select is-fullwidth">
+              <select id="transactionReportEdit--paymentTypeId" name="paymentTypeId" required>
+                <% for (const paymentType of paymentTypes) { %>
+                <option value="<%= paymentType.paymentTypeId %>"><%= paymentType.paymentType %></option>
+                <% } %>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="transactionReportEdit--externalReceiptNumber">
+            <%= t('contracts.receiptNumber') %>
+          </label>
+          <div class="control">
+            <input
+              class="input"
+              id="transactionReportEdit--externalReceiptNumber"
+              name="externalReceiptNumber"
+              type="text"
+              maxlength="100"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="transactionReportEdit--transactionNote"><%= t('note') %></label>
+          <div class="control">
+            <textarea
+              class="textarea"
+              id="transactionReportEdit--transactionNote"
+              name="transactionNote"
+            ></textarea>
+          </div>
+        </div>
+      </form>
+    </section>
+    <div class="modal-card-foot is-justify-content-right">
+      <button class="button is-success" type="submit" form="form--transactionReportEdit">
+        <span class="icon"><i class="fa-solid fa-save"></i></span>
+        <span><%= t('save') %></span>
+      </button>
+      <button class="button is-close-modal-button" type="button"><%= t('cancel') %></button>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<%- include('../_footer-a'); -%>
+<script src="<%= urlPrefix %>/javascripts/transactionReport.js"></script>
+<%- include('../_footer-b'); -%>

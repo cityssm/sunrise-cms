@@ -92,16 +92,22 @@
             <% } %>
           </div>
           <% } %>
-          <% if (user.userProperties.canUpdateContracts) { %>
           <div class="panel-block is-block">
-            <a class="button is-fullwidth is-success is-light" href="<%= urlPrefix %>/contracts/new">
+            <% if (user.userProperties.canUpdateContracts) { %>
+            <a class="button is-fullwidth is-success is-light mb-2" href="<%= urlPrefix %>/contracts/new">
               <span class="icon">
                 <i class="fa-solid fa-plus"></i>
               </span>
               <span><%= t('contracts.newContract') %></span>
             </a>
+            <% } %>
+            <a class="button is-fullwidth is-link is-light" href="<%= urlPrefix %>/contracts/transaction-report">
+              <span class="icon">
+                <i class="fa-solid fa-money-check-dollar"></i>
+              </span>
+              <span><%= t('contracts.transactionReport') %></span>
+            </a>
           </div>
-          <% } %>
           <% if (configFunctions.getConfigProperty('integrations.portal.integrationIsEnabled')) { %>
           <% const animateIcon = (settingFunctions.getSettingValue('integrations.portal.syncError') ?? '') !== '' || unprocessedOrderFormCount > 0; %>
           <a class="panel-block" href="<%= urlPrefix %>/contracts/orderForms">

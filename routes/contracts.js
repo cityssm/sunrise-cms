@@ -10,6 +10,7 @@ import handler_orderForm from '../handlers/contractsGet/orderForm.js';
 import handler_orderForms from '../handlers/contractsGet/orderForms.js';
 import handler_previous from '../handlers/contractsGet/previous.js';
 import handler_search from '../handlers/contractsGet/search.js';
+import handler_transactionReport from '../handlers/contractsGet/transactionReport.js';
 import handler_view from '../handlers/contractsGet/view.js';
 import handler_doAddContractComment from '../handlers/contractsPost/doAddContractComment.js';
 import handler_doAddContractFee from '../handlers/contractsPost/doAddContractFee.js';
@@ -37,6 +38,7 @@ import handler_doGetPossibleRelatedContracts from '../handlers/contractsPost/doG
 import handler_doProcessOrderForm from '../handlers/contractsPost/doProcessOrderForm.js';
 import handler_doSearchContracts from '../handlers/contractsPost/doSearchContracts.js';
 import handler_doSearchOrderForms from '../handlers/contractsPost/doSearchOrderForms.js';
+import handler_doSearchTransactionReport from '../handlers/contractsPost/doSearchTransactionReport.js';
 import handler_doUpdateContract from '../handlers/contractsPost/doUpdateContract.js';
 import handler_doUpdateContractAttachment from '../handlers/contractsPost/doUpdateContractAttachment.js';
 import handler_doUpdateContractComment from '../handlers/contractsPost/doUpdateContractComment.js';
@@ -44,6 +46,7 @@ import handler_doUpdateContractFeeQuantity from '../handlers/contractsPost/doUpd
 import handler_doUpdateContractInterment from '../handlers/contractsPost/doUpdateContractInterment.js';
 import handler_doUpdateContractServiceType from '../handlers/contractsPost/doUpdateContractServiceType.js';
 import handler_doUpdateContractTransaction from '../handlers/contractsPost/doUpdateContractTransaction.js';
+import handler_doUpdateTransactionReport from '../handlers/contractsPost/doUpdateTransactionReport.js';
 import handler_doUploadContractAttachment from '../handlers/contractsPost/doUploadContractAttachment.js';
 import { updateContractsGetHandler, updateContractsPostHandler, updateContractTransactionsPostHandler } from '../handlers/permissions.js';
 import { getConfigProperty } from '../helpers/config.helpers.js';
@@ -52,6 +55,10 @@ export default async function getContractsRouter() {
     router
         .get('/', handler_search)
         .post('/doSearchContracts', handler_doSearchContracts);
+    router
+        .get('/transaction-report', handler_transactionReport)
+        .post('/doSearchTransactionReport', handler_doSearchTransactionReport)
+        .post('/doUpdateTransactionReport', updateContractTransactionsPostHandler, handler_doUpdateTransactionReport);
     router
         .get('/new', updateContractsGetHandler, handler_new)
         .post('/doGetContractTypeFields', updateContractsPostHandler, handler_doGetContractTypeFields)
