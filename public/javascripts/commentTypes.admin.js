@@ -11,11 +11,13 @@
             commentTypes.length.toString();
         if (commentTypes.length === 0) {
             containerElement.innerHTML = `
-        <tr><td colspan="6">
-          <div class="message is-warning">
-            <p class="message-body">There are no active comment types.</p>
-          </div>
-        </td></tr>`;
+        <tr>
+          <td colspan="6">
+            <div class="message is-warning">
+              <p class="message-body">There are no active comment types.</p>
+            </div>
+          </td>
+        </tr>`;
             return;
         }
         containerElement.replaceChildren();
@@ -27,29 +29,68 @@
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input name="commentTypeId" type="hidden"
-              value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}" />
-            <input class="input" name="commentType" type="text"
+              value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}"
+            />
+            <input
+              class="input"
+              name="commentType"
+              type="text"
               value="${cityssm.escapeHTML(commentType.commentType)}"
-              maxlength="100" aria-label="Comment Type" required />
+              maxlength="100"
+              aria-label="Comment Type"
+              required
+            />
           </form>
         </td>
-        <td class="has-text-centered"><input name="canCommentOnBurialSites"
-          type="checkbox" value="1" ${checked(commentType.canCommentOnBurialSites)}
-          form="${cityssm.escapeHTML(formId)}" /></td>
-        <td class="has-text-centered"><input name="canCommentOnFuneralHomes"
-          type="checkbox" value="1" ${checked(commentType.canCommentOnFuneralHomes)}
-          form="${cityssm.escapeHTML(formId)}" /></td>
-        <td class="has-text-centered"><input name="canCommentOnContracts"
-          type="checkbox" value="1" ${checked(commentType.canCommentOnContracts)}
-          form="${cityssm.escapeHTML(formId)}" /></td>
-        <td class="has-text-centered"><input name="canCommentOnWorkOrders"
-          type="checkbox" value="1" ${checked(commentType.canCommentOnWorkOrders)}
-          form="${cityssm.escapeHTML(formId)}" /></td>
+        <td class="has-text-centered">
+          <input
+            name="canCommentOnBurialSites"
+            type="checkbox"
+            value="1"
+            ${checked(commentType.canCommentOnBurialSites)}
+            aria-label="Include in burial site comments"
+            form="${cityssm.escapeHTML(formId)}"
+          />
+        </td>
+        <td class="has-text-centered">
+          <input
+            name="canCommentOnFuneralHomes"
+            type="checkbox"
+            value="1"
+            ${checked(commentType.canCommentOnFuneralHomes)}
+            aria-label="Include in funeral home comments"
+            form="${cityssm.escapeHTML(formId)}"
+          />
+        </td>
+        <td class="has-text-centered">
+          <input
+            name="canCommentOnContracts"
+            type="checkbox"
+            value="1"
+            ${checked(commentType.canCommentOnContracts)}
+            aria-label="Include in contract comments"
+            form="${cityssm.escapeHTML(formId)}"
+          />
+        </td>
+        <td class="has-text-centered">
+          <input
+            name="canCommentOnWorkOrders"
+            type="checkbox"
+            value="1"
+            ${checked(commentType.canCommentOnWorkOrders)}
+            aria-label="Include in work order comments"
+            form="${cityssm.escapeHTML(formId)}"
+          />
+        </td>
         <td class="is-nowrap">
           <div class="field is-grouped">
             <div class="control">
-              <button class="button is-success" type="submit" aria-label="Save"
-                form="${cityssm.escapeHTML(formId)}">
+              <button
+                class="button is-success"
+                type="submit"
+                aria-label="Save"
+                form="${cityssm.escapeHTML(formId)}"
+              >
                 <span class="icon"><i class="fa-solid fa-save"></i></span>
               </button>
             </div>
