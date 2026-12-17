@@ -5,13 +5,12 @@
     const commentTypes = JSON.parse(containerElement.dataset.commentTypes ?? '[]');
     let contractComments = JSON.parse(containerElement.dataset.contractComments ?? '[]');
     function populateCommentTypeOptions(selectElement, selectedCommentTypeId = null) {
-        const optionsHtml = [
+        selectElement.innerHTML = [
             '<option value="">(No Type)</option>',
             ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
           ${cityssm.escapeHTML(commentType.commentType)}
         </option>`)
-        ];
-        selectElement.innerHTML = optionsHtml.join('');
+        ].join('');
         selectElement.value =
             selectedCommentTypeId === null || selectedCommentTypeId === undefined
                 ? ''
@@ -143,9 +142,9 @@
           </span>
         </td>
         <td>
-          ${contractComment.commentType
-                ? `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(contractComment.commentType)}</span><br />`
-                : ''}
+          ${contractComment.commentType === undefined
+                ? ''
+                : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(contractComment.commentType)}</span><br />`}
           ${cityssm.escapeHTML(contractComment.comment)}
         </td>
         <td class="is-hidden-print">

@@ -18,12 +18,14 @@ type RecordTable =
   | 'BurialSiteTypeFields'
   | 'BurialSiteTypes'
   | 'CommittalTypes'
+  | 'CommentTypes'
   | 'ContractAttachments'
   | 'ContractComments'
   | 'ContractTypeFields'
   | 'ContractTypes'
   | 'FeeCategories'
   | 'Fees'
+  | 'FuneralHomeComments'
   | 'IntermentContainerTypes'
   | 'IntermentDepths'
   | 'PaymentTypes'
@@ -41,12 +43,14 @@ const recordIdColumns = new Map<RecordTable, string>([
   ['BurialSiteTypeFields', 'burialSiteTypeFieldId'],
   ['BurialSiteTypes', 'burialSiteTypeId'],
   ['CommittalTypes', 'committalTypeId'],
+  ['CommentTypes', 'commentTypeId'],
   ['ContractAttachments', 'contractAttachmentId'],
   ['ContractComments', 'contractCommentId'],
   ['ContractTypeFields', 'contractTypeFieldId'],
   ['ContractTypes', 'contractTypeId'],
   ['FeeCategories', 'feeCategoryId'],
   ['Fees', 'feeId'],
+  ['FuneralHomeComments', 'funeralHomeCommentId'],
   ['IntermentContainerTypes', 'intermentContainerTypeId'],
   ['IntermentDepths', 'intermentDepthId'],
   ['PaymentTypes', 'paymentTypeId'],
@@ -76,6 +80,7 @@ type ConfigRecordTable =
   | 'BurialSiteStatuses'
   | 'BurialSiteTypes'
   | 'CommittalTypes'
+  | 'CommentTypes'
   | 'ContractTypes'
   | 'Fees'
   | 'IntermentContainerTypes'
@@ -92,6 +97,7 @@ const configTableAuditInfo = new Map<
       | 'burialSiteStatus'
       | 'burialSiteType'
       | 'committalType'
+      | 'commentType'
       | 'contractType'
       | 'fee'
       | 'intermentContainerType'
@@ -105,6 +111,7 @@ const configTableAuditInfo = new Map<
   ['BurialSiteStatuses', { mainRecordType: 'burialSiteStatus' }],
   ['BurialSiteTypes', { mainRecordType: 'burialSiteType' }],
   ['CommittalTypes', { mainRecordType: 'committalType' }],
+  ['CommentTypes', { mainRecordType: 'commentType' }],
   ['ContractTypes', { mainRecordType: 'contractType' }],
   ['Fees', { mainRecordType: 'fee' }],
   ['IntermentContainerTypes', { mainRecordType: 'intermentContainerType' }],
@@ -120,13 +127,14 @@ type ChildRecordTable =
   | 'BurialSiteComments'
   | 'ContractAttachments'
   | 'ContractComments'
+  | 'FuneralHomeComments'
   | 'WorkOrderComments'
   | 'WorkOrderMilestones'
 
 const childTableAuditInfo = new Map<
   ChildRecordTable,
   {
-    mainRecordType: 'burialSite' | 'contract' | 'workOrder'
+    mainRecordType: 'burialSite' | 'contract' | 'funeralHome' | 'workOrder'
     parentIdColumn: string
   }
 >([
@@ -145,6 +153,10 @@ const childTableAuditInfo = new Map<
   [
     'ContractComments',
     { mainRecordType: 'contract', parentIdColumn: 'contractId' }
+  ],
+  [
+    'FuneralHomeComments',
+    { mainRecordType: 'funeralHome', parentIdColumn: 'funeralHomeId' }
   ],
   [
     'WorkOrderComments',

@@ -14,7 +14,7 @@ export default async function handler(request, response) {
     const cemeteries = getCachedCemeteries();
     const burialSiteTypes = getCachedBurialSiteTypes();
     const burialSiteStatuses = getCachedBurialSiteStatuses();
-      const commentTypes = getCachedCommentTypes().filter((commentType) => commentType.canCommentOnBurialSites);
+    const commentTypes = getCachedCommentTypes().filter((commentType) => commentType.canCommentOnBurialSites);
     const relatedOpenWorkOrders = await getWorkOrders({
         burialSiteId: burialSite.burialSiteId,
         workOrderOpenStatus: 'open'

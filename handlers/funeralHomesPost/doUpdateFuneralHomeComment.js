@@ -15,10 +15,9 @@ export default function handler(request, response) {
                 .json({ errorMessage: 'Comment not found', success: false });
             return;
         }
-        const funeralHomeComments = getFuneralHomeComments(request.body.funeralHomeId, database);
         response.json({
             success,
-            funeralHomeComments
+            funeralHomeComments: getFuneralHomeComments(request.body.funeralHomeId, database)
         });
     }
     catch (error) {

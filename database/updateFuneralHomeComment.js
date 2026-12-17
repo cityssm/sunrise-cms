@@ -35,8 +35,11 @@ export default function updateFuneralHomeComment(commentForm, user, connectedDat
         AND funeralHomeCommentId = ?
     `)
         .run(dateStringToInteger(commentForm.commentDateString), timeStringToInteger(commentForm.commentTimeString), commentTypeId, commentForm.comment, user.username, Date.now(), commentForm.funeralHomeCommentId);
-    if (isAuditLoggingEnabled && recordBefore !== undefined && result.changes > 0) {
-        const parentId = recordBefore.funeralHomeId;
+    if (isAuditLoggingEnabled &&
+        recordBefore !== undefined &&
+        result.changes > 0) {
+        const parentId = recordBefore
+            .funeralHomeId;
         const recordAfter = database
             .prepare(`
         SELECT

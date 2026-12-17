@@ -7,6 +7,7 @@ import getContracts from '../../database/getContracts.js'
 import getFuneralHome from '../../database/getFuneralHome.js'
 import getWorkOrders from '../../database/getWorkOrders.js'
 import { DEBUG_NAMESPACE } from '../../debug.config.js'
+import { getCachedCommentTypes } from '../../helpers/cache/commentTypes.cache.js'
 import { getConfigProperty } from '../../helpers/config.helpers.js'
 import { getDatabaseConnection } from '../../helpers/database.helpers.js'
 
@@ -68,6 +69,10 @@ export default async function handler(
       database
     )
 
+    const commentTypes = getCachedCommentTypes().filter(
+      (commentType) => commentType.canCommentOnFuneralHomes
+    )
+
     response.render('funeral-homes/edit', {
       headTitle: funeralHome.funeralHomeName,
 
@@ -75,6 +80,7 @@ export default async function handler(
       isCreate: false,
 
       contracts: contracts.contracts,
+      commentTypes,
       relatedOpenWorkOrders: relatedOpenWorkOrders.workOrders
     })
   } catch (error) {

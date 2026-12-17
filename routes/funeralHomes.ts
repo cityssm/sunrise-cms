@@ -8,9 +8,12 @@ import handler_previous from '../handlers/funeralHomesGet/previous.js'
 import handler_search from '../handlers/funeralHomesGet/search.js'
 import handler_view from '../handlers/funeralHomesGet/view.js'
 import handler_doCreateFuneralHome from '../handlers/funeralHomesPost/doCreateFuneralHome.js'
+import handler_doAddFuneralHomeComment from '../handlers/funeralHomesPost/doAddFuneralHomeComment.js'
 import handler_doDeleteFuneralHome from '../handlers/funeralHomesPost/doDeleteFuneralHome.js'
+import handler_doDeleteFuneralHomeComment from '../handlers/funeralHomesPost/doDeleteFuneralHomeComment.js'
 import handler_doRestoreFuneralHome from '../handlers/funeralHomesPost/doRestoreFuneralHome.js'
 import handler_doUpdateFuneralHome from '../handlers/funeralHomesPost/doUpdateFuneralHome.js'
+import handler_doUpdateFuneralHomeComment from '../handlers/funeralHomesPost/doUpdateFuneralHomeComment.js'
 import {
   adminPostHandler,
   updateContractsGetHandler,
@@ -44,6 +47,21 @@ export default function getFuneralHomesRouter(): Router {
 
   router
     .get('/:funeralHomeId/edit', updateContractsGetHandler, handler_edit)
+    .post(
+      '/doAddFuneralHomeComment',
+      updateContractsPostHandler,
+      handler_doAddFuneralHomeComment
+    )
+    .post(
+      '/doUpdateFuneralHomeComment',
+      updateContractsPostHandler,
+      handler_doUpdateFuneralHomeComment
+    )
+    .post(
+      '/doDeleteFuneralHomeComment',
+      updateContractsPostHandler,
+      handler_doDeleteFuneralHomeComment
+    )
     .post(
       '/doUpdateFuneralHome',
       updateContractsPostHandler,

@@ -38,9 +38,9 @@ function _getFuneralHome(keyColumn, funeralHomeIdOrKey, shouldIncludeDeletedReco
         f.funeralHomeId
     `)
         .get(funeralHomeIdOrKey);
-        if (funeralHome !== undefined) {
-            funeralHome.funeralHomeComments = getFuneralHomeComments(funeralHome.funeralHomeId, database);
-        }
+    if (funeralHome !== undefined) {
+        funeralHome.funeralHomeComments = getFuneralHomeComments(funeralHome.funeralHomeId, database);
+    }
     if (connectedDatabase === undefined) {
         database.close();
     }

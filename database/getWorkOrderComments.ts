@@ -44,23 +44,26 @@ export default function getWorkOrderComments(
     .prepare(/* sql */ `
       SELECT
         workOrderCommentId,
+        woc.commentTypeId,
+        ct.commentType,
         commentDate,
         userFn_dateIntegerToString (commentDate) AS commentDateString,
         commentTime,
         userFn_timeIntegerToString (commentTime) AS commentTimeString,
         userFn_timeIntegerToPeriodString (commentTime) AS commentTimePeriodString,
-        comment,
-        recordCreate_username,
-        recordUpdate_username
+        woc.comment,
+        woc.recordCreate_username,
+        woc.recordUpdate_username
       FROM
-        WorkOrderComments
+        WorkOrderComments woc
+        LEFT JOIN CommentTypes ct ON woc.commentTypeId = ct.commentTypeId
       WHERE
-        recordDelete_timeMillis IS NULL
-        AND workOrderId = ?
+        woc.recordDelete_timeMillis IS NULL
+        AND woc.workOrderId = ?
       ORDER BY
-        commentDate DESC,
-        commentTime DESC,
-        workOrderCommentId DESC
+        woc.commentDate DESC,
+        woc.commentTime DESC,
+        woc.workOrderCommentId DESC
     `)
     .all(workOrderId) as WorkOrderComment[]
 

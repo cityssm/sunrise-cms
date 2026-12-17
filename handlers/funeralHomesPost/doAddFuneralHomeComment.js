@@ -9,10 +9,9 @@ export default function handler(request, response) {
     try {
         database = getDatabaseConnection();
         addFuneralHomeComment(request.body, request.session.user, database);
-        const funeralHomeComments = getFuneralHomeComments(request.body.funeralHomeId, database);
         response.json({
             success: true,
-            funeralHomeComments
+            funeralHomeComments: getFuneralHomeComments(request.body.funeralHomeId, database)
         });
     }
     catch (error) {

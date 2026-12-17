@@ -9,6 +9,7 @@ type RecordTable =
   | 'BurialSiteStatuses'
   | 'BurialSiteTypes'
   | 'CommittalTypes'
+  | 'CommentTypes'
   | 'ContractTypes'
   | 'FeeCategories'
   | 'IntermentContainerTypes'
@@ -23,6 +24,7 @@ const recordIdColumns = new Map<RecordTable, string>([
   ['BurialSiteStatuses', 'burialSiteStatusId'],
   ['BurialSiteTypes', 'burialSiteTypeId'],
   ['CommittalTypes', 'committalTypeId'],
+  ['CommentTypes', 'commentTypeId'],
   ['ContractTypes', 'contractTypeId'],
   ['FeeCategories', 'feeCategoryId'],
   ['IntermentContainerTypes', 'intermentContainerTypeId'],

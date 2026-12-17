@@ -5,6 +5,7 @@ import getWorkOrders from '../../database/getWorkOrders.js'
 import { getCachedBurialSiteStatuses } from '../../helpers/cache/burialSiteStatuses.cache.js'
 import { getCachedBurialSiteTypes } from '../../helpers/cache/burialSiteTypes.cache.js'
 import { getCachedCemeteries } from '../../helpers/cache/cemeteries.cache.js'
+import { getCachedCommentTypes } from '../../helpers/cache/commentTypes.cache.js'
 import { getConfigProperty } from '../../helpers/config.helpers.js'
 
 export default async function handler(
@@ -23,6 +24,9 @@ export default async function handler(
   const cemeteries = getCachedCemeteries()
   const burialSiteTypes = getCachedBurialSiteTypes()
   const burialSiteStatuses = getCachedBurialSiteStatuses()
+  const commentTypes = getCachedCommentTypes().filter(
+    (commentType) => commentType.canCommentOnBurialSites
+  )
   const relatedOpenWorkOrders = await getWorkOrders(
     {
       burialSiteId: burialSite.burialSiteId,
@@ -46,6 +50,7 @@ export default async function handler(
     relatedOpenWorkOrders,
 
     burialSiteStatuses,
+    commentTypes,
     burialSiteTypes,
     cemeteries
   })

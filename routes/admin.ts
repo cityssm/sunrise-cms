@@ -18,6 +18,7 @@ import handler_doAddBurialSiteStatus from '../handlers/adminPost/doAddBurialSite
 import handler_doAddBurialSiteType from '../handlers/adminPost/doAddBurialSiteType.js'
 import handler_doAddBurialSiteTypeField from '../handlers/adminPost/doAddBurialSiteTypeField.js'
 import handler_doAddCommittalType from '../handlers/adminPost/doAddCommittalType.js'
+import handler_doAddCommentType from '../handlers/adminPost/doAddCommentType.js'
 import handler_doAddContractType from '../handlers/adminPost/doAddContractType.js'
 import handler_doAddContractTypeField from '../handlers/adminPost/doAddContractTypeField.js'
 import handler_doAddContractTypePrint from '../handlers/adminPost/doAddContractTypePrint.js'
@@ -38,6 +39,7 @@ import handler_doDeleteBurialSiteStatus from '../handlers/adminPost/doDeleteBuri
 import handler_doDeleteBurialSiteType from '../handlers/adminPost/doDeleteBurialSiteType.js'
 import handler_doDeleteBurialSiteTypeField from '../handlers/adminPost/doDeleteBurialSiteTypeField.js'
 import handler_doDeleteCommittalType from '../handlers/adminPost/doDeleteCommittalType.js'
+import handler_doDeleteCommentType from '../handlers/adminPost/doDeleteCommentType.js'
 import handler_doDeleteContractType from '../handlers/adminPost/doDeleteContractType.js'
 import handler_doDeleteContractTypeField from '../handlers/adminPost/doDeleteContractTypeField.js'
 import handler_doDeleteContractTypePrint from '../handlers/adminPost/doDeleteContractTypePrint.js'
@@ -62,6 +64,8 @@ import handler_doMoveBurialSiteTypeFieldUp from '../handlers/adminPost/doMoveBur
 import handler_doMoveBurialSiteTypeUp from '../handlers/adminPost/doMoveBurialSiteTypeUp.js'
 import handler_doMoveCommittalTypeDown from '../handlers/adminPost/doMoveCommittalTypeDown.js'
 import handler_doMoveCommittalTypeUp from '../handlers/adminPost/doMoveCommittalTypeUp.js'
+import handler_doMoveCommentTypeDown from '../handlers/adminPost/doMoveCommentTypeDown.js'
+import handler_doMoveCommentTypeUp from '../handlers/adminPost/doMoveCommentTypeUp.js'
 import handler_doMoveContractTypeDown from '../handlers/adminPost/doMoveContractTypeDown.js'
 import handler_doMoveContractTypeFieldDown from '../handlers/adminPost/doMoveContractTypeFieldDown.js'
 import handler_doMoveContractTypeFieldUp from '../handlers/adminPost/doMoveContractTypeFieldUp.js'
@@ -94,6 +98,7 @@ import handler_doUpdateBurialSiteStatus from '../handlers/adminPost/doUpdateBuri
 import handler_doUpdateBurialSiteType from '../handlers/adminPost/doUpdateBurialSiteType.js'
 import handler_doUpdateBurialSiteTypeField from '../handlers/adminPost/doUpdateBurialSiteTypeField.js'
 import handler_doUpdateCommittalType from '../handlers/adminPost/doUpdateCommittalType.js'
+import handler_doUpdateCommentType from '../handlers/adminPost/doUpdateCommentType.js'
 import handler_doUpdateContractType from '../handlers/adminPost/doUpdateContractType.js'
 import handler_doUpdateContractTypeField from '../handlers/adminPost/doUpdateContractTypeField.js'
 import handler_doUpdateFee from '../handlers/adminPost/doUpdateFee.js'
@@ -265,6 +270,13 @@ export default function getAdminRouter(): Router {
     .post('/doMoveCommittalTypeUp', handler_doMoveCommittalTypeUp)
     .post('/doMoveCommittalTypeDown', handler_doMoveCommittalTypeDown)
     .post('/doDeleteCommittalType', handler_doDeleteCommittalType)
+
+  router
+    .post('/doAddCommentType', handler_doAddCommentType)
+    .post('/doUpdateCommentType', handler_doUpdateCommentType)
+    .post('/doMoveCommentTypeUp', handler_doMoveCommentTypeUp)
+    .post('/doMoveCommentTypeDown', handler_doMoveCommentTypeDown)
+    .post('/doDeleteCommentType', handler_doDeleteCommentType)
 
   // Config Tables - Service Types
 

@@ -4,7 +4,10 @@ import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 import type { DoAddWorkOrderCommentResponse } from '../../handlers/workOrdersPost/doAddWorkOrderComment.js'
 import type { DoDeleteWorkOrderCommentResponse } from '../../handlers/workOrdersPost/doDeleteWorkOrderComment.js'
 import type { DoUpdateWorkOrderCommentResponse } from '../../handlers/workOrdersPost/doUpdateWorkOrderComment.js'
-import type { WorkOrderComment } from '../../types/record.types.js'
+import type {
+  CommentType,
+  WorkOrderComment
+} from '../../types/record.types.js'
 
 import type { Sunrise } from './types.js'
 
@@ -28,9 +31,34 @@ declare const exports: {
     '#container--workOrderComments'
   ) as HTMLElement
 
+  const commentTypes = JSON.parse(
+    containerElement.dataset.commentTypes ?? '[]'
+  ) as CommentType[]
+
   let workOrderComments = JSON.parse(
     containerElement.dataset.workOrderComments ?? '[]'
   ) as WorkOrderComment[]
+
+  function populateCommentTypeOptions(
+    selectElement: HTMLSelectElement,
+    selectedCommentTypeId: number | null | undefined = null
+  ): void {
+    selectElement.innerHTML = [
+      '<option value="">(No Type)</option>',
+      ...commentTypes.map(
+        (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
+          commentType.commentTypeId.toString()
+        )}">
+          ${cityssm.escapeHTML(commentType.commentType)}
+        </option>`
+      )
+    ].join('')
+
+    selectElement.value =
+      selectedCommentTypeId === null || selectedCommentTypeId === undefined
+        ? ''
+        : selectedCommentTypeId.toString()
+  }
 
   function openEditWorkOrderComment(clickEvent: Event): void {
     const workOrderCommentId = Math.trunc(
@@ -107,6 +135,13 @@ declare const exports: {
             '#workOrderCommentEdit--commentTimeString'
           ) as HTMLInputElement
         ).value = workOrderComment.commentTimeString ?? ''
+
+        populateCommentTypeOptions(
+          modalElement.querySelector(
+            '#workOrderCommentEdit--commentTypeId'
+          ) as HTMLSelectElement,
+          workOrderComment.commentTypeId
+        )
       },
       onshown(modalElement, closeModalFunction) {
         bulmaJS.toggleHtmlClipped()
@@ -214,6 +249,13 @@ declare const exports: {
           )}
         </td>
         <td>
+          ${
+            workOrderComment.commentType === undefined
+              ? ''
+              : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(
+                  workOrderComment.commentType
+                )}</span><br />`
+          }
           ${cityssm.escapeHTML(workOrderComment.comment ?? '')}
         </td>
         <td class="is-hidden-print">
@@ -272,6 +314,12 @@ declare const exports: {
             '#workOrderCommentAdd--workOrderId'
           ) as HTMLInputElement
         ).value = workOrderId
+
+        populateCommentTypeOptions(
+          modalElement.querySelector(
+            '#workOrderCommentAdd--commentTypeId'
+          ) as HTMLSelectElement
+        )
 
         modalElement
           .querySelector('form')

@@ -8,7 +8,10 @@ import type { DoDeleteBurialSiteCommentResponse } from '../../handlers/burialSit
 import type { DoGetBurialSiteTypeFieldsResponse } from '../../handlers/burialSitesPost/doGetBurialSiteTypeFields.js'
 import type { DoUpdateBurialSiteResponse } from '../../handlers/burialSitesPost/doUpdateBurialSite.js'
 import type { DoUpdateBurialSiteCommentResponse } from '../../handlers/burialSitesPost/doUpdateBurialSiteComment.js'
-import type { BurialSiteComment } from '../../types/record.types.js'
+import type {
+  BurialSiteComment,
+  CommentType
+} from '../../types/record.types.js'
 
 import type { Sunrise } from './types.js'
 
@@ -382,9 +385,35 @@ declare const exports: {
     '#container--burialSiteComments'
   )
 
+  const commentTypes = JSON.parse(
+    commentsContainerElement?.dataset.commentTypes ?? '[]'
+  ) as CommentType[]
+
   let burialSiteComments = JSON.parse(
     commentsContainerElement?.dataset.burialSiteComments ?? '[]'
   ) as BurialSiteComment[]
+
+  function populateCommentTypeOptions(
+    selectElement: HTMLSelectElement,
+    selectedCommentTypeId: number | null | undefined = null
+  ): void {
+    const optionsHtml = [
+      '<option value="">(No Type)</option>',
+      ...commentTypes.map(
+        (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
+          commentType.commentTypeId.toString()
+        )}">
+          ${cityssm.escapeHTML(commentType.commentType)}
+        </option>`
+      )
+    ]
+
+    selectElement.innerHTML = optionsHtml.join('')
+    selectElement.value =
+      selectedCommentTypeId === null || selectedCommentTypeId === undefined
+        ? ''
+        : selectedCommentTypeId.toString()
+  }
 
   function openEditBurialSiteComment(clickEvent: Event): void {
     const burialSiteCommentId = Math.trunc(
@@ -460,6 +489,13 @@ declare const exports: {
             '#burialSiteCommentEdit--commentTimeString'
           ) as HTMLInputElement
         ).value = burialSiteComment.commentTimeString ?? ''
+
+        populateCommentTypeOptions(
+          modalElement.querySelector(
+            '#burialSiteCommentEdit--commentTypeId'
+          ) as HTMLSelectElement,
+          burialSiteComment.commentTypeId
+        )
       },
       onshown(modalElement, closeModalFunction) {
         bulmaJS.toggleHtmlClipped()
@@ -571,6 +607,13 @@ declare const exports: {
           )}
         </td>
         <td>
+          ${
+            burialSiteComment.commentType === undefined
+              ? ''
+              : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(
+                  burialSiteComment.commentType
+                )}</span><br />`
+          }
           ${cityssm.escapeHTML(burialSiteComment.comment ?? '')}
         </td>
         <td class="is-hidden-print">
@@ -632,6 +675,12 @@ declare const exports: {
         modalElement
           .querySelector('#burialSiteCommentAdd--burialSiteId')
           ?.setAttribute('value', burialSiteId)
+
+        populateCommentTypeOptions(
+          modalElement.querySelector(
+            '#burialSiteCommentAdd--commentTypeId'
+          ) as HTMLSelectElement
+        )
 
         modalElement
           .querySelector('form')

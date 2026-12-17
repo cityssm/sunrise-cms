@@ -28,13 +28,13 @@ export default function addCommentType(commentType, orderNumber, canCommentOnBur
     if (isAuditLoggingEnabled) {
         const recordAfter = database
             .prepare(`
-          SELECT
-            *
-          FROM
-            CommentTypes
-          WHERE
-            commentTypeId = ?
-        `)
+        SELECT
+          *
+        FROM
+          CommentTypes
+        WHERE
+          commentTypeId = ?
+      `)
             .get(commentTypeId);
         createAuditLogEntries({
             mainRecordId: commentTypeId,

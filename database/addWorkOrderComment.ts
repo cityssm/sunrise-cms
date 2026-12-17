@@ -6,9 +6,11 @@ import { isAuditLoggingEnabled } from '../helpers/config.helpers.js'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'
 
 import createAuditLogEntries from './createAuditLogEntries.js'
+import { getValidCommentTypeId } from './commentTypes.helpers.js'
 
 export type AddWorkOrderCommentForm = {
   comment: string
+  commentTypeId?: number | string
   workOrderId: string
 }
 
@@ -20,12 +22,18 @@ export default function addWorkOrderComment(
   const database = connectedDatabase ?? getDatabaseConnection()
 
   const rightNow = new Date()
+  const commentTypeId = getValidCommentTypeId(
+    workOrderCommentForm.commentTypeId,
+    'canCommentOnWorkOrders',
+    database
+  )
 
   const result = database
     .prepare(/* sql */ `
       INSERT INTO
         WorkOrderComments (
           workOrderId,
+          commentTypeId,
           commentDate,
           commentTime,
           comment,
@@ -35,10 +43,11 @@ export default function addWorkOrderComment(
           recordUpdate_timeMillis
         )
       VALUES
-        (?, ?, ?, ?, ?, ?, ?, ?)
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `)
     .run(
       workOrderCommentForm.workOrderId,
+      commentTypeId,
       dateToInteger(rightNow),
       dateToTimeInteger(rightNow) ?? 0,
       workOrderCommentForm.comment,

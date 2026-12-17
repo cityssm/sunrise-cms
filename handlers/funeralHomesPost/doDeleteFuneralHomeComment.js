@@ -9,10 +9,15 @@ export default function handler(request, response) {
     try {
         database = getDatabaseConnection();
         const success = deleteRecord('FuneralHomeComments', request.body.funeralHomeCommentId, request.session.user, database);
-        const funeralHomeComments = getFuneralHomeComments(request.body.funeralHomeId, database);
+        if (!success) {
+            response
+                .status(400)
+                .json({ errorMessage: 'Comment not found', success: false });
+            return;
+        }
         response.json({
             success,
-            funeralHomeComments
+            funeralHomeComments: getFuneralHomeComments(request.body.funeralHomeId, database)
         });
     }
     catch (error) {

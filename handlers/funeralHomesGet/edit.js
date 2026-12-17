@@ -37,7 +37,7 @@ export default async function handler(request, response) {
             includeComments: false,
             includeMilestones: true
         }, database);
-            const commentTypes = getCachedCommentTypes().filter((commentType) => commentType.canCommentOnFuneralHomes);
+        const commentTypes = getCachedCommentTypes().filter((commentType) => commentType.canCommentOnFuneralHomes);
         response.render('funeral-homes/edit', {
             headTitle: funeralHome.funeralHomeName,
             funeralHome,

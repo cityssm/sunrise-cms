@@ -210,11 +210,13 @@ const sqlCreateStatements = [
     CREATE TABLE IF NOT EXISTS BurialSiteComments (
       burialSiteCommentId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
       burialSiteId INTEGER NOT NULL,
+      commentTypeId INTEGER,
       commentDate INTEGER NOT NULL CHECK (commentDate > 0),
       commentTime INTEGER NOT NULL CHECK (commentTime >= 0),
       comment TEXT NOT NULL,
       ${recordColumns},
-      FOREIGN KEY (burialSiteId) REFERENCES BurialSites (burialSiteId)
+      FOREIGN KEY (burialSiteId) REFERENCES BurialSites (burialSiteId),
+      FOREIGN KEY (commentTypeId) REFERENCES CommentTypes (commentTypeId)
     )
   `,
 
@@ -254,6 +256,24 @@ const sqlCreateStatements = [
       isAvailableOnPortal bit NOT NULL DEFAULT 0,
       ${recordColumns}
     )
+  `,
+
+  /* sql */ `
+    CREATE TABLE IF NOT EXISTS FuneralHomeComments (
+      funeralHomeCommentId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+      funeralHomeId INTEGER NOT NULL,
+      commentTypeId INTEGER,
+      commentDate INTEGER NOT NULL CHECK (commentDate > 0),
+      commentTime INTEGER NOT NULL CHECK (commentTime >= 0),
+      comment TEXT NOT NULL,
+      ${recordColumns},
+      FOREIGN KEY (funeralHomeId) REFERENCES FuneralHomes (funeralHomeId),
+      FOREIGN KEY (commentTypeId) REFERENCES CommentTypes (commentTypeId)
+    )
+  `,
+
+  /* sql */ `
+    CREATE INDEX IF NOT EXISTS idx_FuneralHomeComments_datetime ON FuneralHomeComments (funeralHomeId, commentDate, commentTime)
   `,
 
   /*
@@ -442,11 +462,13 @@ const sqlCreateStatements = [
     CREATE TABLE IF NOT EXISTS ContractComments (
       contractCommentId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
       contractId INTEGER NOT NULL,
+      commentTypeId INTEGER,
       commentDate INTEGER NOT NULL CHECK (commentDate > 0),
       commentTime INTEGER NOT NULL CHECK (commentTime >= 0),
       comment TEXT NOT NULL,
       ${recordColumns},
-      FOREIGN KEY (contractId) REFERENCES Contracts (contractId)
+      FOREIGN KEY (contractId) REFERENCES Contracts (contractId),
+      FOREIGN KEY (commentTypeId) REFERENCES CommentTypes (commentTypeId)
     )
   `,
 
@@ -598,6 +620,23 @@ const sqlCreateStatements = [
   `,
 
   /* sql */ `
+    CREATE TABLE IF NOT EXISTS CommentTypes (
+      commentTypeId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+      commentType VARCHAR(100) NOT NULL,
+      canCommentOnBurialSites bit NOT NULL DEFAULT 0,
+      canCommentOnFuneralHomes bit NOT NULL DEFAULT 0,
+      canCommentOnContracts bit NOT NULL DEFAULT 0,
+      canCommentOnWorkOrders bit NOT NULL DEFAULT 0,
+      orderNumber smallint NOT NULL DEFAULT 0,
+      ${recordColumns}
+    )
+  `,
+
+  /* sql */ `
+    CREATE INDEX IF NOT EXISTS idx_CommentTypes_orderNumber ON CommentTypes (orderNumber, commentType)
+  `,
+
+  /* sql */ `
     CREATE TABLE IF NOT EXISTS ContractTransactions (
       contractId INTEGER NOT NULL,
       transactionIndex INTEGER NOT NULL,
@@ -699,11 +738,13 @@ const sqlCreateStatements = [
     CREATE TABLE IF NOT EXISTS WorkOrderComments (
       workOrderCommentId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
       workOrderId INTEGER NOT NULL,
+      commentTypeId INTEGER,
       commentDate INTEGER NOT NULL CHECK (commentDate > 0),
       commentTime INTEGER NOT NULL CHECK (commentTime >= 0),
       comment TEXT NOT NULL,
       ${recordColumns},
-      FOREIGN KEY (workOrderId) REFERENCES WorkOrders (workOrderId)
+      FOREIGN KEY (workOrderId) REFERENCES WorkOrders (workOrderId),
+      FOREIGN KEY (commentTypeId) REFERENCES CommentTypes (commentTypeId)
     )
   `,
 

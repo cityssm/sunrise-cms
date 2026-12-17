@@ -37,13 +37,13 @@ export default function updateCommentType(commentTypeId, commentType, canComment
     if (isAuditLoggingEnabled && result.changes > 0) {
         const recordAfter = database
             .prepare(`
-          SELECT
-            *
-          FROM
-            CommentTypes
-          WHERE
-            commentTypeId = ?
-        `)
+        SELECT
+          *
+        FROM
+          CommentTypes
+        WHERE
+          commentTypeId = ?
+      `)
             .get(commentTypeId);
         const differences = getObjectDifference(recordBefore, recordAfter);
         if (differences.length > 0) {

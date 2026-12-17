@@ -12,10 +12,12 @@ import { isAuditLoggingEnabled } from '../helpers/config.helpers.js'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'
 
 import createAuditLogEntries from './createAuditLogEntries.js'
+import { getValidCommentTypeId } from './commentTypes.helpers.js'
 
 export type UpdateBurialSiteCommentForm = {
   burialSiteCommentId: number | string
   comment: string
+  commentTypeId?: number | string
   commentDateString: DateString
   commentTimeString: TimeString
 }
@@ -26,6 +28,11 @@ export default function updateBurialSiteComment(
   connectedDatabase?: DatabaseSync
 ): boolean {
   const database = connectedDatabase ?? getDatabaseConnection()
+  const commentTypeId = getValidCommentTypeId(
+    commentForm.commentTypeId,
+    'canCommentOnBurialSites',
+    database
+  )
 
   const recordBefore = isAuditLoggingEnabled
     ? database
@@ -47,6 +54,7 @@ export default function updateBurialSiteComment(
       SET
         commentDate = ?,
         commentTime = ?,
+        commentTypeId = ?,
         comment = ?,
         recordUpdate_username = ?,
         recordUpdate_timeMillis = ?
@@ -57,6 +65,7 @@ export default function updateBurialSiteComment(
     .run(
       dateStringToInteger(commentForm.commentDateString),
       timeStringToInteger(commentForm.commentTimeString),
+      commentTypeId,
       commentForm.comment,
       user.username,
       Date.now(),
