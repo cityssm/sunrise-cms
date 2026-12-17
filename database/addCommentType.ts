@@ -9,10 +9,10 @@ import createAuditLogEntries from './createAuditLogEntries.js'
 export default function addCommentType(
   commentType: string,
   canComment: {
-    canCommentOnBurialSites: boolean
-    canCommentOnContracts: boolean
-    canCommentOnFuneralHomes: boolean
-    canCommentOnWorkOrders: boolean
+    canCommentOnBurialSites?: boolean
+    canCommentOnContracts?: boolean
+    canCommentOnFuneralHomes?: boolean
+    canCommentOnWorkOrders?: boolean
   },
   orderNumber: number | string,
   user: User,

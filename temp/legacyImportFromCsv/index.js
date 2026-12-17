@@ -10,6 +10,7 @@ import { getDatabaseConnection } from '../../helpers/database.helpers.js';
 import { initializeContractTypePrints } from './data.contractPrints.js';
 import { initializeFuneralHomes } from './data.funeralHomes.js';
 import { user } from './utilities.js';
+import addCommentType from '../../database/addCommentType.js';
 const debug = debuglog(`${DEBUG_NAMESPACE}:legacyImportFromCsv`);
 function purgeConfigTables() {
     console.time('purgeConfigTables');
@@ -29,7 +30,8 @@ function purgeConfigTables() {
         'PaymentTypes',
         'WorkOrderMilestoneTypes',
         'WorkOrderStatuses',
-        'WorkOrderTypes'
+        'WorkOrderTypes',
+        'CommentTypes'
     ];
     const database = getDatabaseConnection();
     for (const tableName of configTablesToPurge) {
@@ -62,6 +64,7 @@ function purgeTables() {
         'ContractServiceTypes',
         'RelatedContracts',
         'Contracts',
+        'FuneralHomeComments',
         'FuneralHomes',
         'BurialSiteAttachments',
         'BurialSiteFields',
@@ -148,6 +151,9 @@ purgeTables();
 purgeConfigTables();
 initializeContractTypePrints(user);
 initializeFuneralHomes(user);
+addCommentType('Permissions', {
+    canCommentOnBurialSites: true
+}, 1, user);
 addPaymentType('City Portion', 4, user, getDatabaseConnection());
 updateSetting({
     settingKey: 'defaults.city',

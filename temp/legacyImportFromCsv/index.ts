@@ -15,6 +15,7 @@ import { getDatabaseConnection } from '../../helpers/database.helpers.js'
 import { initializeContractTypePrints } from './data.contractPrints.js'
 import { initializeFuneralHomes } from './data.funeralHomes.js'
 import { user } from './utilities.js'
+import addCommentType from '../../database/addCommentType.js'
 
 const debug = debuglog(`${DEBUG_NAMESPACE}:legacyImportFromCsv`)
 
@@ -37,7 +38,8 @@ function purgeConfigTables(): void {
     'PaymentTypes',
     'WorkOrderMilestoneTypes',
     'WorkOrderStatuses',
-    'WorkOrderTypes'
+    'WorkOrderTypes',
+    'CommentTypes'
   ]
 
   const database = getDatabaseConnection()
@@ -79,6 +81,7 @@ function purgeTables(): void {
     'ContractServiceTypes',
     'RelatedContracts',
     'Contracts',
+    'FuneralHomeComments',
     'FuneralHomes',
     'BurialSiteAttachments',
     'BurialSiteFields',
@@ -191,6 +194,15 @@ purgeConfigTables()
 // Initialize SSM Data
 initializeContractTypePrints(user)
 initializeFuneralHomes(user)
+
+addCommentType(
+  'Permissions',
+  {
+    canCommentOnBurialSites: true
+  },
+  1,
+  user
+)
 
 addPaymentType('City Portion', 4, user, getDatabaseConnection())
 
