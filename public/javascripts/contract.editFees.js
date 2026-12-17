@@ -164,10 +164,10 @@
                 <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
                   ${contractFee.includeQuantity
                     ? `
-                          <button class="button is-info is-light button--editQuantity" type="button">
-                            <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
-                            <span>Edit</span>
-                          </button>
+                        <button class="button is-info is-light button--editQuantity" type="button">
+                          <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
+                          <span>Edit</span>
+                        </button>
                         `
                     : ''}
                   <button class="button is-danger is-light button--delete" type="button" title="Delete Fee">
@@ -616,9 +616,8 @@
           ${transactionAmountHtml}
         </td>
         <td class="is-hidden-print">
-          ${!canUpdateTransactions
-                ? ''
-                : `
+          ${canUpdateTransactions
+                ? `
                 <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
                   <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
                     <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
@@ -627,7 +626,8 @@
                     <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
                   </button>
                 </div>
-          `}
+          `
+                : ''}
         </td>
       `;
             tableRowElement
@@ -731,7 +731,6 @@
                 transactionAmountElement = modalElement.querySelector('#contractTransactionAdd--transactionAmount');
                 transactionAmountElement.min = (-transactionGrandTotal).toFixed(2);
                 const maximumTransactionAmount = Math.max(feeGrandTotal - transactionGrandTotal, 0).toFixed(2);
-                transactionAmountElement.max = maximumTransactionAmount;
                 transactionAmountElement.value = maximumTransactionAmount;
                 if (maximumTransactionAmount === '0.00') {
                     modalElement.querySelector('form')?.insertAdjacentHTML('beforebegin', `

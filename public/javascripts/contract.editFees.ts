@@ -272,12 +272,13 @@ declare const exports: {
               ? /* html */ `
                 <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
                   ${
+                    // eslint-disable-next-line sonarjs/no-nested-conditional
                     contractFee.includeQuantity
                       ? /* html */ `
-                          <button class="button is-info is-light button--editQuantity" type="button">
-                            <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
-                            <span>Edit</span>
-                          </button>
+                        <button class="button is-info is-light button--editQuantity" type="button">
+                          <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
+                          <span>Edit</span>
+                        </button>
                         `
                       : ''
                   }
@@ -973,9 +974,8 @@ declare const exports: {
         </td>
         <td class="is-hidden-print">
           ${
-            !canUpdateTransactions
-              ? ''
-              : /* html */ `
+            canUpdateTransactions
+              ? /* html */ `
                 <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
                   <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
                     <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
@@ -985,6 +985,7 @@ declare const exports: {
                   </button>
                 </div>
           `
+              : ''
           }
         </td>
       `
@@ -1040,9 +1041,9 @@ declare const exports: {
     )
   }
 
-  const addTransactionButtonElement = document.querySelector(
+  const addTransactionButtonElement = document.querySelector<HTMLButtonElement>(
     '#button--addTransaction'
-  ) as HTMLButtonElement | null
+  )
 
   addTransactionButtonElement?.addEventListener('click', () => {
     let transactionAmountElement: HTMLInputElement
@@ -1142,7 +1143,6 @@ declare const exports: {
           0
         ).toFixed(2)
 
-        transactionAmountElement.max = maximumTransactionAmount
         transactionAmountElement.value = maximumTransactionAmount
 
         if (maximumTransactionAmount === '0.00') {
