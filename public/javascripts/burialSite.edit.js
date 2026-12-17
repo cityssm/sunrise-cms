@@ -232,7 +232,22 @@
         });
     });
     const commentsContainerElement = document.querySelector('#container--burialSiteComments');
+    const commentTypes = JSON.parse(commentsContainerElement?.dataset.commentTypes ?? '[]');
     let burialSiteComments = JSON.parse(commentsContainerElement?.dataset.burialSiteComments ?? '[]');
+    function populateCommentTypeOptions(selectElement, selectedCommentTypeId) {
+        const optionsHtml = [
+            '<option value="">(No Type)</option>',
+            ...commentTypes.map((commentType) => `
+          <option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+            ${cityssm.escapeHTML(commentType.commentType)}
+          </option>`)
+        ];
+        selectElement.innerHTML = optionsHtml.join('');
+        selectElement.value =
+            selectedCommentTypeId === null || selectedCommentTypeId === undefined
+                ? ''
+                : selectedCommentTypeId.toString();
+    }
     function openEditBurialSiteComment(clickEvent) {
         const burialSiteCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
             .burialSiteCommentId ?? ''));
@@ -275,6 +290,7 @@
                         ? currentDateString
                         : (burialSiteComment.commentDateString ?? '');
                 modalElement.querySelector('#burialSiteCommentEdit--commentTimeString').value = burialSiteComment.commentTimeString ?? '';
+                populateCommentTypeOptions(modalElement.querySelector('#burialSiteCommentEdit--commentTypeId'), burialSiteComment.commentTypeId);
             },
             onshown(modalElement, closeModalFunction) {
                 bulmaJS.toggleHtmlClipped();
@@ -338,6 +354,7 @@
         <tr>
           <th>Author</th>
           <th>Comment Date</th>
+          <th>Comment Type</th>
           <th>Comment</th>
           <th class="is-hidden-print"><span class="is-sr-only">Options</span></th>
         </tr>
@@ -357,6 +374,11 @@
           ${cityssm.escapeHTML(burialSiteComment.commentTime === 0
                 ? ''
                 : ` ${burialSiteComment.commentTimePeriodString}`)}
+        </td>
+        <td>
+          ${(burialSiteComment.commentType ?? '') === ''
+                ? ''
+                : cityssm.escapeHTML(burialSiteComment.commentType ?? '')}
         </td>
         <td>
           ${cityssm.escapeHTML(burialSiteComment.comment ?? '')}
@@ -406,6 +428,7 @@
                 modalElement
                     .querySelector('#burialSiteCommentAdd--burialSiteId')
                     ?.setAttribute('value', burialSiteId);
+                populateCommentTypeOptions(modalElement.querySelector('#burialSiteCommentAdd--commentTypeId'));
                 modalElement
                     .querySelector('form')
                     ?.addEventListener('submit', doAddComment);

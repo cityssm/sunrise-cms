@@ -12,9 +12,11 @@ import { isAuditLoggingEnabled } from '../helpers/config.helpers.js'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'
 
 import createAuditLogEntries from './createAuditLogEntries.js'
+import getValidCommentTypeId from './getValidCommentTypeId.js'
 
 export type UpdateForm = {
   comment: string
+  commentTypeId?: number | string
   commentDateString: DateString
   commentTimeString: TimeString
   contractCommentId: number | string
@@ -26,6 +28,11 @@ export default function updateContractComment(
   connectedDatabase?: DatabaseSync
 ): boolean {
   const database = connectedDatabase ?? getDatabaseConnection()
+  const commentTypeId = getValidCommentTypeId(
+    commentForm.commentTypeId,
+    'canCommentOnContracts',
+    database
+  )
 
   const recordBefore = isAuditLoggingEnabled
     ? database
@@ -47,6 +54,7 @@ export default function updateContractComment(
       SET
         commentDate = ?,
         commentTime = ?,
+        commentTypeId = ?,
         comment = ?,
         recordUpdate_username = ?,
         recordUpdate_timeMillis = ?
@@ -57,6 +65,7 @@ export default function updateContractComment(
     .run(
       dateStringToInteger(commentForm.commentDateString),
       timeStringToInteger(commentForm.commentTimeString),
+      commentTypeId,
       commentForm.comment,
       user.username,
       Date.now(),

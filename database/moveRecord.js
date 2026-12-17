@@ -4,6 +4,7 @@ import updateRecordOrderNumber from './updateRecordOrderNumber.js';
 const recordIdColumns = new Map([
     ['BurialSiteStatuses', 'burialSiteStatusId'],
     ['BurialSiteTypes', 'burialSiteTypeId'],
+    ['CommentTypes', 'commentTypeId'],
     ['CommittalTypes', 'committalTypeId'],
     ['ContractTypes', 'contractTypeId'],
     ['FeeCategories', 'feeCategoryId'],

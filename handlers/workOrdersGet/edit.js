@@ -1,5 +1,6 @@
 import getWorkOrder from '../../database/getWorkOrder.js';
 import { getCachedBurialSiteStatuses } from '../../helpers/cache/burialSiteStatuses.cache.js';
+import { getCachedCommentTypes } from '../../helpers/cache/commentTypes.cache.js';
 import { getCachedWorkOrderMilestoneTypes } from '../../helpers/cache/workOrderMilestoneTypes.cache.js';
 import { getCachedWorkOrderStatuses } from '../../helpers/cache/workOrderStatuses.cache.js';
 import { getCachedWorkOrderTypes } from '../../helpers/cache/workOrderTypes.cache.js';
@@ -25,6 +26,7 @@ export default async function handler(request, response) {
     const workOrderStatuses = getCachedWorkOrderStatuses();
     const workOrderMilestoneTypes = getCachedWorkOrderMilestoneTypes();
     const burialSiteStatuses = getCachedBurialSiteStatuses();
+    const commentTypes = getCachedCommentTypes().filter((commentType) => commentType.canCommentOnWorkOrders);
     const workOrderWorkDayRanges = getWorkOrderWorkDayRanges();
     const workOrderStatHolidayDateStrings = getUpcomingStatHolidays(getWorkOrderStatHolidaySettings()).map((holiday) => holiday.dateString);
     response.render('work-orders/edit', {
@@ -34,6 +36,7 @@ export default async function handler(request, response) {
         }),
         workOrder,
         burialSiteStatuses,
+        commentTypes,
         isCreate: false,
         workOrderMilestoneTypes,
         workOrderStatuses,

@@ -1,4 +1,5 @@
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import getFuneralHomeComments from './getFuneralHomeComments.js';
 export default function getFuneralHome(funeralHomeId, shouldIncludeDeletedRecords = false, connectedDatabase) {
     return _getFuneralHome('funeralHomeId', funeralHomeId, shouldIncludeDeletedRecords, connectedDatabase);
 }
@@ -37,6 +38,9 @@ function _getFuneralHome(keyColumn, funeralHomeIdOrKey, shouldIncludeDeletedReco
         f.funeralHomeId
     `)
         .get(funeralHomeIdOrKey);
+    if (funeralHome !== undefined) {
+        funeralHome.funeralHomeComments = getFuneralHomeComments(funeralHome.funeralHomeId, database);
+    }
     if (connectedDatabase === undefined) {
         database.close();
     }

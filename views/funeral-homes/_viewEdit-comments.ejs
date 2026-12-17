@@ -1,0 +1,31 @@
+<div class="panel">
+  <div class="panel-heading">
+    <div class="level is-mobile">
+      <div class="level-left">
+        <div class="level-item">
+          <h2 class="has-text-weight-bold is-size-5">
+            Comments
+          </h2>
+        </div>
+      </div>
+      <% if (isEdit && user.userProperties.canUpdateContracts) { %>
+      <div class="level-right">
+        <div class="level-item">
+          <button class="button is-small is-success" id="funeralHomeComments--add" type="button">
+            <span class="icon is-small"><i class="fa-solid fa-plus"></i></span>
+            <span>Add a Comment</span>
+          </button>
+        </div>
+      </div>
+      <% } %>
+    </div>
+  </div>
+  <div
+    class="panel-block is-block"
+    id="container--funeralHomeComments"
+    data-funeral-home-id="<%= funeralHome.funeralHomeId %>"
+    data-funeral-home-comments="<%= JSON.stringify(funeralHome.funeralHomeComments ?? []) %>"
+    data-comment-types="<%= JSON.stringify(commentTypes) %>"
+    data-can-update-comments="<%= user.userProperties.canUpdateContracts ? '1' : '0' %>"
+  ></div>
+</div>

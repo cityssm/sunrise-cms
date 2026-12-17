@@ -460,6 +460,7 @@
             <tr>
               <th><%= t('workOrders.author') %></th>
               <th><%= t('workOrders.commentDate') %></th>
+              <th><%= t('commentType') %></th>
               <th><%= t('workOrders.comment') %></th>
             </tr>
           </thead>
@@ -471,6 +472,7 @@
                 <%= workOrderComment.commentDateString %>
                 <%= (workOrderComment.commentTime === 0 ? "" : workOrderComment.commentTimePeriodString) %>
               </td>
+              <td><%= workOrderComment.commentType %></td>
               <td><%= workOrderComment.comment %></td>
             </tr>
             <% } %>

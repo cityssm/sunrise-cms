@@ -3,6 +3,8 @@ import type { DatabaseSync } from 'node:sqlite'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'
 import type { FuneralHome } from '../types/record.types.js'
 
+import getFuneralHomeComments from './getFuneralHomeComments.js'
+
 export default function getFuneralHome(
   funeralHomeId: number | string,
   shouldIncludeDeletedRecords = false,
@@ -67,6 +69,13 @@ function _getFuneralHome(
         f.funeralHomeId
     `)
     .get(funeralHomeIdOrKey) as FuneralHome | undefined
+
+  if (funeralHome !== undefined) {
+    funeralHome.funeralHomeComments = getFuneralHomeComments(
+      funeralHome.funeralHomeId as number,
+      database
+    )
+  }
 
   if (connectedDatabase === undefined) {
     database.close()

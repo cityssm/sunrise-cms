@@ -46,23 +46,26 @@ export default function getBurialSiteComments(
     .prepare(/* sql */ `
       SELECT
         burialSiteCommentId,
+        bsc.commentTypeId,
+        ct.commentType,
         commentDate,
         userFn_dateIntegerToString (commentDate) AS commentDateString,
         commentTime,
         userFn_timeIntegerToString (commentTime) AS commentTimeString,
         userFn_timeIntegerToPeriodString (commentTime) AS commentTimePeriodString,
-        comment,
-        recordCreate_username,
-        recordUpdate_username
+        bsc.comment,
+        bsc.recordCreate_username,
+        bsc.recordUpdate_username
       FROM
-        BurialSiteComments
+        BurialSiteComments bsc
+        LEFT JOIN CommentTypes ct ON bsc.commentTypeId = ct.commentTypeId
       WHERE
-        recordDelete_timeMillis IS NULL
-        AND burialSiteId = ?
+        bsc.recordDelete_timeMillis IS NULL
+        AND bsc.burialSiteId = ?
       ORDER BY
-        commentDate DESC,
-        commentTime DESC,
-        burialSiteCommentId DESC
+        bsc.commentDate DESC,
+        bsc.commentTime DESC,
+        bsc.burialSiteCommentId DESC
     `)
     .all(burialSiteId) as BurialSiteComment[]
 

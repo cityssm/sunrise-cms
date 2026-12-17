@@ -67,6 +67,8 @@ export type BurialSite = DatabaseRecord & {
 export type BurialSiteComment = DatabaseRecord & {
   burialSiteCommentId?: number
   burialSiteId?: number
+  commentType?: string
+  commentTypeId?: number | null
 
   commentDate?: number
   commentDateString?: string
@@ -299,6 +301,8 @@ export type Contract = DatabaseRecord & {
 export type ContractComment = DatabaseRecord & {
   contractCommentId: number
   contractId?: number
+  commentType?: string
+  commentTypeId?: number | null
 
   commentDate: number
   commentDateString: string
@@ -498,6 +502,37 @@ export type FuneralHome = DatabaseRecord & {
   funeralHomePhoneNumber: string
 
   isAvailableOnPortal: boolean
+
+  funeralHomeComments?: FuneralHomeComment[]
+}
+
+export type FuneralHomeComment = DatabaseRecord & {
+  funeralHomeCommentId?: number
+  funeralHomeId?: number
+
+  commentType?: string
+  commentTypeId?: number | null
+
+  commentDate?: number
+  commentDateString?: string
+
+  commentTime?: number
+  commentTimePeriodString?: string
+  commentTimeString?: string
+
+  comment?: string
+}
+
+export type CommentType = DatabaseRecord & {
+  commentTypeId: number
+  commentType: string
+
+  canCommentOnBurialSites: boolean
+  canCommentOnFuneralHomes: boolean
+  canCommentOnContracts: boolean
+  canCommentOnWorkOrders: boolean
+
+  orderNumber?: number
 }
 
 export type FuneralHomeWithCounts = FuneralHome & {
@@ -604,6 +639,8 @@ export type WorkOrder = DatabaseRecord & {
 export type WorkOrderComment = DatabaseRecord & {
   workOrderCommentId?: number
   workOrderId?: number
+  commentType?: string
+  commentTypeId?: number | null
 
   commentDate?: number
   commentDateString?: string

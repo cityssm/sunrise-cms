@@ -7,6 +7,7 @@ import { DEBUG_NAMESPACE } from '../../debug.config.js';
 import { getCachedBurialSiteStatuses } from '../../helpers/cache/burialSiteStatuses.cache.js';
 import { getCachedBurialSiteTypes } from '../../helpers/cache/burialSiteTypes.cache.js';
 import { getCachedCemeteries } from '../../helpers/cache/cemeteries.cache.js';
+import { getCachedCommentTypes } from '../../helpers/cache/commentTypes.cache.js';
 import { getCachedCommittalTypes } from '../../helpers/cache/committalTypes.cache.js';
 import { getCachedContractTypePrintsById, getCachedContractTypes } from '../../helpers/cache/contractTypes.cache.js';
 import { getCachedIntermentContainerTypes } from '../../helpers/cache/intermentContainerTypes.cache.js';
@@ -42,6 +43,7 @@ export default async function handler(request, response) {
         const intermentDepths = getCachedIntermentDepths();
         const paymentTypes = getCachedPaymentTypes();
         const serviceTypes = getCachedServiceTypes();
+        const commentTypes = getCachedCommentTypes().filter((commentType) => commentType.canCommentOnContracts);
         const burialSiteStatuses = getCachedBurialSiteStatuses();
         const burialSiteTypes = getCachedBurialSiteTypes();
         const cemeteries = getCachedCemeteries();
@@ -75,6 +77,7 @@ export default async function handler(request, response) {
             intermentDepths,
             paymentTypes,
             serviceTypes,
+            commentTypes,
             burialSiteStatuses,
             burialSiteTypes,
             cemeteries,

@@ -2,6 +2,7 @@ import { dateStringToInteger, dateToInteger, dateToTimeInteger, timeStringToInte
 import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
+import getValidCommentTypeId from './getValidCommentTypeId.js';
 export default function addContractComment(commentForm, user, connectedDatabase) {
     const rightNow = new Date();
     let commentDate;
@@ -15,11 +16,13 @@ export default function addContractComment(commentForm, user, connectedDatabase)
         commentTime = timeStringToInteger(commentForm.commentTimeString);
     }
     const database = connectedDatabase ?? getDatabaseConnection();
+    const commentTypeId = getValidCommentTypeId(commentForm.commentTypeId, 'canCommentOnContracts', database);
     const result = database
         .prepare(`
       INSERT INTO
         ContractComments (
           contractId,
+          commentTypeId,
           commentDate,
           commentTime,
           comment,
@@ -29,9 +32,9 @@ export default function addContractComment(commentForm, user, connectedDatabase)
           recordUpdate_timeMillis
         )
       VALUES
-        (?, ?, ?, ?, ?, ?, ?, ?)
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `)
-        .run(commentForm.contractId, commentDate, commentTime ?? 0, commentForm.comment, user.username, rightNow.getTime(), user.username, rightNow.getTime());
+        .run(commentForm.contractId, commentTypeId, commentDate, commentTime ?? 0, commentForm.comment, user.username, rightNow.getTime(), user.username, rightNow.getTime());
     if (isAuditLoggingEnabled) {
         const recordAfter = database
             .prepare(`

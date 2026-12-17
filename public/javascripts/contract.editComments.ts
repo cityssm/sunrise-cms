@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-restricted-types */
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
 import type { DoAddContractCommentResponse } from '../../handlers/contractsPost/doAddContractComment.js'
 import type { DoDeleteContractCommentResponse } from '../../handlers/contractsPost/doDeleteContractComment.js'
 import type { DoUpdateContractCommentResponse } from '../../handlers/contractsPost/doUpdateContractComment.js'
-import type { ContractComment } from '../../types/record.types.js'
+import type { CommentType, ContractComment } from '../../types/record.types.js'
 
 import type { Sunrise } from './types.js'
 
@@ -28,9 +29,35 @@ declare const exports: {
     '#container--contractComments'
   ) as HTMLElement
 
+  const commentTypes = JSON.parse(
+    containerElement.dataset.commentTypes ?? '[]'
+  ) as CommentType[]
+
   let contractComments = JSON.parse(
     containerElement.dataset.contractComments ?? '[]'
   ) as ContractComment[]
+
+  function populateCommentTypeOptions(
+    selectElement: HTMLSelectElement,
+    selectedCommentTypeId?: number | null
+  ): void {
+    // eslint-disable-next-line browser-security/no-innerhtml
+    selectElement.innerHTML = [
+      '<option value="">(No Type)</option>',
+      ...commentTypes.map(
+        (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
+          commentType.commentTypeId.toString()
+        )}">
+            ${cityssm.escapeHTML(commentType.commentType)}
+          </option>`
+      )
+    ].join('')
+
+    selectElement.value =
+      selectedCommentTypeId === null || selectedCommentTypeId === undefined
+        ? ''
+        : selectedCommentTypeId.toString()
+  }
 
   function openEditContractComment(clickEvent: Event): void {
     const contractCommentId = Math.trunc(
@@ -109,6 +136,13 @@ declare const exports: {
             '#contractCommentEdit--commentTimeString'
           ) as HTMLInputElement
         ).value = contractComment.commentTimeString
+
+        populateCommentTypeOptions(
+          modalElement.querySelector(
+            '#contractCommentEdit--commentTypeId'
+          ) as HTMLSelectElement,
+          contractComment.commentTypeId
+        )
       },
       onshown(modalElement, closeModalFunction) {
         bulmaJS.toggleHtmlClipped()
@@ -191,6 +225,7 @@ declare const exports: {
         <tr>
           <th>Author</th>
           <th>Comment Date</th>
+          <th>Comment Type</th>
           <th>Comment</th>
           <th class="is-hidden-print"><span class="is-sr-only">Options</span></th>
         </tr>
@@ -215,7 +250,16 @@ declare const exports: {
             )}
           </span>
         </td>
-        <td>${cityssm.escapeHTML(contractComment.comment)}</td>
+        <td>
+          ${
+            (contractComment.commentType ?? '') === ''
+              ? ''
+              : cityssm.escapeHTML(contractComment.commentType ?? '')
+          }
+        </td>
+        <td>
+          ${cityssm.escapeHTML(contractComment.comment)}
+        </td>
         <td class="is-hidden-print">
           <div class="buttons are-small is-justify-content-end">
             <button class="button is-info is-light button--edit" type="button">
@@ -285,6 +329,12 @@ declare const exports: {
               '#contractCommentAdd--contractId'
             ) as HTMLInputElement
           ).value = contractId
+
+          populateCommentTypeOptions(
+            modalElement.querySelector(
+              '#contractCommentAdd--commentTypeId'
+            ) as HTMLSelectElement
+          )
         },
         onshown(modalElement, closeModalFunction) {
           bulmaJS.toggleHtmlClipped()

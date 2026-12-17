@@ -43,23 +43,26 @@ export default function getContractComments(
     .prepare(/* sql */ `
       SELECT
         contractCommentId,
+        cc.commentTypeId,
+        ct.commentType,
         commentDate,
         userFn_dateIntegerToString (commentDate) AS commentDateString,
         commentTime,
         userFn_timeIntegerToString (commentTime) AS commentTimeString,
         userFn_timeIntegerToPeriodString (commentTime) AS commentTimePeriodString,
-        comment,
-        recordCreate_username,
-        recordUpdate_username
+        cc.comment,
+        cc.recordCreate_username,
+        cc.recordUpdate_username
       FROM
-        ContractComments
+        ContractComments cc
+        LEFT JOIN CommentTypes ct ON cc.commentTypeId = ct.commentTypeId
       WHERE
-        recordDelete_timeMillis IS NULL
-        AND contractId = ?
+        cc.recordDelete_timeMillis IS NULL
+        AND cc.contractId = ?
       ORDER BY
-        commentDate DESC,
-        commentTime DESC,
-        contractCommentId DESC
+        cc.commentDate DESC,
+        cc.commentTime DESC,
+        cc.contractCommentId DESC
     `)
     .all(contractId) as unknown as ContractComment[]
 

@@ -1,0 +1,66 @@
+<div class="modal" role="dialog" aria-label="Add Funeral Home Comment">
+  <div class="modal-background"></div>
+  <div class="modal-card">
+    <div class="modal-card-head">
+      <h3 class="modal-card-title">Add Comment</h3>
+      <button
+        class="delete is-close-modal-button"
+        type="button"
+        aria-label="close"
+      ></button>
+    </div>
+    <section class="modal-card-body">
+      <form id="form--funeralHomeCommentAdd" method="post">
+        <input
+          id="funeralHomeCommentAdd--funeralHomeId"
+          name="funeralHomeId"
+          type="hidden"
+          value=""
+        />
+        <div class="field">
+          <label class="label" for="funeralHomeCommentAdd--comment">
+            Comment
+          </label>
+          <div class="control">
+            <textarea
+              class="textarea"
+              id="funeralHomeCommentAdd--comment"
+              name="comment"
+              required
+            ></textarea>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="funeralHomeCommentAdd--commentTypeId">
+            Comment Type
+          </label>
+          <div class="control">
+            <div class="select is-fullwidth">
+              <select
+                id="funeralHomeCommentAdd--commentTypeId"
+                name="commentTypeId"
+              >
+                <option value="">(No Type)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+    <div class="modal-card-foot is-justify-content-right">
+      <div class="buttons">
+        <button
+          class="button is-success"
+          type="submit"
+          form="form--funeralHomeCommentAdd"
+        >
+          <span class="icon"><i class="fa-solid fa-plus"></i></span>
+          <span>Add Comment</span>
+        </button>
+        <button class="button is-close-modal-button" type="button">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

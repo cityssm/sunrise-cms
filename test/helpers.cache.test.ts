@@ -16,6 +16,7 @@ import {
   getCachedCommittalTypeById,
   getCachedCommittalTypes
 } from '../helpers/cache/committalTypes.cache.js'
+import { getCachedCommentTypes } from '../helpers/cache/commentTypes.cache.js'
 import {
   getCachedContractTypeByContractType,
   getCachedContractTypeById,
@@ -184,6 +185,19 @@ await describe('helpers.cache', async () => {
           'Expected committal type ID to match'
         )
       }
+    })
+
+    await describe('Comment Types', async () => {
+      await it('returns Comment Types', () => {
+        cacheFunctions.clearCacheByTableName('CommentTypes')
+
+        const commentTypes = getCachedCommentTypes()
+
+        assert.ok(
+          Array.isArray(commentTypes),
+          'Expected comment types to be an array'
+        )
+      })
     })
 
     await it('returns undefined with a bad committalTypeId', () => {

@@ -17,6 +17,7 @@ type RecordTable =
   | 'BurialSiteStatuses'
   | 'BurialSiteTypeFields'
   | 'BurialSiteTypes'
+  | 'CommentTypes'
   | 'CommittalTypes'
   | 'ContractAttachments'
   | 'ContractComments'
@@ -24,6 +25,7 @@ type RecordTable =
   | 'ContractTypes'
   | 'FeeCategories'
   | 'Fees'
+  | 'FuneralHomeComments'
   | 'IntermentContainerTypes'
   | 'IntermentDepths'
   | 'PaymentTypes'
@@ -40,6 +42,7 @@ const recordIdColumns = new Map<RecordTable, string>([
   ['BurialSiteStatuses', 'burialSiteStatusId'],
   ['BurialSiteTypeFields', 'burialSiteTypeFieldId'],
   ['BurialSiteTypes', 'burialSiteTypeId'],
+  ['CommentTypes', 'commentTypeId'],
   ['CommittalTypes', 'committalTypeId'],
   ['ContractAttachments', 'contractAttachmentId'],
   ['ContractComments', 'contractCommentId'],
@@ -47,6 +50,7 @@ const recordIdColumns = new Map<RecordTable, string>([
   ['ContractTypes', 'contractTypeId'],
   ['FeeCategories', 'feeCategoryId'],
   ['Fees', 'feeId'],
+  ['FuneralHomeComments', 'funeralHomeCommentId'],
   ['IntermentContainerTypes', 'intermentContainerTypeId'],
   ['IntermentDepths', 'intermentDepthId'],
   ['PaymentTypes', 'paymentTypeId'],
@@ -75,6 +79,7 @@ const relatedTables = new Map<RecordTable, string[]>([
 type ConfigRecordTable =
   | 'BurialSiteStatuses'
   | 'BurialSiteTypes'
+  | 'CommentTypes'
   | 'CommittalTypes'
   | 'ContractTypes'
   | 'Fees'
@@ -91,6 +96,7 @@ const configTableAuditInfo = new Map<
     mainRecordType:
       | 'burialSiteStatus'
       | 'burialSiteType'
+      | 'commentType'
       | 'committalType'
       | 'contractType'
       | 'fee'
@@ -104,6 +110,7 @@ const configTableAuditInfo = new Map<
 >([
   ['BurialSiteStatuses', { mainRecordType: 'burialSiteStatus' }],
   ['BurialSiteTypes', { mainRecordType: 'burialSiteType' }],
+  ['CommentTypes', { mainRecordType: 'commentType' }],
   ['CommittalTypes', { mainRecordType: 'committalType' }],
   ['ContractTypes', { mainRecordType: 'contractType' }],
   ['Fees', { mainRecordType: 'fee' }],
@@ -120,13 +127,14 @@ type ChildRecordTable =
   | 'BurialSiteComments'
   | 'ContractAttachments'
   | 'ContractComments'
+  | 'FuneralHomeComments'
   | 'WorkOrderComments'
   | 'WorkOrderMilestones'
 
 const childTableAuditInfo = new Map<
   ChildRecordTable,
   {
-    mainRecordType: 'burialSite' | 'contract' | 'workOrder'
+    mainRecordType: 'burialSite' | 'contract' | 'funeralHome' | 'workOrder'
     parentIdColumn: string
   }
 >([
@@ -145,6 +153,10 @@ const childTableAuditInfo = new Map<
   [
     'ContractComments',
     { mainRecordType: 'contract', parentIdColumn: 'contractId' }
+  ],
+  [
+    'FuneralHomeComments',
+    { mainRecordType: 'funeralHome', parentIdColumn: 'funeralHomeId' }
   ],
   [
     'WorkOrderComments',

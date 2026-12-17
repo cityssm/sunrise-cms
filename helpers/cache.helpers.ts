@@ -24,6 +24,10 @@ import {
   getCachedCemeteries
 } from './cache/cemeteries.cache.js'
 import {
+  clearCommentTypesCache,
+  getCachedCommentTypes
+} from './cache/commentTypes.cache.js'
+import {
   clearCommittalTypesCache,
   getCachedCommittalTypes
 } from './cache/committalTypes.cache.js'
@@ -82,6 +86,7 @@ export function preloadCaches(): void {
   getCachedCemeteries(database)
   getCachedContractTypes(false, database)
   getCachedCommittalTypes(false, database)
+  getCachedCommentTypes(false, database)
   getCachedIntermentContainerTypes(false, database)
   getCachedIntermentDepths(false, database)
   getCachedPaymentTypes(false, database)
@@ -104,6 +109,7 @@ export const cacheTableClearFunctions = {
   BurialSiteTypeFields: clearBurialSiteTypesCache,
   BurialSiteTypes: clearBurialSiteTypesCache,
   Cemeteries: clearCemeteriesCache,
+  CommentTypes: clearCommentTypesCache,
   CommittalTypes: clearCommittalTypesCache,
   ContractTypeFields: clearContractTypesCache,
   ContractTypePrints: clearContractTypesCache,
@@ -159,6 +165,7 @@ export function clearCaches(): void {
   clearBurialSiteTypesCache()
   clearCemeteriesCache()
   clearCommittalTypesCache()
+  clearCommentTypesCache()
   clearContractTypesCache()
   clearIntermentContainerTypesCache()
   clearIntermentDepthsCache()

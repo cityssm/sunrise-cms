@@ -8,6 +8,7 @@ import updateRecordOrderNumber from './updateRecordOrderNumber.js'
 type RecordTable =
   | 'BurialSiteStatuses'
   | 'BurialSiteTypes'
+  | 'CommentTypes'
   | 'CommittalTypes'
   | 'ContractTypes'
   | 'FeeCategories'
@@ -22,6 +23,7 @@ type RecordTable =
 const recordIdColumns = new Map<RecordTable, string>([
   ['BurialSiteStatuses', 'burialSiteStatusId'],
   ['BurialSiteTypes', 'burialSiteTypeId'],
+  ['CommentTypes', 'commentTypeId'],
   ['CommittalTypes', 'committalTypeId'],
   ['ContractTypes', 'contractTypeId'],
   ['FeeCategories', 'feeCategoryId'],

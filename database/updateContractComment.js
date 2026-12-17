@@ -3,8 +3,10 @@ import { dateStringToInteger, timeStringToInteger } from '@cityssm/utils-datetim
 import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
+import getValidCommentTypeId from './getValidCommentTypeId.js';
 export default function updateContractComment(commentForm, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
+    const commentTypeId = getValidCommentTypeId(commentForm.commentTypeId, 'canCommentOnContracts', database);
     const recordBefore = isAuditLoggingEnabled
         ? database
             .prepare(`
@@ -24,6 +26,7 @@ export default function updateContractComment(commentForm, user, connectedDataba
       SET
         commentDate = ?,
         commentTime = ?,
+        commentTypeId = ?,
         comment = ?,
         recordUpdate_username = ?,
         recordUpdate_timeMillis = ?
@@ -31,7 +34,7 @@ export default function updateContractComment(commentForm, user, connectedDataba
         recordDelete_timeMillis IS NULL
         AND contractCommentId = ?
     `)
-        .run(dateStringToInteger(commentForm.commentDateString), timeStringToInteger(commentForm.commentTimeString), commentForm.comment, user.username, Date.now(), commentForm.contractCommentId);
+        .run(dateStringToInteger(commentForm.commentDateString), timeStringToInteger(commentForm.commentTimeString), commentTypeId, commentForm.comment, user.username, Date.now(), commentForm.contractCommentId);
     if (isAuditLoggingEnabled &&
         recordBefore !== undefined &&
         result.changes > 0) {

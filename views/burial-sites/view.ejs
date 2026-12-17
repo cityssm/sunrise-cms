@@ -346,6 +346,7 @@
         <tr>
           <th>Author</th>
           <th>Comment Date</th>
+          <th><%= t('commentType') %></th>
           <th>Comment</th>
         </tr>
       </thead>
@@ -357,6 +358,7 @@
             <%= burialSiteComment.commentDateString %>
             <%= (burialSiteComment.commentTime === 0 ? "" : burialSiteComment.commentTimePeriodString) %>
           </td>
+          <td><%= burialSiteComment.commentType %></td>
           <td><%= burialSiteComment.comment %></td>
         </tr>
         <% } %>
