@@ -18,15 +18,15 @@ export default function getFuneralHomeComments(
   database.function(
     'userFn_dateIntegerToString',
     { deterministic: true },
-    (dateInteger: SQLOutputValue) =>
-      dateIntegerToString(dateInteger as number)
+    (dateInteger: SQLOutputValue) => dateIntegerToString(dateInteger as number)
   )
+
   database.function(
     'userFn_timeIntegerToString',
     { deterministic: true },
-    (timeInteger: SQLOutputValue) =>
-      timeIntegerToString(timeInteger as number)
+    (timeInteger: SQLOutputValue) => timeIntegerToString(timeInteger as number)
   )
+
   database.function(
     'userFn_timeIntegerToPeriodString',
     { deterministic: true },

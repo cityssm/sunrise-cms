@@ -33,13 +33,10 @@ export default function upgradeToVersion9(database: DatabaseSync): 9 {
     `)
 
     database.exec(/* sql */ `
-      CREATE INDEX IF NOT EXISTS idx_CommentTypes_orderNumber
-      ON CommentTypes (orderNumber, commentType)
+      CREATE INDEX IF NOT EXISTS idx_CommentTypes_orderNumber ON CommentTypes (orderNumber, commentType)
     `)
 
-    if (
-      !hasTableColumn(database, 'BurialSiteComments', 'commentTypeId')
-    ) {
+    if (!hasTableColumn(database, 'BurialSiteComments', 'commentTypeId')) {
       database.exec(/* sql */ `
         ALTER TABLE BurialSiteComments
         ADD COLUMN commentTypeId INTEGER REFERENCES CommentTypes (commentTypeId)
@@ -80,8 +77,7 @@ export default function upgradeToVersion9(database: DatabaseSync): 9 {
     `)
 
     database.exec(/* sql */ `
-      CREATE INDEX IF NOT EXISTS idx_FuneralHomeComments_datetime
-      ON FuneralHomeComments (funeralHomeId, commentDate, commentTime)
+      CREATE INDEX IF NOT EXISTS idx_FuneralHomeComments_datetime ON FuneralHomeComments (funeralHomeId, commentDate, commentTime)
     `)
 
     database.exec(`PRAGMA user_version = ${newVersion}`)

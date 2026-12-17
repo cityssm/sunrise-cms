@@ -25,8 +25,7 @@ export default function upgradeToVersion9(database) {
       )
     `);
         database.exec(`
-      CREATE INDEX IF NOT EXISTS idx_CommentTypes_orderNumber
-      ON CommentTypes (orderNumber, commentType)
+      CREATE INDEX IF NOT EXISTS idx_CommentTypes_orderNumber ON CommentTypes (orderNumber, commentType)
     `);
         if (!hasTableColumn(database, 'BurialSiteComments', 'commentTypeId')) {
             database.exec(`
@@ -65,8 +64,7 @@ export default function upgradeToVersion9(database) {
       )
     `);
         database.exec(`
-      CREATE INDEX IF NOT EXISTS idx_FuneralHomeComments_datetime
-      ON FuneralHomeComments (funeralHomeId, commentDate, commentTime)
+      CREATE INDEX IF NOT EXISTS idx_FuneralHomeComments_datetime ON FuneralHomeComments (funeralHomeId, commentDate, commentTime)
     `);
         database.exec(`PRAGMA user_version = ${newVersion}`);
         database.exec('COMMIT');
