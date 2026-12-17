@@ -253,6 +253,13 @@ function buildWhereClause(filters) {
         sqlWhereClause += " AND c.contractNumber LIKE '%' || ? || '%'";
         sqlParameters.push(filters.contractNumber.trim());
     }
+    if (filters.contractStartYear !== undefined &&
+        (filters.contractStartYear ?? '') !== '') {
+        const year = filters.contractStartYear.toString().padStart(4, '0').slice(-4);
+        sqlWhereClause +=
+            ' AND c.contractStartDate >= ? and c.contractStartDate <= ?';
+        sqlParameters.push(`${year}0101`, `${year}1231`);
+    }
     if (filters.burialSiteId !== undefined &&
         (filters.burialSiteId ?? '') !== '') {
         sqlWhereClause += ' AND c.burialSiteId = ?';

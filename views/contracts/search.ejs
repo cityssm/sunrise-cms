@@ -391,6 +391,34 @@
             </div>
           </div>
         </div>
+
+        <a
+          class="panel-block has-background-light filter-block-toggle"
+          data-cy="date-filters-toggle"
+          href="#"
+        >
+          <span class="panel-icon">
+            <i class="fa-solid fa-caret-right"></i>
+          </span>
+          <%= t('contracts.dateFilters') %>
+        </a>
+        <div class="panel-block is-block is-hidden animate__animated animate__fadeIn animate__faster">
+          <div class="columns">
+            <div class="column">
+              <div class="field">
+                <label class="label" for="searchFilter--contractStartYear"><%= t('contracts.contractStartYear') %></label>
+                <div class="control">
+                  <input
+                    class="input"
+                    id="searchFilter--contractStartYear"
+                    name="contractStartYear"
+                    type="number"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </form>
 
