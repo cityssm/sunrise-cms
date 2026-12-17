@@ -27,8 +27,8 @@ import getPreviousContractId from '../database/getPreviousContractId.js';
 import updateContract from '../database/updateContract.js';
 import updateContractComment from '../database/updateContractComment.js';
 import updateContractInterment from '../database/updateContractInterment.js';
-import updateContractTransactionDetails from '../database/updateContractTransactionDetails.js';
 import updateContractTransaction from '../database/updateContractTransaction.js';
+import updateContractTransactionDetails from '../database/updateContractTransactionDetails.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 const testUser = {
     username: 'testUser',
