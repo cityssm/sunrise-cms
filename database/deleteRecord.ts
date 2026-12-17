@@ -17,8 +17,8 @@ type RecordTable =
   | 'BurialSiteStatuses'
   | 'BurialSiteTypeFields'
   | 'BurialSiteTypes'
-  | 'CommittalTypes'
   | 'CommentTypes'
+  | 'CommittalTypes'
   | 'ContractAttachments'
   | 'ContractComments'
   | 'ContractTypeFields'
@@ -42,8 +42,8 @@ const recordIdColumns = new Map<RecordTable, string>([
   ['BurialSiteStatuses', 'burialSiteStatusId'],
   ['BurialSiteTypeFields', 'burialSiteTypeFieldId'],
   ['BurialSiteTypes', 'burialSiteTypeId'],
-  ['CommittalTypes', 'committalTypeId'],
   ['CommentTypes', 'commentTypeId'],
+  ['CommittalTypes', 'committalTypeId'],
   ['ContractAttachments', 'contractAttachmentId'],
   ['ContractComments', 'contractCommentId'],
   ['ContractTypeFields', 'contractTypeFieldId'],
@@ -79,8 +79,8 @@ const relatedTables = new Map<RecordTable, string[]>([
 type ConfigRecordTable =
   | 'BurialSiteStatuses'
   | 'BurialSiteTypes'
-  | 'CommittalTypes'
   | 'CommentTypes'
+  | 'CommittalTypes'
   | 'ContractTypes'
   | 'Fees'
   | 'IntermentContainerTypes'
@@ -96,8 +96,8 @@ const configTableAuditInfo = new Map<
     mainRecordType:
       | 'burialSiteStatus'
       | 'burialSiteType'
-      | 'committalType'
       | 'commentType'
+      | 'committalType'
       | 'contractType'
       | 'fee'
       | 'intermentContainerType'
@@ -110,8 +110,8 @@ const configTableAuditInfo = new Map<
 >([
   ['BurialSiteStatuses', { mainRecordType: 'burialSiteStatus' }],
   ['BurialSiteTypes', { mainRecordType: 'burialSiteType' }],
-  ['CommittalTypes', { mainRecordType: 'committalType' }],
   ['CommentTypes', { mainRecordType: 'commentType' }],
+  ['CommittalTypes', { mainRecordType: 'committalType' }],
   ['ContractTypes', { mainRecordType: 'contractType' }],
   ['Fees', { mainRecordType: 'fee' }],
   ['IntermentContainerTypes', { mainRecordType: 'intermentContainerType' }],

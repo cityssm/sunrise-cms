@@ -1,13 +1,11 @@
+/* eslint-disable @typescript-eslint/no-restricted-types */
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
 import type { DoAddContractCommentResponse } from '../../handlers/contractsPost/doAddContractComment.js'
 import type { DoDeleteContractCommentResponse } from '../../handlers/contractsPost/doDeleteContractComment.js'
 import type { DoUpdateContractCommentResponse } from '../../handlers/contractsPost/doUpdateContractComment.js'
-import type {
-  CommentType,
-  ContractComment
-} from '../../types/record.types.js'
+import type { CommentType, ContractComment } from '../../types/record.types.js'
 
 import type { Sunrise } from './types.js'
 
@@ -41,16 +39,17 @@ declare const exports: {
 
   function populateCommentTypeOptions(
     selectElement: HTMLSelectElement,
-    selectedCommentTypeId: number | null | undefined = null
+    selectedCommentTypeId?: number | null
   ): void {
+    // eslint-disable-next-line browser-security/no-innerhtml
     selectElement.innerHTML = [
       '<option value="">(No Type)</option>',
       ...commentTypes.map(
         (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
           commentType.commentTypeId.toString()
         )}">
-          ${cityssm.escapeHTML(commentType.commentType)}
-        </option>`
+            ${cityssm.escapeHTML(commentType.commentType)}
+          </option>`
       )
     ].join('')
 
@@ -253,12 +252,9 @@ declare const exports: {
         </td>
         <td>
           ${
-            contractComment.commentType === undefined ||
-            contractComment.commentType === null ||
-            contractComment.commentType === '' ||
-            contractComment.commentType === 'null'
+            (contractComment.commentType ?? '') === ''
               ? ''
-              : cityssm.escapeHTML(contractComment.commentType)
+              : cityssm.escapeHTML(contractComment.commentType ?? '')
           }
         </td>
         <td>

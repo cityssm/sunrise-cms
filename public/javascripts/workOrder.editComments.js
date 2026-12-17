@@ -4,12 +4,12 @@
     const containerElement = document.querySelector('#container--workOrderComments');
     const commentTypes = JSON.parse(containerElement.dataset.commentTypes ?? '[]');
     let workOrderComments = JSON.parse(containerElement.dataset.workOrderComments ?? '[]');
-    function populateCommentTypeOptions(selectElement, selectedCommentTypeId = null) {
+    function populateCommentTypeOptions(selectElement, selectedCommentTypeId) {
         selectElement.innerHTML = [
             '<option value="">(No Type)</option>',
             ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
-          ${cityssm.escapeHTML(commentType.commentType)}
-        </option>`)
+            ${cityssm.escapeHTML(commentType.commentType)}
+          </option>`)
         ].join('');
         selectElement.value =
             selectedCommentTypeId === null || selectedCommentTypeId === undefined
@@ -137,12 +137,9 @@
                 : ` ${workOrderComment.commentTimePeriodString ?? ''}`)}
         </td>
         <td>
-          ${workOrderComment.commentType === undefined ||
-                workOrderComment.commentType === null ||
-                workOrderComment.commentType === '' ||
-                workOrderComment.commentType === 'null'
+          ${(workOrderComment.commentType ?? '') === ''
                 ? ''
-                : cityssm.escapeHTML(workOrderComment.commentType)}
+                : cityssm.escapeHTML(workOrderComment.commentType ?? '')}
         </td>
         <td>
           ${cityssm.escapeHTML(workOrderComment.comment ?? '')}

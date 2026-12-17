@@ -2,7 +2,7 @@ import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime';
 import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
-import { getValidCommentTypeId } from './commentTypes.helpers.js';
+import getValidCommentTypeId from './getValidCommentTypeId.js';
 export default function addFuneralHomeComment(commentForm, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
     const rightNow = new Date();

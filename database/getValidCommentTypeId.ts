@@ -2,18 +2,18 @@ import type { DatabaseSync } from 'node:sqlite'
 
 type CommentAreaColumn =
   | 'canCommentOnBurialSites'
-  | 'canCommentOnFuneralHomes'
   | 'canCommentOnContracts'
+  | 'canCommentOnFuneralHomes'
   | 'canCommentOnWorkOrders'
 
-export function getValidCommentTypeId(
+export default function getValidCommentTypeId(
   commentTypeId: number | string | undefined,
   areaColumn: CommentAreaColumn,
   database: DatabaseSync
 ): number | null {
   const parsedCommentTypeId = Number(commentTypeId)
 
-  if (!Number.isInteger(parsedCommentTypeId) || parsedCommentTypeId <= 0) {
+  if (!Number.isSafeInteger(parsedCommentTypeId) || parsedCommentTypeId <= 0) {
     return null
   }
 

@@ -234,12 +234,13 @@
     const commentsContainerElement = document.querySelector('#container--burialSiteComments');
     const commentTypes = JSON.parse(commentsContainerElement?.dataset.commentTypes ?? '[]');
     let burialSiteComments = JSON.parse(commentsContainerElement?.dataset.burialSiteComments ?? '[]');
-    function populateCommentTypeOptions(selectElement, selectedCommentTypeId = null) {
+    function populateCommentTypeOptions(selectElement, selectedCommentTypeId) {
         const optionsHtml = [
             '<option value="">(No Type)</option>',
-            ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
-          ${cityssm.escapeHTML(commentType.commentType)}
-        </option>`)
+            ...commentTypes.map((commentType) => `
+          <option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+            ${cityssm.escapeHTML(commentType.commentType)}
+          </option>`)
         ];
         selectElement.innerHTML = optionsHtml.join('');
         selectElement.value =
@@ -375,12 +376,9 @@
                 : ` ${burialSiteComment.commentTimePeriodString}`)}
         </td>
         <td>
-          ${burialSiteComment.commentType === undefined ||
-            burialSiteComment.commentType === null ||
-            burialSiteComment.commentType === '' ||
-            burialSiteComment.commentType === 'null'
+          ${(burialSiteComment.commentType ?? '') === ''
                 ? ''
-                : cityssm.escapeHTML(burialSiteComment.commentType)}
+                : cityssm.escapeHTML(burialSiteComment.commentType ?? '')}
         </td>
         <td>
           ${cityssm.escapeHTML(burialSiteComment.comment ?? '')}

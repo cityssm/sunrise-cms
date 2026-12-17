@@ -1,6 +1,6 @@
-export function getValidCommentTypeId(commentTypeId, areaColumn, database) {
+export default function getValidCommentTypeId(commentTypeId, areaColumn, database) {
     const parsedCommentTypeId = Number(commentTypeId);
-    if (!Number.isInteger(parsedCommentTypeId) || parsedCommentTypeId <= 0) {
+    if (!Number.isSafeInteger(parsedCommentTypeId) || parsedCommentTypeId <= 0) {
         return null;
     }
     const result = database

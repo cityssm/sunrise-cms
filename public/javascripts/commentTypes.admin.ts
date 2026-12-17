@@ -25,6 +25,7 @@ declare const exports: { sunrise: Sunrise }
     containerElement.dataset.commentTypes ?? '[]'
   ) as CommentType[]
 
+  // eslint-disable-next-line unicorn/consistent-boolean-name
   function checked(value: boolean): string {
     return value ? 'checked' : ''
   }
@@ -149,13 +150,14 @@ declare const exports: { sunrise: Sunrise }
       { commentTypeId, moveToEnd: mouseEvent.shiftKey ? '1' : '0' },
       (
         responseJSON:
-          | DoMoveCommentTypeDownResponse
-          | DoMoveCommentTypeUpResponse
+          DoMoveCommentTypeDownResponse | DoMoveCommentTypeUpResponse
       ) => {
-        if (responseJSON.success) {
-          commentTypes = responseJSON.commentTypes
-          refresh()
+        if (!responseJSON.success) {
+          return
         }
+
+        commentTypes = responseJSON.commentTypes
+        refresh()
       }
     )
   }
@@ -175,10 +177,12 @@ declare const exports: { sunrise: Sunrise }
             `${sunrise.urlPrefix}/admin/doDeleteCommentType`,
             { commentTypeId: rowElement.dataset.commentTypeId },
             (responseJSON: DoDeleteCommentTypeResponse) => {
-              if (responseJSON.success) {
-                commentTypes = responseJSON.commentTypes
-                refresh()
+              if (!responseJSON.success) {
+                return
               }
+
+              commentTypes = responseJSON.commentTypes
+              refresh()
             }
           )
         },

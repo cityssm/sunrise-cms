@@ -924,6 +924,7 @@ const displayServicesPanel =
         <tr>
           <th><%= t('contracts.author') %></th>
           <th><%= t('contracts.commentDate') %></th>
+          <th><%= t('commentType') %></th>
           <th><%= t('contracts.comment') %></th>
         </tr>
       </thead>
@@ -935,6 +936,7 @@ const displayServicesPanel =
             <%= contractComment.commentDateString %>
             <%= (contractComment.commentTime === 0 ? "" : contractComment.commentTimePeriodString) %>
           </td>
+          <td><%= contractComment.commentType %></td>
           <td><%= contractComment.comment %></td>
         </tr>
         <% } %>

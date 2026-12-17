@@ -4,10 +4,7 @@ import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 import type { DoAddWorkOrderCommentResponse } from '../../handlers/workOrdersPost/doAddWorkOrderComment.js'
 import type { DoDeleteWorkOrderCommentResponse } from '../../handlers/workOrdersPost/doDeleteWorkOrderComment.js'
 import type { DoUpdateWorkOrderCommentResponse } from '../../handlers/workOrdersPost/doUpdateWorkOrderComment.js'
-import type {
-  CommentType,
-  WorkOrderComment
-} from '../../types/record.types.js'
+import type { CommentType, WorkOrderComment } from '../../types/record.types.js'
 
 import type { Sunrise } from './types.js'
 
@@ -41,16 +38,18 @@ declare const exports: {
 
   function populateCommentTypeOptions(
     selectElement: HTMLSelectElement,
-    selectedCommentTypeId: number | null | undefined = null
+    // eslint-disable-next-line @typescript-eslint/no-restricted-types
+    selectedCommentTypeId?: number | null
   ): void {
+    // eslint-disable-next-line browser-security/no-innerhtml
     selectElement.innerHTML = [
       '<option value="">(No Type)</option>',
       ...commentTypes.map(
         (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
           commentType.commentTypeId.toString()
         )}">
-          ${cityssm.escapeHTML(commentType.commentType)}
-        </option>`
+            ${cityssm.escapeHTML(commentType.commentType)}
+          </option>`
       )
     ].join('')
 
@@ -251,12 +250,9 @@ declare const exports: {
         </td>
         <td>
           ${
-            workOrderComment.commentType === undefined ||
-            workOrderComment.commentType === null ||
-            workOrderComment.commentType === '' ||
-            workOrderComment.commentType === 'null'
+            (workOrderComment.commentType ?? '') === ''
               ? ''
-              : cityssm.escapeHTML(workOrderComment.commentType)
+              : cityssm.escapeHTML(workOrderComment.commentType ?? '')
           }
         </td>
         <td>

@@ -4,12 +4,12 @@
     const containerElement = document.querySelector('#container--contractComments');
     const commentTypes = JSON.parse(containerElement.dataset.commentTypes ?? '[]');
     let contractComments = JSON.parse(containerElement.dataset.contractComments ?? '[]');
-    function populateCommentTypeOptions(selectElement, selectedCommentTypeId = null) {
+    function populateCommentTypeOptions(selectElement, selectedCommentTypeId) {
         selectElement.innerHTML = [
             '<option value="">(No Type)</option>',
             ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
-          ${cityssm.escapeHTML(commentType.commentType)}
-        </option>`)
+            ${cityssm.escapeHTML(commentType.commentType)}
+          </option>`)
         ].join('');
         selectElement.value =
             selectedCommentTypeId === null || selectedCommentTypeId === undefined
@@ -143,12 +143,9 @@
           </span>
         </td>
         <td>
-          ${contractComment.commentType === undefined ||
-                contractComment.commentType === null ||
-                contractComment.commentType === '' ||
-                contractComment.commentType === 'null'
+          ${(contractComment.commentType ?? '') === ''
                 ? ''
-                : cityssm.escapeHTML(contractComment.commentType)}
+                : cityssm.escapeHTML(contractComment.commentType ?? '')}
         </td>
         <td>
           ${cityssm.escapeHTML(contractComment.comment)}

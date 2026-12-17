@@ -7,12 +7,12 @@
         const commentTypes = JSON.parse(containerElement.dataset.commentTypes ?? '[]');
         const commentsContainerElement = containerElement;
         let comments = JSON.parse(containerElement.dataset.funeralHomeComments ?? '[]');
-        function populateCommentTypes(selectElement, selectedCommentTypeId = null) {
+        function populateCommentTypes(selectElement, selectedCommentTypeId) {
             selectElement.innerHTML = [
                 '<option value="">(No Type)</option>',
                 ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
-            ${cityssm.escapeHTML(commentType.commentType)}
-          </option>`)
+              ${cityssm.escapeHTML(commentType.commentType)}
+            </option>`)
             ].join('');
             selectElement.value =
                 selectedCommentTypeId === null || selectedCommentTypeId === undefined
@@ -44,11 +44,12 @@
                     formElement.addEventListener('submit', (submitEvent) => {
                         submitEvent.preventDefault();
                         cityssm.postJSON(`${sunrise.urlPrefix}/funeral-homes/doUpdateFuneralHomeComment`, formElement, (responseJSON) => {
-                            if (responseJSON.success) {
-                                comments = responseJSON.funeralHomeComments;
-                                closeModal();
-                                render();
+                            if (!responseJSON.success) {
+                                return;
                             }
+                            comments = responseJSON.funeralHomeComments;
+                            closeModal();
+                            render();
                         });
                     });
                     modalElement.querySelector('#funeralHomeCommentEdit--comment').focus();
@@ -68,10 +69,11 @@
                 okButton: {
                     callbackFunction() {
                         cityssm.postJSON(`${sunrise.urlPrefix}/funeral-homes/doDeleteFuneralHomeComment`, { funeralHomeCommentId: commentId, funeralHomeId }, (responseJSON) => {
-                            if (responseJSON.success) {
-                                comments = responseJSON.funeralHomeComments;
-                                render();
+                            if (!responseJSON.success) {
+                                return;
                             }
+                            comments = responseJSON.funeralHomeComments;
+                            render();
                         });
                     },
                     text: 'Yes, Remove Comment'
@@ -90,11 +92,11 @@
             tableElement.className = 'table is-fullwidth is-striped is-hoverable';
             tableElement.innerHTML = `
         <thead><tr>
-          <th>Author</th><th>Comment Date</th><th>Comment Type</th><th>Comment</th>
-          ${canUpdateComments
+            <th>Author</th><th>Comment Date</th><th>Comment Type</th><th>Comment</th>
+            ${canUpdateComments
                 ? '<th class="is-hidden-print"><span class="is-sr-only">Options</span></th>'
                 : ''}
-        </tr></thead><tbody></tbody>`;
+          </tr></thead><tbody></tbody>`;
             for (const comment of comments) {
                 const rowElement = document.createElement('tr');
                 rowElement.dataset.funeralHomeCommentId =
@@ -106,12 +108,9 @@
                     ? ''
                     : ` ${comment.commentTimePeriodString ?? ''}`)}</td>
           <td>
-            ${comment.commentType === undefined ||
-                    comment.commentType === null ||
-                    comment.commentType === '' ||
-                    comment.commentType === 'null'
+            ${(comment.commentType ?? '') === ''
                     ? ''
-                    : cityssm.escapeHTML(comment.commentType)}
+                    : cityssm.escapeHTML(comment.commentType ?? '')}
           </td>
           <td>
             ${cityssm.escapeHTML(comment.comment ?? '')}
@@ -148,14 +147,19 @@
                     ;
                     modalElement.querySelector('#funeralHomeCommentAdd--funeralHomeId').value = funeralHomeId;
                     populateCommentTypes(modalElement.querySelector('#funeralHomeCommentAdd--commentTypeId'));
-                    modalElement.querySelector('form')?.addEventListener('submit', (submitEvent) => {
+                    modalElement
+                        .querySelector('form')
+                        ?.addEventListener('submit', (submitEvent) => {
                         submitEvent.preventDefault();
                         cityssm.postJSON(`${sunrise.urlPrefix}/funeral-homes/doAddFuneralHomeComment`, submitEvent.currentTarget, (responseJSON) => {
-                            if (responseJSON.success) {
-                                comments = responseJSON.funeralHomeComments;
-                                render();
-                                modalElement.querySelector('.is-close-modal-button')?.click();
+                            if (!responseJSON.success) {
+                                return;
                             }
+                            comments = responseJSON.funeralHomeComments;
+                            render();
+                            modalElement
+                                .querySelector('.is-close-modal-button')
+                                ?.click();
                         });
                     });
                 },

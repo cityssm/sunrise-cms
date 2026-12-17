@@ -24,13 +24,13 @@ import {
   getCachedCemeteries
 } from './cache/cemeteries.cache.js'
 import {
-  clearCommittalTypesCache,
-  getCachedCommittalTypes
-} from './cache/committalTypes.cache.js'
-import {
   clearCommentTypesCache,
   getCachedCommentTypes
 } from './cache/commentTypes.cache.js'
+import {
+  clearCommittalTypesCache,
+  getCachedCommittalTypes
+} from './cache/committalTypes.cache.js'
 import {
   clearContractTypesCache,
   getAllCachedContractTypeFields,
@@ -109,8 +109,8 @@ export const cacheTableClearFunctions = {
   BurialSiteTypeFields: clearBurialSiteTypesCache,
   BurialSiteTypes: clearBurialSiteTypesCache,
   Cemeteries: clearCemeteriesCache,
-  CommittalTypes: clearCommittalTypesCache,
   CommentTypes: clearCommentTypesCache,
+  CommittalTypes: clearCommittalTypesCache,
   ContractTypeFields: clearContractTypesCache,
   ContractTypePrints: clearContractTypesCache,
   ContractTypes: clearContractTypesCache,

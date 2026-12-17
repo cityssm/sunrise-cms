@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-restricted-types */
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
@@ -24,8 +25,7 @@ declare const exports: { sunrise: Sunrise }
 
   if (containerElement !== null) {
     const funeralHomeId = containerElement.dataset.funeralHomeId ?? ''
-    const canUpdateComments =
-      containerElement.dataset.canUpdateComments === '1'
+    const canUpdateComments = containerElement.dataset.canUpdateComments === '1'
     const commentTypes = JSON.parse(
       containerElement.dataset.commentTypes ?? '[]'
     ) as CommentType[]
@@ -37,18 +37,20 @@ declare const exports: { sunrise: Sunrise }
 
     function populateCommentTypes(
       selectElement: HTMLSelectElement,
-      selectedCommentTypeId: number | null | undefined = null
+      selectedCommentTypeId?: number | null
     ): void {
+      // eslint-disable-next-line browser-security/no-innerhtml
       selectElement.innerHTML = [
         '<option value="">(No Type)</option>',
         ...commentTypes.map(
           (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
             commentType.commentTypeId.toString()
           )}">
-            ${cityssm.escapeHTML(commentType.commentType)}
-          </option>`
+              ${cityssm.escapeHTML(commentType.commentType)}
+            </option>`
         )
       ].join('')
+
       selectElement.value =
         selectedCommentTypeId === null || selectedCommentTypeId === undefined
           ? ''
@@ -63,8 +65,7 @@ declare const exports: { sunrise: Sunrise }
         )
       )
       const comment = comments.find(
-        (currentComment) =>
-          currentComment.funeralHomeCommentId === commentId
+        (currentComment) => currentComment.funeralHomeCommentId === commentId
       ) as FuneralHomeComment
 
       let formElement: HTMLFormElement
@@ -117,11 +118,13 @@ declare const exports: { sunrise: Sunrise }
               `${sunrise.urlPrefix}/funeral-homes/doUpdateFuneralHomeComment`,
               formElement,
               (responseJSON: DoUpdateFuneralHomeCommentResponse) => {
-                if (responseJSON.success) {
-                  comments = responseJSON.funeralHomeComments
-                  closeModal()
-                  render()
+                if (!responseJSON.success) {
+                  return
                 }
+
+                comments = responseJSON.funeralHomeComments
+                closeModal()
+                render()
               }
             )
           })
@@ -131,6 +134,7 @@ declare const exports: { sunrise: Sunrise }
             ) as HTMLTextAreaElement
           ).focus()
         },
+
         onremoved() {
           bulmaJS.toggleHtmlClipped()
         }
@@ -155,10 +159,12 @@ declare const exports: { sunrise: Sunrise }
               `${sunrise.urlPrefix}/funeral-homes/doDeleteFuneralHomeComment`,
               { funeralHomeCommentId: commentId, funeralHomeId },
               (responseJSON: DoDeleteFuneralHomeCommentResponse) => {
-                if (responseJSON.success) {
-                  comments = responseJSON.funeralHomeComments
-                  render()
+                if (!responseJSON.success) {
+                  return
                 }
+
+                comments = responseJSON.funeralHomeComments
+                render()
               }
             )
           },
@@ -180,18 +186,20 @@ declare const exports: { sunrise: Sunrise }
       tableElement.className = 'table is-fullwidth is-striped is-hoverable'
       tableElement.innerHTML = /* html */ `
         <thead><tr>
-          <th>Author</th><th>Comment Date</th><th>Comment Type</th><th>Comment</th>
-          ${
-            canUpdateComments
-              ? '<th class="is-hidden-print"><span class="is-sr-only">Options</span></th>'
-              : ''
-          }
-        </tr></thead><tbody></tbody>`
+            <th>Author</th><th>Comment Date</th><th>Comment Type</th><th>Comment</th>
+            ${
+              canUpdateComments
+                ? '<th class="is-hidden-print"><span class="is-sr-only">Options</span></th>'
+                : ''
+            }
+          </tr></thead><tbody></tbody>`
 
       for (const comment of comments) {
         const rowElement = document.createElement('tr')
+
         rowElement.dataset.funeralHomeCommentId =
           comment.funeralHomeCommentId?.toString()
+
         rowElement.innerHTML = /* html */ `
           <td>${cityssm.escapeHTML(comment.recordCreate_username ?? '')}</td>
           <td>${cityssm.escapeHTML(comment.commentDateString ?? '')}
@@ -202,12 +210,9 @@ declare const exports: { sunrise: Sunrise }
             )}</td>
           <td>
             ${
-              comment.commentType === undefined ||
-              comment.commentType === null ||
-              comment.commentType === '' ||
-              comment.commentType === 'null'
+              (comment.commentType ?? '') === ''
                 ? ''
-                : cityssm.escapeHTML(comment.commentType)
+                : cityssm.escapeHTML(comment.commentType ?? '')
             }
           </td>
           <td>
@@ -258,25 +263,26 @@ declare const exports: { sunrise: Sunrise }
               ) as HTMLSelectElement
             )
 
-            modalElement.querySelector('form')?.addEventListener(
-              'submit',
-              (submitEvent) => {
+            modalElement
+              .querySelector('form')
+              ?.addEventListener('submit', (submitEvent) => {
                 submitEvent.preventDefault()
                 cityssm.postJSON(
                   `${sunrise.urlPrefix}/funeral-homes/doAddFuneralHomeComment`,
                   submitEvent.currentTarget as HTMLFormElement,
                   (responseJSON: DoAddFuneralHomeCommentResponse) => {
-                    if (responseJSON.success) {
-                      comments = responseJSON.funeralHomeComments
-                      render()
-                      modalElement.querySelector<HTMLElement>(
-                        '.is-close-modal-button'
-                      )?.click()
+                    if (!responseJSON.success) {
+                      return
                     }
+
+                    comments = responseJSON.funeralHomeComments
+                    render()
+                    modalElement
+                      .querySelector<HTMLElement>('.is-close-modal-button')
+                      ?.click()
                   }
                 )
-              }
-            )
+              })
           },
           onshown(modalElement) {
             bulmaJS.toggleHtmlClipped()
@@ -286,6 +292,7 @@ declare const exports: { sunrise: Sunrise }
               ) as HTMLTextAreaElement
             ).focus()
           },
+
           onremoved() {
             bulmaJS.toggleHtmlClipped()
           }

@@ -105,10 +105,11 @@
         cityssm.postJSON(`${sunrise.urlPrefix}/admin/${buttonElement.dataset.direction === 'up'
             ? 'doMoveCommentTypeUp'
             : 'doMoveCommentTypeDown'}`, { commentTypeId, moveToEnd: mouseEvent.shiftKey ? '1' : '0' }, (responseJSON) => {
-            if (responseJSON.success) {
-                commentTypes = responseJSON.commentTypes;
-                refresh();
+            if (!responseJSON.success) {
+                return;
             }
+            commentTypes = responseJSON.commentTypes;
+            refresh();
         });
     }
     function deleteCommentType(clickEvent) {
@@ -120,10 +121,11 @@
             okButton: {
                 callbackFunction() {
                     cityssm.postJSON(`${sunrise.urlPrefix}/admin/doDeleteCommentType`, { commentTypeId: rowElement.dataset.commentTypeId }, (responseJSON) => {
-                        if (responseJSON.success) {
-                            commentTypes = responseJSON.commentTypes;
-                            refresh();
+                        if (!responseJSON.success) {
+                            return;
                         }
+                        commentTypes = responseJSON.commentTypes;
+                        refresh();
                     });
                 },
                 text: 'Yes, Delete Comment Type'

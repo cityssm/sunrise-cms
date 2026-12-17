@@ -6,8 +6,8 @@ import { clearApiKeysCache, getCachedApiKeys } from './cache/apiKeys.cache.js';
 import { clearBurialSiteStatusesCache, getCachedBurialSiteStatuses } from './cache/burialSiteStatuses.cache.js';
 import { clearBurialSiteTypesCache, getCachedBurialSiteTypes } from './cache/burialSiteTypes.cache.js';
 import { clearCemeteriesCache, getCachedCemeteries } from './cache/cemeteries.cache.js';
-import { clearCommittalTypesCache, getCachedCommittalTypes } from './cache/committalTypes.cache.js';
 import { clearCommentTypesCache, getCachedCommentTypes } from './cache/commentTypes.cache.js';
+import { clearCommittalTypesCache, getCachedCommittalTypes } from './cache/committalTypes.cache.js';
 import { clearContractTypesCache, getAllCachedContractTypeFields, getCachedContractTypes } from './cache/contractTypes.cache.js';
 import { clearIntermentContainerTypesCache, getCachedIntermentContainerTypes } from './cache/intermentContainerTypes.cache.js';
 import { clearIntermentDepthsCache, getCachedIntermentDepths } from './cache/intermentDepths.cache.js';
@@ -47,8 +47,8 @@ export const cacheTableClearFunctions = {
     BurialSiteTypeFields: clearBurialSiteTypesCache,
     BurialSiteTypes: clearBurialSiteTypesCache,
     Cemeteries: clearCemeteriesCache,
-    CommittalTypes: clearCommittalTypesCache,
     CommentTypes: clearCommentTypesCache,
+    CommittalTypes: clearCommittalTypesCache,
     ContractTypeFields: clearContractTypesCache,
     ContractTypePrints: clearContractTypesCache,
     ContractTypes: clearContractTypesCache,

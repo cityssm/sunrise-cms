@@ -2,15 +2,12 @@ import type { Request, Response } from 'express'
 
 import addCommentType from '../../database/addCommentType.js'
 import { getCachedCommentTypes } from '../../helpers/cache/commentTypes.cache.js'
+import { toBoolean } from '../../helpers/data.helpers.js'
 import type { CommentType } from '../../types/record.types.js'
 
 export type DoAddCommentTypeResponse = {
   commentTypeId: number
   commentTypes: CommentType[]
-}
-
-function toBoolean(value: unknown): boolean {
-  return value === '1' || value === 1 || value === true
 }
 
 export default function handler(

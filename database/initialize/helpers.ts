@@ -12,10 +12,10 @@ export function getCurrentUserVersion(database: DatabaseSync): number {
 export function hasTableColumn(
   database: DatabaseSync,
   tableName:
-    | 'BurialSites'
-    | 'ContractInterments'
     | 'BurialSiteComments'
+    | 'BurialSites'
     | 'ContractComments'
+    | 'ContractInterments'
     | 'Contracts'
     | 'ContractTransactions'
     | 'PaymentTypes'
@@ -24,8 +24,8 @@ export function hasTableColumn(
     | 'WorkOrderStatuses',
   columnName:
     | 'burialSiteImage'
-    | 'commentTypeId'
     | 'canUpdateTransactions'
+    | 'commentTypeId'
     | 'deceasedCountry'
     | 'isInvoiced'
     | 'paymentType'

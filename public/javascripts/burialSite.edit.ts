@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-restricted-types */
+
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
@@ -395,20 +397,23 @@ declare const exports: {
 
   function populateCommentTypeOptions(
     selectElement: HTMLSelectElement,
-    selectedCommentTypeId: number | null | undefined = null
+    selectedCommentTypeId?: number | null
   ): void {
     const optionsHtml = [
       '<option value="">(No Type)</option>',
       ...commentTypes.map(
-        (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
-          commentType.commentTypeId.toString()
-        )}">
-          ${cityssm.escapeHTML(commentType.commentType)}
-        </option>`
+        (commentType) => /* html */ `
+          <option value="${cityssm.escapeHTML(
+            commentType.commentTypeId.toString()
+          )}">
+            ${cityssm.escapeHTML(commentType.commentType)}
+          </option>`
       )
     ]
 
+    // eslint-disable-next-line browser-security/no-innerhtml
     selectElement.innerHTML = optionsHtml.join('')
+
     selectElement.value =
       selectedCommentTypeId === null || selectedCommentTypeId === undefined
         ? ''
@@ -609,12 +614,9 @@ declare const exports: {
         </td>
         <td>
           ${
-            burialSiteComment.commentType === undefined ||
-            burialSiteComment.commentType === null ||
-            burialSiteComment.commentType === '' ||
-            burialSiteComment.commentType === 'null'
+            (burialSiteComment.commentType ?? '') === ''
               ? ''
-              : cityssm.escapeHTML(burialSiteComment.commentType)
+              : cityssm.escapeHTML(burialSiteComment.commentType ?? '')
           }
         </td>
         <td>
