@@ -589,6 +589,9 @@
                 }
                 externalReceiptNumberHtml += '<br />';
             }
+            const transactionAmountHtml = contractTransaction.transactionAmount < 0
+                ? `<span class="has-text-danger-dark">- $${Math.abs(contractTransaction.transactionAmount).toFixed(2)}</span>`
+                : `$${contractTransaction.transactionAmount.toFixed(2)}`;
             tableRowElement.innerHTML = `
         <td>
           ${cityssm.escapeHTML(contractTransaction.transactionDateString ?? '')}
@@ -601,7 +604,7 @@
           <small>${cityssm.escapeHTML(contractTransaction.transactionNote ?? '')}</small>
         </td>
         <td class="has-text-right">
-          $${cityssm.escapeHTML(contractTransaction.transactionAmount.toFixed(2))}
+          ${transactionAmountHtml}
         </td>
         <td class="is-hidden-print">
           <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
