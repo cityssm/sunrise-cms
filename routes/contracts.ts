@@ -69,7 +69,7 @@ export default async function getContractsRouter(): Promise<Router> {
   // Transaction Report
 
   router
-    .get('/transactionReport', handler_transactionReport)
+    .get('/transaction-report', handler_transactionReport)
     .post('/doSearchTransactionReport', handler_doSearchTransactionReport)
     .post(
       '/doUpdateTransactionReport',

@@ -25,27 +25,35 @@ declare const exports: {
   const searchFormElement = document.querySelector(
     '#form--searchFilters'
   ) as HTMLFormElement
+
   const resultsContainerElement = document.querySelector(
     '#container--transactionReport'
   ) as HTMLElement
+
   const limitElement = document.querySelector(
     '#searchFilter--limit'
   ) as HTMLSelectElement
+
   const offsetElement = document.querySelector(
     '#searchFilter--offset'
   ) as HTMLInputElement
+
   const receiptNumberElement = document.querySelector(
     '#searchFilter--externalReceiptNumber'
   ) as HTMLInputElement
+
   const blankReceiptElement = document.querySelector(
     '#searchFilter--receiptNumberIsBlank'
   ) as HTMLInputElement
+
   const modalElement =
     document.querySelector<HTMLElement>('#modal--transactionReportEdit') ??
     undefined
+
   const editFormElement =
     document.querySelector<HTMLFormElement>('#form--transactionReportEdit') ??
     undefined
+
   const canUpdateTransactions =
     resultsContainerElement.dataset.canUpdateTransactions === '1'
 
@@ -144,8 +152,8 @@ declare const exports: {
           <strong>${cityssm.escapeHTML(transaction.transactionDateString ?? '')}</strong><br />
           <span class="is-size-7">${cityssm.escapeHTML(transaction.transactionTimeString ?? '')}</span>
         </td>
-        <td>
-          <strong>${cityssm.escapeHTML(transactionAmount)}</strong>
+        <td class="has-text-right">
+          <strong>$${cityssm.escapeHTML(transactionAmount)}</strong>
         </td>
         <td>
           <span class="tag is-light">${cityssm.escapeHTML(transaction.paymentType ?? '')}</span>
@@ -153,21 +161,24 @@ declare const exports: {
         <td>${cityssm.escapeHTML(receiptNumber ?? '—')}</td>
         <td>
           <a href="${cityssm.escapeHTML(
-            `${sunrise.urlPrefix}/contracts/${transaction.contractId}`
+            sunrise.getContractUrl(transaction.contractId)
           )}"><strong>${cityssm.escapeHTML(transaction.contractNumber)}</strong></a><br />
           <span class="is-size-7">${cityssm.escapeHTML(recipientName)}</span>
         </td>
-        <td class="is-size-7">${cityssm.escapeHTML(
-          transaction.transactionNote ?? ''
-        )}</td>
+        <td class="is-size-7">
+          ${cityssm.escapeHTML(transaction.transactionNote ?? '')}
+        </td>
         ${
           canUpdateTransactions
             ? /* html */ `
               <td class="is-narrow is-hidden-print">
-                <button class="button is-small is-edit-transaction" type="button"
+                <button
+                  class="button is-small is-edit-transaction"
                   data-contract-id="${transaction.contractId}"
                   data-transaction-index="${transaction.transactionIndex ?? ''}"
-                  title="${cityssm.escapeHTML(i18next.t('edit'))}">
+                  type="button"
+                  title="${cityssm.escapeHTML(i18next.t('edit'))}"
+                >
                   <span class="icon"><i class="fa-solid fa-pencil"></i></span>
                 </button>
               </td>
@@ -203,6 +214,7 @@ declare const exports: {
     }
 
     const tbodyElement = document.createElement('tbody')
+
     for (const transaction of transactions) {
       const rowElement = buildTransactionRow(transaction)
       tbodyElement.append(rowElement)
@@ -213,7 +225,9 @@ declare const exports: {
         <thead>
           <tr>
             <th>${cityssm.escapeHTML(i18next.t('date'))}</th>
-            <th>${cityssm.escapeHTML(i18next.t('contracts.amount'))}</th>
+            <th class="has-text-right">
+              ${cityssm.escapeHTML(i18next.t('contracts.amount'))}
+            </th>
             <th>${cityssm.escapeHTML(i18next.t('contracts.paymentType'))}</th>
             <th>${cityssm.escapeHTML(i18next.t('contracts.receiptNumber'))}</th>
             <th>${cityssm.escapeHTML(i18next.t('contract'))}</th>

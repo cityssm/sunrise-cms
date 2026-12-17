@@ -56,7 +56,7 @@ export default async function getContractsRouter() {
         .get('/', handler_search)
         .post('/doSearchContracts', handler_doSearchContracts);
     router
-        .get('/transactionReport', handler_transactionReport)
+        .get('/transaction-report', handler_transactionReport)
         .post('/doSearchTransactionReport', handler_doSearchTransactionReport)
         .post('/doUpdateTransactionReport', updateContractTransactionsPostHandler, handler_doUpdateTransactionReport);
     router

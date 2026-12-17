@@ -94,21 +94,6 @@ const isFuneralHomeSearch = headTitle === t('contracts.funeralHomeSearch');
     <% } %>
     <li>
       <a
-        class="<%= (isTransactionReport ? 'is-active' : '') %>"
-        href="<%= urlPrefix %>/contracts/transactionReport"
-        title="<%= t('contracts.transactionReport') %>"
-        rel="search"
-      >
-        <div class="columns is-mobile is-1">
-          <div class="column is-narrow">
-            <span class="icon"><i class="fa-solid fa-money-check-dollar"></i></span>
-          </div>
-          <div class="column is-hidden-touch"><%= t('contracts.transactionReport') %></div>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a
         class="<%= (isFuneralHomeSearch ? 'is-active' : '') %>"
         href="<%= urlPrefix %>/funeral-homes"
         title="<%= t('contracts.funeralHomeSearch') %>"
@@ -163,6 +148,21 @@ const isFuneralHomeSearch = headTitle === t('contracts.funeralHomeSearch');
     <%= t('dashboard.reports') %>
   </h2>
   <ul class="menu-list">
+    <li>
+      <a
+        class="<%= (isTransactionReport ? 'is-active' : '') %>"
+        href="<%= urlPrefix %>/contracts/transaction-report"
+        title="<%= t('contracts.transactionReport') %>"
+        rel="search"
+      >
+        <div class="columns is-mobile is-1">
+          <div class="column is-narrow">
+            <span class="icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+          </div>
+          <div class="column is-hidden-touch"><%= t('contracts.transactionReport') %></div>
+        </div>
+      </a>
+    </li>
     <li>
       <a href="<%= urlPrefix %>/reports/?tab=contracts" title="<%= t('contracts.contractReports') %>">
         <div class="columns is-mobile is-1">

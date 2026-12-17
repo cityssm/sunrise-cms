@@ -20,7 +20,12 @@
     </nav>
 
     <form id="form--searchFilters">
-      <input id="searchFilter--offset" name="offset" type="hidden" value="0" />
+      <input
+        id="searchFilter--offset"
+        name="offset"
+        type="hidden"
+        value="0"
+      />
 
       <div class="columns is-vcentered is-mobile">
         <div class="column">
@@ -150,7 +155,12 @@
 </div>
 
 <% if (user.userProperties.canUpdateTransactions) { %>
-<div class="modal" id="modal--transactionReportEdit" role="dialog" aria-label="<%= t('contracts.editTransaction') %>">
+<div
+  class="modal"
+  id="modal--transactionReportEdit"
+  role="dialog"
+  aria-label="<%= t('contracts.editTransaction') %>"
+>
   <div class="modal-background"></div>
   <div class="modal-card">
     <div class="modal-card-head">
@@ -175,7 +185,9 @@
           </div>
         </div>
         <div class="field">
-          <label class="label" for="transactionReportEdit--externalReceiptNumber"><%= t('contracts.receiptNumber') %></label>
+          <label class="label" for="transactionReportEdit--externalReceiptNumber">
+            <%= t('contracts.receiptNumber') %>
+          </label>
           <div class="control">
             <input
               class="input"
