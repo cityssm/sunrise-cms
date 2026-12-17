@@ -11,10 +11,12 @@ import createAuditLogEntries from './createAuditLogEntries.js'
 export default function updateCommentType(
   commentTypeId: number | string,
   commentType: string,
-  canCommentOnBurialSites: boolean,
-  canCommentOnFuneralHomes: boolean,
-  canCommentOnContracts: boolean,
-  canCommentOnWorkOrders: boolean,
+  canComment: {
+    canCommentOnBurialSites: boolean
+    canCommentOnFuneralHomes: boolean
+    canCommentOnContracts: boolean
+    canCommentOnWorkOrders: boolean
+  },
   user: User,
   connectedDatabase?: DatabaseSync
 ): boolean {
@@ -51,10 +53,10 @@ export default function updateCommentType(
     `)
     .run(
       commentType,
-      canCommentOnBurialSites ? 1 : 0,
-      canCommentOnFuneralHomes ? 1 : 0,
-      canCommentOnContracts ? 1 : 0,
-      canCommentOnWorkOrders ? 1 : 0,
+      canComment.canCommentOnBurialSites ? 1 : 0,
+      canComment.canCommentOnFuneralHomes ? 1 : 0,
+      canComment.canCommentOnContracts ? 1 : 0,
+      canComment.canCommentOnWorkOrders ? 1 : 0,
       user.username,
       Date.now(),
       commentTypeId

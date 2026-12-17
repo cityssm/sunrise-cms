@@ -8,11 +8,13 @@ import createAuditLogEntries from './createAuditLogEntries.js'
 
 export default function addCommentType(
   commentType: string,
+  canComment: {
+    canCommentOnBurialSites: boolean
+    canCommentOnContracts: boolean
+    canCommentOnFuneralHomes: boolean
+    canCommentOnWorkOrders: boolean
+  },
   orderNumber: number | string,
-  canCommentOnBurialSites: boolean,
-  canCommentOnFuneralHomes: boolean,
-  canCommentOnContracts: boolean,
-  canCommentOnWorkOrders: boolean,
   user: User,
   connectedDatabase?: DatabaseSync
 ): number {
@@ -39,10 +41,10 @@ export default function addCommentType(
     `)
     .run(
       commentType,
-      canCommentOnBurialSites ? 1 : 0,
-      canCommentOnFuneralHomes ? 1 : 0,
-      canCommentOnContracts ? 1 : 0,
-      canCommentOnWorkOrders ? 1 : 0,
+      canComment.canCommentOnBurialSites ? 1 : 0,
+      canComment.canCommentOnFuneralHomes ? 1 : 0,
+      canComment.canCommentOnContracts ? 1 : 0,
+      canComment.canCommentOnWorkOrders ? 1 : 0,
       orderNumber === '' ? -1 : orderNumber,
       user.username,
       rightNowMillis,

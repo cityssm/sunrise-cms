@@ -16,8 +16,8 @@ export default function handler(
     unknown,
     {
       canCommentOnBurialSites?: string
-      canCommentOnFuneralHomes?: string
       canCommentOnContracts?: string
+      canCommentOnFuneralHomes?: string
       canCommentOnWorkOrders?: string
       commentType: string
       commentTypeId: string
@@ -28,10 +28,14 @@ export default function handler(
   const success = updateCommentType(
     request.body.commentTypeId,
     request.body.commentType,
-    toBoolean(request.body.canCommentOnBurialSites),
-    toBoolean(request.body.canCommentOnFuneralHomes),
-    toBoolean(request.body.canCommentOnContracts),
-    toBoolean(request.body.canCommentOnWorkOrders),
+    {
+      canCommentOnBurialSites: toBoolean(request.body.canCommentOnBurialSites),
+      canCommentOnContracts: toBoolean(request.body.canCommentOnContracts),
+      canCommentOnFuneralHomes: toBoolean(
+        request.body.canCommentOnFuneralHomes
+      ),
+      canCommentOnWorkOrders: toBoolean(request.body.canCommentOnWorkOrders)
+    },
     request.session.user as User
   )
 

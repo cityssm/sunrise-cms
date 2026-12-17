@@ -3,7 +3,7 @@ import { clearCacheByTableName } from '../helpers/cache.helpers.js';
 import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
-export default function updateCommentType(commentTypeId, commentType, canCommentOnBurialSites, canCommentOnFuneralHomes, canCommentOnContracts, canCommentOnWorkOrders, user, connectedDatabase) {
+export default function updateCommentType(commentTypeId, commentType, canComment, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
     const recordBefore = isAuditLoggingEnabled
         ? database
@@ -33,7 +33,7 @@ export default function updateCommentType(commentTypeId, commentType, canComment
         recordDelete_timeMillis IS NULL
         AND commentTypeId = ?
     `)
-        .run(commentType, canCommentOnBurialSites ? 1 : 0, canCommentOnFuneralHomes ? 1 : 0, canCommentOnContracts ? 1 : 0, canCommentOnWorkOrders ? 1 : 0, user.username, Date.now(), commentTypeId);
+        .run(commentType, canComment.canCommentOnBurialSites ? 1 : 0, canComment.canCommentOnFuneralHomes ? 1 : 0, canComment.canCommentOnContracts ? 1 : 0, canComment.canCommentOnWorkOrders ? 1 : 0, user.username, Date.now(), commentTypeId);
     if (isAuditLoggingEnabled && result.changes > 0) {
         const recordAfter = database
             .prepare(`

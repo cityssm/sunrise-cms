@@ -16,8 +16,8 @@ export default function handler(
     unknown,
     {
       canCommentOnBurialSites?: string
-      canCommentOnFuneralHomes?: string
       canCommentOnContracts?: string
+      canCommentOnFuneralHomes?: string
       canCommentOnWorkOrders?: string
       commentType: string
       orderNumber?: number | string
@@ -27,11 +27,15 @@ export default function handler(
 ): void {
   const commentTypeId = addCommentType(
     request.body.commentType,
+    {
+      canCommentOnBurialSites: toBoolean(request.body.canCommentOnBurialSites),
+      canCommentOnContracts: toBoolean(request.body.canCommentOnContracts),
+      canCommentOnFuneralHomes: toBoolean(
+        request.body.canCommentOnFuneralHomes
+      ),
+      canCommentOnWorkOrders: toBoolean(request.body.canCommentOnWorkOrders)
+    },
     request.body.orderNumber ?? -1,
-    toBoolean(request.body.canCommentOnBurialSites),
-    toBoolean(request.body.canCommentOnFuneralHomes),
-    toBoolean(request.body.canCommentOnContracts),
-    toBoolean(request.body.canCommentOnWorkOrders),
     request.session.user as User
   )
 

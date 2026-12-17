@@ -2,7 +2,7 @@ import { clearCacheByTableName } from '../helpers/cache.helpers.js';
 import { isAuditLoggingEnabled } from '../helpers/config.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import createAuditLogEntries from './createAuditLogEntries.js';
-export default function addCommentType(commentType, orderNumber, canCommentOnBurialSites, canCommentOnFuneralHomes, canCommentOnContracts, canCommentOnWorkOrders, user, connectedDatabase) {
+export default function addCommentType(commentType, canComment, orderNumber, user, connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection();
     const rightNowMillis = Date.now();
     const result = database
@@ -23,7 +23,7 @@ export default function addCommentType(commentType, orderNumber, canCommentOnBur
       VALUES
         (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `)
-        .run(commentType, canCommentOnBurialSites ? 1 : 0, canCommentOnFuneralHomes ? 1 : 0, canCommentOnContracts ? 1 : 0, canCommentOnWorkOrders ? 1 : 0, orderNumber === '' ? -1 : orderNumber, user.username, rightNowMillis, user.username, rightNowMillis);
+        .run(commentType, canComment.canCommentOnBurialSites ? 1 : 0, canComment.canCommentOnFuneralHomes ? 1 : 0, canComment.canCommentOnContracts ? 1 : 0, canComment.canCommentOnWorkOrders ? 1 : 0, orderNumber === '' ? -1 : orderNumber, user.username, rightNowMillis, user.username, rightNowMillis);
     const commentTypeId = result.lastInsertRowid;
     if (isAuditLoggingEnabled) {
         const recordAfter = database
