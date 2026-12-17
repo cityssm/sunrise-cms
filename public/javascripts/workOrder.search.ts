@@ -21,6 +21,7 @@ declare const exports: {
   const workOrderPrints = JSON.parse(
     searchResultsContainerElement.dataset.workOrderPrints ?? '[]'
   ) as string[]
+
   const workOrderStatuses = JSON.parse(
     searchResultsContainerElement.dataset.workOrderStatuses ?? '[]'
   ) as Array<{
@@ -44,7 +45,18 @@ declare const exports: {
   const hasWorkOrderTypeFilter =
     document.querySelector('#searchFilter--workOrderTypeId') !== null
 
-  function getWorkOrderStatusIconHtml(workOrder: WorkOrder): string {
+  function getWorkOrderStatusIconHtml(
+    workOrder: WorkOrder,
+    workOrderCloseDate: number | undefined
+  ): string {
+    if (workOrderCloseDate !== undefined) {
+      return /* html */ `
+        <span class="icon is-small has-text-grey-dark" title="Closed">
+          <i class="fa-solid fa-stop"></i>
+        </span>
+      `
+    }
+
     const workOrderStatus = workOrderStatuses.find(
       (status) => status.workOrderStatusId === workOrder.workOrderStatusId
     )
@@ -148,7 +160,7 @@ declare const exports: {
         'beforeend',
         /* html */ `
           <td class="has-text-centered">
-            ${getWorkOrderStatusIconHtml(workOrder)}<br />
+            ${getWorkOrderStatusIconHtml(workOrder, workOrder.workOrderCloseDate ?? undefined)}<br />
             <span class="is-size-7" title="Work Order Status">
               ${cityssm.escapeHTML(workOrder.workOrderStatus ?? '')}
             </span>
@@ -162,7 +174,7 @@ declare const exports: {
           <td>
             <div class="columns is-mobile is-vcentered mb-0">
               <div class="column pb-0">
-                <a class="has-text-weight-bold" href="${sunrise.getWorkOrderUrl(workOrder.workOrderId)}">
+                <a class="has-text-weight-bold ${workOrder.workOrderCloseDate === null ? '' : 'has-text-grey-dark'}" href="${sunrise.getWorkOrderUrl(workOrder.workOrderId)}">
                   ${
                     workOrder.workOrderNumber?.trim() === ''
                       ? '(No Number)'

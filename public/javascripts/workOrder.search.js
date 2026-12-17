@@ -7,7 +7,14 @@
     const limitElement = document.querySelector('#searchFilter--limit');
     const offsetElement = document.querySelector('#searchFilter--offset');
     const hasWorkOrderTypeFilter = document.querySelector('#searchFilter--workOrderTypeId') !== null;
-    function getWorkOrderStatusIconHtml(workOrder) {
+    function getWorkOrderStatusIconHtml(workOrder, workOrderCloseDate) {
+        if (workOrderCloseDate !== undefined) {
+            return `
+        <span class="icon is-small has-text-grey-dark" title="Closed">
+          <i class="fa-solid fa-stop"></i>
+        </span>
+      `;
+        }
         const workOrderStatus = workOrderStatuses.find((status) => status.workOrderStatusId === workOrder.workOrderStatusId);
         const iconClass = (workOrderStatus?.workOrderStatusIconClass ?? '')
             .split(/\s+/)
@@ -87,7 +94,7 @@
             resultsRowElement.classList.add('avoid-page-break');
             resultsRowElement.insertAdjacentHTML('beforeend', `
           <td class="has-text-centered">
-            ${getWorkOrderStatusIconHtml(workOrder)}<br />
+            ${getWorkOrderStatusIconHtml(workOrder, workOrder.workOrderCloseDate ?? undefined)}<br />
             <span class="is-size-7" title="Work Order Status">
               ${cityssm.escapeHTML(workOrder.workOrderStatus ?? '')}
             </span>
@@ -97,7 +104,7 @@
           <td>
             <div class="columns is-mobile is-vcentered mb-0">
               <div class="column pb-0">
-                <a class="has-text-weight-bold" href="${sunrise.getWorkOrderUrl(workOrder.workOrderId)}">
+                <a class="has-text-weight-bold ${workOrder.workOrderCloseDate === null ? '' : 'has-text-grey-dark'}" href="${sunrise.getWorkOrderUrl(workOrder.workOrderId)}">
                   ${workOrder.workOrderNumber?.trim() === ''
                 ? '(No Number)'
                 : cityssm.escapeHTML(workOrder.workOrderNumber ?? '')}
