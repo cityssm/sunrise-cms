@@ -374,7 +374,10 @@
                 : ` ${burialSiteComment.commentTimePeriodString}`)}
         </td>
         <td>
-          ${burialSiteComment.commentType === undefined
+          ${burialSiteComment.commentType === undefined ||
+            burialSiteComment.commentType === null ||
+            burialSiteComment.commentType === '' ||
+            burialSiteComment.commentType === 'null'
                 ? ''
                 : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(burialSiteComment.commentType)}</span><br />`}
           ${cityssm.escapeHTML(burialSiteComment.comment ?? '')}

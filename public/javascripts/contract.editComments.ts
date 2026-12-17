@@ -252,7 +252,10 @@ declare const exports: {
         </td>
         <td>
           ${
-            contractComment.commentType === undefined
+            contractComment.commentType === undefined ||
+            contractComment.commentType === null ||
+            contractComment.commentType === '' ||
+            contractComment.commentType === 'null'
               ? ''
               : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(
                   contractComment.commentType

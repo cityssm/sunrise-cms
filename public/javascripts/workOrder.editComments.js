@@ -136,7 +136,10 @@
                 : ` ${workOrderComment.commentTimePeriodString ?? ''}`)}
         </td>
         <td>
-          ${workOrderComment.commentType === undefined
+          ${workOrderComment.commentType === undefined ||
+                workOrderComment.commentType === null ||
+                workOrderComment.commentType === '' ||
+                workOrderComment.commentType === 'null'
                 ? ''
                 : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(workOrderComment.commentType)}</span><br />`}
           ${cityssm.escapeHTML(workOrderComment.comment ?? '')}

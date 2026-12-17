@@ -106,7 +106,10 @@
                     ? ''
                     : ` ${comment.commentTimePeriodString ?? ''}`)}</td>
           <td>
-            ${comment.commentType === undefined
+            ${comment.commentType === undefined ||
+                    comment.commentType === null ||
+                    comment.commentType === '' ||
+                    comment.commentType === 'null'
                     ? ''
                     : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(comment.commentType)}</span><br />`}
             ${cityssm.escapeHTML(comment.comment ?? '')}
