@@ -22,7 +22,8 @@ export default function upgradeToVersion8(database: DatabaseSync): 8 {
 
       database.exec(/* sql */ `
         UPDATE Users
-        SET canUpdateTransactions = canUpdateContracts
+        SET
+          canUpdateTransactions = canUpdateContracts
       `)
     }
 

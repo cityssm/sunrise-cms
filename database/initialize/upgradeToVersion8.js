@@ -14,7 +14,8 @@ export default function upgradeToVersion8(database) {
       `);
             database.exec(`
         UPDATE Users
-        SET canUpdateTransactions = canUpdateContracts
+        SET
+          canUpdateTransactions = canUpdateContracts
       `);
         }
         database.exec(`PRAGMA user_version = ${newVersion}`);
