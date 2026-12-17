@@ -58,7 +58,7 @@ export function updateContractsPostHandler(request, response, next) {
     response.status(forbiddenStatus).json(forbiddenJson);
 }
 export function updateContractTransactionsPostHandler(request, response, next) {
-    if (canUserUpdateContracts(request) && canUserUpdateTransactions(request)) {
+    if (canUserUpdateTransactions(request)) {
         next();
         return;
     }

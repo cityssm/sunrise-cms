@@ -47,9 +47,9 @@ import handler_doUpdateContractServiceType from '../handlers/contractsPost/doUpd
 import handler_doUpdateContractTransaction from '../handlers/contractsPost/doUpdateContractTransaction.js'
 import handler_doUploadContractAttachment from '../handlers/contractsPost/doUploadContractAttachment.js'
 import {
-  updateContractTransactionsPostHandler,
   updateContractsGetHandler,
-  updateContractsPostHandler
+  updateContractsPostHandler,
+  updateContractTransactionsPostHandler
 } from '../handlers/permissions.js'
 import { getConfigProperty } from '../helpers/config.helpers.js'
 
@@ -188,28 +188,28 @@ export default async function getContractsRouter(): Promise<Router> {
   // Fees
 
   router
-    .post(
-      '/doGetFees',
-      updateContractTransactionsPostHandler,
-      handler_doGetFees
-    )
+    .post('/doGetFees', updateContractsPostHandler, handler_doGetFees)
     .post(
       '/doAddContractFee',
+      updateContractsPostHandler,
       updateContractTransactionsPostHandler,
       handler_doAddContractFee
     )
     .post(
       '/doAddContractFeeCategory',
+      updateContractsPostHandler,
       updateContractTransactionsPostHandler,
       handler_doAddContractFeeCategory
     )
     .post(
       '/doUpdateContractFeeQuantity',
+      updateContractsPostHandler,
       updateContractTransactionsPostHandler,
       handler_doUpdateContractFeeQuantity
     )
     .post(
       '/doDeleteContractFee',
+      updateContractsPostHandler,
       updateContractTransactionsPostHandler,
       handler_doDeleteContractFee
     )
@@ -222,7 +222,7 @@ export default async function getContractsRouter(): Promise<Router> {
 
     router.post(
       '/doGetDynamicsGpDocument',
-      updateContractTransactionsPostHandler,
+      updateContractsPostHandler,
       doGetDynamicsGpDocument.default
     )
   }
@@ -230,16 +230,19 @@ export default async function getContractsRouter(): Promise<Router> {
   router
     .post(
       '/doAddContractTransaction',
+      updateContractsPostHandler,
       updateContractTransactionsPostHandler,
       handler_doAddContractTransaction
     )
     .post(
       '/doUpdateContractTransaction',
+      updateContractsPostHandler,
       updateContractTransactionsPostHandler,
       handler_doUpdateContractTransaction
     )
     .post(
       '/doDeleteContractTransaction',
+      updateContractsPostHandler,
       updateContractTransactionsPostHandler,
       handler_doDeleteContractTransaction
     )

@@ -149,24 +149,6 @@ declare const exports: {
       /* html */ `
         <td class="has-text-centered">
           <button
-            class="button is-small permission-toggle ${user.canUpdateTransactions ? activePermissionClass : inactivePermissionClass}"
-            data-permission="canUpdateTransactions"
-            data-username="${cityssm.escapeHTML(user.username)}"
-            type="button"
-            title="Toggle Can Update Transactions"
-          >
-            ${cityssm.escapeHTML(i18next.t(user.canUpdateTransactions ? 'yes' : 'no'))}
-          </button>
-        </td>
-      `
-    )
-
-    // eslint-disable-next-line browser-security/no-innerhtml
-    rowElement.insertAdjacentHTML(
-      'beforeend',
-      /* html */ `
-        <td class="has-text-centered">
-          <button
             class="button is-small permission-toggle ${user.canUpdateCemeteries ? activePermissionClass : inactivePermissionClass}"
             data-permission="canUpdateCemeteries"
             data-username="${cityssm.escapeHTML(user.username)}"
@@ -192,6 +174,24 @@ declare const exports: {
             title="Toggle Can Update Contracts"
           >
             ${cityssm.escapeHTML(i18next.t(user.canUpdateContracts ? 'yes' : 'no'))}
+          </button>
+        </td>
+      `
+    )
+
+    // eslint-disable-next-line browser-security/no-innerhtml
+    rowElement.insertAdjacentHTML(
+      'beforeend',
+      /* html */ `
+        <td class="has-text-centered">
+          <button
+            class="button is-small permission-toggle ${user.canUpdateTransactions ? activePermissionClass : inactivePermissionClass}"
+            data-permission="canUpdateTransactions"
+            data-username="${cityssm.escapeHTML(user.username)}"
+            type="button"
+            title="Toggle Can Update Transactions"
+          >
+            ${cityssm.escapeHTML(i18next.t(user.canUpdateTransactions ? 'yes' : 'no'))}
           </button>
         </td>
       `

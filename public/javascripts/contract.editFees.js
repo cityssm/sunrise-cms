@@ -159,23 +159,23 @@
           $${((contractFee.feeAmount ?? 0) * (contractFee.quantity ?? 0)).toFixed(2)}
         </td>
         <td class="is-hidden-print">
-          ${!canUpdateTransactions
-                ? ''
-                : `
-          <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
-            ${contractFee.includeQuantity
+          ${canUpdateTransactions
                 ? `
-                  <button class="button is-info is-light button--editQuantity" type="button">
-                    <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
-                    <span>Edit</span>
+                <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
+                  ${contractFee.includeQuantity
+                    ? `
+                          <button class="button is-info is-light button--editQuantity" type="button">
+                            <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
+                            <span>Edit</span>
+                          </button>
+                        `
+                    : ''}
+                  <button class="button is-danger is-light button--delete" type="button" title="Delete Fee">
+                    <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
                   </button>
-                `
+                </div>
+                  `
                 : ''}
-            <button class="button is-danger is-light button--delete" type="button" title="Delete Fee">
-              <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
-            </button>
-          </div>
-          `}
         </td>
       `;
             tableRowElement
@@ -616,14 +616,14 @@
           ${!canUpdateTransactions
                 ? ''
                 : `
-          <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
-            <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
-              <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
-            </button>
-            <button class="button is-danger is-light button--delete" type="button" title="Delete Transaction">
-              <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
-            </button>
-          </div>
+                <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
+                  <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
+                    <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
+                  </button>
+                  <button class="button is-danger is-light button--delete" type="button" title="Delete Transaction">
+                    <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
+                  </button>
+                </div>
           `}
         </td>
       `;

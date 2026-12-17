@@ -268,25 +268,25 @@ declare const exports: {
         </td>
         <td class="is-hidden-print">
           ${
-            !canUpdateTransactions
-              ? ''
-              : /* html */ `
-          <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
-            ${
-              contractFee.includeQuantity
-                ? /* html */ `
-                  <button class="button is-info is-light button--editQuantity" type="button">
-                    <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
-                    <span>Edit</span>
+            canUpdateTransactions
+              ? /* html */ `
+                <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
+                  ${
+                    contractFee.includeQuantity
+                      ? /* html */ `
+                          <button class="button is-info is-light button--editQuantity" type="button">
+                            <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
+                            <span>Edit</span>
+                          </button>
+                        `
+                      : ''
+                  }
+                  <button class="button is-danger is-light button--delete" type="button" title="Delete Fee">
+                    <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
                   </button>
-                `
-                : ''
-            }
-            <button class="button is-danger is-light button--delete" type="button" title="Delete Fee">
-              <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
-            </button>
-          </div>
-          `
+                </div>
+                  `
+              : ''
           }
         </td>
       `
@@ -329,9 +329,8 @@ declare const exports: {
     renderContractTransactions()
   }
 
-  const addFeeButtonElement = document.querySelector(
-    '#button--addFee'
-  ) as HTMLButtonElement | null
+  const addFeeButtonElement =
+    document.querySelector<HTMLButtonElement>('#button--addFee')
 
   addFeeButtonElement?.addEventListener('click', () => {
     if (sunrise.hasUnsavedChanges()) {
@@ -972,14 +971,14 @@ declare const exports: {
             !canUpdateTransactions
               ? ''
               : /* html */ `
-          <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
-            <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
-              <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
-            </button>
-            <button class="button is-danger is-light button--delete" type="button" title="Delete Transaction">
-              <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
-            </button>
-          </div>
+                <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
+                  <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
+                    <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
+                  </button>
+                  <button class="button is-danger is-light button--delete" type="button" title="Delete Transaction">
+                    <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
+                  </button>
+                </div>
           `
           }
         </td>

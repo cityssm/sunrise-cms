@@ -116,7 +116,7 @@ export function updateContractTransactionsPostHandler(
   response: Response,
   next: NextFunction
 ): void {
-  if (canUserUpdateContracts(request) && canUserUpdateTransactions(request)) {
+  if (canUserUpdateTransactions(request)) {
     next()
     return
   }

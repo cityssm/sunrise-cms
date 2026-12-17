@@ -53,10 +53,10 @@ export function getUser(username) {
             getConfigProperty('users.canUpdateCemeteries').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
         const canUpdateContracts = canUpdateAll ||
             getConfigProperty('users.canUpdateContracts').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
-        const canUpdateTransactions = canUpdateAll ||
-            getConfigProperty('users.canUpdateTransactions').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
         const canUpdateWorkOrders = canUpdateAll ||
             getConfigProperty('users.canUpdateWorkOrders').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
+        const canUpdateTransactions = canUpdateAll ||
+            getConfigProperty('users.canUpdateTransactions').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
         const isAdmin = getConfigProperty('users.isAdmin').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
         const userSettings = getUserSettings(username);
         return {

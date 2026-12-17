@@ -21,11 +21,11 @@ export function hasTableColumn(
     | 'WorkOrderStatuses',
   columnName:
     | 'burialSiteImage'
+    | 'canUpdateTransactions'
     | 'deceasedCountry'
     | 'isInvoiced'
     | 'paymentType'
     | 'paymentTypeId'
-    | 'canUpdateTransactions'
     | 'purchaserCountry'
     | 'workOrderStatusColor'
     | 'workOrderStatusIconClass'
