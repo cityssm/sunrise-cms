@@ -940,8 +940,10 @@ export function initializeData(connectedDatabase) {
     if (paymentTypes.length === 0) {
         debug('No payment types found, adding default types.');
         addPaymentType('Payment Taken', 1, initializingUser, connectedDatabase);
-        addPaymentType('Preneed Credit', 2, initializingUser, connectedDatabase);
-        addPaymentType('Invoiced', 3, initializingUser, connectedDatabase);
+        addPaymentType('Preneed Balance', 2, initializingUser, connectedDatabase);
+        addPaymentType('Preneed Interest', 3, initializingUser, connectedDatabase);
+        addPaymentType('Preneed Refund', 4, initializingUser, connectedDatabase);
+        addPaymentType('Invoiced', 5, initializingUser, connectedDatabase);
     }
     const workOrderTypes = getWorkOrderTypes(connectedDatabase);
     if (workOrderTypes.length === 0) {
