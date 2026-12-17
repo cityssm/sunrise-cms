@@ -88,6 +88,7 @@ export type Config = {
 
     canUpdateCemeteries?: string[]
     canUpdateContracts?: string[]
+    canUpdateTransactions?: string[]
     canUpdateWorkOrders?: string[]
 
     isAdmin?: string[]

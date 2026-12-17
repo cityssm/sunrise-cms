@@ -7,6 +7,7 @@ export const user: User = {
   userProperties: {
     canUpdateCemeteries: true,
     canUpdateContracts: true,
+    canUpdateTransactions: true,
     canUpdateWorkOrders: true,
     isAdmin: false
   },

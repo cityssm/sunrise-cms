@@ -45,7 +45,7 @@ import handler_doUpdateContractInterment from '../handlers/contractsPost/doUpdat
 import handler_doUpdateContractServiceType from '../handlers/contractsPost/doUpdateContractServiceType.js';
 import handler_doUpdateContractTransaction from '../handlers/contractsPost/doUpdateContractTransaction.js';
 import handler_doUploadContractAttachment from '../handlers/contractsPost/doUploadContractAttachment.js';
-import { updateContractsGetHandler, updateContractsPostHandler } from '../handlers/permissions.js';
+import { updateContractTransactionsPostHandler, updateContractsGetHandler, updateContractsPostHandler } from '../handlers/permissions.js';
 import { getConfigProperty } from '../helpers/config.helpers.js';
 export default async function getContractsRouter() {
     const router = Router();
@@ -88,19 +88,19 @@ export default async function getContractsRouter() {
         .post('/doUpdateContractComment', updateContractsPostHandler, handler_doUpdateContractComment)
         .post('/doDeleteContractComment', updateContractsPostHandler, handler_doDeleteContractComment);
     router
-        .post('/doGetFees', updateContractsPostHandler, handler_doGetFees)
-        .post('/doAddContractFee', updateContractsPostHandler, handler_doAddContractFee)
-        .post('/doAddContractFeeCategory', updateContractsPostHandler, handler_doAddContractFeeCategory)
-        .post('/doUpdateContractFeeQuantity', updateContractsPostHandler, handler_doUpdateContractFeeQuantity)
-        .post('/doDeleteContractFee', updateContractsPostHandler, handler_doDeleteContractFee);
+        .post('/doGetFees', updateContractTransactionsPostHandler, handler_doGetFees)
+        .post('/doAddContractFee', updateContractTransactionsPostHandler, handler_doAddContractFee)
+        .post('/doAddContractFeeCategory', updateContractTransactionsPostHandler, handler_doAddContractFeeCategory)
+        .post('/doUpdateContractFeeQuantity', updateContractTransactionsPostHandler, handler_doUpdateContractFeeQuantity)
+        .post('/doDeleteContractFee', updateContractTransactionsPostHandler, handler_doDeleteContractFee);
     if (getConfigProperty('integrations.dynamicsGp.integrationIsEnabled')) {
         const doGetDynamicsGpDocument = await import('../handlers/contractsPost/doGetDynamicsGpDocument.js');
-        router.post('/doGetDynamicsGpDocument', updateContractsPostHandler, doGetDynamicsGpDocument.default);
+        router.post('/doGetDynamicsGpDocument', updateContractTransactionsPostHandler, doGetDynamicsGpDocument.default);
     }
     router
-        .post('/doAddContractTransaction', updateContractsPostHandler, handler_doAddContractTransaction)
-        .post('/doUpdateContractTransaction', updateContractsPostHandler, handler_doUpdateContractTransaction)
-        .post('/doDeleteContractTransaction', updateContractsPostHandler, handler_doDeleteContractTransaction);
+        .post('/doAddContractTransaction', updateContractTransactionsPostHandler, handler_doAddContractTransaction)
+        .post('/doUpdateContractTransaction', updateContractTransactionsPostHandler, handler_doUpdateContractTransaction)
+        .post('/doDeleteContractTransaction', updateContractTransactionsPostHandler, handler_doDeleteContractTransaction);
     if (getConfigProperty('integrations.consignoCloud.integrationIsEnabled') &&
         (await hasPackage('@cityssm/consigno-cloud-api'))) {
         const doGetContractDetailsForConsignoCloudHandler = await import('../handlers/contractsPost/doGetContractDetailsForConsignoCloud.js');

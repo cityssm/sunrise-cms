@@ -2,6 +2,7 @@
     const { sunrise } = exports;
     const contractId = document.querySelector('#contract--contractId').value;
     const contractFeesContainerElement = document.querySelector('#container--contractFees');
+    const canUpdateTransactions = contractFeesContainerElement.dataset.canUpdateTransactions === '1';
     let contractFees = JSON.parse(contractFeesContainerElement.dataset.contractFees ?? '[]');
     function getFeeGrandTotal() {
         let feeGrandTotal = 0;
@@ -105,7 +106,9 @@
             <th class="has-width-1"><span class="is-sr-only">Quantity</span></th>
             <th class="has-width-1"><span class="is-sr-only">equals</span></th>
             <th class="has-width-1 has-text-right">Total</th>
-            <th class="has-width-1 is-hidden-print"><span class="is-sr-only">Options</span></th>
+            <th class="has-width-1 is-hidden-print">${canUpdateTransactions
+            ? '<span class="is-sr-only">Options</span>'
+            : ''}</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -156,6 +159,9 @@
           $${((contractFee.feeAmount ?? 0) * (contractFee.quantity ?? 0)).toFixed(2)}
         </td>
         <td class="is-hidden-print">
+          ${!canUpdateTransactions
+                ? ''
+                : `
           <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
             ${contractFee.includeQuantity
                 ? `
@@ -169,6 +175,7 @@
               <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
             </button>
           </div>
+          `}
         </td>
       `;
             tableRowElement
@@ -192,7 +199,7 @@
         renderContractTransactions();
     }
     const addFeeButtonElement = document.querySelector('#button--addFee');
-    addFeeButtonElement.addEventListener('click', () => {
+    addFeeButtonElement?.addEventListener('click', () => {
         if (sunrise.hasUnsavedChanges()) {
             bulmaJS.alert({
                 contextualColorName: 'warning',
@@ -418,7 +425,7 @@
             },
             onremoved() {
                 bulmaJS.toggleHtmlClipped();
-                addFeeButtonElement.focus();
+                addFeeButtonElement?.focus();
             }
         });
     });
@@ -546,7 +553,9 @@
             <th>Payment Type</th>
             <th>${cityssm.escapeHTML(sunrise.escapedAliases.ExternalReceiptNumber)}</th>
             <th class="has-text-right has-width-1">Amount</th>
-            <th class="has-width-1 is-hidden-print"><span class="is-sr-only">Options</span></th>
+            <th class="has-width-1 is-hidden-print">${canUpdateTransactions
+            ? '<span class="is-sr-only">Options</span>'
+            : ''}</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -604,6 +613,9 @@
           $${cityssm.escapeHTML(contractTransaction.transactionAmount.toFixed(2))}
         </td>
         <td class="is-hidden-print">
+          ${!canUpdateTransactions
+                ? ''
+                : `
           <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
             <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
               <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
@@ -612,6 +624,7 @@
               <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
             </button>
           </div>
+          `}
         </td>
       `;
             tableRowElement
@@ -652,7 +665,7 @@
       `);
     }
     const addTransactionButtonElement = document.querySelector('#button--addTransaction');
-    addTransactionButtonElement.addEventListener('click', () => {
+    addTransactionButtonElement?.addEventListener('click', () => {
         let transactionAmountElement;
         let externalReceiptNumberElement;
         let addCloseModalFunction;
@@ -745,7 +758,7 @@
             },
             onremoved() {
                 bulmaJS.toggleHtmlClipped();
-                addTransactionButtonElement.focus();
+                addTransactionButtonElement?.focus();
             }
         });
     });

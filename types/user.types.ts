@@ -14,6 +14,7 @@ export type UserSettingKey =
 export type UserProperties = {
   canUpdateCemeteries: boolean
   canUpdateContracts: boolean
+  canUpdateTransactions: boolean
   canUpdateWorkOrders: boolean
 
   isAdmin: boolean

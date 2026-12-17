@@ -64,6 +64,7 @@ export const configDefaultValues = {
   'users.canUpdate': [] as string[],
   'users.canUpdateCemeteries': [] as string[],
   'users.canUpdateContracts': [] as string[],
+  'users.canUpdateTransactions': [] as string[],
   'users.canUpdateWorkOrders': [] as string[],
 
   'users.isAdmin': ['administrator'],

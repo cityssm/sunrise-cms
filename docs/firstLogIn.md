@@ -143,6 +143,7 @@ config.users = {
 
   canUpdateCemeteries: ['officeUser', 'cemeterySupervisor'],
   canUpdateContracts: ['officeUser'],
+  canUpdateTransactions: ['officeUser'],
   canUpdateWorkOrders: ['officeUser', 'cemeterySupervisor', 'cemeteryWorker'],
 
   isAdmin: ['administrator']

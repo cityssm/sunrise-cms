@@ -11,6 +11,7 @@ export type AddLocalUserOptions = {
 
   canUpdateCemeteries: boolean
   canUpdateContracts: boolean
+  canUpdateTransactions: boolean
   canUpdateWorkOrders: boolean
   isAdmin: boolean
 }
@@ -30,6 +31,7 @@ function insertNewUser(
           isActive,
           canUpdateCemeteries,
           canUpdateContracts,
+          canUpdateTransactions,
           canUpdateWorkOrders,
           isAdmin,
           recordCreate_username,
@@ -38,13 +40,14 @@ function insertNewUser(
           recordUpdate_timeMillis
         )
       VALUES
-        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `)
     .run(
       options.username,
       1,
       options.canUpdateCemeteries ? 1 : 0,
       options.canUpdateContracts ? 1 : 0,
+      options.canUpdateTransactions ? 1 : 0,
       options.canUpdateWorkOrders ? 1 : 0,
       options.isAdmin ? 1 : 0,
       user.username,
@@ -70,6 +73,7 @@ function restoreDeletedUser(
         isActive = ?,
         canUpdateCemeteries = ?,
         canUpdateContracts = ?,
+        canUpdateTransactions = ?,
         canUpdateWorkOrders = ?,
         isAdmin = ?,
         recordUpdate_username = ?,
@@ -83,6 +87,7 @@ function restoreDeletedUser(
       1,
       options.canUpdateCemeteries ? 1 : 0,
       options.canUpdateContracts ? 1 : 0,
+      options.canUpdateTransactions ? 1 : 0,
       options.canUpdateWorkOrders ? 1 : 0,
       options.isAdmin ? 1 : 0,
       user.username,

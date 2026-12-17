@@ -777,6 +777,7 @@ const sqlCreateStatements = [
       isActive bit NOT NULL DEFAULT 1,
       canUpdateCemeteries bit NOT NULL DEFAULT 0,
       canUpdateContracts bit NOT NULL DEFAULT 0,
+      canUpdateTransactions bit NOT NULL DEFAULT 0,
       canUpdateWorkOrders bit NOT NULL DEFAULT 0,
       isAdmin bit NOT NULL DEFAULT 0,
       ${recordColumns}
@@ -814,6 +815,7 @@ const initializingUser: User = {
   userProperties: {
     canUpdateCemeteries: true,
     canUpdateContracts: true,
+    canUpdateTransactions: true,
     canUpdateWorkOrders: true,
     isAdmin: true
   },

@@ -42,6 +42,10 @@ export function canUserUpdateContracts(request: UserRequest): boolean {
   return request.session?.user?.userProperties.canUpdateContracts ?? false
 }
 
+export function canUserUpdateTransactions(request: UserRequest): boolean {
+  return request.session?.user?.userProperties.canUpdateTransactions ?? false
+}
+
 export function canUserUpdateWorkOrders(request: UserRequest): boolean {
   return request.session?.user?.userProperties.canUpdateWorkOrders ?? false
 }
@@ -64,6 +68,7 @@ export function getUser(username: string): User | undefined {
       userProperties: {
         canUpdateCemeteries: localUser?.canUpdateCemeteries ?? false,
         canUpdateContracts: localUser?.canUpdateContracts ?? false,
+        canUpdateTransactions: localUser?.canUpdateTransactions ?? false,
         canUpdateWorkOrders: localUser?.canUpdateWorkOrders ?? false,
         isAdmin: localUser?.isAdmin ?? false
       },
@@ -101,6 +106,12 @@ export function getUser(username: string): User | undefined {
         (currentUsername) => usernameLowerCase === currentUsername.toLowerCase()
       )
 
+    const canUpdateTransactions =
+      canUpdateAll ||
+      getConfigProperty('users.canUpdateTransactions').some(
+        (currentUsername) => usernameLowerCase === currentUsername.toLowerCase()
+      )
+
     const isAdmin = getConfigProperty('users.isAdmin').some(
       (currentUsername) => usernameLowerCase === currentUsername.toLowerCase()
     )
@@ -112,6 +123,7 @@ export function getUser(username: string): User | undefined {
       userProperties: {
         canUpdateCemeteries,
         canUpdateContracts,
+        canUpdateTransactions,
         canUpdateWorkOrders,
         isAdmin
       },

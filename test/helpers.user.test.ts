@@ -36,6 +36,7 @@ await describe('helpers.user', async () => {
           userProperties: {
             canUpdateCemeteries: false,
             canUpdateContracts: false,
+            canUpdateTransactions: false,
             canUpdateWorkOrders: false,
             isAdmin: false
           },
@@ -51,6 +52,10 @@ await describe('helpers.user', async () => {
       )
       assert.strictEqual(
         userFunctions.canUserUpdateContracts(readOnlyRequest),
+        false
+      )
+      assert.strictEqual(
+        userFunctions.canUserUpdateTransactions(readOnlyRequest),
         false
       )
       assert.strictEqual(
@@ -73,6 +78,7 @@ await describe('helpers.user', async () => {
           userProperties: {
             canUpdateCemeteries: true,
             canUpdateContracts: true,
+            canUpdateTransactions: true,
             canUpdateWorkOrders: true,
             isAdmin: false
           },
@@ -88,6 +94,10 @@ await describe('helpers.user', async () => {
       )
       assert.strictEqual(
         userFunctions.canUserUpdateContracts(updateOnlyRequest),
+        true
+      )
+      assert.strictEqual(
+        userFunctions.canUserUpdateTransactions(updateOnlyRequest),
         true
       )
       assert.strictEqual(
@@ -110,6 +120,7 @@ await describe('helpers.user', async () => {
           userProperties: {
             canUpdateCemeteries: false,
             canUpdateContracts: false,
+            canUpdateTransactions: false,
             canUpdateWorkOrders: false,
             isAdmin: true
           },
@@ -125,6 +136,10 @@ await describe('helpers.user', async () => {
       )
       assert.strictEqual(
         userFunctions.canUserUpdateContracts(adminOnlyRequest),
+        false
+      )
+      assert.strictEqual(
+        userFunctions.canUserUpdateTransactions(adminOnlyRequest),
         false
       )
       assert.strictEqual(
@@ -147,6 +162,7 @@ await describe('helpers.user', async () => {
           userProperties: {
             canUpdateCemeteries: true,
             canUpdateContracts: true,
+            canUpdateTransactions: true,
             canUpdateWorkOrders: true,
             isAdmin: true
           },
@@ -162,6 +178,10 @@ await describe('helpers.user', async () => {
       )
       assert.strictEqual(
         userFunctions.canUserUpdateContracts(updateAdminRequest),
+        true
+      )
+      assert.strictEqual(
+        userFunctions.canUserUpdateTransactions(updateAdminRequest),
         true
       )
       assert.strictEqual(

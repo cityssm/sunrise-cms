@@ -13,6 +13,7 @@ const taskUser: User = {
   userProperties: {
     canUpdateCemeteries: false,
     canUpdateContracts: true,
+    canUpdateTransactions: false,
     canUpdateWorkOrders: false,
     isAdmin: false
   },

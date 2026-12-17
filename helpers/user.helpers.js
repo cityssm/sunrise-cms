@@ -19,6 +19,9 @@ export function canUserUpdateCemeteries(request) {
 export function canUserUpdateContracts(request) {
     return request.session?.user?.userProperties.canUpdateContracts ?? false;
 }
+export function canUserUpdateTransactions(request) {
+    return request.session?.user?.userProperties.canUpdateTransactions ?? false;
+}
 export function canUserUpdateWorkOrders(request) {
     return request.session?.user?.userProperties.canUpdateWorkOrders ?? false;
 }
@@ -35,6 +38,7 @@ export function getUser(username) {
             userProperties: {
                 canUpdateCemeteries: localUser?.canUpdateCemeteries ?? false,
                 canUpdateContracts: localUser?.canUpdateContracts ?? false,
+                canUpdateTransactions: localUser?.canUpdateTransactions ?? false,
                 canUpdateWorkOrders: localUser?.canUpdateWorkOrders ?? false,
                 isAdmin: localUser?.isAdmin ?? false
             },
@@ -49,6 +53,8 @@ export function getUser(username) {
             getConfigProperty('users.canUpdateCemeteries').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
         const canUpdateContracts = canUpdateAll ||
             getConfigProperty('users.canUpdateContracts').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
+        const canUpdateTransactions = canUpdateAll ||
+            getConfigProperty('users.canUpdateTransactions').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
         const canUpdateWorkOrders = canUpdateAll ||
             getConfigProperty('users.canUpdateWorkOrders').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
         const isAdmin = getConfigProperty('users.isAdmin').some((currentUsername) => usernameLowerCase === currentUsername.toLowerCase());
@@ -58,6 +64,7 @@ export function getUser(username) {
             userProperties: {
                 canUpdateCemeteries,
                 canUpdateContracts,
+                canUpdateTransactions,
                 canUpdateWorkOrders,
                 isAdmin
             },

@@ -15,6 +15,7 @@ export type UpdateUserForm = {
 
   canUpdateCemeteries: boolean
   canUpdateContracts: boolean
+  canUpdateTransactions: boolean
   canUpdateWorkOrders: boolean
 
   isAdmin: boolean
@@ -39,6 +40,7 @@ export default function updateUser(
       isActive = ?,
       canUpdateCemeteries = ?,
       canUpdateContracts = ?,
+      canUpdateTransactions = ?,
       canUpdateWorkOrders = ?,
       isAdmin = ?,
       recordUpdate_username = ?,
@@ -49,6 +51,7 @@ export default function updateUser(
     updateForm.isActive ? 1 : 0,
     updateForm.canUpdateCemeteries ? 1 : 0,
     updateForm.canUpdateContracts ? 1 : 0,
+    updateForm.canUpdateTransactions ? 1 : 0,
     updateForm.canUpdateWorkOrders ? 1 : 0,
     updateForm.isAdmin ? 1 : 0,
     user.username,

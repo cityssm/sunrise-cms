@@ -681,6 +681,7 @@ export type DatabaseUser = DatabaseRecord & {
 
   canUpdateCemeteries: boolean
   canUpdateContracts: boolean
+  canUpdateTransactions: boolean
   canUpdateWorkOrders: boolean
   isAdmin: boolean
 }
