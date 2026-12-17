@@ -353,6 +353,7 @@
         <tr>
           <th>Author</th>
           <th>Comment Date</th>
+          <th>Comment Type</th>
           <th>Comment</th>
           <th class="is-hidden-print"><span class="is-sr-only">Options</span></th>
         </tr>
@@ -379,7 +380,9 @@
             burialSiteComment.commentType === '' ||
             burialSiteComment.commentType === 'null'
                 ? ''
-                : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(burialSiteComment.commentType)}</span><br />`}
+                : cityssm.escapeHTML(burialSiteComment.commentType)}
+        </td>
+        <td>
           ${cityssm.escapeHTML(burialSiteComment.comment ?? '')}
         </td>
         <td class="is-hidden-print">

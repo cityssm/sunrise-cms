@@ -90,7 +90,7 @@
             tableElement.className = 'table is-fullwidth is-striped is-hoverable';
             tableElement.innerHTML = `
         <thead><tr>
-          <th>Author</th><th>Comment Date</th><th>Comment</th>
+          <th>Author</th><th>Comment Date</th><th>Comment Type</th><th>Comment</th>
           ${canUpdateComments
                 ? '<th class="is-hidden-print"><span class="is-sr-only">Options</span></th>'
                 : ''}
@@ -111,7 +111,9 @@
                     comment.commentType === '' ||
                     comment.commentType === 'null'
                     ? ''
-                    : `<span class="tag is-info is-light mb-1">${cityssm.escapeHTML(comment.commentType)}</span><br />`}
+                    : cityssm.escapeHTML(comment.commentType)}
+          </td>
+          <td>
             ${cityssm.escapeHTML(comment.comment ?? '')}
           </td>
           ${canUpdateComments
