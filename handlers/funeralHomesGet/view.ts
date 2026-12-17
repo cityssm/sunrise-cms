@@ -77,6 +77,7 @@ export default async function handler(
       headTitle: funeralHome.funeralHomeName,
 
       funeralHome,
+      isEdit: false,
 
       contracts: contracts.contracts,
       commentTypes,

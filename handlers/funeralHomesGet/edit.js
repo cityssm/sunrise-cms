@@ -42,6 +42,7 @@ export default async function handler(request, response) {
             headTitle: funeralHome.funeralHomeName,
             funeralHome,
             isCreate: false,
+            isEdit: true,
             contracts: contracts.contracts,
             commentTypes,
             relatedOpenWorkOrders: relatedOpenWorkOrders.workOrders

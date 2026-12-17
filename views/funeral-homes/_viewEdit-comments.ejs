@@ -8,7 +8,7 @@
           </h2>
         </div>
       </div>
-      <% if (user.userProperties.canUpdateContracts) { %>
+      <% if (isEdit && user.userProperties.canUpdateContracts) { %>
       <div class="level-right">
         <div class="level-item">
           <button class="button is-small is-success" id="funeralHomeComments--add" type="button">

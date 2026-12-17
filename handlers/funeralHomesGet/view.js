@@ -41,6 +41,7 @@ export default async function handler(request, response) {
         response.render('funeral-homes/view', {
             headTitle: funeralHome.funeralHomeName,
             funeralHome,
+            isEdit: false,
             contracts: contracts.contracts,
             commentTypes,
             relatedOpenWorkOrders: relatedOpenWorkOrders.workOrders

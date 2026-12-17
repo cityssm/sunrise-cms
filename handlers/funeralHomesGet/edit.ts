@@ -78,6 +78,7 @@ export default async function handler(
 
       funeralHome,
       isCreate: false,
+      isEdit: true,
 
       contracts: contracts.contracts,
       commentTypes,
