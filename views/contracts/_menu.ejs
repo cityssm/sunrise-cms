@@ -1,6 +1,7 @@
 <%
 const isContractSearch = headTitle === t('contracts.contractSearch');
 const isOrderForms = headTitle === t('contracts.orderForms');
+const isTransactionReport = headTitle === t('contracts.transactionReport');
 const isFuneralHomeSearch = headTitle === t('contracts.funeralHomeSearch');
 %>
 <aside class="menu" aria-label="<%= t('contracts') %>">
@@ -91,6 +92,21 @@ const isFuneralHomeSearch = headTitle === t('contracts.funeralHomeSearch');
       </a>
     </li>
     <% } %>
+    <li>
+      <a
+        class="<%= (isTransactionReport ? 'is-active' : '') %>"
+        href="<%= urlPrefix %>/contracts/transactionReport"
+        title="<%= t('contracts.transactionReport') %>"
+        rel="search"
+      >
+        <div class="columns is-mobile is-1">
+          <div class="column is-narrow">
+            <span class="icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+          </div>
+          <div class="column is-hidden-touch"><%= t('contracts.transactionReport') %></div>
+        </div>
+      </a>
+    </li>
     <li>
       <a
         class="<%= (isFuneralHomeSearch ? 'is-active' : '') %>"
