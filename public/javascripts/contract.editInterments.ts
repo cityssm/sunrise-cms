@@ -770,7 +770,7 @@ declare const exports: {
         'beforeend',
         /* html */ `
           <td>
-            ${cityssm.escapeHTML(interment.deceasedName)}<br />
+            <span class="contractInterment--deceasedName">${cityssm.escapeHTML(interment.deceasedName)}</span><br />
             <span class="is-size-7">
               ${cityssm.escapeHTML(interment.deceasedAddress1)}<br />
               ${interment.deceasedAddress2 === '' ? '' : `${cityssm.escapeHTML(interment.deceasedAddress2)}<br />`}

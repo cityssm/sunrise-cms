@@ -244,10 +244,15 @@
                 formElement.querySelector('#relatedContractSelect--notRelatedContractId').value = contractId;
                 const searchValueElement = formElement.querySelector('#relatedContractSelect--searchValue');
                 const burialSiteIdElement = document.querySelector('#contract--burialSiteId');
-                searchValueElement.value =
-                    burialSiteIdElement.value === ''
-                        ? ''
-                        : document.querySelector('#contract--burialSiteName').value;
+                let searchValue;
+                if (burialSiteIdElement.value === '') {
+                    searchValue =
+                        document.querySelector('#container--contractInterments .contractInterment--deceasedName')?.textContent ?? '';
+                }
+                else {
+                    searchValue = document.querySelector('#contract--burialSiteName').value;
+                }
+                searchValueElement.value = searchValue;
                 searchValueElement.addEventListener('change', loadContracts);
                 loadContracts();
             },

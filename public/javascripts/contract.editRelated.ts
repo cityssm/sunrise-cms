@@ -342,11 +342,13 @@ declare const exports: {
         onshow(_modalElement) {
           modalElement = _modalElement
           formElement = modalElement.querySelector('form') as HTMLFormElement
+
           ;(
             formElement.querySelector(
               '#relatedContractSelect--notContractId'
             ) as HTMLInputElement
           ).value = contractId
+
           ;(
             formElement.querySelector(
               '#relatedContractSelect--notRelatedContractId'
@@ -361,14 +363,22 @@ declare const exports: {
             '#contract--burialSiteId'
           ) as HTMLInputElement
 
-          searchValueElement.value =
-            burialSiteIdElement.value === ''
-              ? ''
-              : (
-                  document.querySelector(
-                    '#contract--burialSiteName'
-                  ) as HTMLInputElement
-                ).value
+          let searchValue: string
+
+          if (burialSiteIdElement.value === '') {
+            searchValue =
+              document.querySelector(
+                '#container--contractInterments .contractInterment--deceasedName'
+              )?.textContent ?? ''
+          } else {
+            searchValue = (
+              document.querySelector(
+                '#contract--burialSiteName'
+              ) as HTMLInputElement
+            ).value
+          }
+
+          searchValueElement.value = searchValue
 
           searchValueElement.addEventListener('change', loadContracts)
 
