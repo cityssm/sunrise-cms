@@ -151,6 +151,9 @@ users: {
   // Users who can update contracts and funeral homes
   canUpdateContracts?: string[]
 
+  // Users who can update contract fees and transactions
+  canUpdateTransactions?: string[]
+
   // Users who can update work orders
   canUpdateWorkOrders?: string[]
 

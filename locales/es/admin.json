@@ -67,6 +67,7 @@
   "canUpdate": "Puede actualizar",
   "canUpdateCemeteries": "Puede actualizar cementerios",
   "canUpdateContracts": "Puede actualizar contratos",
+  "canUpdateTransactions": "Puede actualizar transacciones",
   "canUpdateWorkOrders": "Puede actualizar órdenes de trabajo",
   "isAdmin": "Es administrador"
 }

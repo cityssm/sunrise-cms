@@ -48,7 +48,8 @@ import handler_doUpdateContractTransaction from '../handlers/contractsPost/doUpd
 import handler_doUploadContractAttachment from '../handlers/contractsPost/doUploadContractAttachment.js'
 import {
   updateContractsGetHandler,
-  updateContractsPostHandler
+  updateContractsPostHandler,
+  updateContractTransactionsPostHandler
 } from '../handlers/permissions.js'
 import { getConfigProperty } from '../helpers/config.helpers.js'
 
@@ -191,21 +192,25 @@ export default async function getContractsRouter(): Promise<Router> {
     .post(
       '/doAddContractFee',
       updateContractsPostHandler,
+      updateContractTransactionsPostHandler,
       handler_doAddContractFee
     )
     .post(
       '/doAddContractFeeCategory',
       updateContractsPostHandler,
+      updateContractTransactionsPostHandler,
       handler_doAddContractFeeCategory
     )
     .post(
       '/doUpdateContractFeeQuantity',
       updateContractsPostHandler,
+      updateContractTransactionsPostHandler,
       handler_doUpdateContractFeeQuantity
     )
     .post(
       '/doDeleteContractFee',
       updateContractsPostHandler,
+      updateContractTransactionsPostHandler,
       handler_doDeleteContractFee
     )
 
@@ -226,16 +231,19 @@ export default async function getContractsRouter(): Promise<Router> {
     .post(
       '/doAddContractTransaction',
       updateContractsPostHandler,
+      updateContractTransactionsPostHandler,
       handler_doAddContractTransaction
     )
     .post(
       '/doUpdateContractTransaction',
       updateContractsPostHandler,
+      updateContractTransactionsPostHandler,
       handler_doUpdateContractTransaction
     )
     .post(
       '/doDeleteContractTransaction',
       updateContractsPostHandler,
+      updateContractTransactionsPostHandler,
       handler_doDeleteContractTransaction
     )
 

@@ -8,6 +8,7 @@ export default function getUsers(connectedDatabase) {
         isActive,
         canUpdateCemeteries,
         canUpdateContracts,
+        canUpdateTransactions,
         canUpdateWorkOrders,
         isAdmin,
         recordCreate_username,

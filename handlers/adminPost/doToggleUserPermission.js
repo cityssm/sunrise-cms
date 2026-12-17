@@ -13,6 +13,7 @@ export default function handler(request, response) {
         'isActive',
         'canUpdateCemeteries',
         'canUpdateContracts',
+        'canUpdateTransactions',
         'canUpdateWorkOrders',
         'isAdmin'
     ];
@@ -44,6 +45,9 @@ export default function handler(request, response) {
             canUpdateContracts: permissionField === 'canUpdateContracts'
                 ? !currentUser.canUpdateContracts
                 : currentUser.canUpdateContracts,
+            canUpdateTransactions: permissionField === 'canUpdateTransactions'
+                ? !currentUser.canUpdateTransactions
+                : currentUser.canUpdateTransactions,
             canUpdateWorkOrders: permissionField === 'canUpdateWorkOrders'
                 ? !currentUser.canUpdateWorkOrders
                 : currentUser.canUpdateWorkOrders,

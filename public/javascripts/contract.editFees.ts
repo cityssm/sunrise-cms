@@ -40,6 +40,9 @@ declare const exports: {
     '#container--contractFees'
   ) as HTMLElement
 
+  const canUpdateTransactions =
+    contractFeesContainerElement.dataset.canUpdateTransactions === '1'
+
   let contractFees = JSON.parse(
     contractFeesContainerElement.dataset.contractFees ?? '[]'
   ) as ContractFee[]
@@ -203,7 +206,11 @@ declare const exports: {
             <th class="has-width-1"><span class="is-sr-only">Quantity</span></th>
             <th class="has-width-1"><span class="is-sr-only">equals</span></th>
             <th class="has-width-1 has-text-right">Total</th>
-            <th class="has-width-1 is-hidden-print"><span class="is-sr-only">Options</span></th>
+            <th class="has-width-1 is-hidden-print">${
+              canUpdateTransactions
+                ? '<span class="is-sr-only">Options</span>'
+                : ''
+            }</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -260,21 +267,27 @@ declare const exports: {
           $${((contractFee.feeAmount ?? 0) * (contractFee.quantity ?? 0)).toFixed(2)}
         </td>
         <td class="is-hidden-print">
-          <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
-            ${
-              contractFee.includeQuantity
-                ? /* html */ `
-                  <button class="button is-info is-light button--editQuantity" type="button">
-                    <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
-                    <span>Edit</span>
+          ${
+            canUpdateTransactions
+              ? /* html */ `
+                <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
+                  ${
+                    contractFee.includeQuantity
+                      ? /* html */ `
+                          <button class="button is-info is-light button--editQuantity" type="button">
+                            <span class="icon is-small"><i class="fa-solid fa-pencil-alt"></i></span>
+                            <span>Edit</span>
+                          </button>
+                        `
+                      : ''
+                  }
+                  <button class="button is-danger is-light button--delete" type="button" title="Delete Fee">
+                    <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
                   </button>
-                `
-                : ''
-            }
-            <button class="button is-danger is-light button--delete" type="button" title="Delete Fee">
-              <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
-            </button>
-          </div>
+                </div>
+                  `
+              : ''
+          }
         </td>
       `
 
@@ -316,11 +329,10 @@ declare const exports: {
     renderContractTransactions()
   }
 
-  const addFeeButtonElement = document.querySelector(
-    '#button--addFee'
-  ) as HTMLButtonElement
+  const addFeeButtonElement =
+    document.querySelector<HTMLButtonElement>('#button--addFee')
 
-  addFeeButtonElement.addEventListener('click', () => {
+  addFeeButtonElement?.addEventListener('click', () => {
     if (sunrise.hasUnsavedChanges()) {
       bulmaJS.alert({
         contextualColorName: 'warning',
@@ -651,7 +663,7 @@ declare const exports: {
       },
       onremoved() {
         bulmaJS.toggleHtmlClipped()
-        addFeeButtonElement.focus()
+        addFeeButtonElement?.focus()
       }
     })
   })
@@ -880,7 +892,11 @@ declare const exports: {
             <th>Payment Type</th>
             <th>${cityssm.escapeHTML(sunrise.escapedAliases.ExternalReceiptNumber)}</th>
             <th class="has-text-right has-width-1">Amount</th>
-            <th class="has-width-1 is-hidden-print"><span class="is-sr-only">Options</span></th>
+            <th class="has-width-1 is-hidden-print">${
+              canUpdateTransactions
+                ? '<span class="is-sr-only">Options</span>'
+                : ''
+            }</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -956,14 +972,20 @@ declare const exports: {
           ${transactionAmountHtml}
         </td>
         <td class="is-hidden-print">
-          <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
-            <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
-              <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
-            </button>
-            <button class="button is-danger is-light button--delete" type="button" title="Delete Transaction">
-              <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
-            </button>
-          </div>
+          ${
+            !canUpdateTransactions
+              ? ''
+              : /* html */ `
+                <div class="buttons are-small is-flex-wrap-nowrap is-justify-content-end">
+                  <button class="button is-info is-light button--edit" type="button" title="Edit Transaction">
+                    <span class="icon"><i class="fa-solid fa-pencil-alt"></i></span>
+                  </button>
+                  <button class="button is-danger is-light button--delete" type="button" title="Delete Transaction">
+                    <span class="icon is-small"><i class="fa-solid fa-trash"></i></span>
+                  </button>
+                </div>
+          `
+          }
         </td>
       `
 
@@ -1020,9 +1042,9 @@ declare const exports: {
 
   const addTransactionButtonElement = document.querySelector(
     '#button--addTransaction'
-  ) as HTMLButtonElement
+  ) as HTMLButtonElement | null
 
-  addTransactionButtonElement.addEventListener('click', () => {
+  addTransactionButtonElement?.addEventListener('click', () => {
     let transactionAmountElement: HTMLInputElement
     let externalReceiptNumberElement: HTMLInputElement
 
@@ -1182,7 +1204,7 @@ declare const exports: {
 
       onremoved() {
         bulmaJS.toggleHtmlClipped()
-        addTransactionButtonElement.focus()
+        addTransactionButtonElement?.focus()
       }
     })
   })

@@ -16,6 +16,7 @@ export default function getUser(
         isActive,
         canUpdateCemeteries,
         canUpdateContracts,
+        canUpdateTransactions,
         canUpdateWorkOrders,
         isAdmin,
         recordCreate_username,

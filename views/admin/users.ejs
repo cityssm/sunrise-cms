@@ -91,6 +91,7 @@
               <th class="has-text-centered"><%= t('admin:canLogin') %></th>
               <th class="has-text-centered"><%= t('admin:canUpdateCemeteries') %></th>
               <th class="has-text-centered"><%= t('admin:canUpdateContracts') %></th>
+              <th class="has-text-centered"><%= t('admin:canUpdateTransactions') %></th>
               <th class="has-text-centered"><%= t('admin:canUpdateWorkOrders') %></th>
               <th class="has-text-centered"><%= t('admin:isAdmin') %></th>
             </tr>
@@ -101,6 +102,7 @@
             <% const canUpdate = (configUsers.canUpdate ?? []).some((currentUsername) => currentUsername.toLowerCase() === username.toLowerCase()); %>
             <% const canUpdateCemeteries = canUpdate || (configUsers.canUpdateCemeteries ?? []).some((currentUsername) => currentUsername.toLowerCase() === username.toLowerCase()); %>
             <% const canUpdateContracts = canUpdate || (configUsers.canUpdateContracts ?? []).some((currentUsername) => currentUsername.toLowerCase() === username.toLowerCase()); %>
+            <% const canUpdateTransactions = canUpdate || (configUsers.canUpdateTransactions ?? []).some((currentUsername) => currentUsername.toLowerCase() === username.toLowerCase()); %>
             <% const canUpdateWorkOrders = canUpdate || (configUsers.canUpdateWorkOrders ?? []).some((currentUsername) => currentUsername.toLowerCase() === username.toLowerCase()); %>
             <% const isAdmin = (configUsers.isAdmin ?? []).some((currentUsername) => currentUsername.toLowerCase() === username.toLowerCase()); %>
             <tr>
@@ -113,6 +115,9 @@
               </td>
               <td class="has-text-centered">
                 <span class="tag <%= canUpdateContracts ? 'is-success' : 'is-light' %>"><%= canUpdateContracts ? t('yes') : t('no') %></span>
+              </td>
+              <td class="has-text-centered">
+                <span class="tag <%= canUpdateTransactions ? 'is-success' : 'is-light' %>"><%= canUpdateTransactions ? t('yes') : t('no') %></span>
               </td>
               <td class="has-text-centered">
                 <span class="tag <%= canUpdateWorkOrders ? 'is-success' : 'is-light' %>"><%= canUpdateWorkOrders ? t('yes') : t('no') %></span>

@@ -112,6 +112,19 @@
         rowElement.insertAdjacentHTML('beforeend', `
         <td class="has-text-centered">
           <button
+            class="button is-small permission-toggle ${user.canUpdateTransactions ? activePermissionClass : inactivePermissionClass}"
+            data-permission="canUpdateTransactions"
+            data-username="${cityssm.escapeHTML(user.username)}"
+            type="button"
+            title="Toggle Can Update Transactions"
+          >
+            ${cityssm.escapeHTML(i18next.t(user.canUpdateTransactions ? 'yes' : 'no'))}
+          </button>
+        </td>
+      `);
+        rowElement.insertAdjacentHTML('beforeend', `
+        <td class="has-text-centered">
+          <button
             class="button is-small permission-toggle ${user.canUpdateWorkOrders ? activePermissionClass : inactivePermissionClass}"
             data-permission="canUpdateWorkOrders"
             data-username="${cityssm.escapeHTML(user.username)}"
@@ -167,6 +180,7 @@
           <th class="has-text-centered">${cityssm.escapeHTML(i18next.t('admin:canLogin'))}</th>
           <th class="has-text-centered">${cityssm.escapeHTML(i18next.t('admin:canUpdateCemeteries'))}</th>
           <th class="has-text-centered">${cityssm.escapeHTML(i18next.t('admin:canUpdateContracts'))}</th>
+          <th class="has-text-centered">${cityssm.escapeHTML(i18next.t('admin:canUpdateTransactions'))}</th>
           <th class="has-text-centered">${cityssm.escapeHTML(i18next.t('admin:canUpdateWorkOrders'))}</th>
           <th class="has-text-centered">${cityssm.escapeHTML(i18next.t('admin:isAdmin'))}</th>
           <th class="has-text-centered">

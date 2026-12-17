@@ -13,6 +13,7 @@ export default function handler(_request: Request, response: Response): void {
     canUpdate: getConfigProperty('users.canUpdate'),
     canUpdateCemeteries: getConfigProperty('users.canUpdateCemeteries'),
     canUpdateContracts: getConfigProperty('users.canUpdateContracts'),
+    canUpdateTransactions: getConfigProperty('users.canUpdateTransactions'),
     canUpdateWorkOrders: getConfigProperty('users.canUpdateWorkOrders'),
     isAdmin: getConfigProperty('users.isAdmin')
   }
@@ -24,6 +25,7 @@ export default function handler(_request: Request, response: Response): void {
         ...configUsers.canUpdate,
         ...configUsers.canUpdateCemeteries,
         ...configUsers.canUpdateContracts,
+        ...configUsers.canUpdateTransactions,
         ...configUsers.canUpdateWorkOrders,
         ...configUsers.isAdmin
       ].map((username) => username.toLowerCase())

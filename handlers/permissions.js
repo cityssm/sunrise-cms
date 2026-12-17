@@ -1,5 +1,5 @@
 import { getConfigProperty } from '../helpers/config.helpers.js';
-import { canUserUpdateCemeteries, canUserUpdateContracts, canUserUpdateWorkOrders, isApiKeyValid, isUserAdmin } from '../helpers/user.helpers.js';
+import { canUserUpdateCemeteries, canUserUpdateContracts, canUserUpdateTransactions, canUserUpdateWorkOrders, isApiKeyValid, isUserAdmin } from '../helpers/user.helpers.js';
 const urlPrefix = getConfigProperty('reverseProxy.urlPrefix');
 const forbiddenStatus = 403;
 const forbiddenJson = {
@@ -52,6 +52,13 @@ export function updateContractsGetHandler(request, response, next) {
 }
 export function updateContractsPostHandler(request, response, next) {
     if (canUserUpdateContracts(request)) {
+        next();
+        return;
+    }
+    response.status(forbiddenStatus).json(forbiddenJson);
+}
+export function updateContractTransactionsPostHandler(request, response, next) {
+    if (canUserUpdateTransactions(request)) {
         next();
         return;
     }

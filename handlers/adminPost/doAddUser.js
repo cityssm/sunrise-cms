@@ -5,7 +5,7 @@ import { DEBUG_NAMESPACE } from '../../debug.config.js';
 import { getDatabaseConnection } from '../../helpers/database.helpers.js';
 const debug = debuglog(`${DEBUG_NAMESPACE}:handlers:admin:doAddUser`);
 export default function handler(request, response) {
-    const { username, canUpdateCemeteries = '0', canUpdateContracts = '0', canUpdateWorkOrders = '0', isAdmin = '0' } = request.body;
+    const { username, canUpdateCemeteries = '0', canUpdateContracts = '0', canUpdateTransactions = '0', canUpdateWorkOrders = '0', isAdmin = '0' } = request.body;
     let database;
     try {
         database = getDatabaseConnection();
@@ -13,6 +13,7 @@ export default function handler(request, response) {
             username,
             canUpdateCemeteries: canUpdateCemeteries === '1',
             canUpdateContracts: canUpdateContracts === '1',
+            canUpdateTransactions: canUpdateTransactions === '1',
             canUpdateWorkOrders: canUpdateWorkOrders === '1',
             isAdmin: isAdmin === '1'
         }, request.session.user, database);

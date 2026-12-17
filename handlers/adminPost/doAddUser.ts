@@ -24,6 +24,7 @@ export default function handler(
 
       canUpdateCemeteries?: string
       canUpdateContracts?: string
+      canUpdateTransactions?: string
       canUpdateWorkOrders?: string
       isAdmin?: string
     }
@@ -35,6 +36,7 @@ export default function handler(
 
     canUpdateCemeteries = '0',
     canUpdateContracts = '0',
+    canUpdateTransactions = '0',
     canUpdateWorkOrders = '0',
     isAdmin = '0'
   } = request.body
@@ -50,6 +52,7 @@ export default function handler(
 
         canUpdateCemeteries: canUpdateCemeteries === '1',
         canUpdateContracts: canUpdateContracts === '1',
+        canUpdateTransactions: canUpdateTransactions === '1',
         canUpdateWorkOrders: canUpdateWorkOrders === '1',
         isAdmin: isAdmin === '1'
       },

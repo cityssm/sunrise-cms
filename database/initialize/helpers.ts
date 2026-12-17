@@ -1,6 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite'
 
-export const currentUserVersion = 7
+export const currentUserVersion = 8
 
 export function getCurrentUserVersion(database: DatabaseSync): number {
   const row = database.prepare('PRAGMA user_version').get() as
@@ -17,9 +17,11 @@ export function hasTableColumn(
     | 'Contracts'
     | 'ContractTransactions'
     | 'PaymentTypes'
+    | 'Users'
     | 'WorkOrderStatuses',
   columnName:
     | 'burialSiteImage'
+    | 'canUpdateTransactions'
     | 'deceasedCountry'
     | 'isInvoiced'
     | 'paymentType'

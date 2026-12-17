@@ -4,6 +4,7 @@ import { getConfigProperty } from '../helpers/config.helpers.js'
 import {
   canUserUpdateCemeteries,
   canUserUpdateContracts,
+  canUserUpdateTransactions,
   canUserUpdateWorkOrders,
   isApiKeyValid,
   isUserAdmin
@@ -103,6 +104,19 @@ export function updateContractsPostHandler(
   next: NextFunction
 ): void {
   if (canUserUpdateContracts(request)) {
+    next()
+    return
+  }
+
+  response.status(forbiddenStatus).json(forbiddenJson)
+}
+
+export function updateContractTransactionsPostHandler(
+  request: Request,
+  response: Response,
+  next: NextFunction
+): void {
+  if (canUserUpdateTransactions(request)) {
     next()
     return
   }

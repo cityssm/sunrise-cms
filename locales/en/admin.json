@@ -67,6 +67,7 @@
   "canUpdate": "Can Update",
   "canUpdateCemeteries": "Can Update Cemeteries",
   "canUpdateContracts": "Can Update Contracts",
+  "canUpdateTransactions": "Can Update Transactions",
   "canUpdateWorkOrders": "Can Update Work Orders",
   "isAdmin": "Is Admin"
 }

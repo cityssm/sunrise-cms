@@ -23,6 +23,7 @@ await describe('helpers.user', async () => {
                     userProperties: {
                         canUpdateCemeteries: false,
                         canUpdateContracts: false,
+                        canUpdateTransactions: false,
                         canUpdateWorkOrders: false,
                         isAdmin: false
                     },
@@ -33,6 +34,7 @@ await describe('helpers.user', async () => {
         await it('can not update', () => {
             assert.strictEqual(userFunctions.canUserUpdateCemeteries(readOnlyRequest), false);
             assert.strictEqual(userFunctions.canUserUpdateContracts(readOnlyRequest), false);
+            assert.strictEqual(userFunctions.canUserUpdateTransactions(readOnlyRequest), false);
             assert.strictEqual(userFunctions.canUserUpdateWorkOrders(readOnlyRequest), false);
         });
         await it('is not admin', () => {
@@ -47,6 +49,7 @@ await describe('helpers.user', async () => {
                     userProperties: {
                         canUpdateCemeteries: true,
                         canUpdateContracts: true,
+                        canUpdateTransactions: true,
                         canUpdateWorkOrders: true,
                         isAdmin: false
                     },
@@ -57,6 +60,7 @@ await describe('helpers.user', async () => {
         await it('can update', () => {
             assert.strictEqual(userFunctions.canUserUpdateCemeteries(updateOnlyRequest), true);
             assert.strictEqual(userFunctions.canUserUpdateContracts(updateOnlyRequest), true);
+            assert.strictEqual(userFunctions.canUserUpdateTransactions(updateOnlyRequest), true);
             assert.strictEqual(userFunctions.canUserUpdateWorkOrders(updateOnlyRequest), true);
         });
         await it('is not admin', () => {
@@ -71,6 +75,7 @@ await describe('helpers.user', async () => {
                     userProperties: {
                         canUpdateCemeteries: false,
                         canUpdateContracts: false,
+                        canUpdateTransactions: false,
                         canUpdateWorkOrders: false,
                         isAdmin: true
                     },
@@ -81,6 +86,7 @@ await describe('helpers.user', async () => {
         await it('can not update', () => {
             assert.strictEqual(userFunctions.canUserUpdateCemeteries(adminOnlyRequest), false);
             assert.strictEqual(userFunctions.canUserUpdateContracts(adminOnlyRequest), false);
+            assert.strictEqual(userFunctions.canUserUpdateTransactions(adminOnlyRequest), false);
             assert.strictEqual(userFunctions.canUserUpdateWorkOrders(adminOnlyRequest), false);
         });
         await it('is admin', () => {
@@ -95,6 +101,7 @@ await describe('helpers.user', async () => {
                     userProperties: {
                         canUpdateCemeteries: true,
                         canUpdateContracts: true,
+                        canUpdateTransactions: true,
                         canUpdateWorkOrders: true,
                         isAdmin: true
                     },
@@ -105,6 +112,7 @@ await describe('helpers.user', async () => {
         await it('can update', () => {
             assert.strictEqual(userFunctions.canUserUpdateCemeteries(updateAdminRequest), true);
             assert.strictEqual(userFunctions.canUserUpdateContracts(updateAdminRequest), true);
+            assert.strictEqual(userFunctions.canUserUpdateTransactions(updateAdminRequest), true);
             assert.strictEqual(userFunctions.canUserUpdateWorkOrders(updateAdminRequest), true);
         });
         await it('is admin', () => {

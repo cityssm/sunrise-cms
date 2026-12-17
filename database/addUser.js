@@ -12,6 +12,7 @@ function insertNewUser(options, user, database) {
           isActive,
           canUpdateCemeteries,
           canUpdateContracts,
+          canUpdateTransactions,
           canUpdateWorkOrders,
           isAdmin,
           recordCreate_username,
@@ -20,9 +21,9 @@ function insertNewUser(options, user, database) {
           recordUpdate_timeMillis
         )
       VALUES
-        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `)
-        .run(options.username, 1, options.canUpdateCemeteries ? 1 : 0, options.canUpdateContracts ? 1 : 0, options.canUpdateWorkOrders ? 1 : 0, options.isAdmin ? 1 : 0, user.username, rightNowMillis, user.username, rightNowMillis);
+        .run(options.username, 1, options.canUpdateCemeteries ? 1 : 0, options.canUpdateContracts ? 1 : 0, options.canUpdateTransactions ? 1 : 0, options.canUpdateWorkOrders ? 1 : 0, options.isAdmin ? 1 : 0, user.username, rightNowMillis, user.username, rightNowMillis);
     return result.changes > 0;
 }
 function restoreDeletedUser(options, user, database) {
@@ -34,6 +35,7 @@ function restoreDeletedUser(options, user, database) {
         isActive = ?,
         canUpdateCemeteries = ?,
         canUpdateContracts = ?,
+        canUpdateTransactions = ?,
         canUpdateWorkOrders = ?,
         isAdmin = ?,
         recordUpdate_username = ?,
@@ -43,7 +45,7 @@ function restoreDeletedUser(options, user, database) {
       WHERE
         username = ?
     `)
-        .run(1, options.canUpdateCemeteries ? 1 : 0, options.canUpdateContracts ? 1 : 0, options.canUpdateWorkOrders ? 1 : 0, options.isAdmin ? 1 : 0, user.username, rightNowMillis, options.username);
+        .run(1, options.canUpdateCemeteries ? 1 : 0, options.canUpdateContracts ? 1 : 0, options.canUpdateTransactions ? 1 : 0, options.canUpdateWorkOrders ? 1 : 0, options.isAdmin ? 1 : 0, user.username, rightNowMillis, options.username);
     return result.changes > 0;
 }
 export default function addUser(options, user, connectedDatabase) {
