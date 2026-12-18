@@ -39,13 +39,14 @@ declare const exports: {
         countElementSelector
       ) as HTMLSpanElement
 
-    newResultsCountElement.textContent = newResultsPanelElement
-      .querySelectorAll(burialSiteElementSelector)
-      .length.toString()
+    newResultsCountElement.textContent = String(
+      newResultsPanelElement.querySelectorAll(burialSiteElementSelector).length
+    )
 
-    existingResultsCountElement.textContent = existingResultsPanelElement
-      .querySelectorAll(burialSiteElementSelector)
-      .length.toString()
+    existingResultsCountElement.textContent = String(
+      existingResultsPanelElement.querySelectorAll(burialSiteElementSelector)
+        .length
+    )
   }
 
   function clearPanel(panelElement: HTMLDivElement): void {

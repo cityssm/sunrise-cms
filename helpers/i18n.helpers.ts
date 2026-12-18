@@ -1,13 +1,10 @@
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 import i18next from 'i18next'
 import i18nextFsBackend from 'i18next-fs-backend'
 import { LanguageDetector } from 'i18next-http-middleware'
 
-const __filename: string = fileURLToPath(import.meta.url)
-
-const __dirname: string = path.dirname(__filename)
+const __dirname: string = import.meta.dirname
 
 const localesPath: string = path.join(__dirname, '..', 'locales')
 

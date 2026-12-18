@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-restricted-types */
+/* eslint-disable unicorn/no-null */
 /* eslint-disable max-lines */
 
 import type { DateString, TimeString } from '@cityssm/utils-datetime'

@@ -19,14 +19,8 @@ export type Config = {
    * Reverse Proxy Configuration
    */
   reverseProxy: {
-    /**
-     * Disable Compression
-     */
     disableCompression?: boolean
 
-    /**
-     * Disable ETag
-     */
     disableEtag?: boolean
 
     /**
@@ -44,9 +38,6 @@ export type Config = {
      */
     trafficIsForwarded?: boolean
 
-    /**
-     * Trust Proxy
-     */
     trustProxy?: boolean
 
     /**
@@ -241,9 +232,6 @@ type ConfigApp = {
    */
   maximumProcesses?: number
 
-  /**
-   * Use test databases
-   */
   useTestDatabases?: boolean
 
   attachmentsPath?: string

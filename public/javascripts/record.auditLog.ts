@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-restricted-types */
-
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 import type { i18n } from 'i18next'
@@ -42,11 +40,12 @@ declare const exports: {
   }
 
   const maxValueLength = 100
+  const ellipsis = '\u{2026}'
 
   function truncateValue(value: string): string {
     return value.length <= maxValueLength
       ? value
-      : `${value.slice(0, maxValueLength)}\u{2026}`
+      : `${value.slice(0, maxValueLength)}${ellipsis}`
   }
 
   function buildValueCell(rawValue: string | null): string {

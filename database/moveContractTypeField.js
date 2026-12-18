@@ -13,7 +13,7 @@ export function moveContractTypeFieldDown(contractTypeFieldId) {
         recordDelete_timeMillis IS NULL
         ${currentField.contractTypeId === undefined
         ? ' AND contractTypeId IS NULL'
-        : ` AND contractTypeId = '${currentField.contractTypeId.toString()}'`}
+        : ` AND contractTypeId = '${String(currentField.contractTypeId)}'`}
         AND orderNumber = ? + 1
     `)
         .run(currentField.orderNumber);
@@ -79,7 +79,7 @@ export function moveContractTypeFieldUp(contractTypeFieldId) {
         recordDelete_timeMillis IS NULL
         ${currentField.contractTypeId === undefined
         ? ' AND contractTypeId IS NULL'
-        : ` AND contractTypeId = '${currentField.contractTypeId.toString()}'`}
+        : ` AND contractTypeId = '${String(currentField.contractTypeId)}'`}
         AND orderNumber = ? - 1
     `)
         .run(currentField.orderNumber);

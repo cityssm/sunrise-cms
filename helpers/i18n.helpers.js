@@ -1,10 +1,8 @@
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import i18next from 'i18next';
 import i18nextFsBackend from 'i18next-fs-backend';
 import { LanguageDetector } from 'i18next-http-middleware';
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = import.meta.dirname;
 const localesPath = path.join(__dirname, '..', 'locales');
 await i18next
     .use(i18nextFsBackend)

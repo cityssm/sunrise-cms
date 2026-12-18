@@ -395,7 +395,6 @@ declare const exports: {
 
   function populateCommentTypeOptions(
     selectElement: HTMLSelectElement,
-    // eslint-disable-next-line unicorn/no-null
     selectedCommentTypeId?: number | null
   ): void {
     const optionsHtml = [

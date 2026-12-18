@@ -1,5 +1,3 @@
-/* eslint-disable unicorn/no-null */
-
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 

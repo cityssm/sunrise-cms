@@ -56,7 +56,6 @@ declare const exports: {
     // Search for ID
     let svgId = mapKey
 
-    // eslint-disable-next-line unicorn/no-null
     let svgElementToHighlight: SVGElement | null = null
 
     while (svgId !== '') {

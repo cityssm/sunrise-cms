@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-magic-numbers */
-/* eslint-disable @typescript-eslint/no-restricted-types */
 
 import { type DateString, dateToString } from '@cityssm/utils-datetime'
 import type { Request, Response } from 'express'

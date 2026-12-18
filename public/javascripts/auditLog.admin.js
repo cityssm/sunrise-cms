@@ -40,10 +40,11 @@
         }
     }
     const maxValueLength = 100;
+    const ellipsis = '\u{2026}';
     function truncateValue(value) {
         return value.length <= maxValueLength
             ? value
-            : `${value.slice(0, maxValueLength)}\u{2026}`;
+            : `${value.slice(0, maxValueLength)}${ellipsis}`;
     }
     function buildValueCell(rawValue) {
         if (rawValue === null || rawValue === 'null') {

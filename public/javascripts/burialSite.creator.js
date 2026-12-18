@@ -7,12 +7,9 @@
     function updateCountElements() {
         const newResultsCountElement = newResultsPanelElement.querySelector(countElementSelector);
         const existingResultsCountElement = existingResultsPanelElement.querySelector(countElementSelector);
-        newResultsCountElement.textContent = newResultsPanelElement
-            .querySelectorAll(burialSiteElementSelector)
-            .length.toString();
-        existingResultsCountElement.textContent = existingResultsPanelElement
-            .querySelectorAll(burialSiteElementSelector)
-            .length.toString();
+        newResultsCountElement.textContent = String(newResultsPanelElement.querySelectorAll(burialSiteElementSelector).length);
+        existingResultsCountElement.textContent = String(existingResultsPanelElement.querySelectorAll(burialSiteElementSelector)
+            .length);
     }
     function clearPanel(panelElement) {
         const panelBlockElements = panelElement.querySelectorAll(burialSiteElementSelector);
