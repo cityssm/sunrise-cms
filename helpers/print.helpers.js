@@ -81,3 +81,10 @@ export async function getReportData(printConfig, requestQuery) {
     }
     return reportData;
 }
+const defaultExports = {
+    getPdfPrintConfig,
+    getPrintConfig,
+    getReportData,
+    getScreenPrintConfig
+};
+export default defaultExports;

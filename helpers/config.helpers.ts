@@ -34,7 +34,9 @@ export const keepAliveMillis = getConfigProperty('session.doKeepAlive')
   : 0
 
 const configHelpers = {
-  getConfigProperty
+  getConfigProperty,
+  isAuditLoggingEnabled,
+  keepAliveMillis
 }
 
 export default configHelpers

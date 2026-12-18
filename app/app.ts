@@ -25,7 +25,7 @@ import createError, { type HttpError } from 'http-errors'
 import * as i18nextMiddleware from 'i18next-http-middleware'
 
 import { DEBUG_NAMESPACE } from '../debug.config.js'
-import permissionHandlers from '../handlers/permissions.js'
+import { adminGetHandler, apiGetHandler } from '../handlers/permissions.js'
 import { getSafeRedirectUrl } from '../helpers/authentication.helpers.js'
 import { getCachedBurialSiteStatuses } from '../helpers/cache/burialSiteStatuses.cache.js'
 import { getCachedBurialSiteTypes } from '../helpers/cache/burialSiteTypes.cache.js'
@@ -37,11 +37,11 @@ import { getCachedServiceTypes } from '../helpers/cache/serviceTypes.cache.js'
 import { getCachedSettingValue } from '../helpers/cache/settings.cache.js'
 import { getCachedWorkOrderMilestoneTypes } from '../helpers/cache/workOrderMilestoneTypes.cache.js'
 import { getCachedWorkOrderTypes } from '../helpers/cache/workOrderTypes.cache.js'
-import * as configFunctions from '../helpers/config.helpers.js'
+import configFunctions from '../helpers/config.helpers.js'
 import { useTestDatabases } from '../helpers/database.helpers.js'
 import dataLists from '../helpers/dataLists.js'
 import { i18next } from '../helpers/i18n.helpers.js'
-import * as printFunctions from '../helpers/print.helpers.js'
+import printFunctions from '../helpers/print.helpers.js'
 import { getSessionSecret } from '../helpers/session.helpers.js'
 import { getCsrfSecret } from '../helpers/settings.helpers.js'
 import packageJson from '../package.json' with { type: 'json' }
@@ -437,16 +437,12 @@ export default async function getApp(): Promise<express.Express> {
     .use(`${urlPrefix}/work-orders`, sessionCheckHandler, routerWorkOrders())
     .use(`${urlPrefix}/reports`, sessionCheckHandler, routerReports())
 
-  app.use(
-    `${urlPrefix}/api/:apiKey`,
-    permissionHandlers.apiGetHandler,
-    routerApi()
-  )
+  app.use(`${urlPrefix}/api/:apiKey`, apiGetHandler, routerApi())
 
   app.use(
     `${urlPrefix}/admin`,
     sessionCheckHandler,
-    permissionHandlers.adminGetHandler,
+    adminGetHandler,
     routerAdmin()
   )
 

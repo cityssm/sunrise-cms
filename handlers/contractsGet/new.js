@@ -105,15 +105,43 @@ function applySourceOrderFormToContract({ contract, sourceOrderForm, queryBurial
     const orderFormCemeteryName = typeof orderFormData.cemeteryIdText === 'string'
         ? orderFormData.cemeteryIdText.trim()
         : '';
-    contract.purchaserName = orderFormData.purchaserName ?? contract.purchaserName;
-    contract.purchaserAddress1 = orderFormData.purchaserAddress1 ?? '';
-    contract.purchaserAddress2 = orderFormData.purchaserAddress2 ?? '';
-    contract.purchaserCity = orderFormData.purchaserCity ?? '';
-    contract.purchaserPostalCode = orderFormData.purchaserPostalCode ?? '';
-    contract.purchaserProvince = orderFormData.purchaserProvince ?? '';
-    contract.purchaserEmail = orderFormData.purchaserEmail ?? '';
-    contract.purchaserPhoneNumber = orderFormData.purchaserPhoneNumber ?? '';
-    contract.purchaserRelationship = orderFormData.purchaserRelationship ?? '';
+    contract.purchaserName =
+        typeof orderFormData.purchaserName === 'string' &&
+            orderFormData.purchaserName !== ''
+            ? orderFormData.purchaserName
+            : contract.purchaserName;
+    contract.purchaserAddress1 =
+        typeof orderFormData.purchaserAddress1 === 'string'
+            ? orderFormData.purchaserAddress1
+            : '';
+    contract.purchaserAddress2 =
+        typeof orderFormData.purchaserAddress2 === 'string'
+            ? orderFormData.purchaserAddress2
+            : '';
+    contract.purchaserCity =
+        typeof orderFormData.purchaserCity === 'string'
+            ? orderFormData.purchaserCity
+            : '';
+    contract.purchaserPostalCode =
+        typeof orderFormData.purchaserPostalCode === 'string'
+            ? orderFormData.purchaserPostalCode
+            : '';
+    contract.purchaserProvince =
+        typeof orderFormData.purchaserProvince === 'string'
+            ? orderFormData.purchaserProvince
+            : '';
+    contract.purchaserEmail =
+        typeof orderFormData.purchaserEmail === 'string'
+            ? orderFormData.purchaserEmail
+            : '';
+    contract.purchaserPhoneNumber =
+        typeof orderFormData.purchaserPhoneNumber === 'string'
+            ? orderFormData.purchaserPhoneNumber
+            : '';
+    contract.purchaserRelationship =
+        typeof orderFormData.purchaserRelationship === 'string'
+            ? orderFormData.purchaserRelationship
+            : '';
     const isDeceasedSameAsPurchaser = orderFormData.deceasedSameAsPurchaser === true ||
         orderFormData.deceasedSameAsPurchaser === 'true';
     const orderFormDeceasedName = typeof orderFormData.deceasedName === 'string'
@@ -135,22 +163,22 @@ function applySourceOrderFormToContract({ contract, sourceOrderForm, queryBurial
         ? orderFormData.deceasedProvince
         : '';
     contract.deceasedName = isDeceasedSameAsPurchaser
-        ? (orderFormData.purchaserName ?? '')
+        ? (contract.purchaserName ?? '')
         : orderFormDeceasedName;
     contract.deceasedAddress1 = isDeceasedSameAsPurchaser
-        ? (orderFormData.purchaserAddress1 ?? '')
+        ? (contract.purchaserAddress1 ?? '')
         : orderFormDeceasedAddress1;
     contract.deceasedAddress2 = isDeceasedSameAsPurchaser
-        ? (orderFormData.purchaserAddress2 ?? '')
+        ? (contract.purchaserAddress2 ?? '')
         : orderFormDeceasedAddress2;
     contract.deceasedCity = isDeceasedSameAsPurchaser
-        ? (orderFormData.purchaserCity ?? '')
+        ? (contract.purchaserCity ?? '')
         : orderFormDeceasedCity;
     contract.deceasedPostalCode = isDeceasedSameAsPurchaser
-        ? (orderFormData.purchaserPostalCode ?? '')
+        ? (contract.purchaserPostalCode ?? '')
         : orderFormDeceasedPostalCode;
     contract.deceasedProvince = isDeceasedSameAsPurchaser
-        ? (orderFormData.purchaserProvince ?? '')
+        ? (contract.purchaserProvince ?? '')
         : orderFormDeceasedProvince;
     contract.contractTypeId =
         orderFormData.contractTypeId === undefined ||
@@ -158,7 +186,9 @@ function applySourceOrderFormToContract({ contract, sourceOrderForm, queryBurial
             ? 0
             : Number(orderFormData.contractTypeId);
     contract.contractType =
-        orderFormData.contractTypeIdText ?? contract.contractType ?? '';
+        typeof orderFormData.contractTypeIdText === 'string'
+            ? orderFormData.contractTypeIdText
+            : (contract.contractType ?? '');
     contract.funeralHomeId =
         funeralHomeIdValue === undefined || funeralHomeIdValue === ''
             ? undefined
@@ -199,43 +229,70 @@ function applySourceOrderFormToContract({ contract, sourceOrderForm, queryBurial
         cemeteryIdValue === undefined || cemeteryIdValue === ''
             ? undefined
             : Number(cemeteryIdValue);
-    contract.cemeteryName = orderFormData.cemeteryIdText ?? contract.cemeteryName;
-    contract.funeralDateString = orderFormData.funeralDateString ?? '';
+    contract.cemeteryName =
+        (typeof orderFormData.cemeteryIdText === 'string' &&
+            orderFormData.cemeteryIdText !== ''
+            ? orderFormData.cemeteryIdText
+            : undefined) ?? contract.cemeteryName;
+    contract.funeralDateString =
+        typeof orderFormData.funeralDateString === 'string'
+            ? orderFormData.funeralDateString
+            : '';
     const dateParts = getOrderFormDateParts(orderFormData);
     contract.birthYear = dateParts.birthYear ?? '';
     contract.birthMonth = dateParts.birthMonth ?? '';
     contract.birthDay = dateParts.birthDay ?? '';
-    contract.birthPlace = orderFormData.birthPlace ?? '';
+    contract.birthPlace =
+        typeof orderFormData.birthPlace === 'string'
+            ? orderFormData.birthPlace
+            : (contract.birthPlace ?? '');
     contract.deathYear = dateParts.deathYear ?? '';
     contract.deathMonth = dateParts.deathMonth ?? '';
     contract.deathDay = dateParts.deathDay ?? '';
-    contract.deathAge = orderFormData.deathAge ?? '';
-    contract.deathAgePeriod = orderFormData.deathAgePeriod ?? '';
-    contract.deathPlace = orderFormData.deathPlace ?? '';
+    contract.deathAge =
+        typeof orderFormData.deathAge === 'string' ||
+            typeof orderFormData.deathAge === 'number'
+            ? orderFormData.deathAge
+            : (contract.deathAge ?? '');
+    contract.deathAgePeriod =
+        typeof orderFormData.deathAgePeriod === 'string'
+            ? orderFormData.deathAgePeriod
+            : (contract.deathAgePeriod ?? '');
+    contract.deathPlace =
+        typeof orderFormData.deathPlace === 'string'
+            ? orderFormData.deathPlace
+            : (contract.deathPlace ?? '');
     contract.intermentDepthId =
         orderFormData.intermentDepthId === undefined ||
             orderFormData.intermentDepthId === ''
             ? undefined
             : Number(orderFormData.intermentDepthId);
     contract.intermentDepth =
-        orderFormData.intermentDepthIdText ?? contract.intermentDepth ?? '';
+        typeof orderFormData.intermentDepthIdText === 'string'
+            ? orderFormData.intermentDepthIdText
+            : (contract.intermentDepth ?? '');
     contract.intermentContainerTypeId =
         orderFormData.intermentContainerTypeId === undefined ||
             orderFormData.intermentContainerTypeId === ''
             ? undefined
             : Number(orderFormData.intermentContainerTypeId);
     contract.intermentContainerType =
-        orderFormData.intermentContainerTypeIdText ??
-            contract.intermentContainerType ??
-            '';
+        typeof orderFormData.intermentContainerTypeIdText === 'string'
+            ? orderFormData.intermentContainerTypeIdText
+            : (contract.intermentContainerType ?? '');
     contract.funeralTimeString =
         orderFormData.funeralTimeString === undefined ||
             orderFormData.funeralTimeString === ''
             ? undefined
-            : orderFormData.funeralTimeString;
-    contract.directionOfArrival = orderFormData.directionOfArrival ?? '';
+            : (orderFormData.funeralTimeString ?? '');
+    contract.directionOfArrival =
+        typeof orderFormData.directionOfArrival === 'string'
+            ? orderFormData.directionOfArrival
+            : (contract.directionOfArrival ?? '');
     contract.directionOfArrivalDescription =
-        orderFormData.directionOfArrivalText ?? '';
+        typeof orderFormData.directionOfArrivalText === 'string'
+            ? orderFormData.directionOfArrivalText
+            : (contract.directionOfArrivalDescription ?? '');
     contract.committalTypeId =
         committalTypeIdValue === undefined || committalTypeIdValue === ''
             ? undefined
@@ -247,7 +304,9 @@ function applySourceOrderFormToContract({ contract, sourceOrderForm, queryBurial
             contract.committalType ??
             '';
     contract.contractStartDateString =
-        orderFormData.funeralDateString ?? contract.contractStartDateString;
+        typeof orderFormData.funeralDateString === 'string'
+            ? (orderFormData.funeralDateString ?? '')
+            : (contract.contractStartDateString ?? '');
     contract.contractEndDateString = '';
     if (typeof orderFormData.deathAge === 'string' &&
         orderFormData.deathAge !== '') {
@@ -279,8 +338,8 @@ function applySourceOrderFormToContract({ contract, sourceOrderForm, queryBurial
         matchingBurialSite === undefined &&
         (orderFormCemeteryName !== '' || orderFormBurialSiteName !== '')
         ? {
-            cemetery: orderFormCemeteryName,
-            burialSite: orderFormBurialSiteName
+            burialSite: orderFormBurialSiteName,
+            cemetery: orderFormCemeteryName
         }
         : undefined;
     const serviceTypeIds = getOrderFormServiceTypeIds(orderFormData);
@@ -293,8 +352,8 @@ function applySourceOrderFormToContract({ contract, sourceOrderForm, queryBurial
                 serviceTypeId,
                 serviceType: serviceType?.serviceType ??
                     (typeof serviceTypeLabel === 'string' ? serviceTypeLabel : ''),
-                isAvailableOnPortal: serviceType?.isAvailableOnPortal ?? false,
-                contractServiceDetails: ''
+                contractServiceDetails: '',
+                isAvailableOnPortal: serviceType?.isAvailableOnPortal ?? false
             };
         })
             .filter((serviceType) => serviceType.serviceTypeId > 0);

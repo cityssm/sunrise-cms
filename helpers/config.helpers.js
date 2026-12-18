@@ -13,6 +13,8 @@ export const keepAliveMillis = getConfigProperty('session.doKeepAlive')
     ? Math.max(getConfigProperty('session.maxAgeMillis') / 2, getConfigProperty('session.maxAgeMillis') - secondsToMillis(10))
     : 0;
 const configHelpers = {
-    getConfigProperty
+    getConfigProperty,
+    isAuditLoggingEnabled,
+    keepAliveMillis
 };
 export default configHelpers;

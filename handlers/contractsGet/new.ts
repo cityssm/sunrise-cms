@@ -4,7 +4,12 @@ import type { DatabaseSync } from 'node:sqlite'
 import { debuglog } from 'node:util'
 
 import { millisecondsInOneDay } from '@cityssm/to-millis'
-import { dateToInteger, dateToString } from '@cityssm/utils-datetime'
+import {
+  type DateString,
+  type TimeString,
+  dateToInteger,
+  dateToString
+} from '@cityssm/utils-datetime'
 import type { Request, Response } from 'express'
 import type { OrderFormData } from 'sunrise-cms-shared'
 
@@ -173,29 +178,69 @@ function applySourceOrderFormToContract({
     return {}
   }
 
-  const orderFormData = sourceOrderForm.orderFormData as Record<string, any>
+  const orderFormData = sourceOrderForm.orderFormData as Partial<
+    Record<string, boolean | number | string>
+  >
 
   const funeralHomeIdValue = orderFormData.funeralHomeId
   const cemeteryIdValue = orderFormData.cemeteryId
   const committalTypeIdValue = orderFormData.committalTypeId
+
   const orderFormBurialSiteName =
     typeof orderFormData.burialSiteName === 'string'
       ? orderFormData.burialSiteName.trim()
       : ''
+
   const orderFormCemeteryName =
     typeof orderFormData.cemeteryIdText === 'string'
       ? orderFormData.cemeteryIdText.trim()
       : ''
 
-  contract.purchaserName = orderFormData.purchaserName ?? contract.purchaserName
-  contract.purchaserAddress1 = orderFormData.purchaserAddress1 ?? ''
-  contract.purchaserAddress2 = orderFormData.purchaserAddress2 ?? ''
-  contract.purchaserCity = orderFormData.purchaserCity ?? ''
-  contract.purchaserPostalCode = orderFormData.purchaserPostalCode ?? ''
-  contract.purchaserProvince = orderFormData.purchaserProvince ?? ''
-  contract.purchaserEmail = orderFormData.purchaserEmail ?? ''
-  contract.purchaserPhoneNumber = orderFormData.purchaserPhoneNumber ?? ''
-  contract.purchaserRelationship = orderFormData.purchaserRelationship ?? ''
+  contract.purchaserName =
+    typeof orderFormData.purchaserName === 'string' &&
+    orderFormData.purchaserName !== ''
+      ? orderFormData.purchaserName
+      : contract.purchaserName
+
+  contract.purchaserAddress1 =
+    typeof orderFormData.purchaserAddress1 === 'string'
+      ? orderFormData.purchaserAddress1
+      : ''
+
+  contract.purchaserAddress2 =
+    typeof orderFormData.purchaserAddress2 === 'string'
+      ? orderFormData.purchaserAddress2
+      : ''
+
+  contract.purchaserCity =
+    typeof orderFormData.purchaserCity === 'string'
+      ? orderFormData.purchaserCity
+      : ''
+
+  contract.purchaserPostalCode =
+    typeof orderFormData.purchaserPostalCode === 'string'
+      ? orderFormData.purchaserPostalCode
+      : ''
+
+  contract.purchaserProvince =
+    typeof orderFormData.purchaserProvince === 'string'
+      ? orderFormData.purchaserProvince
+      : ''
+
+  contract.purchaserEmail =
+    typeof orderFormData.purchaserEmail === 'string'
+      ? orderFormData.purchaserEmail
+      : ''
+
+  contract.purchaserPhoneNumber =
+    typeof orderFormData.purchaserPhoneNumber === 'string'
+      ? orderFormData.purchaserPhoneNumber
+      : ''
+
+  contract.purchaserRelationship =
+    typeof orderFormData.purchaserRelationship === 'string'
+      ? orderFormData.purchaserRelationship
+      : ''
 
   const isDeceasedSameAsPurchaser =
     orderFormData.deceasedSameAsPurchaser === true ||
@@ -205,49 +250,54 @@ function applySourceOrderFormToContract({
     typeof orderFormData.deceasedName === 'string'
       ? orderFormData.deceasedName
       : ''
+
   const orderFormDeceasedAddress1 =
     typeof orderFormData.deceasedAddress1 === 'string'
       ? orderFormData.deceasedAddress1
       : ''
+
   const orderFormDeceasedAddress2 =
     typeof orderFormData.deceasedAddress2 === 'string'
       ? orderFormData.deceasedAddress2
       : ''
+
   const orderFormDeceasedCity =
     typeof orderFormData.deceasedCity === 'string'
       ? orderFormData.deceasedCity
       : ''
+
   const orderFormDeceasedPostalCode =
     typeof orderFormData.deceasedPostalCode === 'string'
       ? orderFormData.deceasedPostalCode
       : ''
+
   const orderFormDeceasedProvince =
     typeof orderFormData.deceasedProvince === 'string'
       ? orderFormData.deceasedProvince
       : ''
 
   contract.deceasedName = isDeceasedSameAsPurchaser
-    ? (orderFormData.purchaserName ?? '')
+    ? (contract.purchaserName ?? '')
     : orderFormDeceasedName
 
   contract.deceasedAddress1 = isDeceasedSameAsPurchaser
-    ? (orderFormData.purchaserAddress1 ?? '')
+    ? (contract.purchaserAddress1 ?? '')
     : orderFormDeceasedAddress1
 
   contract.deceasedAddress2 = isDeceasedSameAsPurchaser
-    ? (orderFormData.purchaserAddress2 ?? '')
+    ? (contract.purchaserAddress2 ?? '')
     : orderFormDeceasedAddress2
 
   contract.deceasedCity = isDeceasedSameAsPurchaser
-    ? (orderFormData.purchaserCity ?? '')
+    ? (contract.purchaserCity ?? '')
     : orderFormDeceasedCity
 
   contract.deceasedPostalCode = isDeceasedSameAsPurchaser
-    ? (orderFormData.purchaserPostalCode ?? '')
+    ? (contract.purchaserPostalCode ?? '')
     : orderFormDeceasedPostalCode
 
   contract.deceasedProvince = isDeceasedSameAsPurchaser
-    ? (orderFormData.purchaserProvince ?? '')
+    ? (contract.purchaserProvince ?? '')
     : orderFormDeceasedProvince
 
   contract.contractTypeId =
@@ -257,7 +307,9 @@ function applySourceOrderFormToContract({
       : Number(orderFormData.contractTypeId)
 
   contract.contractType =
-    orderFormData.contractTypeIdText ?? contract.contractType ?? ''
+    typeof orderFormData.contractTypeIdText === 'string'
+      ? orderFormData.contractTypeIdText
+      : (contract.contractType ?? '')
 
   contract.funeralHomeId =
     funeralHomeIdValue === undefined || funeralHomeIdValue === ''
@@ -277,18 +329,22 @@ function applySourceOrderFormToContract({
     typeof orderFormData.funeralHomeAddress1 === 'string'
       ? orderFormData.funeralHomeAddress1
       : (contract.funeralHomeAddress1 ?? '')
+
   contract.funeralHomeAddress2 =
     typeof orderFormData.funeralHomeAddress2 === 'string'
       ? orderFormData.funeralHomeAddress2
       : (contract.funeralHomeAddress2 ?? '')
+
   contract.funeralHomeCity =
     typeof orderFormData.funeralHomeCity === 'string'
       ? orderFormData.funeralHomeCity
       : (contract.funeralHomeCity ?? '')
+
   contract.funeralHomePostalCode =
     typeof orderFormData.funeralHomePostalCode === 'string'
       ? orderFormData.funeralHomePostalCode
       : (contract.funeralHomePostalCode ?? '')
+
   contract.funeralHomeProvince =
     typeof orderFormData.funeralHomeProvince === 'string'
       ? orderFormData.funeralHomeProvince
@@ -304,62 +360,103 @@ function applySourceOrderFormToContract({
       ? undefined
       : Number(cemeteryIdValue)
 
-  contract.cemeteryName = orderFormData.cemeteryIdText ?? contract.cemeteryName
-  contract.funeralDateString = orderFormData.funeralDateString ?? ''
+  contract.cemeteryName =
+    (typeof orderFormData.cemeteryIdText === 'string' &&
+    orderFormData.cemeteryIdText !== ''
+      ? orderFormData.cemeteryIdText
+      : undefined) ?? contract.cemeteryName
+
+  contract.funeralDateString =
+    typeof orderFormData.funeralDateString === 'string'
+      ? (orderFormData.funeralDateString as DateString)
+      : ''
 
   const dateParts = getOrderFormDateParts(orderFormData as OrderFormData)
 
   contract.birthYear = dateParts.birthYear ?? ''
   contract.birthMonth = dateParts.birthMonth ?? ''
   contract.birthDay = dateParts.birthDay ?? ''
-  contract.birthPlace = orderFormData.birthPlace ?? ''
+
+  contract.birthPlace =
+    typeof orderFormData.birthPlace === 'string'
+      ? orderFormData.birthPlace
+      : (contract.birthPlace ?? '')
 
   contract.deathYear = dateParts.deathYear ?? ''
   contract.deathMonth = dateParts.deathMonth ?? ''
   contract.deathDay = dateParts.deathDay ?? ''
 
-  contract.deathAge = orderFormData.deathAge ?? ''
-  contract.deathAgePeriod = orderFormData.deathAgePeriod ?? ''
+  contract.deathAge =
+    typeof orderFormData.deathAge === 'string' ||
+    typeof orderFormData.deathAge === 'number'
+      ? orderFormData.deathAge
+      : (contract.deathAge ?? '')
 
-  contract.deathPlace = orderFormData.deathPlace ?? ''
+  contract.deathAgePeriod =
+    typeof orderFormData.deathAgePeriod === 'string'
+      ? orderFormData.deathAgePeriod
+      : (contract.deathAgePeriod ?? '')
+
+  contract.deathPlace =
+    typeof orderFormData.deathPlace === 'string'
+      ? orderFormData.deathPlace
+      : (contract.deathPlace ?? '')
+
   contract.intermentDepthId =
     orderFormData.intermentDepthId === undefined ||
     orderFormData.intermentDepthId === ''
       ? undefined
       : Number(orderFormData.intermentDepthId)
+
   contract.intermentDepth =
-    orderFormData.intermentDepthIdText ?? contract.intermentDepth ?? ''
+    typeof orderFormData.intermentDepthIdText === 'string'
+      ? orderFormData.intermentDepthIdText
+      : (contract.intermentDepth ?? '')
+
   contract.intermentContainerTypeId =
     orderFormData.intermentContainerTypeId === undefined ||
     orderFormData.intermentContainerTypeId === ''
       ? undefined
       : Number(orderFormData.intermentContainerTypeId)
+
   contract.intermentContainerType =
-    orderFormData.intermentContainerTypeIdText ??
-    contract.intermentContainerType ??
-    ''
+    typeof orderFormData.intermentContainerTypeIdText === 'string'
+      ? orderFormData.intermentContainerTypeIdText
+      : (contract.intermentContainerType ?? '')
 
   contract.funeralTimeString =
     orderFormData.funeralTimeString === undefined ||
     orderFormData.funeralTimeString === ''
       ? undefined
-      : orderFormData.funeralTimeString
+      : ((orderFormData.funeralTimeString as TimeString) ?? '')
 
-  contract.directionOfArrival = orderFormData.directionOfArrival ?? ''
+  contract.directionOfArrival =
+    typeof orderFormData.directionOfArrival === 'string'
+      ? orderFormData.directionOfArrival
+      : (contract.directionOfArrival ?? '')
+
   contract.directionOfArrivalDescription =
-    orderFormData.directionOfArrivalText ?? ''
+    typeof orderFormData.directionOfArrivalText === 'string'
+      ? orderFormData.directionOfArrivalText
+      : (contract.directionOfArrivalDescription ?? '')
+
   contract.committalTypeId =
     committalTypeIdValue === undefined || committalTypeIdValue === ''
       ? undefined
       : Number(committalTypeIdValue)
+
   contract.committalType =
     (typeof orderFormData.committalTypeIdText === 'string'
       ? orderFormData.committalTypeIdText
       : undefined) ??
     contract.committalType ??
     ''
+
   contract.contractStartDateString =
-    orderFormData.funeralDateString ?? contract.contractStartDateString
+    typeof orderFormData.funeralDateString === 'string'
+      ? ((orderFormData.funeralDateString as DateString) ?? '')
+      : (contract.contractStartDateString ?? '')
+
   contract.contractEndDateString = ''
 
   if (
@@ -413,8 +510,8 @@ function applySourceOrderFormToContract({
     matchingBurialSite === undefined &&
     (orderFormCemeteryName !== '' || orderFormBurialSiteName !== '')
       ? {
-          cemetery: orderFormCemeteryName,
-          burialSite: orderFormBurialSiteName
+          burialSite: orderFormBurialSiteName,
+          cemetery: orderFormCemeteryName
         }
       : undefined
 
@@ -430,11 +527,13 @@ function applySourceOrderFormToContract({
 
         return {
           serviceTypeId,
+
           serviceType:
             serviceType?.serviceType ??
             (typeof serviceTypeLabel === 'string' ? serviceTypeLabel : ''),
-          isAvailableOnPortal: serviceType?.isAvailableOnPortal ?? false,
-          contractServiceDetails: ''
+
+          contractServiceDetails: '',
+          isAvailableOnPortal: serviceType?.isAvailableOnPortal ?? false
         }
       })
       .filter((serviceType) => serviceType.serviceTypeId > 0)
@@ -448,6 +547,7 @@ function applySourceOrderFormToContract({
     contract.contractComments = [
       {
         contractCommentId: 0,
+
         comment: orderFormData.comment.trim(),
         commentDate: dateToInteger(new Date()),
         commentDateString: dateToString(new Date()),
@@ -523,7 +623,9 @@ export default async function handler(
         : applySourceOrderFormToContract({
             contract,
             sourceOrderForm,
+
             queryBurialSiteId: request.query.burialSiteId as string,
+
             database
           })
 

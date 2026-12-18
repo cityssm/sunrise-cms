@@ -149,18 +149,3 @@ export function updateWorkOrdersPostHandler(
 
   response.status(forbiddenStatus).json(forbiddenJson)
 }
-
-const handlers = {
-  adminGetHandler,
-  adminPostHandler,
-  apiGetHandler,
-  updateCemeteriesGetHandler,
-  updateCemeteriesPostHandler,
-  updateContractsGetHandler,
-  updateContractsPostHandler,
-  updateContractTransactionsPostHandler,
-  updateWorkOrdersGetHandler,
-  updateWorkOrdersPostHandler
-}
-
-export default handlers
