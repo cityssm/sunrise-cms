@@ -30,9 +30,9 @@
       <tbody id="burialSite--contractsTbody">
         <% for (const contract of contracts) { %>
         <tr>
-          <td class="<%= contract.funeralDateString === todayDateString ? 'has-background-warning-light' : '' %>">
-            <%= contract.funeralDateString %>
-            <span class="is-nowrap"><%= contract.funeralTime === null || contract.funeralTime === 0 ? '' : contract.funeralTimePeriodString %></span>
+          <td class="<%= contract.funeralDateString === todayDateString ? 'has-background-success-light' : '' %>">
+            <%= contract.funeralDateString %><br />
+            <span class="is-size-7 is-nowrap"><%= contract.funeralTime === null || contract.funeralTime === 0 ? '' : contract.funeralTimePeriodString %></span>
           </td>
           <td>
             <a class="has-text-weight-bold"

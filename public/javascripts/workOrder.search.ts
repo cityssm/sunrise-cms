@@ -168,6 +168,11 @@ declare const exports: {
         `
       )
 
+      const milestoneTagClass =
+        (workOrder.workOrderMilestoneOverdueCount ?? 0) > 0
+          ? 'is-warning is-light'
+          : ''
+
       resultsRowElement.insertAdjacentHTML(
         'beforeend',
         /* html */ `
@@ -187,7 +192,7 @@ declare const exports: {
                   ? ''
                   : /* html */ `
                     <div class="column is-narrow pb-0">
-                      <span class="tag" title="Progress">
+                      <span class="tag ${milestoneTagClass}" title="Progress">
                         ${cityssm.escapeHTML(
                           (
                             workOrder.workOrderMilestoneCompletionCount ?? 0

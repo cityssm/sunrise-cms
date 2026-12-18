@@ -291,6 +291,7 @@
   "contracts.processed": "Processed",
   "contracts.processedStatus": "Processed Status",
   "contracts.notProcessed": "Not Processed",
+  "contracts.purchaser": "Purchaser",
   "contracts.purchaserName": "Purchaser Name",
   "contracts.createNewContract": "Create a New Contract",
   "contracts.createNewContractFromOrderForm": "Create a New Contract from an Order Form",

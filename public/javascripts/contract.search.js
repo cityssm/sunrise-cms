@@ -122,7 +122,12 @@
         </td>
       `);
         let contractDateHtml;
+        let cellClass = '';
         if (contract.funeralDate !== null) {
+            const currentDateString = cityssm.dateToString(new Date());
+            if (contract.funeralDateString === currentDateString) {
+                cellClass = 'has-background-success-light';
+            }
             contractDateHtml = `<ul class="fa-ul ml-5">
           <li title="Service Date">
             <span class="fa-li"><i class="fa-solid fa-place-of-worship"></i></span>
@@ -150,7 +155,7 @@
         </ul>`;
         }
         contractRowElement.insertAdjacentHTML('beforeend', `
-        <td class="is-nowrap">
+        <td class="is-nowrap ${cellClass}">
           ${contractDateHtml}
         </td>
       `);

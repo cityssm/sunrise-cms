@@ -65,8 +65,18 @@
           <td>
             <% if (workOrder.workOrderMilestones.length > 0) { %>
             <% for (const milestone of workOrder.workOrderMilestones) { %>
-            <% const isOverdue = milestone.workOrderMilestoneCompletionDate === null && milestone.workOrderMilestoneDate < currentDateNumber %>
-            <div class="columns is-1 mb-0 <%= (isOverdue ? 'has-background-warning-light' : '') %>">
+            <%
+              const isToday = milestone.workOrderMilestoneDate === currentDateNumber
+              const isOverdue = milestone.workOrderMilestoneCompletionDate === null && milestone.workOrderMilestoneDate < currentDateNumber
+
+              let rowClass = ''
+              if (isOverdue) {
+                rowClass = 'has-background-warning-light'
+              } else if (isToday) {
+                rowClass = 'has-background-success-light'
+              }
+            %>
+            <div class="columns is-1 mb-0 <%= rowClass %>">
               <div class="column is-narrow">
                 <% if (milestone.workOrderMilestoneCompletionDate) { %>
                 <span class="icon has-text-success">

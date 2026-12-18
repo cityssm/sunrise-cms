@@ -35,6 +35,22 @@ export default async function handler(
     }
   )
 
+  // Sort work orders by related contract funeral date and time
+
+  result.workOrders.sort((a, b) => {
+    const aDate = (a.workOrderContracts?.[0]?.funeralDate ?? '').toString()
+    const bDate = (b.workOrderContracts?.[0]?.funeralDate ?? '').toString()
+
+    if (aDate === bDate) {
+      const aTime = (a.workOrderContracts?.[0]?.funeralTime ?? '').toString()
+      const bTime = (b.workOrderContracts?.[0]?.funeralTime ?? '').toString()
+
+      return aTime.localeCompare(bTime)
+    }
+
+    return aDate.localeCompare(bDate)
+  })
+
   const summaryResult = await getWorkOrders(
     {
       cemeteryId: request.body.cemeteryId
@@ -63,6 +79,7 @@ export default async function handler(
       const count =
         incompleteMilestoneCounts.get(milestone.workOrderMilestoneDateString) ??
         0
+
       incompleteMilestoneCounts.set(
         milestone.workOrderMilestoneDateString,
         count + 1

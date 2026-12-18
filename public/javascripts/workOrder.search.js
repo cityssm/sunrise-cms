@@ -100,6 +100,9 @@
             </span>
           </td>
         `);
+            const milestoneTagClass = (workOrder.workOrderMilestoneOverdueCount ?? 0) > 0
+                ? 'is-warning is-light'
+                : '';
             resultsRowElement.insertAdjacentHTML('beforeend', `
           <td>
             <div class="columns is-mobile is-vcentered mb-0">
@@ -114,7 +117,7 @@
                 ? ''
                 : `
                     <div class="column is-narrow pb-0">
-                      <span class="tag" title="Progress">
+                      <span class="tag ${milestoneTagClass}" title="Progress">
                         ${cityssm.escapeHTML((workOrder.workOrderMilestoneCompletionCount ?? 0).toString())}
                         /
                         ${cityssm.escapeHTML((workOrder.workOrderMilestoneCount ?? 0).toString())}

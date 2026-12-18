@@ -43,9 +43,12 @@
               <% for (const contract of (workOrder.workOrderContracts ?? [])) { %>
               <li class="mb-2">
                 <span class="fa-li"><i class="fa-solid fa-file-contract" aria-label="Contract"></i></span>
-                <a href="<%= urlPrefix %>/contracts/<%= contract.contractId %>">
+                <a class="has-text-weight-bold" href="<%= urlPrefix %>/contracts/<%= contract.contractId %>">
                   #<%= contract.contractNumber %>
-                </a>
+                </a><br />
+                <% if (contract.burialSiteName) { %>
+                <div class="is-size-7"><%= contract.burialSiteName %></div>
+                <% } %>
                 <% if ((contract.contractInterments ?? []).length > 0) { %>
                 <ul>
                   <% for (const interment of (contract.contractInterments ?? [])) { %>
@@ -65,8 +68,18 @@
           <td>
             <% if (workOrder.workOrderMilestones.length > 0) { %>
             <% for (const milestone of workOrder.workOrderMilestones) { %>
-            <% const isOverdue = milestone.workOrderMilestoneCompletionDate === null && milestone.workOrderMilestoneDate < currentDateNumber %>
-            <div class="columns is-1 mb-0 <%= (isOverdue ? 'has-background-warning-light' : '') %>">
+            <%
+              const isToday = milestone.workOrderMilestoneDate === currentDateNumber
+              const isOverdue = milestone.workOrderMilestoneCompletionDate === null && milestone.workOrderMilestoneDate < currentDateNumber
+
+              let rowClass = ''
+              if (isOverdue) {
+                rowClass = 'has-background-warning-light'
+              } else if (isToday) {
+                rowClass = 'has-background-success-light'
+              }
+            %>
+            <div class="columns is-1 mb-0 <%= rowClass %>">
               <div class="column is-narrow">
                 <% if (milestone.workOrderMilestoneCompletionDate) { %>
                 <span class="icon has-text-success">
