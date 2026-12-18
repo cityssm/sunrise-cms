@@ -131,6 +131,7 @@ declare const exports: {
           contractComment.commentDateString <= currentDateString
             ? currentDateString
             : contractComment.commentDateString
+
         ;(
           modalElement.querySelector(
             '#contractCommentEdit--commentTimeString'

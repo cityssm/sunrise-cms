@@ -56,11 +56,11 @@ await describe('database/workOrders', async () => {
         assert.ok(true, 'getWorkOrderComments() executed without error');
     });
     await it('can execute getWorkOrderMilestones()', async () => {
-        await getWorkOrderMilestones({ workOrderId: 1 }, { orderBy: 'date' }, database);
+        getWorkOrderMilestones({ workOrderId: 1 }, { orderBy: 'date' }, database);
         assert.ok(true, 'getWorkOrderMilestones() executed without error');
     });
     await it('batches included work order details for milestones', async () => {
-        const milestones = await getWorkOrderMilestones({}, { includeWorkOrders: true, orderBy: 'date' }, database);
+        const milestones = getWorkOrderMilestones({}, { includeWorkOrders: true, orderBy: 'date' }, database);
         for (const milestone of milestones) {
             assert.ok(Array.isArray(milestone.workOrderBurialSites));
             assert.ok(Array.isArray(milestone.workOrderContracts));

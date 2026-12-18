@@ -234,7 +234,7 @@ declare const exports: {
             <th>${cityssm.escapeHTML(i18next.t('note'))}</th>
             ${
               canUpdateTransactions
-                ? /* html */ `<th class="is-narrow is-hidden-print"></th>`
+                ? /* html */ '<th class="is-narrow is-hidden-print"></th>'
                 : ''
             }
           </tr>

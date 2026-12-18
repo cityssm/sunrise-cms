@@ -1,3 +1,5 @@
+/* eslint-disable max-lines */
+/* eslint-disable node-test/no-constant-assertion */
 /* eslint-disable node-test/no-async-describe */
 
 import assert from 'node:assert'
@@ -62,6 +64,7 @@ await describe('database/workOrders', async () => {
       },
       database
     )
+
     assert.ok(true, 'getWorkOrder() executed without error')
   })
 
@@ -71,20 +74,22 @@ await describe('database/workOrders', async () => {
   })
 
   await it('can execute getWorkOrderMilestones()', async () => {
-    await getWorkOrderMilestones(
+    getWorkOrderMilestones(
       { workOrderId: 1 },
       { orderBy: 'date' },
       database
     )
+
     assert.ok(true, 'getWorkOrderMilestones() executed without error')
   })
 
   await it('batches included work order details for milestones', async () => {
-    const milestones = await getWorkOrderMilestones(
+    const milestones = getWorkOrderMilestones(
       {},
       { includeWorkOrders: true, orderBy: 'date' },
       database
     )
+
     for (const milestone of milestones) {
       assert.ok(Array.isArray(milestone.workOrderBurialSites))
       assert.ok(Array.isArray(milestone.workOrderContracts))
@@ -104,6 +109,7 @@ await describe('database/workOrders', async () => {
       await getWorkOrders({}, options, database)
       assert.ok(true, 'getWorkOrders() executed without filters')
     })
+
     await it('batches burial sites and contracts for included work orders', async () => {
       const result = await getWorkOrders(
         {},
@@ -113,6 +119,7 @@ await describe('database/workOrders', async () => {
         },
         database
       )
+
       for (const workOrder of result.workOrders) {
         assert.ok(Array.isArray(workOrder.workOrderBurialSites))
         assert.ok(Array.isArray(workOrder.workOrderContracts))
@@ -158,6 +165,7 @@ await describe('database/workOrders', async () => {
         options,
         database
       )
+
       assert.ok(
         true,
         'getWorkOrders() executed with workOrderMilestoneDateString filter'
@@ -193,6 +201,7 @@ await describe('database/workOrders', async () => {
       const funeralHomes = getFuneralHomesWithCounts(database)
       assert.ok(Array.isArray(funeralHomes), 'Expected funeral homes list')
       const firstFuneralHome = funeralHomes[0]
+
       if (firstFuneralHome !== undefined) {
         assert.strictEqual(
           typeof firstFuneralHome.openWorkOrderCount,

@@ -124,7 +124,7 @@
             <th>${cityssm.escapeHTML(i18next.t('contract'))}</th>
             <th>${cityssm.escapeHTML(i18next.t('note'))}</th>
             ${canUpdateTransactions
-            ? `<th class="is-narrow is-hidden-print"></th>`
+            ? '<th class="is-narrow is-hidden-print"></th>'
             : ''}
           </tr>
         </thead>
