@@ -21,3 +21,9 @@ export function getTransactionTotal(contract) {
     }
     return transactionTotal;
 }
+const defaultExports = {
+    getFeesByFeeCategory,
+    getFieldValueByContractTypeField,
+    getTransactionTotal
+};
+export default defaultExports;

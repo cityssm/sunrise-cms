@@ -43,3 +43,11 @@ export function getTransactionTotal(contract: Contract): number {
 
   return transactionTotal
 }
+
+const defaultExports = {
+  getFeesByFeeCategory,
+  getFieldValueByContractTypeField,
+  getTransactionTotal
+}
+
+export default defaultExports
