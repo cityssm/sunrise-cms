@@ -216,7 +216,7 @@ await describe('database/workOrders', async () => {
         });
         await it('adds a work order comment', () => {
             workOrderCommentId = addWorkOrderComment({
-                workOrderId: workOrderId.toString(),
+                workOrderId: String(workOrderId),
                 comment: 'Test comment'
             }, testUser);
             assert.notStrictEqual(workOrderCommentId, 0, 'Expected a valid workOrderCommentId to be returned');
@@ -270,7 +270,7 @@ await describe('database/workOrders', async () => {
         });
         await it('updates the work order', () => {
             const success = updateWorkOrder({
-                workOrderId: workOrderId.toString(),
+                workOrderId: String(workOrderId),
                 workOrderNumber: '2024-999',
                 workOrderTypeId: '1',
                 workOrderStatusId: '1',
@@ -324,7 +324,7 @@ await describe('database/workOrders', async () => {
             assert.ok(result.workOrders.some((workOrder) => workOrder.workOrderId === workOrderId));
         });
         await it('includes related contract details for the workday report', async () => {
-            const result = await getWorkOrders({ contractId: contractId.toString() }, {
+            const result = await getWorkOrders({ contractId: String(contractId) }, {
                 limit: -1,
                 offset: 0,
                 includeBurialSites: true
@@ -343,7 +343,7 @@ await describe('database/workOrders', async () => {
             assert.strictEqual(contract?.committalType, null);
         });
         await it('includes arrival descriptions for work order contract views', async () => {
-            const result = await getContracts({ workOrderId: workOrderId.toString() }, {
+            const result = await getContracts({ workOrderId: String(workOrderId) }, {
                 limit: -1,
                 offset: 0,
                 includeFees: false,

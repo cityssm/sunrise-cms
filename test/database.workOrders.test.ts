@@ -352,7 +352,7 @@ await describe('database/workOrders', async () => {
     await it('adds a work order comment', () => {
       workOrderCommentId = addWorkOrderComment(
         {
-          workOrderId: workOrderId.toString(),
+          workOrderId: String(workOrderId),
           comment: 'Test comment'
         },
         testUser
@@ -445,7 +445,7 @@ await describe('database/workOrders', async () => {
     await it('updates the work order', () => {
       const success = updateWorkOrder(
         {
-          workOrderId: workOrderId.toString(),
+          workOrderId: String(workOrderId),
           workOrderNumber: '2024-999',
           workOrderTypeId: '1',
           workOrderStatusId: '1',
@@ -536,7 +536,7 @@ await describe('database/workOrders', async () => {
 
     await it('includes related contract details for the workday report', async () => {
       const result = await getWorkOrders(
-        { contractId: contractId.toString() },
+        { contractId: String(contractId) },
         {
           limit: -1,
           offset: 0,
@@ -565,7 +565,7 @@ await describe('database/workOrders', async () => {
 
     await it('includes arrival descriptions for work order contract views', async () => {
       const result = await getContracts(
-        { workOrderId: workOrderId.toString() },
+        { workOrderId: String(workOrderId) },
         {
           limit: -1,
           offset: 0,
