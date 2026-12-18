@@ -246,7 +246,7 @@ function createCalendarEventFormMilestone(request, calendar, milestone) {
         });
     }
 }
-export default async function handler(request, response) {
+export default function handler(request, response) {
     const workOrderMilestoneFilters = {
         workOrderMilestoneTypeIds: request.query
             .workOrderMilestoneTypeIds,

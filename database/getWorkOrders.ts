@@ -208,22 +208,20 @@ async function addInclusions(
   }
 
   if (options.includeMilestones ?? false) {
-    await Promise.all(
-      workOrders.map(async (workOrder) => {
-        workOrder.workOrderMilestones =
-          workOrder.workOrderMilestoneCount === 0
-            ? []
-            : getWorkOrderMilestones(
-                {
-                  workOrderId: workOrder.workOrderId
-                },
-                {
-                  orderBy: 'date'
-                },
-                database
-              )
-      })
-    )
+    for (const workOrder of workOrders) {
+      workOrder.workOrderMilestones =
+        workOrder.workOrderMilestoneCount === 0
+          ? []
+          : getWorkOrderMilestones(
+              {
+                workOrderId: workOrder.workOrderId
+              },
+              {
+                orderBy: 'date'
+              },
+              database
+            )
+    }
   }
 
   // eslint-disable-next-line unicorn/prefer-early-return

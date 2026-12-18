@@ -389,10 +389,7 @@ function createCalendarEventFormMilestone(
   }
 }
 
-export default async function handler(
-  request: Request,
-  response: Response
-): Promise<void> {
+export default function handler(request: Request, response: Response): void {
   /*
    * Get work order milestones
    */

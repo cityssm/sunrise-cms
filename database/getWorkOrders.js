@@ -123,7 +123,7 @@ async function addInclusions(workOrders, options, database) {
         }
     }
     if (options.includeMilestones ?? false) {
-        await Promise.all(workOrders.map(async (workOrder) => {
+        for (const workOrder of workOrders) {
             workOrder.workOrderMilestones =
                 workOrder.workOrderMilestoneCount === 0
                     ? []
@@ -132,7 +132,7 @@ async function addInclusions(workOrders, options, database) {
                     }, {
                         orderBy: 'date'
                     }, database);
-        }));
+        }
     }
     if (options.includeBurialSites ?? false) {
         const placeholders = workOrderIds.map(() => '?').join(', ');
