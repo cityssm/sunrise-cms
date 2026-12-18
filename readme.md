@@ -16,7 +16,7 @@
 
 ![Burial Site View](docs/images/burialSite-view.png)
 
-[**User Documentation (In the Works)**](docs/README.md)
+[**User Documentation (In the Works)**](docs/readme.md)
   
 ## Why Sunrise CMS?
 
