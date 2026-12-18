@@ -6,7 +6,7 @@
 
 ![Update Cemetery View](images/cemetery-update.png)
 
-Cemeteries are groupings of [burial sites](burialSites.md).
+Cemeteries are groupings of [burial sites](burial-sites.md).
 
 ## Key Cemetery Fields
 

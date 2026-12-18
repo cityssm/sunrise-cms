@@ -27,5 +27,5 @@ When in doubt, create a new value instead of changing an existing one.
 
 ## Related
 
-- [Burial Site Type Management](burialSiteTypeManagement.md)
-- [Contract Type Management](contractTypeManagement.md)
+- [Burial Site Type Management](burial-site-type-management.md)
+- [Contract Type Management](contract-type-management.md)

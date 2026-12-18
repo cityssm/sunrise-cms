@@ -33,5 +33,5 @@ not be offered for selection.
 
 ## Related
 
-- [Contract Type Management](contractTypeManagement.md)
-- [Burial Site Type Management](burialSiteTypeManagement.md)
+- [Contract Type Management](contract-type-management.md)
+- [Burial Site Type Management](burial-site-type-management.md)

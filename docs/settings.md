@@ -9,7 +9,7 @@
 Some of the settings that are more commonly maintained by application power users
 can be set in the Sunrise CMS interface. Settings updated here take effect immediately.
 
-💡 Settings that change less frequently are found in the [`config.js` file](configJs.md).
+💡 Settings that change less frequently are found in the [`config.js` file](config-js.md).
 
 ## Using the Settings Page
 

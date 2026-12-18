@@ -5,7 +5,7 @@
 # Work Orders
 
 Work Orders can be used to direct cemetery activities such as
-preparing and maintaining [burial sites](burialSites.md),
+preparing and maintaining [burial sites](burial-sites.md),
 and performing cremations and interments.
 
 ## Work Order Update
@@ -57,5 +57,5 @@ Each date can be clicked on to open the corresponding day's [Workday Report](#wo
 
 ## Related
 
-[Config Table Management](configTableManagement.md)<br />
+[Config Table Management](config-table-management.md)<br />
 Update Work Order Types and Work Order Milestone Types.

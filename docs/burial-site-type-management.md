@@ -37,6 +37,6 @@ reordered or removed from the burial site type.
 
 ## Related
 
-- [Burial Sites](burialSites.md)
+- [Burial Sites](burial-sites.md)
 - [Cemeteries](cemeteries.md)
-- [Config Table Management](configTableManagement.md)
+- [Config Table Management](config-table-management.md)

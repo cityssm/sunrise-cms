@@ -35,5 +35,5 @@ application.
 
 ## Related
 
-- [Fee Management](feeManagement.md)
+- [Fee Management](fee-management.md)
 - [Contracts](contracts.md)

@@ -6,7 +6,7 @@
 
 ![Contract Update View](images/contract-update.png)
 
-Contracts track preneed [burial site](burialSites.md) reservations,
+Contracts track preneed [burial site](burial-sites.md) reservations,
 and at-need burial site interments.
 
 ## Key Contract Fields
@@ -20,4 +20,4 @@ as the deceased is interred in the burial site.
 
 ## Related
 
-- [Contract Type Management](contractTypeManagement.md)
+- [Contract Type Management](contract-type-management.md)
