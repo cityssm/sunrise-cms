@@ -46,7 +46,7 @@ declare const exports: {
       '<option value="">(No Type)</option>',
       ...commentTypes.map(
         (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
-          commentType.commentTypeId.toString()
+          String(commentType.commentTypeId)
         )}">
             ${cityssm.escapeHTML(commentType.commentType)}
           </option>`
@@ -56,7 +56,7 @@ declare const exports: {
     selectElement.value =
       selectedCommentTypeId === null || selectedCommentTypeId === undefined
         ? ''
-        : selectedCommentTypeId.toString()
+        : String(selectedCommentTypeId)
   }
 
   function openEditContractComment(clickEvent: Event): void {
@@ -111,7 +111,7 @@ declare const exports: {
 
         modalElement
           .querySelector('#contractCommentEdit--contractCommentId')
-          ?.setAttribute('value', contractCommentId.toString())
+          ?.setAttribute('value', String(contractCommentId))
         ;(
           modalElement.querySelector(
             '#contractCommentEdit--comment'
@@ -236,8 +236,9 @@ declare const exports: {
 
     for (const contractComment of contractComments) {
       const tableRowElement = document.createElement('tr')
-      tableRowElement.dataset.contractCommentId =
-        contractComment.contractCommentId.toString()
+      tableRowElement.dataset.contractCommentId = String(
+        contractComment.contractCommentId
+      )
 
       tableRowElement.innerHTML = /* html */ `
         <td>${cityssm.escapeHTML(contractComment.recordCreate_username ?? '')}</td>

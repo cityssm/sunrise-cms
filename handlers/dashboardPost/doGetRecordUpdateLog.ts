@@ -8,7 +8,7 @@ import getRecordUpdateLog, {
 
 export type DoGetRecordUpdateLogResponse = { updateLog: RecordUpdateLog[] }
 
-const defaultRecordLimitString = defaultRecordLimit.toString()
+const defaultRecordLimitString = String(defaultRecordLimit)
 
 export default function handler(
   request: Request<

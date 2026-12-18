@@ -7,14 +7,14 @@
     function populateCommentTypeOptions(selectElement, selectedCommentTypeId) {
         selectElement.innerHTML = [
             '<option value="">(No Type)</option>',
-            ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+            ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(String(commentType.commentTypeId))}">
             ${cityssm.escapeHTML(commentType.commentType)}
           </option>`)
         ].join('');
         selectElement.value =
             selectedCommentTypeId === null || selectedCommentTypeId === undefined
                 ? ''
-                : selectedCommentTypeId.toString();
+                : String(selectedCommentTypeId);
     }
     function openEditContractComment(clickEvent) {
         const contractCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
@@ -49,7 +49,7 @@
                     ?.setAttribute('value', contractId);
                 modalElement
                     .querySelector('#contractCommentEdit--contractCommentId')
-                    ?.setAttribute('value', contractCommentId.toString());
+                    ?.setAttribute('value', String(contractCommentId));
                 modalElement.querySelector('#contractCommentEdit--comment').value = contractComment.comment;
                 const contractCommentDateStringElement = modalElement.querySelector('#contractCommentEdit--commentDateString');
                 contractCommentDateStringElement.value =
@@ -130,8 +130,7 @@
     `;
         for (const contractComment of contractComments) {
             const tableRowElement = document.createElement('tr');
-            tableRowElement.dataset.contractCommentId =
-                contractComment.contractCommentId.toString();
+            tableRowElement.dataset.contractCommentId = String(contractComment.contractCommentId);
             tableRowElement.innerHTML = `
         <td>${cityssm.escapeHTML(contractComment.recordCreate_username ?? '')}</td>
         <td>

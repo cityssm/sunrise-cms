@@ -18,7 +18,7 @@ export default function getNextWorkOrderNumber(
   const paddingLength = getConfigProperty(
     'settings.workOrders.workOrderNumberLength'
   )
-  const currentYearString = new Date().getFullYear().toString()
+  const currentYearString = String(new Date().getFullYear())
 
   database.function(
     'userFn_matchesWorkOrderNumberSyntax',
@@ -63,5 +63,5 @@ export default function getNextWorkOrderNumber(
 
   workOrderNumberIndex += 1
 
-  return `${currentYearString}-${workOrderNumberIndex.toString().padStart(paddingLength, '0')}`
+  return `${currentYearString}-${String(workOrderNumberIndex).padStart(paddingLength, '0')}`
 }

@@ -288,8 +288,8 @@ declare const exports: {
           const mappedCount = allBurialSites.length
           const totalCount = responseJson.totalBurialSites
 
-          statsMappedElement.textContent = mappedCount.toString()
-          statsTotalElement.textContent = totalCount.toString()
+          statsMappedElement.textContent = String(mappedCount)
+          statsTotalElement.textContent = String(totalCount)
 
           renderMap(
             responseJson.cemeteryLatitude,

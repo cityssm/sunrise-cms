@@ -26,7 +26,7 @@ export default async function handler(
 
   response.render('contracts/view', {
     headTitle: i18next.t('contracts.contractTitle', {
-      id: contract.contractId.toString(),
+      id: String(contract.contractId),
       lng: response.locals.lng
     }),
 

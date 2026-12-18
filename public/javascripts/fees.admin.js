@@ -16,7 +16,7 @@
     function renderFee(feeCategoryContainerElement, fee) {
         const panelBlockElement = document.createElement('div');
         panelBlockElement.className = 'panel-block is-block container--fee';
-        panelBlockElement.dataset.feeId = fee.feeId.toString();
+        panelBlockElement.dataset.feeId = String(fee.feeId);
         let tagsHtml = '';
         if (fee.isRequired) {
             tagsHtml += '<span class="tag is-warning">Required</span>';
@@ -79,7 +79,7 @@
             <div class="column has-text-centered">
               ${fee.taxPercentage === null
             ? `$${(fee.taxAmount ?? 0).toFixed(2)}`
-            : `${fee.taxPercentage.toString()}%`}<br />
+            : `${String(fee.taxPercentage)}%`}<br />
               <small>Tax</small>
             </div>
             <div class="column has-text-centered">
@@ -143,8 +143,7 @@
         for (const feeCategory of feeCategories) {
             const feeCategoryContainerElement = document.createElement('section');
             feeCategoryContainerElement.className = `panel ${feeCategoryContainerClassName}`;
-            feeCategoryContainerElement.dataset.feeCategoryId =
-                feeCategory.feeCategoryId.toString();
+            feeCategoryContainerElement.dataset.feeCategoryId = String(feeCategory.feeCategoryId);
             feeCategoryContainerElement.innerHTML = `
         <div class="panel-heading">
           <div class="columns is-vcentered">
@@ -264,7 +263,7 @@
         cityssm.openHtmlModal('adminFees-editFeeCategory', {
             onshow(modalElement) {
                 ;
-                modalElement.querySelector('#feeCategoryEdit--feeCategoryId').value = feeCategory.feeCategoryId.toString();
+                modalElement.querySelector('#feeCategoryEdit--feeCategoryId').value = String(feeCategory.feeCategoryId);
                 modalElement.querySelector('#feeCategoryEdit--feeCategory').value = feeCategory.feeCategory;
                 if (feeCategory.isGroupedFee) {
                     ;
@@ -360,7 +359,7 @@
                 const feeCategoryElement = modalElement.querySelector('#feeAdd--feeCategoryId');
                 for (const feeCategory of feeCategories) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = feeCategory.feeCategoryId.toString();
+                    optionElement.value = String(feeCategory.feeCategoryId);
                     optionElement.textContent = feeCategory.feeCategory;
                     if (feeCategory.feeCategoryId === feeCategoryId) {
                         optionElement.selected = true;
@@ -370,19 +369,19 @@
                 const contractTypeElement = modalElement.querySelector('#feeAdd--contractTypeId');
                 for (const contractType of contractTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = contractType.contractTypeId.toString();
+                    optionElement.value = String(contractType.contractTypeId);
                     optionElement.textContent = contractType.contractType;
                     contractTypeElement.append(optionElement);
                 }
                 const burialSiteTypeElement = modalElement.querySelector('#feeAdd--burialSiteTypeId');
                 for (const burialSiteType of burialSiteTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = burialSiteType.burialSiteTypeId.toString();
+                    optionElement.value = String(burialSiteType.burialSiteTypeId);
                     optionElement.textContent = burialSiteType.burialSiteType;
                     burialSiteTypeElement.append(optionElement);
                 }
                 ;
-                modalElement.querySelector('#feeAdd--taxPercentage').value = taxPercentageDefault.toString();
+                modalElement.querySelector('#feeAdd--taxPercentage').value = String(taxPercentageDefault);
                 sunrise.populateAliases(modalElement);
             },
             onshown(modalElement, closeModalFunction) {
@@ -463,7 +462,7 @@
         cityssm.openHtmlModal('adminFees-editFeeAmount', {
             onshow(modalElement) {
                 ;
-                modalElement.querySelector('#feeAmountEdit--feeId').value = fee.feeId.toString();
+                modalElement.querySelector('#feeAmountEdit--feeId').value = String(fee.feeId);
                 modalElement.querySelector('#feeAmountEdit--feeCategory').textContent = feeCategory.feeCategory;
                 modalElement.querySelector('#feeAmountEdit--feeName').textContent = fee.feeName;
                 modalElement.querySelector('#feeAmountEdit--feeAmount').value = fee.feeAmount?.toFixed(2) ?? '0';
@@ -569,11 +568,11 @@
         cityssm.openHtmlModal('adminFees-editFee', {
             onshow(modalElement) {
                 editModalElement = modalElement;
-                modalElement.querySelector('#feeEdit--feeId').value = fee.feeId.toString();
+                modalElement.querySelector('#feeEdit--feeId').value = String(fee.feeId);
                 const feeCategoryElement = modalElement.querySelector('#feeEdit--feeCategoryId');
                 for (const feeCategoryOption of feeCategories) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = feeCategoryOption.feeCategoryId.toString();
+                    optionElement.value = String(feeCategoryOption.feeCategoryId);
                     optionElement.textContent = feeCategoryOption.feeCategory;
                     if (feeCategoryOption.feeCategoryId === feeCategoryId) {
                         optionElement.selected = true;
@@ -587,7 +586,7 @@
                 const contractTypeElement = modalElement.querySelector('#feeEdit--contractTypeId');
                 for (const contractType of contractTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = contractType.contractTypeId.toString();
+                    optionElement.value = String(contractType.contractTypeId);
                     optionElement.textContent = contractType.contractType;
                     if (contractType.contractTypeId === fee.contractTypeId) {
                         optionElement.selected = true;
@@ -597,7 +596,7 @@
                 const burialSiteTypeElement = modalElement.querySelector('#feeEdit--burialSiteTypeId');
                 for (const burialSiteType of burialSiteTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = burialSiteType.burialSiteTypeId.toString();
+                    optionElement.value = String(burialSiteType.burialSiteTypeId);
                     optionElement.textContent = burialSiteType.burialSiteType;
                     if (burialSiteType.burialSiteTypeId === fee.burialSiteTypeId) {
                         optionElement.selected = true;

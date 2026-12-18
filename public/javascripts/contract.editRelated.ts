@@ -136,8 +136,7 @@ declare const exports: {
 
       const contractRowElement = document.createElement('tr')
 
-      contractRowElement.dataset.contractId =
-        relatedContract.contractId.toString()
+      contractRowElement.dataset.contractId = String(relatedContract.contractId)
 
       let contractDateHtml: string
 
@@ -293,7 +292,7 @@ declare const exports: {
 
               const anchorElement = document.createElement('a')
               anchorElement.className = 'panel-block is-block is-size-7'
-              anchorElement.dataset.contractId = contract.contractId.toString()
+              anchorElement.dataset.contractId = String(contract.contractId)
 
               const contractEndDateHtml = /* html */ `
                 <br />

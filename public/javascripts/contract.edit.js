@@ -170,8 +170,8 @@
                 contractFieldsContainerElement.replaceChildren();
                 let contractTypeFieldIds = '';
                 for (const contractTypeField of responseJSON.contractTypeFields) {
-                    contractTypeFieldIds += `,${contractTypeField.contractTypeFieldId.toString()}`;
-                    const fieldName = `contractFieldValue_${contractTypeField.contractTypeFieldId.toString()}`;
+                    contractTypeFieldIds += `,${contractTypeField.contractTypeFieldId}`;
+                    const fieldName = `contractFieldValue_${contractTypeField.contractTypeFieldId}`;
                     const fieldId = `contract--${fieldName}`;
                     const fieldElement = document.createElement('div');
                     fieldElement.className = 'field';
@@ -347,7 +347,7 @@
                   <div class="buttons">
                     <button
                       class="button is-primary is-small"
-                      data-burial-site-id="${cityssm.escapeHTML(burialSite.burialSiteId.toString())}"
+                      data-burial-site-id="${cityssm.escapeHTML(String(burialSite.burialSiteId))}"
                       data-burial-site-name="${cityssm.escapeHTML(burialSite.burialSiteName)}"
                       type="button"
                     >
@@ -451,7 +451,7 @@
                 const burialSiteTypeFilterElement = modalElement.querySelector('#burialSiteSelect--burialSiteTypeId');
                 for (const burialSiteType of burialSiteTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = burialSiteType.burialSiteTypeId.toString();
+                    optionElement.value = String(burialSiteType.burialSiteTypeId);
                     optionElement.textContent = burialSiteType.burialSiteType;
                     burialSiteTypeFilterElement.append(optionElement);
                 }
@@ -494,14 +494,14 @@
                 const burialSiteTypeSelectElement = modalElement.querySelector('#burialSiteCreate--burialSiteTypeId');
                 for (const burialSiteType of burialSiteTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = burialSiteType.burialSiteTypeId.toString();
+                    optionElement.value = String(burialSiteType.burialSiteTypeId);
                     optionElement.textContent = burialSiteType.burialSiteType;
                     burialSiteTypeSelectElement.append(optionElement);
                 }
                 const burialSiteStatusSelectElement = modalElement.querySelector('#burialSiteCreate--burialSiteStatusId');
                 for (const burialSiteStatus of burialSiteStatuses) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = burialSiteStatus.burialSiteStatusId.toString();
+                    optionElement.value = String(burialSiteStatus.burialSiteStatusId);
                     optionElement.textContent = burialSiteStatus.burialSiteStatus;
                     burialSiteStatusSelectElement.append(optionElement);
                 }
@@ -634,18 +634,18 @@
                     monthValue === currentMonth) {
                     maxDay = Math.min(maxDay, currentDay);
                 }
-                dayElement.max = maxDay.toString();
+                dayElement.max = String(maxDay);
                 if (dayElement.value !== '' && Number(dayElement.value) > maxDay) {
-                    dayElement.value = maxDay.toString();
+                    dayElement.value = String(maxDay);
                 }
             };
             const updateMaxMonth = () => {
                 const yearValue = Math.trunc(Number(yearElement.value));
                 if (shouldEnforcePast && yearValue === currentYear) {
-                    monthElement.max = currentMonth.toString();
+                    monthElement.max = String(currentMonth);
                     if (monthElement.value !== '' &&
                         Number(monthElement.value) > currentMonth) {
-                        monthElement.value = currentMonth.toString();
+                        monthElement.value = String(currentMonth);
                     }
                 }
                 else {
@@ -654,13 +654,13 @@
                 updateMaxDay();
             };
             if (shouldEnforcePast) {
-                yearElement.max = currentYear.toString();
+                yearElement.max = String(currentYear);
             }
             yearElement.addEventListener('change', () => {
                 if (shouldEnforcePast &&
                     yearElement.value !== '' &&
                     Number(yearElement.value) > currentYear) {
-                    yearElement.value = currentYear.toString();
+                    yearElement.value = String(currentYear);
                 }
                 updateMaxMonth();
             });
@@ -683,18 +683,18 @@
                 deathYearElement.min = '1';
             }
             else {
-                deathYearElement.min = birthYear.toString();
+                deathYearElement.min = String(birthYear);
                 if (deathYearElement.value !== '' && deathYear < birthYear) {
-                    deathYearElement.value = birthYear.toString();
+                    deathYearElement.value = String(birthYear);
                 }
             }
             const effectiveDeathYear = Math.trunc(Number(deathYearElement.value));
             if (birthYear !== 0 &&
                 birthMonth !== 0 &&
                 effectiveDeathYear === birthYear) {
-                deathMonthElement.min = birthMonth.toString();
+                deathMonthElement.min = String(birthMonth);
                 if (deathMonthElement.value !== '' && deathMonth < birthMonth) {
-                    deathMonthElement.value = birthMonth.toString();
+                    deathMonthElement.value = String(birthMonth);
                 }
             }
             else {
@@ -706,10 +706,10 @@
                 birthDay !== 0 &&
                 effectiveDeathYear === birthYear &&
                 effectiveDeathMonth === birthMonth) {
-                deathDayElement.min = birthDay.toString();
+                deathDayElement.min = String(birthDay);
                 if (deathDayElement.value !== '' &&
                     Math.trunc(Number(deathDayElement.value)) < birthDay) {
-                    deathDayElement.value = birthDay.toString();
+                    deathDayElement.value = String(birthDay);
                 }
             }
             else {
@@ -765,14 +765,14 @@
                 }
                 ageInYears = Math.floor(ageInDays / 365.25);
                 if (ageInYears === 0) {
-                    deathAgeElement.value = ageInDays.toString();
+                    deathAgeElement.value = String(ageInDays);
                     deathAgePeriodElement.value = 'Days';
                     setUnsavedChanges();
                     return;
                 }
             }
             if (ageInYears > 0) {
-                deathAgeElement.value = ageInYears.toString();
+                deathAgeElement.value = String(ageInYears);
                 deathAgePeriodElement.value = 'Years';
             }
             else {

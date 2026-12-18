@@ -34,7 +34,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--committalTypes').textContent = committalTypes.length.toString();
+                        document.querySelector('#tag--committalTypes').textContent = String(committalTypes.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -85,7 +85,7 @@
     }
     function renderCommittalTypes() {
         ;
-        document.querySelector('#tag--committalTypes').textContent = committalTypes.length.toString();
+        document.querySelector('#tag--committalTypes').textContent = String(committalTypes.length);
         if (committalTypes.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -101,13 +101,12 @@
         containerElement.replaceChildren();
         for (const committalType of committalTypes) {
             const tableRowElement = document.createElement('tr');
-            tableRowElement.dataset.committalTypeId =
-                committalType.committalTypeId.toString();
-            const formId = `form--committalType--${committalType.committalTypeId.toString()}`;
+            tableRowElement.dataset.committalTypeId = String(committalType.committalTypeId);
+            const formId = `form--committalType--${String(committalType.committalTypeId)}`;
             tableRowElement.innerHTML = `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
-            <input name="committalTypeId" type="hidden" value="${committalType.committalTypeId.toString()}" />
+            <input name="committalTypeId" type="hidden" value="${String(committalType.committalTypeId)}" />
             <div class="field has-addons">
               <div class="control is-expanded">
                 <input

@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-restricted-types */
-
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
@@ -245,9 +243,9 @@ declare const exports: {
           let burialSiteTypeFieldIds = ''
 
           for (const burialSiteTypeField of responseJSON.burialSiteTypeFields) {
-            burialSiteTypeFieldIds += `,${burialSiteTypeField.burialSiteTypeFieldId.toString()}`
+            burialSiteTypeFieldIds += `,${String(burialSiteTypeField.burialSiteTypeFieldId)}`
 
-            const fieldName = `fieldValue_${burialSiteTypeField.burialSiteTypeFieldId.toString()}`
+            const fieldName = `fieldValue_${String(burialSiteTypeField.burialSiteTypeFieldId)}`
 
             const fieldId = `burialSite--${fieldName}`
 
@@ -397,6 +395,7 @@ declare const exports: {
 
   function populateCommentTypeOptions(
     selectElement: HTMLSelectElement,
+    // eslint-disable-next-line unicorn/no-null
     selectedCommentTypeId?: number | null
   ): void {
     const optionsHtml = [
@@ -404,7 +403,7 @@ declare const exports: {
       ...commentTypes.map(
         (commentType) => /* html */ `
           <option value="${cityssm.escapeHTML(
-            commentType.commentTypeId.toString()
+            String(commentType.commentTypeId)
           )}">
             ${cityssm.escapeHTML(commentType.commentType)}
           </option>`
@@ -417,7 +416,7 @@ declare const exports: {
     selectElement.value =
       selectedCommentTypeId === null || selectedCommentTypeId === undefined
         ? ''
-        : selectedCommentTypeId.toString()
+        : String(selectedCommentTypeId)
   }
 
   function openEditBurialSiteComment(clickEvent: Event): void {
@@ -469,7 +468,7 @@ declare const exports: {
 
         modalElement
           .querySelector('#burialSiteCommentEdit--burialSiteCommentId')
-          ?.setAttribute('value', burialSiteCommentId.toString())
+          ?.setAttribute('value', String(burialSiteCommentId))
         ;(
           modalElement.querySelector(
             '#burialSiteCommentEdit--comment'

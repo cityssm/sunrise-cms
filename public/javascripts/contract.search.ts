@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/max-nested-calls */
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
 import type { DoSearchContractsResponse } from '../../handlers/contractsPost/doSearchContracts.js'
@@ -283,7 +284,7 @@ declare const exports: {
               : /* html */ `
                 <a
                   class="button is-small"
-                  href="${sunrise.urlPrefix}/print/${contract.printEJS}/?contractId=${contract.contractId.toString()}"
+                  href="${sunrise.urlPrefix}/print/${contract.printEJS}/?contractId=${contract.contractId}"
                   title="Print"
                   target="_blank"
                 >
@@ -350,7 +351,6 @@ declare const exports: {
     searchResultsContainerElement.insertAdjacentHTML(
       'beforeend',
       sunrise.getSearchResultsPagerHtml(
-        // eslint-disable-next-line unicorn/max-nested-calls
         Math.trunc(Number(limitElement.value)),
         responseJSON.offset,
         responseJSON.count
@@ -384,19 +384,21 @@ declare const exports: {
   }
 
   function previousAndGetContracts(): void {
-    offsetElement.value = Math.max(
-      Math.trunc(Number(offsetElement.value)) -
-        Math.trunc(Number(limitElement.value)),
-      0
-    ).toString()
+    offsetElement.value = String(
+      Math.max(
+        Math.trunc(Number(offsetElement.value)) -
+          Math.trunc(Number(limitElement.value)),
+        0
+      )
+    )
     getContracts()
   }
 
   function nextAndGetContracts(): void {
-    offsetElement.value = (
+    offsetElement.value = String(
       Math.trunc(Number(offsetElement.value)) +
-      Math.trunc(Number(limitElement.value))
-    ).toString()
+        Math.trunc(Number(limitElement.value))
+    )
     getContracts()
   }
 

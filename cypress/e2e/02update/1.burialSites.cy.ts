@@ -84,9 +84,10 @@ describe('Burial Sites - Update', () => {
         cy.get("input[name='burialSiteNameSegment3']")
           .clear()
           .type(
-            Math.floor(Date.now() / 1000)
-              .toString()
-              .slice(-burialSiteNameSegment3Length)
+            // eslint-disable-next-line unicorn/max-nested-calls
+            String(Math.floor(Date.now() / 1000)).slice(
+              -burialSiteNameSegment3Length
+            )
           )
 
         // Fill in capacities
@@ -96,7 +97,7 @@ describe('Burial Sites - Update', () => {
         ) {
           cy.get("input[name='bodyCapacity']")
             .clear()
-            .type(burialSiteData.bodyCapacity.toString())
+            .type(String(burialSiteData.bodyCapacity))
         }
 
         if (
@@ -105,7 +106,7 @@ describe('Burial Sites - Update', () => {
         ) {
           cy.get("input[name='crematedCapacity']")
             .clear()
-            .type(burialSiteData.crematedCapacity.toString())
+            .type(String(burialSiteData.crematedCapacity))
         }
 
         if (
@@ -114,7 +115,7 @@ describe('Burial Sites - Update', () => {
         ) {
           cy.get("input[name='burialSiteLatitude']")
             .clear()
-            .type(burialSiteData.burialSiteLatitude.toString())
+            .type(String(burialSiteData.burialSiteLatitude))
         }
 
         if (
@@ -123,7 +124,7 @@ describe('Burial Sites - Update', () => {
         ) {
           cy.get("input[name='burialSiteLongitude']")
             .clear()
-            .type(burialSiteData.burialSiteLongitude.toString())
+            .type(String(burialSiteData.burialSiteLongitude))
         }
       }
     )
@@ -159,7 +160,7 @@ describe('Burial Sites - Update', () => {
         ) {
           cy.get("input[name='bodyCapacity']").should(
             'have.value',
-            burialSiteData.bodyCapacity.toString()
+            String(burialSiteData.bodyCapacity)
           )
         }
 
@@ -169,7 +170,7 @@ describe('Burial Sites - Update', () => {
         ) {
           cy.get("input[name='crematedCapacity']").should(
             'have.value',
-            burialSiteData.crematedCapacity.toString()
+            String(burialSiteData.crematedCapacity)
           )
         }
 
@@ -179,7 +180,7 @@ describe('Burial Sites - Update', () => {
         ) {
           cy.get("input[name='burialSiteLatitude']").should(
             'have.value',
-            burialSiteData.burialSiteLatitude.toString()
+            String(burialSiteData.burialSiteLatitude)
           )
         }
 
@@ -189,7 +190,7 @@ describe('Burial Sites - Update', () => {
         ) {
           cy.get("input[name='burialSiteLongitude']").should(
             'have.value',
-            burialSiteData.burialSiteLongitude.toString()
+            String(burialSiteData.burialSiteLongitude)
           )
         }
       }

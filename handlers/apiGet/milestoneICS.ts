@@ -60,7 +60,7 @@ function buildEventSummary(milestone: WorkOrderMilestone): string {
   }
 
   if (intermentCount > 1) {
-    summary += ` plus ${(intermentCount - 1).toString()}`
+    summary += ` plus ${String(intermentCount - 1)}`
   }
 
   return summary
@@ -169,7 +169,7 @@ function buildEventDescriptionHTML_lots(
       descriptionHtml += /* html */ `
         <tr>
           <td>
-            <a href="${urlRoot}/burial-sites/${burialSite.burialSiteId.toString()}">
+            <a href="${urlRoot}/burial-sites/${String(burialSite.burialSiteId)}">
               ${escapeHtml(burialSite.burialSiteName)}
             </a>
           </td>
@@ -209,7 +209,7 @@ function buildEventDescriptionHTML_prints(
         descriptionHtml += /* html */ `
           <p>
             ${escapeHtml(printConfig.title)}<br />
-            ${urlRoot}/print/${printName}/?workOrderId=${milestone.workOrderId.toString()}
+            ${urlRoot}/print/${printName}/?workOrderId=${String(milestone.workOrderId)}
           </p>
         `
       }

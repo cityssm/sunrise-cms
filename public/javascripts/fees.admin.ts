@@ -72,7 +72,7 @@ declare const exports: {
     const panelBlockElement = document.createElement('div')
 
     panelBlockElement.className = 'panel-block is-block container--fee'
-    panelBlockElement.dataset.feeId = fee.feeId.toString()
+    panelBlockElement.dataset.feeId = String(fee.feeId)
 
     let tagsHtml = ''
 
@@ -143,7 +143,7 @@ declare const exports: {
               ${
                 fee.taxPercentage === null
                   ? `$${(fee.taxAmount ?? 0).toFixed(2)}`
-                  : `${fee.taxPercentage.toString()}%`
+                  : `${String(fee.taxPercentage)}%`
               }<br />
               <small>Tax</small>
             </div>
@@ -233,8 +233,9 @@ declare const exports: {
 
       feeCategoryContainerElement.className = `panel ${feeCategoryContainerClassName}`
 
-      feeCategoryContainerElement.dataset.feeCategoryId =
-        feeCategory.feeCategoryId.toString()
+      feeCategoryContainerElement.dataset.feeCategoryId = String(
+        feeCategory.feeCategoryId
+      )
 
       feeCategoryContainerElement.innerHTML = /* html */ `
         <div class="panel-heading">
@@ -419,7 +420,7 @@ declare const exports: {
           modalElement.querySelector(
             '#feeCategoryEdit--feeCategoryId'
           ) as HTMLInputElement
-        ).value = feeCategory.feeCategoryId.toString()
+        ).value = String(feeCategory.feeCategoryId)
         ;(
           modalElement.querySelector(
             '#feeCategoryEdit--feeCategory'
@@ -582,7 +583,7 @@ declare const exports: {
 
         for (const feeCategory of feeCategories) {
           const optionElement = document.createElement('option')
-          optionElement.value = feeCategory.feeCategoryId.toString()
+          optionElement.value = String(feeCategory.feeCategoryId)
           optionElement.textContent = feeCategory.feeCategory
 
           if (feeCategory.feeCategoryId === feeCategoryId) {
@@ -598,7 +599,7 @@ declare const exports: {
 
         for (const contractType of contractTypes) {
           const optionElement = document.createElement('option')
-          optionElement.value = contractType.contractTypeId.toString()
+          optionElement.value = String(contractType.contractTypeId)
           optionElement.textContent = contractType.contractType
           contractTypeElement.append(optionElement)
         }
@@ -609,7 +610,7 @@ declare const exports: {
 
         for (const burialSiteType of burialSiteTypes) {
           const optionElement = document.createElement('option')
-          optionElement.value = burialSiteType.burialSiteTypeId.toString()
+          optionElement.value = String(burialSiteType.burialSiteTypeId)
           optionElement.textContent = burialSiteType.burialSiteType
           burialSiteTypeElement.append(optionElement)
         }
@@ -618,7 +619,7 @@ declare const exports: {
           modalElement.querySelector(
             '#feeAdd--taxPercentage'
           ) as HTMLInputElement
-        ).value = taxPercentageDefault.toString()
+        ).value = String(taxPercentageDefault)
 
         sunrise.populateAliases(modalElement)
       },
@@ -755,7 +756,7 @@ declare const exports: {
           modalElement.querySelector(
             '#feeAmountEdit--feeId'
           ) as HTMLInputElement
-        ).value = fee.feeId.toString()
+        ).value = String(fee.feeId)
         ;(
           modalElement.querySelector(
             '#feeAmountEdit--feeCategory'
@@ -935,7 +936,7 @@ declare const exports: {
         editModalElement = modalElement
         ;(
           modalElement.querySelector('#feeEdit--feeId') as HTMLInputElement
-        ).value = fee.feeId.toString()
+        ).value = String(fee.feeId)
 
         const feeCategoryElement = modalElement.querySelector(
           '#feeEdit--feeCategoryId'
@@ -943,7 +944,7 @@ declare const exports: {
 
         for (const feeCategoryOption of feeCategories) {
           const optionElement = document.createElement('option')
-          optionElement.value = feeCategoryOption.feeCategoryId.toString()
+          optionElement.value = String(feeCategoryOption.feeCategoryId)
           optionElement.textContent = feeCategoryOption.feeCategory
 
           if (feeCategoryOption.feeCategoryId === feeCategoryId) {
@@ -971,7 +972,7 @@ declare const exports: {
 
         for (const contractType of contractTypes) {
           const optionElement = document.createElement('option')
-          optionElement.value = contractType.contractTypeId.toString()
+          optionElement.value = String(contractType.contractTypeId)
           optionElement.textContent = contractType.contractType
 
           if (contractType.contractTypeId === fee.contractTypeId) {
@@ -987,7 +988,7 @@ declare const exports: {
 
         for (const burialSiteType of burialSiteTypes) {
           const optionElement = document.createElement('option')
-          optionElement.value = burialSiteType.burialSiteTypeId.toString()
+          optionElement.value = String(burialSiteType.burialSiteTypeId)
           optionElement.textContent = burialSiteType.burialSiteType
 
           if (burialSiteType.burialSiteTypeId === fee.burialSiteTypeId) {

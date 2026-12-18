@@ -53,32 +53,30 @@ describe('Burial Sites - Update', () => {
             }
             cy.get("input[name='burialSiteNameSegment3']")
                 .clear()
-                .type(Math.floor(Date.now() / 1000)
-                .toString()
-                .slice(-burialSiteNameSegment3Length));
+                .type(String(Math.floor(Date.now() / 1000)).slice(-burialSiteNameSegment3Length));
             if (burialSiteData.bodyCapacity !== null &&
                 burialSiteData.bodyCapacity !== undefined) {
                 cy.get("input[name='bodyCapacity']")
                     .clear()
-                    .type(burialSiteData.bodyCapacity.toString());
+                    .type(String(burialSiteData.bodyCapacity));
             }
             if (burialSiteData.crematedCapacity !== null &&
                 burialSiteData.crematedCapacity !== undefined) {
                 cy.get("input[name='crematedCapacity']")
                     .clear()
-                    .type(burialSiteData.crematedCapacity.toString());
+                    .type(String(burialSiteData.crematedCapacity));
             }
             if (burialSiteData.burialSiteLatitude !== null &&
                 burialSiteData.burialSiteLatitude !== undefined) {
                 cy.get("input[name='burialSiteLatitude']")
                     .clear()
-                    .type(burialSiteData.burialSiteLatitude.toString());
+                    .type(String(burialSiteData.burialSiteLatitude));
             }
             if (burialSiteData.burialSiteLongitude !== null &&
                 burialSiteData.burialSiteLongitude !== undefined) {
                 cy.get("input[name='burialSiteLongitude']")
                     .clear()
-                    .type(burialSiteData.burialSiteLongitude.toString());
+                    .type(String(burialSiteData.burialSiteLongitude));
             }
         });
         cy.log('Submit the form');
@@ -95,19 +93,19 @@ describe('Burial Sites - Update', () => {
             }
             if (burialSiteData.bodyCapacity !== null &&
                 burialSiteData.bodyCapacity !== undefined) {
-                cy.get("input[name='bodyCapacity']").should('have.value', burialSiteData.bodyCapacity.toString());
+                cy.get("input[name='bodyCapacity']").should('have.value', String(burialSiteData.bodyCapacity));
             }
             if (burialSiteData.crematedCapacity !== null &&
                 burialSiteData.crematedCapacity !== undefined) {
-                cy.get("input[name='crematedCapacity']").should('have.value', burialSiteData.crematedCapacity.toString());
+                cy.get("input[name='crematedCapacity']").should('have.value', String(burialSiteData.crematedCapacity));
             }
             if (burialSiteData.burialSiteLatitude !== null &&
                 burialSiteData.burialSiteLatitude !== undefined) {
-                cy.get("input[name='burialSiteLatitude']").should('have.value', burialSiteData.burialSiteLatitude.toString());
+                cy.get("input[name='burialSiteLatitude']").should('have.value', String(burialSiteData.burialSiteLatitude));
             }
             if (burialSiteData.burialSiteLongitude !== null &&
                 burialSiteData.burialSiteLongitude !== undefined) {
-                cy.get("input[name='burialSiteLongitude']").should('have.value', burialSiteData.burialSiteLongitude.toString());
+                cy.get("input[name='burialSiteLongitude']").should('have.value', String(burialSiteData.burialSiteLongitude));
             }
         });
         cy.log('Open the Audit Log modal and verify at least one entry');

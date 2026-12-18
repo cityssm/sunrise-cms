@@ -8,7 +8,7 @@
     function refresh() {
         ;
         document.querySelector('#tag--commentTypes').textContent =
-            commentTypes.length.toString();
+            String(commentTypes.length);
         if (commentTypes.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -23,13 +23,13 @@
         containerElement.replaceChildren();
         for (const commentType of commentTypes) {
             const rowElement = document.createElement('tr');
-            const formId = `form--commentType-${commentType.commentTypeId.toString()}`;
-            rowElement.dataset.commentTypeId = commentType.commentTypeId.toString();
+            const formId = `form--commentType-${String(commentType.commentTypeId)}`;
+            rowElement.dataset.commentTypeId = String(commentType.commentTypeId);
             rowElement.innerHTML = `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input name="commentTypeId" type="hidden"
-              value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}"
+              value="${cityssm.escapeHTML(String(commentType.commentTypeId))}"
             />
             <input
               class="input"

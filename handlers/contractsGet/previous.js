@@ -7,5 +7,5 @@ export default function handler(request, response) {
         response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/contracts/?error=noPreviousContractIdFound`);
         return;
     }
-    response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/contracts/${previousContractId.toString()}`);
+    response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/contracts/${String(previousContractId)}`);
 }

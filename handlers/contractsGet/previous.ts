@@ -23,6 +23,6 @@ export default function handler(
   response.redirect(
     `${getConfigProperty(
       'reverseProxy.urlPrefix'
-    )}/contracts/${previousContractId.toString()}`
+    )}/contracts/${String(previousContractId)}`
   )
 }

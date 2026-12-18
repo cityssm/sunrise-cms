@@ -45,7 +45,7 @@ export function partialDateIntegerToString(
     return ''
   }
 
-  const dateString = `00000000${dateInteger.toString()}`.slice(-8)
+  const dateString = `00000000${String(dateInteger)}`.slice(-8)
   const year = dateString.slice(0, 4)
   const month = dateString.slice(4, 6)
 

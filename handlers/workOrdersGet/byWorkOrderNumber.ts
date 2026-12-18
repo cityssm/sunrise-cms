@@ -23,6 +23,6 @@ export default async function handler(
   response.redirect(
     `${getConfigProperty(
       'reverseProxy.urlPrefix'
-    )}/work-orders/${workOrder.workOrderId.toString()}`
+    )}/work-orders/${String(workOrder.workOrderId)}`
   )
 }

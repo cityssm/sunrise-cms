@@ -19,7 +19,7 @@ export default async function handler(request, response) {
         return;
     }
     if (workOrder.workOrderCloseDate !== null) {
-        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/work-orders/${workOrder.workOrderId.toString()}/?error=workOrderIsClosed`);
+        response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/work-orders/${String(workOrder.workOrderId)}/?error=workOrderIsClosed`);
         return;
     }
     const workOrderTypes = getCachedWorkOrderTypes();

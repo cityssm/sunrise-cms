@@ -2,7 +2,7 @@ import getAuditLog, { defaultAuditLogLimit } from '../../database/getAuditLog.js
 export default function handler(request, response) {
     const limit = typeof request.body.limit === 'number'
         ? request.body.limit
-        : Math.trunc(Number(request.body.limit ?? defaultAuditLogLimit.toString()));
+        : Math.trunc(Number(request.body.limit ?? String(defaultAuditLogLimit)));
     const offset = typeof request.body.offset === 'number'
         ? request.body.offset
         : Math.trunc(Number(request.body.offset ?? '0'));

@@ -7,5 +7,5 @@ export default function handler(request, response) {
         response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/cemeteries/?error=noPreviousCemeteryIdFound`);
         return;
     }
-    response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/cemeteries/${previousCemeteryId.toString()}`);
+    response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/cemeteries/${String(previousCemeteryId)}`);
 }

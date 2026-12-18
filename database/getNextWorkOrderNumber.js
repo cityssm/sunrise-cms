@@ -7,7 +7,7 @@ function matchesWorkOrderNumberSyntax(workOrderNumber) {
 export default function getNextWorkOrderNumber(connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection(true);
     const paddingLength = getConfigProperty('settings.workOrders.workOrderNumberLength');
-    const currentYearString = new Date().getFullYear().toString();
+    const currentYearString = String(new Date().getFullYear());
     database.function('userFn_matchesWorkOrderNumberSyntax', {
         deterministic: true
     }, matchesWorkOrderNumberSyntax);
@@ -35,5 +35,5 @@ export default function getNextWorkOrderNumber(connectedDatabase) {
         ? 0
         : Math.trunc(Number(workOrderNumberRecord.workOrderNumber.split('-', 2)[1]));
     workOrderNumberIndex += 1;
-    return `${currentYearString}-${workOrderNumberIndex.toString().padStart(paddingLength, '0')}`;
+    return `${currentYearString}-${String(workOrderNumberIndex).padStart(paddingLength, '0')}`;
 }

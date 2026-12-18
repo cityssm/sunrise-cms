@@ -54,7 +54,7 @@ declare const exports: {
     `
 
     for (const attachment of attachments) {
-      const contractAttachmentId = attachment.contractAttachmentId.toString()
+      const contractAttachmentId = String(attachment.contractAttachmentId)
       const attachmentDate = new Date(attachment.recordCreate_timeMillis ?? 0)
 
       const rowElement = document.createElement('tr')

@@ -170,7 +170,7 @@ declare const exports: {
           modalElement.querySelector(
             '#contractTypeEdit--contractTypeId'
           ) as HTMLInputElement
-        ).value = contractTypeId.toString()
+        ).value = String(contractTypeId)
         ;(
           modalElement.querySelector(
             '#contractTypeEdit--contractType'
@@ -259,7 +259,7 @@ declare const exports: {
             modalElement.querySelector(
               '#contractTypeFieldAdd--contractTypeId'
             ) as HTMLInputElement
-          ).value = contractTypeId.toString()
+          ).value = String(contractTypeId)
         }
       },
       onshown(modalElement, closeModalFunction) {
@@ -417,7 +417,7 @@ declare const exports: {
           modalElement.querySelector(
             '#contractTypeFieldEdit--contractTypeFieldId'
           ) as HTMLInputElement
-        ).value = contractTypeField.contractTypeFieldId.toString()
+        ).value = String(contractTypeField.contractTypeFieldId)
         ;(
           modalElement.querySelector(
             '#contractTypeFieldEdit--contractTypeField'
@@ -568,8 +568,9 @@ declare const exports: {
           panelBlockElement.classList.add('is-hidden')
         }
 
-        panelBlockElement.dataset.contractTypeFieldId =
-          contractTypeField.contractTypeFieldId.toString()
+        panelBlockElement.dataset.contractTypeFieldId = String(
+          contractTypeField.contractTypeFieldId
+        )
 
         panelBlockElement.innerHTML = /* html */ `
           <div class="level is-mobile">
@@ -892,8 +893,9 @@ declare const exports: {
 
       contractTypeContainer.className = 'panel container--contractType'
 
-      contractTypeContainer.dataset.contractTypeId =
-        contractType.contractTypeId.toString()
+      contractTypeContainer.dataset.contractTypeId = String(
+        contractType.contractTypeId
+      )
 
       contractTypeContainer.innerHTML = /* html */ `
         <div class="panel-heading">
@@ -1008,8 +1010,9 @@ declare const exports: {
       contractTypePrintContainer.className =
         'panel container--contractTypePrintList'
 
-      contractTypePrintContainer.dataset.contractTypeId =
-        contractType.contractTypeId.toString()
+      contractTypePrintContainer.dataset.contractTypeId = String(
+        contractType.contractTypeId
+      )
 
       contractTypePrintContainer.innerHTML = /* html */ `
         <div class="panel-heading">

@@ -90,11 +90,11 @@ declare const exports: {
         maxDay = Math.min(maxDay, currentDay)
       }
 
-      dayElement.max = maxDay.toString()
+      dayElement.max = String(maxDay)
 
       // Clamp any existing value that now exceeds the max
       if (dayElement.value !== '' && Number(dayElement.value) > maxDay) {
-        dayElement.value = maxDay.toString()
+        dayElement.value = String(maxDay)
       }
     }
 
@@ -102,13 +102,13 @@ declare const exports: {
       const yearValue = Math.trunc(Number(yearElement.value))
 
       if (shouldEnforcePast && yearValue === currentYear) {
-        monthElement.max = currentMonth.toString()
+        monthElement.max = String(currentMonth)
 
         if (
           monthElement.value !== '' &&
           Number(monthElement.value) > currentMonth
         ) {
-          monthElement.value = currentMonth.toString()
+          monthElement.value = String(currentMonth)
         }
       } else {
         monthElement.max = '12'
@@ -118,7 +118,7 @@ declare const exports: {
     }
 
     if (shouldEnforcePast) {
-      yearElement.max = currentYear.toString()
+      yearElement.max = String(currentYear)
     }
 
     yearElement.addEventListener('change', () => {
@@ -127,7 +127,7 @@ declare const exports: {
         yearElement.value !== '' &&
         Number(yearElement.value) > currentYear
       ) {
-        yearElement.value = currentYear.toString()
+        yearElement.value = String(currentYear)
       }
 
       updateMaxMonth()
@@ -170,13 +170,13 @@ declare const exports: {
 
       // Year constraint (NaN from empty input and year 0 both treated as "not set")
       if (birthYear) {
-        deathDateElements.deathYearElement.min = birthYear.toString()
+        deathDateElements.deathYearElement.min = String(birthYear)
 
         if (
           deathDateElements.deathYearElement.value !== '' &&
           deathYear < birthYear
         ) {
-          deathDateElements.deathYearElement.value = birthYear.toString()
+          deathDateElements.deathYearElement.value = String(birthYear)
         }
       } else {
         deathDateElements.deathYearElement.min = '1'
@@ -188,13 +188,13 @@ declare const exports: {
 
       // Month constraint (only when years are equal)
       if (birthYear && birthMonth && effectiveDeathYear === birthYear) {
-        deathDateElements.deathMonthElement.min = birthMonth.toString()
+        deathDateElements.deathMonthElement.min = String(birthMonth)
 
         if (
           deathDateElements.deathMonthElement.value !== '' &&
           deathMonth < birthMonth
         ) {
-          deathDateElements.deathMonthElement.value = birthMonth.toString()
+          deathDateElements.deathMonthElement.value = String(birthMonth)
         }
       } else {
         deathDateElements.deathMonthElement.min = '1'
@@ -212,13 +212,13 @@ declare const exports: {
         effectiveDeathYear === birthYear &&
         effectiveDeathMonth === birthMonth
       ) {
-        deathDateElements.deathDayElement.min = birthDay.toString()
+        deathDateElements.deathDayElement.min = String(birthDay)
 
         if (
           deathDateElements.deathDayElement.value !== '' &&
           Math.trunc(Number(deathDateElements.deathDayElement.value)) < birthDay
         ) {
-          deathDateElements.deathDayElement.value = birthDay.toString()
+          deathDateElements.deathDayElement.value = String(birthDay)
         }
       } else {
         deathDateElements.deathDayElement.min = '1'
@@ -375,14 +375,14 @@ declare const exports: {
         ageInYears = Math.floor(ageInDays / 365.25)
 
         if (ageInYears === 0) {
-          deathAgeElement.value = ageInDays.toString()
+          deathAgeElement.value = String(ageInDays)
           deathAgePeriodElement.value = 'Days'
           return
         }
       }
 
       if (ageInYears > 0) {
-        deathAgeElement.value = ageInYears.toString()
+        deathAgeElement.value = String(ageInYears)
         deathAgePeriodElement.value = 'Years'
       } else {
         deathAgeElement.value = '0'
@@ -490,7 +490,7 @@ declare const exports: {
         ) as HTMLInputElement
 
         birthYearElement.value = contractInterment.birthDate
-          ? Math.floor(contractInterment.birthDate / 10_000).toString()
+          ? String(Math.floor(contractInterment.birthDate / 10_000))
           : ''
 
         const birthMonthElement = modalElement.querySelector(
@@ -501,7 +501,7 @@ declare const exports: {
           ? Math.floor((contractInterment.birthDate % 10_000) / 100)
           : 0
 
-        birthMonthElement.value = birthMonth > 0 ? birthMonth.toString() : ''
+        birthMonthElement.value = birthMonth > 0 ? String(birthMonth) : ''
 
         const birthDayElement = modalElement.querySelector(
           '#contractIntermentEdit--birthDay'
@@ -511,7 +511,7 @@ declare const exports: {
           ? contractInterment.birthDate % 100
           : 0
 
-        birthDayElement.value = birthDay > 0 ? birthDay.toString() : ''
+        birthDayElement.value = birthDay > 0 ? String(birthDay) : ''
 
         modalElement
           .querySelector('#contractIntermentEdit--birthPlace')
@@ -522,7 +522,7 @@ declare const exports: {
         ) as HTMLInputElement
 
         deathYearElement.value = contractInterment.deathDate
-          ? Math.floor(contractInterment.deathDate / 10_000).toString()
+          ? String(Math.floor(contractInterment.deathDate / 10_000))
           : ''
 
         const deathMonthElement = modalElement.querySelector(
@@ -533,7 +533,7 @@ declare const exports: {
           ? Math.floor((contractInterment.deathDate % 10_000) / 100)
           : 0
 
-        deathMonthElement.value = deathMonth > 0 ? deathMonth.toString() : ''
+        deathMonthElement.value = deathMonth > 0 ? String(deathMonth) : ''
 
         const deathDayElement = modalElement.querySelector(
           '#contractIntermentEdit--deathDay'
@@ -543,7 +543,7 @@ declare const exports: {
           ? contractInterment.deathDate % 100
           : 0
 
-        deathDayElement.value = deathDay > 0 ? deathDay.toString() : ''
+        deathDayElement.value = deathDay > 0 ? String(deathDay) : ''
 
         modalElement
           .querySelector('#contractIntermentEdit--deathPlace')
@@ -588,8 +588,7 @@ declare const exports: {
 
         for (const containerType of intermentContainerTypes) {
           const optionElement = document.createElement('option')
-          optionElement.value =
-            containerType.intermentContainerTypeId.toString()
+          optionElement.value = String(containerType.intermentContainerTypeId)
           optionElement.text = containerType.intermentContainerType
 
           if (
@@ -625,7 +624,7 @@ declare const exports: {
 
         for (const depth of intermentDepths) {
           const optionElement = document.createElement('option')
-          optionElement.value = depth.intermentDepthId.toString()
+          optionElement.value = String(depth.intermentDepthId)
           optionElement.text = depth.intermentDepth
 
           if (depth.intermentDepthId === contractInterment.intermentDepthId) {
@@ -937,8 +936,7 @@ declare const exports: {
 
           for (const containerType of intermentContainerTypes) {
             const optionElement = document.createElement('option')
-            optionElement.value =
-              containerType.intermentContainerTypeId.toString()
+            optionElement.value = String(containerType.intermentContainerTypeId)
             optionElement.text = containerType.intermentContainerType
 
             containerTypeElement
@@ -954,7 +952,7 @@ declare const exports: {
 
           for (const depth of intermentDepths) {
             const optionElement = document.createElement('option')
-            optionElement.value = depth.intermentDepthId.toString()
+            optionElement.value = String(depth.intermentDepthId)
             optionElement.text = depth.intermentDepth
 
             depthElement.append(optionElement)

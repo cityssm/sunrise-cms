@@ -229,19 +229,22 @@ declare const exports: {
   }
 
   function previousAndGetBurialSites(): void {
-    offsetElement.value = Math.max(
-      Math.trunc(Number(offsetElement.value)) -
-        Math.trunc(Number(limitElement.value)),
-      0
-    ).toString()
+    offsetElement.value = String(
+      Math.max(
+        Math.trunc(Number(offsetElement.value)) -
+          Math.trunc(Number(limitElement.value)),
+        0
+      )
+    )
     getBurialSites()
   }
 
   function nextAndGetBurialSites(): void {
-    offsetElement.value = (
+    offsetElement.value = String(
       Math.trunc(Number(offsetElement.value)) +
-      Math.trunc(Number(limitElement.value))
-    ).toString()
+        Math.trunc(Number(limitElement.value))
+    )
+
     getBurialSites()
   }
 

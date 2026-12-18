@@ -162,7 +162,7 @@ declare const exports: {
           modalElement.querySelector(
             '#burialSiteTypeEdit--burialSiteTypeId'
           ) as HTMLInputElement
-        ).value = burialSiteTypeId.toString()
+        ).value = String(burialSiteTypeId)
         ;(
           modalElement.querySelector(
             '#burialSiteTypeEdit--burialSiteType'
@@ -253,7 +253,7 @@ declare const exports: {
             modalElement.querySelector(
               '#burialSiteTypeFieldAdd--burialSiteTypeId'
             ) as HTMLInputElement
-          ).value = burialSiteTypeId.toString()
+          ).value = String(burialSiteTypeId)
         }
       },
       onshown(modalElement, closeModalFunction) {
@@ -403,7 +403,7 @@ declare const exports: {
           modalElement.querySelector(
             '#burialSiteTypeFieldEdit--burialSiteTypeFieldId'
           ) as HTMLInputElement
-        ).value = burialSiteTypeField.burialSiteTypeFieldId.toString()
+        ).value = String(burialSiteTypeField.burialSiteTypeFieldId)
         ;(
           modalElement.querySelector(
             '#burialSiteTypeFieldEdit--burialSiteTypeField'
@@ -550,8 +550,9 @@ declare const exports: {
           panelBlockElement.classList.add('is-hidden')
         }
 
-        panelBlockElement.dataset.burialSiteTypeFieldId =
-          burialSiteTypeField.burialSiteTypeFieldId.toString()
+        panelBlockElement.dataset.burialSiteTypeFieldId = String(
+          burialSiteTypeField.burialSiteTypeFieldId
+        )
 
         panelBlockElement.innerHTML = /* html */ `
           <div class="level is-mobile">
@@ -616,8 +617,9 @@ declare const exports: {
 
       burialSiteTypeContainer.className = 'panel container--burialSiteType'
 
-      burialSiteTypeContainer.dataset.burialSiteTypeId =
-        burialSiteType.burialSiteTypeId.toString()
+      burialSiteTypeContainer.dataset.burialSiteTypeId = String(
+        burialSiteType.burialSiteTypeId
+      )
 
       /*
        * Body Capacity Tag
@@ -798,12 +800,12 @@ declare const exports: {
             modalElement.querySelector(
               '#burialSiteTypeAdd--bodyCapacityMax'
             ) as HTMLInputElement
-          ).value = bodyCapacityMaxDefault.toString()
+          ).value = String(bodyCapacityMaxDefault)
           ;(
             modalElement.querySelector(
               '#burialSiteTypeAdd--crematedCapacityMax'
             ) as HTMLInputElement
-          ).value = crematedCapacityMaxDefault.toString()
+          ).value = String(crematedCapacityMaxDefault)
 
           if (sunrise.portalIntegrationIsEnabled) {
             ;(

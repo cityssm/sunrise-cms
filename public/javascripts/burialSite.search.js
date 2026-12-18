@@ -141,13 +141,13 @@
         getBurialSites();
     }
     function previousAndGetBurialSites() {
-        offsetElement.value = Math.max(Math.trunc(Number(offsetElement.value)) -
-            Math.trunc(Number(limitElement.value)), 0).toString();
+        offsetElement.value = String(Math.max(Math.trunc(Number(offsetElement.value)) -
+            Math.trunc(Number(limitElement.value)), 0));
         getBurialSites();
     }
     function nextAndGetBurialSites() {
-        offsetElement.value = (Math.trunc(Number(offsetElement.value)) +
-            Math.trunc(Number(limitElement.value))).toString();
+        offsetElement.value = String(Math.trunc(Number(offsetElement.value)) +
+            Math.trunc(Number(limitElement.value)));
         getBurialSites();
     }
     const filterElements = searchFilterFormElement.querySelectorAll('input, select');

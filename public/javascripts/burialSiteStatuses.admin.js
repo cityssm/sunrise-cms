@@ -34,7 +34,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--burialSiteStatuses').textContent = burialSiteStatuses.length.toString();
+                        document.querySelector('#tag--burialSiteStatuses').textContent = String(burialSiteStatuses.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -85,7 +85,7 @@
     }
     function renderBurialSiteStatuses() {
         ;
-        document.querySelector('#tag--burialSiteStatuses').textContent = burialSiteStatuses.length.toString();
+        document.querySelector('#tag--burialSiteStatuses').textContent = String(burialSiteStatuses.length);
         if (burialSiteStatuses.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -101,14 +101,13 @@
         containerElement.replaceChildren();
         for (const burialSiteStatus of burialSiteStatuses) {
             const tableRowElement = document.createElement('tr');
-            const formId = `form--burialSiteStatus-${burialSiteStatus.burialSiteStatusId.toString()}`;
-            tableRowElement.dataset.burialSiteStatusId =
-                burialSiteStatus.burialSiteStatusId.toString();
+            const formId = `form--burialSiteStatus-${String(burialSiteStatus.burialSiteStatusId)}`;
+            tableRowElement.dataset.burialSiteStatusId = String(burialSiteStatus.burialSiteStatusId);
             tableRowElement.innerHTML = `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input name="burialSiteStatusId" type="hidden"
-              value="${cityssm.escapeHTML(burialSiteStatus.burialSiteStatusId.toString())}"
+              value="${cityssm.escapeHTML(String(burialSiteStatus.burialSiteStatusId))}"
             />
             <input
               class="input"

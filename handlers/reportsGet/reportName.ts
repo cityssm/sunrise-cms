@@ -27,7 +27,7 @@ export default function handler(
 
   response.setHeader(
     'Content-Disposition',
-    `attachment; filename=${reportName}-${Date.now().toString()}.csv`
+    `attachment; filename=${reportName}-${String(Date.now())}.csv`
   )
 
   response.setHeader('Content-Type', 'text/csv')

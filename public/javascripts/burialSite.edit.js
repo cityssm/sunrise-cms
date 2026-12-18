@@ -137,8 +137,8 @@
                 burialSiteFieldsContainerElement.replaceChildren();
                 let burialSiteTypeFieldIds = '';
                 for (const burialSiteTypeField of responseJSON.burialSiteTypeFields) {
-                    burialSiteTypeFieldIds += `,${burialSiteTypeField.burialSiteTypeFieldId.toString()}`;
-                    const fieldName = `fieldValue_${burialSiteTypeField.burialSiteTypeFieldId.toString()}`;
+                    burialSiteTypeFieldIds += `,${String(burialSiteTypeField.burialSiteTypeFieldId)}`;
+                    const fieldName = `fieldValue_${String(burialSiteTypeField.burialSiteTypeFieldId)}`;
                     const fieldId = `burialSite--${fieldName}`;
                     const fieldElement = document.createElement('div');
                     fieldElement.className = 'field';
@@ -238,7 +238,7 @@
         const optionsHtml = [
             '<option value="">(No Type)</option>',
             ...commentTypes.map((commentType) => `
-          <option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+          <option value="${cityssm.escapeHTML(String(commentType.commentTypeId))}">
             ${cityssm.escapeHTML(commentType.commentType)}
           </option>`)
         ];
@@ -246,7 +246,7 @@
         selectElement.value =
             selectedCommentTypeId === null || selectedCommentTypeId === undefined
                 ? ''
-                : selectedCommentTypeId.toString();
+                : String(selectedCommentTypeId);
     }
     function openEditBurialSiteComment(clickEvent) {
         const burialSiteCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
@@ -279,7 +279,7 @@
                     ?.setAttribute('value', burialSiteId);
                 modalElement
                     .querySelector('#burialSiteCommentEdit--burialSiteCommentId')
-                    ?.setAttribute('value', burialSiteCommentId.toString());
+                    ?.setAttribute('value', String(burialSiteCommentId));
                 modalElement.querySelector('#burialSiteCommentEdit--comment').value = burialSiteComment.comment ?? '';
                 const commentDateStringElement = modalElement.querySelector('#burialSiteCommentEdit--commentDateString');
                 commentDateStringElement.value =

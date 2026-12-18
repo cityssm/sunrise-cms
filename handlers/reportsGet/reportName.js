@@ -11,7 +11,7 @@ export default function handler(request, response) {
         return;
     }
     const csv = papaParse.unparse(rows);
-    response.setHeader('Content-Disposition', `attachment; filename=${reportName}-${Date.now().toString()}.csv`);
+    response.setHeader('Content-Disposition', `attachment; filename=${reportName}-${String(Date.now())}.csv`);
     response.setHeader('Content-Type', 'text/csv');
     response.send(csv);
 }

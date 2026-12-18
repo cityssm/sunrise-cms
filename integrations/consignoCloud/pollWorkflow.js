@@ -33,9 +33,8 @@ export default async function pollWorkflow(workflow, user) {
         const currentWorkflow = await consignoCloudApi.getWorkflow(workflow.metadata.workflowId);
         debug('Current workflow status:', currentWorkflow.response.status);
         if (workflow.metadata.workflowStatus !==
-            currentWorkflow.response.status.toString()) {
-            workflow.metadata.workflowStatus =
-                currentWorkflow.response.status.toString();
+            String(currentWorkflow.response.status)) {
+            workflow.metadata.workflowStatus = String(currentWorkflow.response.status);
             updateContractMetadata(workflow.contractId, {
                 metadataKey: 'consignoCloud.workflowStatus',
                 metadataValue: workflow.metadata.workflowStatus

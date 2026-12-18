@@ -3,7 +3,6 @@ import cluster, { type Worker } from 'node:cluster'
 import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
-import { fileURLToPath } from 'node:url'
 import { debuglog } from 'node:util'
 
 import hasPackage from '@cityssm/has-package'
@@ -51,7 +50,7 @@ function handleWorkerExit(worker: Worker): void {
       'Worker with unknown PID has been killed; cannot update activeWorkers map'
     )
   } else {
-    debug(`Worker ${pid.toString()} has been killed`)
+    debug(`Worker ${pid} has been killed`)
 
     activeWorkers.delete(pid)
   }
@@ -77,7 +76,7 @@ function handleWorkerExit(worker: Worker): void {
 }
 
 function initializeCluster(): void {
-  const directoryName = path.dirname(fileURLToPath(import.meta.url))
+  const directoryName = import.meta.dirname
 
   const processCount = Math.min(
     getConfigProperty('application.maximumProcesses'),

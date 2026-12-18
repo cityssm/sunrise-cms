@@ -33,7 +33,7 @@ function onListening(server) {
         debug('Server address is null.');
         return;
     }
-    const bind = typeof addr === 'string' ? `pipe ${addr}` : `port ${addr.port.toString()}`;
+    const bind = typeof addr === 'string' ? `pipe ${addr}` : `port ${addr.port}`;
     debug(`HTTP Listening on ${bind}`);
 }
 process.title = `${getConfigProperty('application.applicationName')} (Worker)`;

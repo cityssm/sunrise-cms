@@ -68,7 +68,7 @@
         cityssm.openHtmlModal('adminBurialSiteTypes-edit', {
             onshow(modalElement) {
                 sunrise.populateAliases(modalElement);
-                modalElement.querySelector('#burialSiteTypeEdit--burialSiteTypeId').value = burialSiteTypeId.toString();
+                modalElement.querySelector('#burialSiteTypeEdit--burialSiteTypeId').value = String(burialSiteTypeId);
                 modalElement.querySelector('#burialSiteTypeEdit--burialSiteType').value = burialSiteType.burialSiteType;
                 modalElement.querySelector('#burialSiteTypeEdit--bodyCapacityMax').value = burialSiteType.bodyCapacityMax?.toString() ?? '';
                 modalElement.querySelector('#burialSiteTypeEdit--crematedCapacityMax').value = burialSiteType.crematedCapacityMax?.toString() ?? '';
@@ -110,7 +110,7 @@
                 sunrise.populateAliases(modalElement);
                 if (burialSiteTypeId) {
                     ;
-                    modalElement.querySelector('#burialSiteTypeFieldAdd--burialSiteTypeId').value = burialSiteTypeId.toString();
+                    modalElement.querySelector('#burialSiteTypeFieldAdd--burialSiteTypeId').value = String(burialSiteTypeId);
                 }
             },
             onshown(modalElement, closeModalFunction) {
@@ -205,7 +205,7 @@
         cityssm.openHtmlModal('adminBurialSiteTypes-editField', {
             onshow(modalElement) {
                 sunrise.populateAliases(modalElement);
-                modalElement.querySelector('#burialSiteTypeFieldEdit--burialSiteTypeFieldId').value = burialSiteTypeField.burialSiteTypeFieldId.toString();
+                modalElement.querySelector('#burialSiteTypeFieldEdit--burialSiteTypeFieldId').value = String(burialSiteTypeField.burialSiteTypeFieldId);
                 modalElement.querySelector('#burialSiteTypeFieldEdit--burialSiteTypeField').value = burialSiteTypeField.burialSiteTypeField ?? '';
                 modalElement.querySelector('#burialSiteTypeFieldEdit--isRequired').value = (burialSiteTypeField.isRequired ?? false) ? '1' : '0';
                 fieldTypeElement = modalElement.querySelector('#burialSiteTypeFieldEdit--fieldType');
@@ -277,8 +277,7 @@
                 if (!expandedBurialSiteTypes.has(burialSiteTypeId)) {
                     panelBlockElement.classList.add('is-hidden');
                 }
-                panelBlockElement.dataset.burialSiteTypeFieldId =
-                    burialSiteTypeField.burialSiteTypeFieldId.toString();
+                panelBlockElement.dataset.burialSiteTypeFieldId = String(burialSiteTypeField.burialSiteTypeFieldId);
                 panelBlockElement.innerHTML = `
           <div class="level is-mobile">
             <div class="level-left">
@@ -320,8 +319,7 @@
         for (const burialSiteType of burialSiteTypes) {
             const burialSiteTypeContainer = document.createElement('div');
             burialSiteTypeContainer.className = 'panel container--burialSiteType';
-            burialSiteTypeContainer.dataset.burialSiteTypeId =
-                burialSiteType.burialSiteTypeId.toString();
+            burialSiteTypeContainer.dataset.burialSiteTypeId = String(burialSiteType.burialSiteTypeId);
             let bodyCapacityMax = burialSiteType.bodyCapacityMax?.toString() ?? 'unlimited';
             if (bodyCapacityMax === '0') {
                 bodyCapacityMax = 'none';
@@ -447,8 +445,8 @@
         cityssm.openHtmlModal('adminBurialSiteTypes-add', {
             onshow(modalElement) {
                 sunrise.populateAliases(modalElement);
-                modalElement.querySelector('#burialSiteTypeAdd--bodyCapacityMax').value = bodyCapacityMaxDefault.toString();
-                modalElement.querySelector('#burialSiteTypeAdd--crematedCapacityMax').value = crematedCapacityMaxDefault.toString();
+                modalElement.querySelector('#burialSiteTypeAdd--bodyCapacityMax').value = String(bodyCapacityMaxDefault);
+                modalElement.querySelector('#burialSiteTypeAdd--crematedCapacityMax').value = String(crematedCapacityMaxDefault);
                 if (sunrise.portalIntegrationIsEnabled) {
                     ;
                     modalElement.querySelector('#burialSiteTypeAdd--isAvailableOnPortal')

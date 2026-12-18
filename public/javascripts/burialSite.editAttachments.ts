@@ -54,8 +54,7 @@ declare const exports: {
     `
 
     for (const attachment of attachments) {
-      const burialSiteAttachmentId =
-        attachment.burialSiteAttachmentId.toString()
+      const burialSiteAttachmentId = String(attachment.burialSiteAttachmentId)
       const attachmentDate = new Date(attachment.recordCreate_timeMillis ?? 0)
 
       const rowElement = document.createElement('tr')

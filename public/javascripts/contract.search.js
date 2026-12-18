@@ -177,7 +177,7 @@
             : `
                 <a
                   class="button is-small"
-                  href="${sunrise.urlPrefix}/print/${contract.printEJS}/?contractId=${contract.contractId.toString()}"
+                  href="${sunrise.urlPrefix}/print/${contract.printEJS}/?contractId=${contract.contractId}"
                   title="Print"
                   target="_blank"
                 >
@@ -246,13 +246,13 @@
         getContracts();
     }
     function previousAndGetContracts() {
-        offsetElement.value = Math.max(Math.trunc(Number(offsetElement.value)) -
-            Math.trunc(Number(limitElement.value)), 0).toString();
+        offsetElement.value = String(Math.max(Math.trunc(Number(offsetElement.value)) -
+            Math.trunc(Number(limitElement.value)), 0));
         getContracts();
     }
     function nextAndGetContracts() {
-        offsetElement.value = (Math.trunc(Number(offsetElement.value)) +
-            Math.trunc(Number(limitElement.value))).toString();
+        offsetElement.value = String(Math.trunc(Number(offsetElement.value)) +
+            Math.trunc(Number(limitElement.value)));
         getContracts();
     }
     const filterElements = searchFilterFormElement.querySelectorAll('input, select');

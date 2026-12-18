@@ -71,10 +71,10 @@ export default function getBurialSites(
               Contracts
             WHERE
               recordDelete_timeMillis IS NULL
-              AND contractStartDate <= ${currentDate.toString()}
+              AND contractStartDate <= ${String(currentDate)}
               AND (
                 contractEndDate IS NULL
-                OR contractEndDate >= ${currentDate.toString()}
+                OR contractEndDate >= ${String(currentDate)}
               )
             GROUP BY
               burialSiteId
@@ -159,10 +159,10 @@ export default function getBurialSites(
               c.recordDelete_timeMillis IS NULL
               AND ci.recordDelete_timeMillis IS NULL
               AND ct.isPreneed = 0
-              AND c.contractStartDate <= ${currentDate.toString()}
+              AND c.contractStartDate <= ${String(currentDate)}
               AND (
                 c.contractEndDate IS NULL
-                OR c.contractEndDate >= ${currentDate.toString()}
+                OR c.contractEndDate >= ${String(currentDate)}
               )
             GROUP BY
               c.burialSiteId

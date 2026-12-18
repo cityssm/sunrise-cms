@@ -107,7 +107,7 @@ declare const exports: {
           modalElement.querySelector(
             '#contractFeeQuantity--feeId'
           ) as HTMLInputElement
-        ).value = fee.feeId.toString()
+        ).value = String(fee.feeId)
         ;(
           modalElement.querySelector(
             '#contractFeeQuantity--quantity'
@@ -240,7 +240,7 @@ declare const exports: {
     for (const contractFee of contractFees) {
       const tableRowElement = document.createElement('tr')
       tableRowElement.className = 'container--contractFee'
-      tableRowElement.dataset.feeId = contractFee.feeId.toString()
+      tableRowElement.dataset.feeId = String(contractFee.feeId)
       tableRowElement.dataset.includeQuantity = contractFee.includeQuantity
         ? '1'
         : '0'
@@ -521,8 +521,9 @@ declare const exports: {
 
         categoryContainerElement.className = 'container--feeCategory'
 
-        categoryContainerElement.dataset.feeCategoryId =
-          feeCategory.feeCategoryId.toString()
+        categoryContainerElement.dataset.feeCategoryId = String(
+          feeCategory.feeCategoryId
+        )
 
         categoryContainerElement.innerHTML = /* html */ `
           <div class="columns is-vcentered">
@@ -544,7 +545,7 @@ declare const exports: {
                 <div class="column is-narrow has-text-right">
                   <button
                     class="button is-small is-success"
-                    data-fee-category-id="${cityssm.escapeHTML(feeCategory.feeCategoryId.toString())}"
+                    data-fee-category-id="${cityssm.escapeHTML(String(feeCategory.feeCategoryId))}"
                     type="button"
                   >
                     <span class="icon is-small"><i class="fa-solid fa-plus"></i></span>
@@ -565,7 +566,7 @@ declare const exports: {
           // Don't include already applied fees that limit quantity
           if (
             contractFeesContainerElement.querySelector(
-              `.container--contractFee[data-fee-id='${CSS.escape(fee.feeId.toString())}'][data-include-quantity='0']`
+              `.container--contractFee[data-fee-id='${CSS.escape(String(fee.feeId))}'][data-include-quantity='0']`
             ) !== null
           ) {
             continue
@@ -595,9 +596,10 @@ declare const exports: {
             feeCategory.isGroupedFee ? 'div' : 'a'
           )
           panelBlockElement.className = 'panel-block is-block container--fee'
-          panelBlockElement.dataset.feeId = fee.feeId.toString()
-          panelBlockElement.dataset.feeCategoryId =
-            feeCategory.feeCategoryId.toString()
+          panelBlockElement.dataset.feeId = String(fee.feeId)
+          panelBlockElement.dataset.feeCategoryId = String(
+            feeCategory.feeCategoryId
+          )
 
           // eslint-disable-next-line browser-security/no-innerhtml
           panelBlockElement.innerHTML = /* html */ `
@@ -706,7 +708,7 @@ declare const exports: {
       .map(
         (paymentType) => /* html */ `
           <option
-            value="${cityssm.escapeHTML(paymentType.paymentTypeId.toString())}"
+            value="${cityssm.escapeHTML(String(paymentType.paymentTypeId))}"
             ${paymentType.paymentTypeId === paymentTypeIdToUse ? 'selected' : ''}
           >
             ${cityssm.escapeHTML(paymentType.paymentType)}

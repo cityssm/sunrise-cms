@@ -81,7 +81,7 @@
                     ?.setAttribute('value', contractId);
                 modalElement
                     .querySelector('#contractServiceTypeEdit--serviceTypeId')
-                    ?.setAttribute('value', serviceTypeId.toString());
+                    ?.setAttribute('value', String(serviceTypeId));
                 const serviceTypeNameElement = modalElement.querySelector('#contractServiceTypeEdit--serviceTypeName');
                 serviceTypeNameElement.textContent = serviceType.serviceType;
                 const detailsElement = modalElement.querySelector('#contractServiceTypeEdit--contractServiceDetails');
@@ -122,7 +122,7 @@
     `;
         for (const contractServiceType of contractServiceTypes) {
             tableHtml += `
-        <tr data-service-type-id="${contractServiceType.serviceTypeId.toString()}">
+        <tr data-service-type-id="${String(contractServiceType.serviceTypeId)}">
           <td>${cityssm.escapeHTML(contractServiceType.serviceType)}</td>
           <td>
             <span class="service-details">${cityssm.escapeHTML(contractServiceType.contractServiceDetails ?? '')}</span>
@@ -211,7 +211,7 @@
                 selectElement.replaceChildren();
                 for (const serviceType of availableServiceTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = serviceType.serviceTypeId.toString();
+                    optionElement.value = String(serviceType.serviceTypeId);
                     optionElement.textContent = serviceType.serviceType;
                     selectElement.append(optionElement);
                 }

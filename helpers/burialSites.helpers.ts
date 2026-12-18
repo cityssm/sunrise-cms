@@ -156,7 +156,7 @@ export function buildBurialSiteName(
 
   // eslint-disable-next-line @typescript-eslint/no-magic-numbers
   for (let segmentIndex = 1; segmentIndex <= 5; segmentIndex += 1) {
-    const segmentIndexString = segmentIndex.toString()
+    const segmentIndexString = String(segmentIndex)
 
     if (
       (segmentConfig.segments[segmentIndexString]?.isAvailable ?? false) &&

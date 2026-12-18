@@ -15,7 +15,7 @@ export async function backupDatabase(
 ): Promise<false | string> {
   const databasePathSplit = sunriseDatabasePath.split(/[/\\]/)
 
-  const backupDatabasePath = `${backupFolder}/${databasePathSplit.at(-1)}.${Date.now().toString()}`
+  const backupDatabasePath = `${backupFolder}/${databasePathSplit.at(-1)}.${String(Date.now())}`
 
   const database = connectedDatabase ?? getDatabaseConnection()
 

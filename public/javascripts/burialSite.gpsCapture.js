@@ -34,7 +34,7 @@
             gpsStatusElement.className = 'notification is-success';
             gpsStatusTextElement.textContent = 'GPS active and ready';
             gpsAccuracyElement.style.display = 'block';
-            gpsAccuracyTextElement.textContent = Math.round(currentPosition.accuracy).toString();
+            gpsAccuracyTextElement.textContent = String(Math.round(currentPosition.accuracy));
         }, (error) => {
             gpsStatusElement.className = 'notification is-danger';
             switch (error.code) {
@@ -137,7 +137,7 @@
             <strong>Lat:</strong> ${cityssm.escapeHTML(currentPosition?.latitude.toFixed(coordinatePrecision) ?? '')}<br />
             <strong>Lng:</strong> ${cityssm.escapeHTML(currentPosition?.longitude.toFixed(coordinatePrecision) ?? '')}<br />
             <span class="has-text-success">
-              <small>Just captured (±${cityssm.escapeHTML(Math.round(currentPosition?.accuracy ?? 0).toString())}m)</small>
+              <small>Just captured (±${cityssm.escapeHTML(String(Math.round(currentPosition?.accuracy ?? 0)))}m)</small>
             </span>
           `;
                 const siteIndex = allBurialSites.findIndex((site) => site.burialSiteId === burialSiteId);

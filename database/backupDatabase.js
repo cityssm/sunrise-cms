@@ -5,7 +5,7 @@ import { backupFolder, getDatabaseConnection, sunriseDatabasePath } from '../hel
 const debug = debuglog(`${DEBUG_NAMESPACE}:database:backupDatabase`);
 export async function backupDatabase(connectedDatabase) {
     const databasePathSplit = sunriseDatabasePath.split(/[/\\]/);
-    const backupDatabasePath = `${backupFolder}/${databasePathSplit.at(-1)}.${Date.now().toString()}`;
+    const backupDatabasePath = `${backupFolder}/${databasePathSplit.at(-1)}.${String(Date.now())}`;
     const database = connectedDatabase ?? getDatabaseConnection();
     try {
         const result = await backup(database, backupDatabasePath);

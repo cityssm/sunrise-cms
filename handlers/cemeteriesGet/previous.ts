@@ -23,6 +23,6 @@ export default function handler(
   response.redirect(
     `${getConfigProperty(
       'reverseProxy.urlPrefix'
-    )}/cemeteries/${previousCemeteryId.toString()}`
+    )}/cemeteries/${String(previousCemeteryId)}`
   )
 }

@@ -79,7 +79,7 @@ declare const exports: {
                 document.querySelector(
                   '#tag--burialSiteStatuses'
                 ) as HTMLElement
-              ).textContent = burialSiteStatuses.length.toString()
+              ).textContent = String(burialSiteStatuses.length)
             }
 
             bulmaJS.alert({
@@ -148,7 +148,7 @@ declare const exports: {
   function renderBurialSiteStatuses(): void {
     ;(
       document.querySelector('#tag--burialSiteStatuses') as HTMLElement
-    ).textContent = burialSiteStatuses.length.toString()
+    ).textContent = String(burialSiteStatuses.length)
 
     if (burialSiteStatuses.length === 0) {
       containerElement.innerHTML = /* html */ `
@@ -168,16 +168,17 @@ declare const exports: {
 
     for (const burialSiteStatus of burialSiteStatuses) {
       const tableRowElement = document.createElement('tr')
-      const formId = `form--burialSiteStatus-${burialSiteStatus.burialSiteStatusId.toString()}`
+      const formId = `form--burialSiteStatus-${String(burialSiteStatus.burialSiteStatusId)}`
 
-      tableRowElement.dataset.burialSiteStatusId =
-        burialSiteStatus.burialSiteStatusId.toString()
+      tableRowElement.dataset.burialSiteStatusId = String(
+        burialSiteStatus.burialSiteStatusId
+      )
 
       tableRowElement.innerHTML = /* html */ `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input name="burialSiteStatusId" type="hidden"
-              value="${cityssm.escapeHTML(burialSiteStatus.burialSiteStatusId.toString())}"
+              value="${cityssm.escapeHTML(String(burialSiteStatus.burialSiteStatusId))}"
             />
             <input
               class="input"

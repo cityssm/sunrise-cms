@@ -38,7 +38,7 @@ async function _getDynamicsGpDocument(documentNumber, lookupType) {
                 document = {
                     documentType: 'Cash Receipt',
                     documentDate: receipt.documentDate,
-                    documentNumber: receipt.documentNumber.toString(),
+                    documentNumber: String(receipt.documentNumber),
                     documentDescription: [
                         receipt.description1,
                         receipt.description2,

@@ -6,5 +6,5 @@ export default async function handler(request, response) {
         response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/work-orders/?error=workOrderNumberNotFound`);
         return;
     }
-    response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/work-orders/${workOrder.workOrderId.toString()}`);
+    response.redirect(`${getConfigProperty('reverseProxy.urlPrefix')}/work-orders/${String(workOrder.workOrderId)}`);
 }

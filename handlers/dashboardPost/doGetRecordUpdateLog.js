@@ -1,5 +1,5 @@
 import getRecordUpdateLog, { defaultRecordLimit } from '../../database/getRecordUpdateLog.js';
-const defaultRecordLimitString = defaultRecordLimit.toString();
+const defaultRecordLimitString = String(defaultRecordLimit);
 export default function handler(request, response) {
     const updateLog = getRecordUpdateLog({
         recordType: request.body.recordType ?? ''

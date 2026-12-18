@@ -39,7 +39,7 @@
             onshow(modalElement) {
                 ;
                 modalElement.querySelector('#contractFeeQuantity--contractId').value = contractId;
-                modalElement.querySelector('#contractFeeQuantity--feeId').value = fee.feeId.toString();
+                modalElement.querySelector('#contractFeeQuantity--feeId').value = String(fee.feeId);
                 modalElement.querySelector('#contractFeeQuantity--quantity').valueAsNumber = fee.quantity ?? 0;
                 modalElement.querySelector('#contractFeeQuantity--quantityUnit').textContent = fee.quantityUnit ?? '';
             },
@@ -136,7 +136,7 @@
         for (const contractFee of contractFees) {
             const tableRowElement = document.createElement('tr');
             tableRowElement.className = 'container--contractFee';
-            tableRowElement.dataset.feeId = contractFee.feeId.toString();
+            tableRowElement.dataset.feeId = String(contractFee.feeId);
             tableRowElement.dataset.includeQuantity = contractFee.includeQuantity
                 ? '1'
                 : '0';
@@ -326,8 +326,7 @@
             for (const feeCategory of feeCategories) {
                 const categoryContainerElement = document.createElement('div');
                 categoryContainerElement.className = 'container--feeCategory';
-                categoryContainerElement.dataset.feeCategoryId =
-                    feeCategory.feeCategoryId.toString();
+                categoryContainerElement.dataset.feeCategoryId = String(feeCategory.feeCategoryId);
                 categoryContainerElement.innerHTML = `
           <div class="columns is-vcentered">
             <div class="column">
@@ -345,7 +344,7 @@
                 <div class="column is-narrow has-text-right">
                   <button
                     class="button is-small is-success"
-                    data-fee-category-id="${cityssm.escapeHTML(feeCategory.feeCategoryId.toString())}"
+                    data-fee-category-id="${cityssm.escapeHTML(String(feeCategory.feeCategoryId))}"
                     type="button"
                   >
                     <span class="icon is-small"><i class="fa-solid fa-plus"></i></span>
@@ -359,7 +358,7 @@
                 }
                 let hasFees = false;
                 for (const fee of feeCategory.fees) {
-                    if (contractFeesContainerElement.querySelector(`.container--contractFee[data-fee-id='${CSS.escape(fee.feeId.toString())}'][data-include-quantity='0']`) !== null) {
+                    if (contractFeesContainerElement.querySelector(`.container--contractFee[data-fee-id='${CSS.escape(String(fee.feeId))}'][data-include-quantity='0']`) !== null) {
                         continue;
                     }
                     let isFeeIncluded = true;
@@ -376,9 +375,8 @@
                     hasFees = true;
                     const panelBlockElement = document.createElement(feeCategory.isGroupedFee ? 'div' : 'a');
                     panelBlockElement.className = 'panel-block is-block container--fee';
-                    panelBlockElement.dataset.feeId = fee.feeId.toString();
-                    panelBlockElement.dataset.feeCategoryId =
-                        feeCategory.feeCategoryId.toString();
+                    panelBlockElement.dataset.feeId = String(fee.feeId);
+                    panelBlockElement.dataset.feeCategoryId = String(feeCategory.feeCategoryId);
                     panelBlockElement.innerHTML = `
             <strong>${cityssm.escapeHTML(fee.feeName)}</strong><br />
             <small>
@@ -445,7 +443,7 @@
         const paymentTypeOptionsHtml = paymentTypes
             .map((paymentType) => `
           <option
-            value="${cityssm.escapeHTML(paymentType.paymentTypeId.toString())}"
+            value="${cityssm.escapeHTML(String(paymentType.paymentTypeId))}"
             ${paymentType.paymentTypeId === paymentTypeIdToUse ? 'selected' : ''}
           >
             ${cityssm.escapeHTML(paymentType.paymentType)}

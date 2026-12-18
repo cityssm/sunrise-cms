@@ -8,7 +8,7 @@ export default function getNextContractNumber(connectedDatabase) {
     const database = connectedDatabase ?? getDatabaseConnection(true);
     const paddingLength = getConfigProperty('settings.contracts.contractNumberLength');
     const currentYear = new Date().getFullYear();
-    const currentYearString = currentYear.toString();
+    const currentYearString = String(currentYear);
     database.function('userFn_matchesContractNumberSyntax', {
         deterministic: true
     }, matchesContractNumberSyntax);
@@ -33,9 +33,7 @@ export default function getNextContractNumber(connectedDatabase) {
     }
     let contractNumber = `${currentYearString.padEnd(paddingLength - 1, '0')}1`;
     if (contractNumberRecord !== undefined) {
-        contractNumber = (Math.trunc(Number(contractNumberRecord.contractNumber)) + 1)
-            .toString()
-            .padStart(paddingLength, '0');
+        contractNumber = String(Math.trunc(Number(contractNumberRecord.contractNumber)) + 1).padStart(paddingLength, '0');
     }
     return contractNumber;
 }

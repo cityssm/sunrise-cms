@@ -10,14 +10,14 @@
         function populateCommentTypes(selectElement, selectedCommentTypeId) {
             selectElement.innerHTML = [
                 '<option value="">(No Type)</option>',
-                ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+                ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(String(commentType.commentTypeId))}">
               ${cityssm.escapeHTML(commentType.commentType)}
             </option>`)
             ].join('');
             selectElement.value =
                 selectedCommentTypeId === null || selectedCommentTypeId === undefined
                     ? ''
-                    : selectedCommentTypeId.toString();
+                    : String(selectedCommentTypeId);
         }
         function openEdit(clickEvent) {
             const commentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
@@ -29,7 +29,7 @@
                 onshow(modalElement) {
                     sunrise.populateAliases(modalElement);
                     modalElement.querySelector('#funeralHomeCommentEdit--funeralHomeId').value = funeralHomeId;
-                    modalElement.querySelector('#funeralHomeCommentEdit--funeralHomeCommentId').value = commentId.toString();
+                    modalElement.querySelector('#funeralHomeCommentEdit--funeralHomeCommentId').value = String(commentId);
                     modalElement.querySelector('#funeralHomeCommentEdit--comment').value = comment.comment ?? '';
                     const dateElement = modalElement.querySelector('#funeralHomeCommentEdit--commentDateString');
                     dateElement.value = comment.commentDateString ?? '';

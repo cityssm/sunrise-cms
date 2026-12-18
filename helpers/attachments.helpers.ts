@@ -44,7 +44,7 @@ export async function writeAttachment(
   let uniqueFileName = sanitizeFileName(fileName)
 
   if (uniqueFileName.length === 0) {
-    uniqueFileName = `attachment-${dateToInteger(new Date()).toString()}`
+    uniqueFileName = `attachment-${dateToInteger(new Date())}`
   }
 
   const fileExtension = path.extname(fileName)

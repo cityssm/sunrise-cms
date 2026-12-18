@@ -70,7 +70,7 @@
         cityssm.openHtmlModal('adminContractTypes-edit', {
             onshow(modalElement) {
                 sunrise.populateAliases(modalElement);
-                modalElement.querySelector('#contractTypeEdit--contractTypeId').value = contractTypeId.toString();
+                modalElement.querySelector('#contractTypeEdit--contractTypeId').value = String(contractTypeId);
                 modalElement.querySelector('#contractTypeEdit--contractType').value = contractType.contractType;
                 if (contractType.isPreneed) {
                     ;
@@ -114,7 +114,7 @@
                 sunrise.populateAliases(modalElement);
                 if (contractTypeId) {
                     ;
-                    modalElement.querySelector('#contractTypeFieldAdd--contractTypeId').value = contractTypeId.toString();
+                    modalElement.querySelector('#contractTypeFieldAdd--contractTypeId').value = String(contractTypeId);
                 }
             },
             onshown(modalElement, closeModalFunction) {
@@ -214,7 +214,7 @@
         cityssm.openHtmlModal('adminContractTypes-editField', {
             onshow(modalElement) {
                 sunrise.populateAliases(modalElement);
-                modalElement.querySelector('#contractTypeFieldEdit--contractTypeFieldId').value = contractTypeField.contractTypeFieldId.toString();
+                modalElement.querySelector('#contractTypeFieldEdit--contractTypeFieldId').value = String(contractTypeField.contractTypeFieldId);
                 modalElement.querySelector('#contractTypeFieldEdit--contractTypeField').value = contractTypeField.contractTypeField ?? '';
                 modalElement.querySelector('#contractTypeFieldEdit--isRequired').value = (contractTypeField.isRequired ?? false) ? '1' : '0';
                 fieldTypeElement = modalElement.querySelector('#contractTypeFieldEdit--fieldType');
@@ -286,8 +286,7 @@
                 if (contractTypeId && !expandedContractTypes.has(contractTypeId)) {
                     panelBlockElement.classList.add('is-hidden');
                 }
-                panelBlockElement.dataset.contractTypeFieldId =
-                    contractTypeField.contractTypeFieldId.toString();
+                panelBlockElement.dataset.contractTypeFieldId = String(contractTypeField.contractTypeFieldId);
                 panelBlockElement.innerHTML = `
           <div class="level is-mobile">
             <div class="level-left">
@@ -479,8 +478,7 @@
         for (const contractType of contractTypes) {
             const contractTypeContainer = document.createElement('div');
             contractTypeContainer.className = 'panel container--contractType';
-            contractTypeContainer.dataset.contractTypeId =
-                contractType.contractTypeId.toString();
+            contractTypeContainer.dataset.contractTypeId = String(contractType.contractTypeId);
             contractTypeContainer.innerHTML = `
         <div class="panel-heading">
           <div class="level is-mobile">
@@ -560,8 +558,7 @@
             const contractTypePrintContainer = document.createElement('div');
             contractTypePrintContainer.className =
                 'panel container--contractTypePrintList';
-            contractTypePrintContainer.dataset.contractTypeId =
-                contractType.contractTypeId.toString();
+            contractTypePrintContainer.dataset.contractTypeId = String(contractType.contractTypeId);
             contractTypePrintContainer.innerHTML = `
         <div class="panel-heading">
           <div class="level is-mobile">

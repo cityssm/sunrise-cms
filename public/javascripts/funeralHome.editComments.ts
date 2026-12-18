@@ -1,4 +1,5 @@
-/* eslint-disable @typescript-eslint/no-restricted-types */
+/* eslint-disable unicorn/no-null */
+
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
@@ -44,7 +45,7 @@ declare const exports: { sunrise: Sunrise }
         '<option value="">(No Type)</option>',
         ...commentTypes.map(
           (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
-            commentType.commentTypeId.toString()
+            String(commentType.commentTypeId)
           )}">
               ${cityssm.escapeHTML(commentType.commentType)}
             </option>`
@@ -54,7 +55,7 @@ declare const exports: { sunrise: Sunrise }
       selectElement.value =
         selectedCommentTypeId === null || selectedCommentTypeId === undefined
           ? ''
-          : selectedCommentTypeId.toString()
+          : String(selectedCommentTypeId)
     }
 
     function openEdit(clickEvent: Event): void {
@@ -83,7 +84,7 @@ declare const exports: { sunrise: Sunrise }
             modalElement.querySelector(
               '#funeralHomeCommentEdit--funeralHomeCommentId'
             ) as HTMLInputElement
-          ).value = commentId.toString()
+          ).value = String(commentId)
           ;(
             modalElement.querySelector(
               '#funeralHomeCommentEdit--comment'

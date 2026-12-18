@@ -84,10 +84,9 @@ export default async function pollWorkflow(
 
     if (
       workflow.metadata.workflowStatus !==
-      currentWorkflow.response.status.toString()
+      String(currentWorkflow.response.status)
     ) {
-      workflow.metadata.workflowStatus =
-        currentWorkflow.response.status.toString()
+      workflow.metadata.workflowStatus = String(currentWorkflow.response.status)
 
       updateContractMetadata(
         workflow.contractId,

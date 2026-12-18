@@ -20,7 +20,7 @@ export default function getNextContractNumber(
   )
 
   const currentYear = new Date().getFullYear()
-  const currentYearString = currentYear.toString()
+  const currentYearString = String(currentYear)
 
   database.function(
     'userFn_matchesContractNumberSyntax',
@@ -58,11 +58,9 @@ export default function getNextContractNumber(
   let contractNumber = `${currentYearString.padEnd(paddingLength - 1, '0')}1`
 
   if (contractNumberRecord !== undefined) {
-    contractNumber = (
+    contractNumber = String(
       Math.trunc(Number(contractNumberRecord.contractNumber)) + 1
-    )
-      .toString()
-      .padStart(paddingLength, '0')
+    ).padStart(paddingLength, '0')
   }
 
   return contractNumber
