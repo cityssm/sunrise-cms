@@ -74,11 +74,7 @@ await describe('database/workOrders', async () => {
   })
 
   await it('can execute getWorkOrderMilestones()', async () => {
-    getWorkOrderMilestones(
-      { workOrderId: 1 },
-      { orderBy: 'date' },
-      database
-    )
+    getWorkOrderMilestones({ workOrderId: 1 }, { orderBy: 'date' }, database)
 
     assert.ok(true, 'getWorkOrderMilestones() executed without error')
   })
