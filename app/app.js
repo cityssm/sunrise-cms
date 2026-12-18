@@ -14,7 +14,7 @@ import session from 'express-session';
 import createError from 'http-errors';
 import * as i18nextMiddleware from 'i18next-http-middleware';
 import { DEBUG_NAMESPACE } from '../debug.config.js';
-import * as permissionHandlers from '../handlers/permissions.js';
+import permissionHandlers from '../handlers/permissions.js';
 import { getSafeRedirectUrl } from '../helpers/authentication.helpers.js';
 import { getCachedBurialSiteStatuses } from '../helpers/cache/burialSiteStatuses.cache.js';
 import { getCachedBurialSiteTypes } from '../helpers/cache/burialSiteTypes.cache.js';
