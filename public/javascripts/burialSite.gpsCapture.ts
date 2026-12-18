@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-restricted-types */
+/* eslint-disable unicorn/no-null */
 
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
@@ -248,11 +248,9 @@ declare const exports: {
 
           if (siteIndex !== -1) {
             allBurialSites[siteIndex].burialSiteLatitude =
-              // eslint-disable-next-line unicorn/no-null
               currentPosition?.latitude ?? null
 
             allBurialSites[siteIndex].burialSiteLongitude =
-              // eslint-disable-next-line unicorn/no-null
               currentPosition?.longitude ?? null
           }
         } else {

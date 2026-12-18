@@ -79,7 +79,7 @@ declare const exports: {
               tableRowElement.remove()
               ;(
                 document.querySelector('#tag--workOrderTypes') as HTMLElement
-              ).textContent = workOrderTypes.length.toString()
+              ).textContent = String(workOrderTypes.length)
             }
 
             bulmaJS.alert({
@@ -149,7 +149,7 @@ declare const exports: {
   function renderWorkOrderTypes(): void {
     ;(
       document.querySelector('#tag--workOrderTypes') as HTMLElement
-    ).textContent = workOrderTypes.length.toString()
+    ).textContent = String(workOrderTypes.length)
 
     if (workOrderTypes.length === 0) {
       containerElement.innerHTML = /* html */ `
@@ -169,10 +169,11 @@ declare const exports: {
 
     for (const workOrderType of workOrderTypes) {
       const tableRowElement = document.createElement('tr')
-      const formId = `form--workOrderType-${workOrderType.workOrderTypeId.toString()}`
+      const formId = `form--workOrderType-${String(workOrderType.workOrderTypeId)}`
 
-      tableRowElement.dataset.workOrderTypeId =
-        workOrderType.workOrderTypeId.toString()
+      tableRowElement.dataset.workOrderTypeId = String(
+        workOrderType.workOrderTypeId
+      )
 
       tableRowElement.innerHTML = /* html */ `
         <td>
@@ -180,7 +181,7 @@ declare const exports: {
             <input
               name="workOrderTypeId"
               type="hidden"
-              value="${cityssm.escapeHTML(workOrderType.workOrderTypeId.toString())}"
+              value="${cityssm.escapeHTML(String(workOrderType.workOrderTypeId))}"
             />
             <input
               class="input"

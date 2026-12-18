@@ -26,9 +26,9 @@
         <td>
           <a
             class="is-view-order-form-link"
-            data-order-form-id="${cityssm.escapeHTML(orderForm.orderFormId.toString())}"
+            data-order-form-id="${cityssm.escapeHTML(String(orderForm.orderFormId))}"
             href="${cityssm.escapeHTML(viewUrl)}"
-          >#${cityssm.escapeHTML(orderForm.orderFormId.toString())}<br /></a>
+          >#${cityssm.escapeHTML(String(orderForm.orderFormId))}<br /></a>
           <span class="is-size-7">${cityssm.escapeHTML(orderForm.orderFormKey)}</span>
         </td>
       `);
@@ -172,7 +172,7 @@
         });
     }
     async function openOrderFormModal(orderFormId) {
-        const response = await fetch(`${sunrise.urlPrefix}/contracts/orderForms/${encodeURIComponent(orderFormId.toString())}?modal=true`);
+        const response = await fetch(`${sunrise.urlPrefix}/contracts/orderForms/${encodeURIComponent(String(orderFormId))}?modal=true`);
         if (!response.ok) {
             bulmaJS.alert({
                 contextualColorName: 'danger',
@@ -245,13 +245,13 @@
         getOrderForms();
     }
     function previousAndGetOrderForms() {
-        offsetElement.value = Math.max(Math.trunc(Number(offsetElement.value)) -
-            Math.trunc(Number(limitElement.value)), 0).toString();
+        offsetElement.value = String(Math.max(Math.trunc(Number(offsetElement.value)) -
+            Math.trunc(Number(limitElement.value)), 0));
         getOrderForms();
     }
     function nextAndGetOrderForms() {
-        offsetElement.value = (Math.trunc(Number(offsetElement.value)) +
-            Math.trunc(Number(limitElement.value))).toString();
+        offsetElement.value = String(Math.trunc(Number(offsetElement.value)) +
+            Math.trunc(Number(limitElement.value)));
         getOrderForms();
     }
     const filterElements = searchFilterFormElement.querySelectorAll('input, select');

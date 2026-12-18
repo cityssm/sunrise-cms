@@ -1,9 +1,8 @@
-/* eslint-disable unicorn/no-top-level-assignment-in-function */
 /* eslint-disable no-console */
-/* eslint-disable promise/avoid-new */
 
 import assert from 'node:assert'
 import { type ChildProcess, spawn } from 'node:child_process'
+import process from 'node:process'
 import { after, before, describe, it } from 'node:test'
 
 import {
@@ -134,7 +133,6 @@ await describe(
       await new Promise<void>((resolve, reject) => {
         // eslint-disable-next-line sonarjs/no-os-command-from-path
         appProcess = spawn('node', ['./index.js'], {
-          // detached: true,
           env: process.env,
           shell: process.platform === 'win32' ? true : undefined
         })
@@ -217,7 +215,7 @@ await describe(
       }
     )
 
-    await it(`Ensure server starts on port ${portNumber.toString()}`, () => {
+    await it(`Ensure server starts on port ${portNumber}`, () => {
       assert.ok(isServerRunning)
     })
 

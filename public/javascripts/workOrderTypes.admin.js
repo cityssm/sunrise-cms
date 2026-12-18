@@ -34,7 +34,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--workOrderTypes').textContent = workOrderTypes.length.toString();
+                        document.querySelector('#tag--workOrderTypes').textContent = String(workOrderTypes.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -85,7 +85,7 @@
     }
     function renderWorkOrderTypes() {
         ;
-        document.querySelector('#tag--workOrderTypes').textContent = workOrderTypes.length.toString();
+        document.querySelector('#tag--workOrderTypes').textContent = String(workOrderTypes.length);
         if (workOrderTypes.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -101,16 +101,15 @@
         containerElement.replaceChildren();
         for (const workOrderType of workOrderTypes) {
             const tableRowElement = document.createElement('tr');
-            const formId = `form--workOrderType-${workOrderType.workOrderTypeId.toString()}`;
-            tableRowElement.dataset.workOrderTypeId =
-                workOrderType.workOrderTypeId.toString();
+            const formId = `form--workOrderType-${String(workOrderType.workOrderTypeId)}`;
+            tableRowElement.dataset.workOrderTypeId = String(workOrderType.workOrderTypeId);
             tableRowElement.innerHTML = `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input
               name="workOrderTypeId"
               type="hidden"
-              value="${cityssm.escapeHTML(workOrderType.workOrderTypeId.toString())}"
+              value="${cityssm.escapeHTML(String(workOrderType.workOrderTypeId))}"
             />
             <input
               class="input"

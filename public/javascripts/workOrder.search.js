@@ -118,9 +118,9 @@
                 : `
                     <div class="column is-narrow pb-0">
                       <span class="tag ${milestoneTagClass}" title="Progress">
-                        ${cityssm.escapeHTML((workOrder.workOrderMilestoneCompletionCount ?? 0).toString())}
+                        ${cityssm.escapeHTML(String(workOrder.workOrderMilestoneCompletionCount ?? 0))}
                         /
-                        ${cityssm.escapeHTML((workOrder.workOrderMilestoneCount ?? 0).toString())}
+                        ${cityssm.escapeHTML(String(workOrder.workOrderMilestoneCount ?? 0))}
                       </span>
                     </div>
                   `}
@@ -163,7 +163,7 @@
             <td>
               <a
                 class="button is-small"
-                href="${sunrise.urlPrefix}/print/${workOrderPrints[0]}/?workOrderId=${workOrder.workOrderId.toString()}"
+                href="${sunrise.urlPrefix}/print/${workOrderPrints[0]}/?workOrderId=${String(workOrder.workOrderId)}"
                 title="Print"
                 target="_blank"
               >
@@ -207,13 +207,13 @@
         getWorkOrders();
     }
     function previousAndGetWorkOrders() {
-        offsetElement.value = Math.max(Math.trunc(Number(offsetElement.value)) -
-            Math.trunc(Number(limitElement.value)), 0).toString();
+        offsetElement.value = String(Math.max(Math.trunc(Number(offsetElement.value)) -
+            Math.trunc(Number(limitElement.value)), 0));
         getWorkOrders();
     }
     function nextAndGetWorkOrders() {
-        offsetElement.value = (Math.trunc(Number(offsetElement.value)) +
-            Math.trunc(Number(limitElement.value))).toString();
+        offsetElement.value = String(Math.trunc(Number(offsetElement.value)) +
+            Math.trunc(Number(limitElement.value)));
         getWorkOrders();
     }
     const filterElements = searchFilterFormElement.querySelectorAll('input, select');

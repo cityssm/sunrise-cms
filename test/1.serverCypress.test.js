@@ -1,5 +1,6 @@
 import assert from 'node:assert';
 import { spawn } from 'node:child_process';
+import process from 'node:process';
 import { after, before, describe, it } from 'node:test';
 import { millisecondsInOneHour, millisecondsInOneMinute, minutesToMillis } from '@cityssm/to-millis';
 import treeKill from 'tree-kill';
@@ -130,7 +131,7 @@ await describe('sunrise-cms', {
     }, {
         timeout: millisecondsInOneMinute
     });
-    await it(`Ensure server starts on port ${portNumber.toString()}`, () => {
+    await it(`Ensure server starts on port ${portNumber}`, () => {
         assert.ok(isServerRunning);
     });
     await it('Should run Cypress tests in Chrome', {

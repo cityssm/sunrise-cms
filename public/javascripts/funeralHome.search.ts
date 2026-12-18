@@ -148,7 +148,7 @@ declare const exports: {
         'beforeend',
         /* html */ `
           <td class="has-text-right">
-            ${cityssm.escapeHTML(funeralHome.upcomingFuneralCount.toString())}
+            ${cityssm.escapeHTML(String(funeralHome.upcomingFuneralCount))}
           </td>
         `
       )
@@ -157,7 +157,7 @@ declare const exports: {
         'beforeend',
         /* html */ `
           <td class="has-text-right">
-            ${cityssm.escapeHTML(funeralHome.openWorkOrderCount.toString())}
+            ${cityssm.escapeHTML(String(funeralHome.openWorkOrderCount))}
           </td>
         `
       )

@@ -79,7 +79,7 @@ declare const exports: {
                 document.querySelector(
                   '#tag--workOrderMilestoneTypes'
                 ) as HTMLElement
-              ).textContent = workOrderMilestoneTypes.length.toString()
+              ).textContent = String(workOrderMilestoneTypes.length)
             }
 
             bulmaJS.alert({
@@ -149,7 +149,7 @@ declare const exports: {
   function renderWorkOrderMilestoneTypes(): void {
     ;(
       document.querySelector('#tag--workOrderMilestoneTypes') as HTMLElement
-    ).textContent = workOrderMilestoneTypes.length.toString()
+    ).textContent = String(workOrderMilestoneTypes.length)
 
     if (workOrderMilestoneTypes.length === 0) {
       containerElement.innerHTML = /* html */ `
@@ -169,16 +169,17 @@ declare const exports: {
 
     for (const workOrderMilestoneType of workOrderMilestoneTypes) {
       const tableRowElement = document.createElement('tr')
-      const formId = `form--workOrderMilestoneType-${workOrderMilestoneType.workOrderMilestoneTypeId.toString()}`
+      const formId = `form--workOrderMilestoneType-${String(workOrderMilestoneType.workOrderMilestoneTypeId)}`
 
-      tableRowElement.dataset.workOrderMilestoneTypeId =
-        workOrderMilestoneType.workOrderMilestoneTypeId.toString()
+      tableRowElement.dataset.workOrderMilestoneTypeId = String(
+        workOrderMilestoneType.workOrderMilestoneTypeId
+      )
 
       tableRowElement.innerHTML = /* html */ `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input name="workOrderMilestoneTypeId" type="hidden"
-              value="${cityssm.escapeHTML(workOrderMilestoneType.workOrderMilestoneTypeId.toString())}" />
+              value="${cityssm.escapeHTML(String(workOrderMilestoneType.workOrderMilestoneTypeId))}" />
             <input
               class="input"
               name="workOrderMilestoneType"

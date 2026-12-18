@@ -42,7 +42,7 @@
             dateCell.style.height = '3rem';
             dateCell.innerHTML = `
         <a href="${sunrise.urlPrefix}/work-orders/workday/?workdayDateString=${cityssm.escapeHTML(cityssm.dateToString(calendarDate))}">
-          ${cityssm.escapeHTML(calendarDate.getDate().toString())}
+          ${cityssm.escapeHTML(String(calendarDate.getDate()))}
         </a>
       `;
             if (calendarDate.getDay() === 0) {
@@ -168,7 +168,7 @@
         for (const workOrderMilestone of workOrderMilestones) {
             const milestoneDate = cityssm.dateStringToDate(workOrderMilestone.workOrderMilestoneDateString ?? '');
             const calendarDateCell = milestoneCalendarContainerElement.querySelector(`td[data-date-string="${CSS.escape(cityssm.dateToString(milestoneDate))}"]`);
-            let workOrderElement = calendarDateCell.querySelector(`[data-work-order-id="${CSS.escape(workOrderMilestone.workOrderId.toString())}"]`);
+            let workOrderElement = calendarDateCell.querySelector(`[data-work-order-id="${CSS.escape(String(workOrderMilestone.workOrderId))}"]`);
             if (workOrderElement === null) {
                 workOrderElement = buildWorkOrderElement(workOrderMilestone);
                 calendarDateCell.append(workOrderElement);
@@ -220,7 +220,7 @@
         const currentMonth = workOrderMilestoneMonthElement.value;
         if (currentMonth === '1') {
             const previousYear = Number(workOrderMilestoneYearElement.value) - 1;
-            if (document.querySelector(`option[value="${CSS.escape(previousYear.toString())}"]`) === null) {
+            if (document.querySelector(`option[value="${CSS.escape(String(previousYear))}"]`) === null) {
                 const newOption = document.createElement('option');
                 newOption.value = String(previousYear);
                 newOption.textContent = String(previousYear);
@@ -240,7 +240,7 @@
         const currentMonth = workOrderMilestoneMonthElement.value;
         if (currentMonth === '12') {
             const nextYear = Number(workOrderMilestoneYearElement.value) + 1;
-            if (document.querySelector(`option[value="${CSS.escape(nextYear.toString())}"]`) === null) {
+            if (document.querySelector(`option[value="${CSS.escape(String(nextYear))}"]`) === null) {
                 const newOption = document.createElement('option');
                 newOption.value = String(nextYear);
                 newOption.textContent = String(nextYear);

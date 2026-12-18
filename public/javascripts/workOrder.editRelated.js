@@ -85,7 +85,7 @@
     function buildRelatedContractElement(contract) {
         const rowElement = document.createElement('tr');
         rowElement.className = 'container--contract';
-        rowElement.dataset.contractId = contract.contractId.toString();
+        rowElement.dataset.contractId = String(contract.contractId);
         const hasBurialSiteRecord = (contract.burialSiteId ?? '') !== '' &&
             workOrderBurialSites.some((burialSite) => contract.burialSiteId === burialSite.burialSiteId);
         let contractIcon = '<i class="fa-solid fa-stop" title="Previous Contract"></i>';
@@ -126,7 +126,7 @@
                 : `
                   <button
                     class="button is-small is-light is-success button--addBurialSite"
-                    data-burial-site-id="${contract.burialSiteId.toString()}"
+                    data-burial-site-id="${String(contract.burialSiteId)}"
                     type="button"
                     title="Add Burial Site"
                   >
@@ -245,7 +245,7 @@
     }
     function renderRelatedContracts() {
         ;
-        document.querySelector(".tabs a[href='#relatedTab--contracts'] .tag").textContent = workOrderContracts.length.toString();
+        document.querySelector(".tabs a[href='#relatedTab--contracts'] .tag").textContent = String(workOrderContracts.length);
         if (workOrderContracts.length === 0) {
             contractsContainerElement.innerHTML = `
         <div class="message is-info">
@@ -299,13 +299,13 @@
         cityssm.openHtmlModal('burialSite-editBurialSiteStatus', {
             onshow(modalElement) {
                 sunrise.populateAliases(modalElement);
-                modalElement.querySelector('#burialSiteStatusEdit--burialSiteId').value = burialSiteId.toString();
+                modalElement.querySelector('#burialSiteStatusEdit--burialSiteId').value = String(burialSiteId);
                 modalElement.querySelector('#burialSiteStatusEdit--burialSiteName').value = burialSite.burialSiteName;
                 const burialSiteStatusElement = modalElement.querySelector('#burialSiteStatusEdit--burialSiteStatusId');
                 let isStatusFound = false;
                 for (const burialSiteStatus of burialSiteStatuses) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = burialSiteStatus.burialSiteStatusId.toString();
+                    optionElement.value = String(burialSiteStatus.burialSiteStatusId);
                     optionElement.textContent = burialSiteStatus.burialSiteStatus;
                     if (burialSiteStatus.burialSiteStatusId ===
                         burialSite.burialSiteStatusId) {
@@ -317,14 +317,13 @@
                     burialSite.burialSiteStatusId !== undefined &&
                     burialSite.burialSiteStatusId !== null) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = burialSite.burialSiteStatusId.toString();
+                    optionElement.value = String(burialSite.burialSiteStatusId);
                     optionElement.textContent = burialSite.burialSiteStatus ?? '';
                     burialSiteStatusElement.append(optionElement);
                 }
                 if (burialSite.burialSiteStatusId !== undefined &&
                     burialSite.burialSiteStatusId !== null) {
-                    burialSiteStatusElement.value =
-                        burialSite.burialSiteStatusId.toString();
+                    burialSiteStatusElement.value = String(burialSite.burialSiteStatusId);
                 }
                 modalElement.querySelector('form')?.insertAdjacentHTML('beforeend', `
             <input
@@ -378,7 +377,7 @@
     }
     function renderRelatedBurialSites() {
         ;
-        document.querySelector(".tabs a[href='#relatedTab--burialSites'] .tag").textContent = workOrderBurialSites.length.toString();
+        document.querySelector(".tabs a[href='#relatedTab--burialSites'] .tag").textContent = String(workOrderBurialSites.length);
         if (workOrderBurialSites.length === 0) {
             burialSitesContainerElement.innerHTML = `
         <div class="message is-info">
@@ -404,7 +403,7 @@
         for (const burialSite of workOrderBurialSites) {
             const rowElement = document.createElement('tr');
             rowElement.className = 'container--burialSite';
-            rowElement.dataset.burialSiteId = burialSite.burialSiteId.toString();
+            rowElement.dataset.burialSiteId = String(burialSite.burialSiteId);
             rowElement.insertAdjacentHTML('beforeend', `
           <td>
             <a class="has-text-weight-bold" href="${sunrise.getBurialSiteUrl(burialSite.burialSiteId)}">
@@ -574,7 +573,7 @@
                 for (const contract of responseJSON.contracts) {
                     const rowElement = document.createElement('tr');
                     rowElement.className = 'container--contract';
-                    rowElement.dataset.contractId = contract.contractId.toString();
+                    rowElement.dataset.contractId = String(contract.contractId);
                     rowElement.innerHTML = `
                 <td class="has-text-centered">
                   <button class="button is-small is-success button--addContract" type="button" title="Add">
@@ -605,7 +604,7 @@
                   `
                         : cityssm.escapeHTML(contract.contractInterments?.[0].deceasedName ?? '') +
                             (intermentCount > 1
-                                ? ` plus ${(intermentCount - 1).toString()}`
+                                ? ` plus ${String(intermentCount - 1)}`
                                 : '');
                     rowElement.insertAdjacentHTML('beforeend', `
                   <td>
@@ -702,8 +701,7 @@
                 for (const burialSite of responseJSON.burialSites) {
                     const rowElement = document.createElement('tr');
                     rowElement.className = 'container--burialSite';
-                    rowElement.dataset.burialSiteId =
-                        burialSite.burialSiteId.toString();
+                    rowElement.dataset.burialSiteId = String(burialSite.burialSiteId);
                     rowElement.innerHTML = `
                 <td class="has-text-centered">
                   <button class="button is-small is-success button--addBurialSite" type="button" title="Add">
@@ -741,7 +739,7 @@
                 const burialSiteStatusElement = modalElement.querySelector('#burialSiteSearch--burialSiteStatusId');
                 for (const burialSiteStatus of burialSiteStatuses) {
                     const optionElement = document.createElement('option');
-                    optionElement.value = burialSiteStatus.burialSiteStatusId.toString();
+                    optionElement.value = String(burialSiteStatus.burialSiteStatusId);
                     optionElement.textContent = burialSiteStatus.burialSiteStatus;
                     burialSiteStatusElement.append(optionElement);
                 }

@@ -34,7 +34,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--intermentContainerTypes').textContent = intermentContainerTypes.length.toString();
+                        document.querySelector('#tag--intermentContainerTypes').textContent = String(intermentContainerTypes.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -85,7 +85,7 @@
     }
     function renderIntermentContainerTypes() {
         ;
-        document.querySelector('#tag--intermentContainerTypes').textContent = intermentContainerTypes.length.toString();
+        document.querySelector('#tag--intermentContainerTypes').textContent = String(intermentContainerTypes.length);
         if (intermentContainerTypes.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -101,15 +101,14 @@
         containerElement.replaceChildren();
         for (const intermentContainerType of intermentContainerTypes) {
             const tableRowElement = document.createElement('tr');
-            tableRowElement.dataset.intermentContainerTypeId =
-                intermentContainerType.intermentContainerTypeId.toString();
-            const formId = `form--updateIntermentContainerType_${intermentContainerType.intermentContainerTypeId.toString()}`;
+            tableRowElement.dataset.intermentContainerTypeId = String(intermentContainerType.intermentContainerTypeId);
+            const formId = `form--updateIntermentContainerType_${String(intermentContainerType.intermentContainerTypeId)}`;
             tableRowElement.insertAdjacentHTML('beforeend', `
           <td>
             <form id="${formId}">
               <input
                 name="intermentContainerTypeId" type="hidden"
-                value="${cityssm.escapeHTML(intermentContainerType.intermentContainerTypeId.toString())}"
+                value="${cityssm.escapeHTML(String(intermentContainerType.intermentContainerTypeId))}"
               />
               <div class="field">
                 <div class="control">

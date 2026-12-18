@@ -78,9 +78,9 @@ declare const exports: {
         <td>
           <a
             class="is-view-order-form-link"
-            data-order-form-id="${cityssm.escapeHTML(orderForm.orderFormId.toString())}"
+            data-order-form-id="${cityssm.escapeHTML(String(orderForm.orderFormId))}"
             href="${cityssm.escapeHTML(viewUrl)}"
-          >#${cityssm.escapeHTML(orderForm.orderFormId.toString())}<br /></a>
+          >#${cityssm.escapeHTML(String(orderForm.orderFormId))}<br /></a>
           <span class="is-size-7">${cityssm.escapeHTML(orderForm.orderFormKey)}</span>
         </td>
       `
@@ -291,7 +291,7 @@ declare const exports: {
 
   async function openOrderFormModal(orderFormId: number): Promise<void> {
     const response = await fetch(
-      `${sunrise.urlPrefix}/contracts/orderForms/${encodeURIComponent(orderFormId.toString())}?modal=true`
+      `${sunrise.urlPrefix}/contracts/orderForms/${encodeURIComponent(String(orderFormId))}?modal=true`
     )
 
     if (!response.ok) {
@@ -401,20 +401,24 @@ declare const exports: {
   }
 
   function previousAndGetOrderForms(): void {
-    offsetElement.value = Math.max(
-      Math.trunc(Number(offsetElement.value)) -
-        Math.trunc(Number(limitElement.value)),
-      0
-    ).toString()
+    offsetElement.value = String(
+      Math.max(
+        // eslint-disable-next-line unicorn/max-nested-calls
+        Math.trunc(Number(offsetElement.value)) -
+          // eslint-disable-next-line unicorn/max-nested-calls
+          Math.trunc(Number(limitElement.value)),
+        0
+      )
+    )
 
     getOrderForms()
   }
 
   function nextAndGetOrderForms(): void {
-    offsetElement.value = (
+    offsetElement.value = String(
       Math.trunc(Number(offsetElement.value)) +
-      Math.trunc(Number(limitElement.value))
-    ).toString()
+        Math.trunc(Number(limitElement.value))
+    )
 
     getOrderForms()
   }

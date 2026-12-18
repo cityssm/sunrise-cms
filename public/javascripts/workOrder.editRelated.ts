@@ -168,7 +168,7 @@ declare const exports: {
     const rowElement = document.createElement('tr')
 
     rowElement.className = 'container--contract'
-    rowElement.dataset.contractId = contract.contractId.toString()
+    rowElement.dataset.contractId = String(contract.contractId)
 
     const hasBurialSiteRecord =
       (contract.burialSiteId ?? '') !== '' &&
@@ -228,7 +228,7 @@ declare const exports: {
                 : /* html */ `
                   <button
                     class="button is-small is-light is-success button--addBurialSite"
-                    data-burial-site-id="${contract.burialSiteId.toString()}"
+                    data-burial-site-id="${String(contract.burialSiteId)}"
                     type="button"
                     title="Add Burial Site"
                   >
@@ -389,7 +389,7 @@ declare const exports: {
       document.querySelector(
         ".tabs a[href='#relatedTab--contracts'] .tag"
       ) as HTMLElement
-    ).textContent = workOrderContracts.length.toString()
+    ).textContent = String(workOrderContracts.length)
 
     if (workOrderContracts.length === 0) {
       contractsContainerElement.innerHTML = /* html */ `
@@ -472,7 +472,7 @@ declare const exports: {
           modalElement.querySelector(
             '#burialSiteStatusEdit--burialSiteId'
           ) as HTMLInputElement
-        ).value = burialSiteId.toString()
+        ).value = String(burialSiteId)
         ;(
           modalElement.querySelector(
             '#burialSiteStatusEdit--burialSiteName'
@@ -487,7 +487,7 @@ declare const exports: {
 
         for (const burialSiteStatus of burialSiteStatuses) {
           const optionElement = document.createElement('option')
-          optionElement.value = burialSiteStatus.burialSiteStatusId.toString()
+          optionElement.value = String(burialSiteStatus.burialSiteStatusId)
           optionElement.textContent = burialSiteStatus.burialSiteStatus
 
           if (
@@ -506,7 +506,7 @@ declare const exports: {
           burialSite.burialSiteStatusId !== null
         ) {
           const optionElement = document.createElement('option')
-          optionElement.value = burialSite.burialSiteStatusId.toString()
+          optionElement.value = String(burialSite.burialSiteStatusId)
           optionElement.textContent = burialSite.burialSiteStatus ?? ''
           burialSiteStatusElement.append(optionElement)
         }
@@ -515,8 +515,7 @@ declare const exports: {
           burialSite.burialSiteStatusId !== undefined &&
           burialSite.burialSiteStatusId !== null
         ) {
-          burialSiteStatusElement.value =
-            burialSite.burialSiteStatusId.toString()
+          burialSiteStatusElement.value = String(burialSite.burialSiteStatusId)
         }
 
         modalElement.querySelector('form')?.insertAdjacentHTML(
@@ -594,7 +593,7 @@ declare const exports: {
       document.querySelector(
         ".tabs a[href='#relatedTab--burialSites'] .tag"
       ) as HTMLElement
-    ).textContent = workOrderBurialSites.length.toString()
+    ).textContent = String(workOrderBurialSites.length)
 
     if (workOrderBurialSites.length === 0) {
       burialSitesContainerElement.innerHTML = /* html */ `
@@ -625,7 +624,7 @@ declare const exports: {
       const rowElement = document.createElement('tr')
       rowElement.className = 'container--burialSite'
 
-      rowElement.dataset.burialSiteId = burialSite.burialSiteId.toString()
+      rowElement.dataset.burialSiteId = String(burialSite.burialSiteId)
 
       rowElement.insertAdjacentHTML(
         'beforeend',
@@ -870,7 +869,7 @@ declare const exports: {
             for (const contract of responseJSON.contracts) {
               const rowElement = document.createElement('tr')
               rowElement.className = 'container--contract'
-              rowElement.dataset.contractId = contract.contractId.toString()
+              rowElement.dataset.contractId = String(contract.contractId)
 
               rowElement.innerHTML = /* html */ `
                 <td class="has-text-centered">
@@ -916,7 +915,7 @@ declare const exports: {
                     ) +
                     // eslint-disable-next-line sonarjs/no-nested-conditional
                     (intermentCount > 1
-                      ? ` plus ${(intermentCount - 1).toString()}`
+                      ? ` plus ${String(intermentCount - 1)}`
                       : '')
 
               rowElement.insertAdjacentHTML(
@@ -1081,8 +1080,7 @@ declare const exports: {
             for (const burialSite of responseJSON.burialSites) {
               const rowElement = document.createElement('tr')
               rowElement.className = 'container--burialSite'
-              rowElement.dataset.burialSiteId =
-                burialSite.burialSiteId.toString()
+              rowElement.dataset.burialSiteId = String(burialSite.burialSiteId)
 
               rowElement.innerHTML = /* html */ `
                 <td class="has-text-centered">
@@ -1139,7 +1137,7 @@ declare const exports: {
 
           for (const burialSiteStatus of burialSiteStatuses) {
             const optionElement = document.createElement('option')
-            optionElement.value = burialSiteStatus.burialSiteStatusId.toString()
+            optionElement.value = String(burialSiteStatus.burialSiteStatusId)
             optionElement.textContent = burialSiteStatus.burialSiteStatus
             burialSiteStatusElement.append(optionElement)
           }

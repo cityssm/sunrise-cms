@@ -34,7 +34,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--workOrderMilestoneTypes').textContent = workOrderMilestoneTypes.length.toString();
+                        document.querySelector('#tag--workOrderMilestoneTypes').textContent = String(workOrderMilestoneTypes.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -85,7 +85,7 @@
     }
     function renderWorkOrderMilestoneTypes() {
         ;
-        document.querySelector('#tag--workOrderMilestoneTypes').textContent = workOrderMilestoneTypes.length.toString();
+        document.querySelector('#tag--workOrderMilestoneTypes').textContent = String(workOrderMilestoneTypes.length);
         if (workOrderMilestoneTypes.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -101,14 +101,13 @@
         containerElement.replaceChildren();
         for (const workOrderMilestoneType of workOrderMilestoneTypes) {
             const tableRowElement = document.createElement('tr');
-            const formId = `form--workOrderMilestoneType-${workOrderMilestoneType.workOrderMilestoneTypeId.toString()}`;
-            tableRowElement.dataset.workOrderMilestoneTypeId =
-                workOrderMilestoneType.workOrderMilestoneTypeId.toString();
+            const formId = `form--workOrderMilestoneType-${String(workOrderMilestoneType.workOrderMilestoneTypeId)}`;
+            tableRowElement.dataset.workOrderMilestoneTypeId = String(workOrderMilestoneType.workOrderMilestoneTypeId);
             tableRowElement.innerHTML = `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input name="workOrderMilestoneTypeId" type="hidden"
-              value="${cityssm.escapeHTML(workOrderMilestoneType.workOrderMilestoneTypeId.toString())}" />
+              value="${cityssm.escapeHTML(String(workOrderMilestoneType.workOrderMilestoneTypeId))}" />
             <input
               class="input"
               name="workOrderMilestoneType"

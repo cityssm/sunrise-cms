@@ -219,16 +219,16 @@ declare const exports: {
         <div class="columns">
           <div class="column is-narrow">
             <input
-              id="workOrderCreate--workOrderMilestoneId_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
-              name="workOrderMilestoneId_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+              id="workOrderCreate--workOrderMilestoneId_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
+              name="workOrderMilestoneId_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
               type="checkbox"
-              value="${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+              value="${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
               form="form--workOrderEdit"
             />
           </div>
           <div class="column">
             <p class="has-text-weight-bold mb-2">
-              <label for="workOrderCreate--workOrderMilestoneId_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}">
+              <label for="workOrderCreate--workOrderMilestoneId_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}">
                 ${cityssm.escapeHTML(milestoneType.workOrderMilestoneType)}
               </label>
             </p>
@@ -238,8 +238,8 @@ declare const exports: {
                   <div class="control">
                     <input
                       class="input is-small"
-                      id="workOrderCreate--workOrderMilestoneDateString_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
-                      name="workOrderMilestoneDateString_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+                      id="workOrderCreate--workOrderMilestoneDateString_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
+                      name="workOrderMilestoneDateString_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
                       type="date"
                       value="${cityssm.escapeHTML(workOrderMilestoneDateString)}"
                       title="Milestone Date"
@@ -253,8 +253,8 @@ declare const exports: {
                   <div class="control">
                     <input
                       class="input is-small"
-                      id="workOrderCreate--workOrderMilestoneTimeString_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
-                      name="workOrderMilestoneTimeString_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+                      id="workOrderCreate--workOrderMilestoneTimeString_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
+                      name="workOrderMilestoneTimeString_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
                       type="time"
                       value=""
                       step="900"
@@ -267,13 +267,13 @@ declare const exports: {
               </div>
               <p
                 class="has-text-warning-dark is-size-7 mb-4"
-                id="workOrderCreate--workOrderMilestoneDateTimeMessage_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+                id="workOrderCreate--workOrderMilestoneDateTimeMessage_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
               ></p>
               <div class="control">
                 <textarea
                   class="textarea is-small"
-                  id="workOrderCreate--workOrderMilestoneDescription_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
-                  name="workOrderMilestoneDescription_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+                  id="workOrderCreate--workOrderMilestoneDescription_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
+                  name="workOrderMilestoneDescription_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
                   placeholder="Milestone Description"
                   rows="2"
                   form="form--workOrderEdit"
@@ -412,7 +412,7 @@ declare const exports: {
         const conflictingWorkOrderMilestones =
           responseJSON.workOrderMilestones.filter(
             (possibleMilestone) =>
-              possibleMilestone.workOrderId.toString() !== workOrderId
+              String(possibleMilestone.workOrderId) !== workOrderId
           )
 
         clearPanelBlockElements(targetPanelElement)
@@ -806,7 +806,7 @@ declare const exports: {
           modalElement.querySelector(
             '#milestoneEdit--workOrderMilestoneId'
           ) as HTMLInputElement
-        ).value = workOrderMilestone.workOrderMilestoneId.toString()
+        ).value = String(workOrderMilestone.workOrderMilestoneId)
 
         const milestoneTypeElement = modalElement.querySelector(
           '#milestoneEdit--workOrderMilestoneTypeId'
@@ -817,8 +817,7 @@ declare const exports: {
         for (const milestoneType of workOrderMilestoneTypes) {
           const optionElement = document.createElement('option')
 
-          optionElement.value =
-            milestoneType.workOrderMilestoneTypeId.toString()
+          optionElement.value = String(milestoneType.workOrderMilestoneTypeId)
           optionElement.textContent = milestoneType.workOrderMilestoneType
 
           if (
@@ -838,8 +837,9 @@ declare const exports: {
         ) {
           const optionElement = document.createElement('option')
 
-          optionElement.value =
-            workOrderMilestone.workOrderMilestoneTypeId.toString()
+          optionElement.value = String(
+            workOrderMilestone.workOrderMilestoneTypeId
+          )
 
           optionElement.textContent =
             workOrderMilestone.workOrderMilestoneType ?? ''
@@ -929,8 +929,9 @@ declare const exports: {
       panelBlockElement.classList.add('has-background-warning-light')
     }
 
-    panelBlockElement.dataset.workOrderMilestoneId =
-      milestone.workOrderMilestoneId.toString()
+    panelBlockElement.dataset.workOrderMilestoneId = String(
+      milestone.workOrderMilestoneId
+    )
 
     // eslint-disable-next-line browser-security/no-innerhtml
     panelBlockElement.innerHTML = /* html */ `
@@ -1142,8 +1143,7 @@ declare const exports: {
           for (const milestoneType of workOrderMilestoneTypes) {
             const optionElement = document.createElement('option')
 
-            optionElement.value =
-              milestoneType.workOrderMilestoneTypeId.toString()
+            optionElement.value = String(milestoneType.workOrderMilestoneTypeId)
             optionElement.textContent = milestoneType.workOrderMilestoneType
 
             milestoneTypeElement.append(optionElement)

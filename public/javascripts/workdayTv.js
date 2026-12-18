@@ -171,7 +171,7 @@
             pastMilestonesMessageElement.textContent =
                 responseJson.incompletePastMilestonesCount === 1
                     ? '1 incomplete milestone from a previous day.'
-                    : `${responseJson.incompletePastMilestonesCount.toString()} incomplete milestones from previous days.`;
+                    : `${String(responseJson.incompletePastMilestonesCount)} incomplete milestones from previous days.`;
             renderWorkOrders(responseJson.workOrders);
             emptyMessageElement.hidden = responseJson.workOrders.length > 0;
         });

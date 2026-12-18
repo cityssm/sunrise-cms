@@ -179,11 +179,11 @@
         <div class="level-left">
           <div class="level-item has-text-weight-bold">
             Displaying
-            ${(offset + 1).toString()}
+            ${String(offset + 1)}
             to
-            ${Math.min(count, limit + offset).toString()}
+            ${String(Math.min(count, limit + offset))}
             of
-            ${count.toString()}
+            ${String(count)}
           </div>
         </div>
         <div class="level-right is-hidden-print">
@@ -229,7 +229,7 @@
             urlPieces.push('/edit');
         }
         if (hasTimestamp) {
-            urlPieces.push(`/?t=${Date.now().toString()}`);
+            urlPieces.push(`/?t=${String(Date.now())}`);
         }
         return urlPieces.join('');
     }

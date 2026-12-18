@@ -156,7 +156,7 @@ declare const exports: {
               tableRowElement.remove()
               ;(
                 document.querySelector('#tag--workOrderStatuses') as HTMLElement
-              ).textContent = workOrderStatuses.length.toString()
+              ).textContent = String(workOrderStatuses.length)
             }
 
             bulmaJS.alert({
@@ -226,7 +226,7 @@ declare const exports: {
   function renderWorkOrderStatuses(): void {
     ;(
       document.querySelector('#tag--workOrderStatuses') as HTMLElement
-    ).textContent = workOrderStatuses.length.toString()
+    ).textContent = String(workOrderStatuses.length)
 
     if (workOrderStatuses.length === 0) {
       containerElement.innerHTML = /* html */ `
@@ -246,10 +246,11 @@ declare const exports: {
 
     for (const workOrderStatus of workOrderStatuses) {
       const tableRowElement = document.createElement('tr')
-      const formId = `form--workOrderStatus-${workOrderStatus.workOrderStatusId.toString()}`
+      const formId = `form--workOrderStatus-${String(workOrderStatus.workOrderStatusId)}`
 
-      tableRowElement.dataset.workOrderStatusId =
-        workOrderStatus.workOrderStatusId.toString()
+      tableRowElement.dataset.workOrderStatusId = String(
+        workOrderStatus.workOrderStatusId
+      )
 
       tableRowElement.innerHTML = /* html */ `
         <td>
@@ -257,7 +258,7 @@ declare const exports: {
             <input
               name="workOrderStatusId"
               type="hidden"
-              value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusId.toString())}"
+              value="${cityssm.escapeHTML(String(workOrderStatus.workOrderStatusId))}"
             />
             <input
               class="input"

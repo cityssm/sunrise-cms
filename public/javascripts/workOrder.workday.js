@@ -98,7 +98,7 @@
             onshow(modalElement) {
                 ;
                 modalElement.querySelector('#workOrderMilestoneUpdate--workdayDateString').value = cityssm.dateToString(workdayDate);
-                modalElement.querySelector('#workOrderMilestoneUpdate--workOrderMilestoneId').value = workOrderMilestoneId.toString();
+                modalElement.querySelector('#workOrderMilestoneUpdate--workOrderMilestoneId').value = String(workOrderMilestoneId);
                 modalElement.querySelector('#workOrderMilestoneUpdate--workOrderMilestoneDateString').value = cityssm.dateToString(workdayDate);
                 modalElement.querySelector('#workOrderMilestoneUpdate--workOrderMilestoneTimeString').value = workOrderMilestoneTimeString;
                 const milestoneDateString = cityssm.dateToString(workdayDate);
@@ -211,7 +211,7 @@
         cityssm.openHtmlModal('workOrder-addComment', {
             onshow(modalElement) {
                 ;
-                modalElement.querySelector('#workOrderCommentAdd--workOrderId').value = commentWorkOrderId.toString();
+                modalElement.querySelector('#workOrderCommentAdd--workOrderId').value = String(commentWorkOrderId);
                 modalElement
                     .querySelector('form')
                     ?.addEventListener('submit', (submitEvent) => {
@@ -454,7 +454,7 @@
                 ?.insertAdjacentHTML('beforeend', `
             <div class="level-item is-hidden-print">
               <button class="button is-small button--close-work-order"
-                data-work-order-id="${cityssm.escapeHTML(workOrder.workOrderId.toString())}"
+                data-work-order-id="${cityssm.escapeHTML(String(workOrder.workOrderId))}"
                 type="button">
                 <span class="icon is-small">
                   <i class="fa-solid fa-stop-circle"></i>
@@ -516,7 +516,7 @@
                       <div class="select is-small">
                         <select
                           class="select--work-order-status"
-                          data-work-order-id="${cityssm.escapeHTML(workOrder.workOrderId.toString())}"
+                          data-work-order-id="${cityssm.escapeHTML(String(workOrder.workOrderId))}"
                           aria-label="Work Order Status"
                         >
                           ${exports.workOrderStatuses
@@ -533,7 +533,7 @@
                     <div class="level-item is-hidden-print">
                       <button
                         class="button is-small button--add-work-order-comment"
-                        data-work-order-id="${cityssm.escapeHTML(workOrder.workOrderId.toString())}"
+                        data-work-order-id="${cityssm.escapeHTML(String(workOrder.workOrderId))}"
                         type="button"
                       >
                         <span class="icon is-small"><i class="fa-solid fa-comment"></i></span>

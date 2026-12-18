@@ -1,3 +1,5 @@
+/* eslint-disable unicorn/no-null */
+
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
 
@@ -38,7 +40,6 @@ declare const exports: {
 
   function populateCommentTypeOptions(
     selectElement: HTMLSelectElement,
-    // eslint-disable-next-line @typescript-eslint/no-restricted-types
     selectedCommentTypeId?: number | null
   ): void {
     // eslint-disable-next-line browser-security/no-innerhtml
@@ -46,7 +47,7 @@ declare const exports: {
       '<option value="">(No Type)</option>',
       ...commentTypes.map(
         (commentType) => /* html */ `<option value="${cityssm.escapeHTML(
-          commentType.commentTypeId.toString()
+          String(commentType.commentTypeId)
         )}">
             ${cityssm.escapeHTML(commentType.commentType)}
           </option>`
@@ -56,7 +57,7 @@ declare const exports: {
     selectElement.value =
       selectedCommentTypeId === null || selectedCommentTypeId === undefined
         ? ''
-        : selectedCommentTypeId.toString()
+        : String(selectedCommentTypeId)
   }
 
   function openEditWorkOrderComment(clickEvent: Event): void {
@@ -109,7 +110,7 @@ declare const exports: {
           modalElement.querySelector(
             '#workOrderCommentEdit--workOrderCommentId'
           ) as HTMLInputElement
-        ).value = workOrderCommentId.toString()
+        ).value = String(workOrderCommentId)
         ;(
           modalElement.querySelector(
             '#workOrderCommentEdit--comment'

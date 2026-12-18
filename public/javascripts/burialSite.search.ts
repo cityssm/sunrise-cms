@@ -231,7 +231,9 @@ declare const exports: {
   function previousAndGetBurialSites(): void {
     offsetElement.value = String(
       Math.max(
+        // eslint-disable-next-line unicorn/max-nested-calls
         Math.trunc(Number(offsetElement.value)) -
+          // eslint-disable-next-line unicorn/max-nested-calls
           Math.trunc(Number(limitElement.value)),
         0
       )

@@ -35,7 +35,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--serviceTypes').textContent = serviceTypes.length.toString();
+                        document.querySelector('#tag--serviceTypes').textContent = String(serviceTypes.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -89,7 +89,7 @@
     function renderServiceTypes() {
         ;
         document.querySelector('#tag--serviceTypes').textContent =
-            serviceTypes.length.toString();
+            String(serviceTypes.length);
         if (serviceTypes.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -105,13 +105,12 @@
         containerElement.replaceChildren();
         for (const serviceType of serviceTypes) {
             const tableRowElement = document.createElement('tr');
-            tableRowElement.dataset.serviceTypeId =
-                serviceType.serviceTypeId.toString();
-            const formId = `form--editServiceType--${serviceType.serviceTypeId.toString()}`;
+            tableRowElement.dataset.serviceTypeId = String(serviceType.serviceTypeId);
+            const formId = `form--editServiceType--${String(serviceType.serviceTypeId)}`;
             tableRowElement.insertAdjacentHTML('beforeend', `
           <td>
             <form id="${cityssm.escapeHTML(formId)}">
-              <input name="serviceTypeId" type="hidden" value="${cityssm.escapeHTML(serviceType.serviceTypeId.toString())}" />
+              <input name="serviceTypeId" type="hidden" value="${cityssm.escapeHTML(String(serviceType.serviceTypeId))}" />
               <div class="field">
                 <div class="control">
                   <input

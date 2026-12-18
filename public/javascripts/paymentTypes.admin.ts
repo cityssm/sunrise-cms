@@ -81,7 +81,7 @@ declare const exports: {
               tableRowElement.remove()
               ;(
                 document.querySelector('#tag--paymentTypes') as HTMLElement
-              ).textContent = paymentTypes.length.toString()
+              ).textContent = String(paymentTypes.length)
             }
 
             bulmaJS.alert({
@@ -150,7 +150,7 @@ declare const exports: {
 
   function renderPaymentTypes(): void {
     ;(document.querySelector('#tag--paymentTypes') as HTMLElement).textContent =
-      paymentTypes.length.toString()
+      String(paymentTypes.length)
 
     if (paymentTypes.length === 0) {
       containerElement.innerHTML = /* html */ `
@@ -170,10 +170,9 @@ declare const exports: {
 
     for (const paymentType of paymentTypes) {
       const tableRowElement = document.createElement('tr')
-      const formId = `form--paymentType-${paymentType.paymentTypeId.toString()}`
+      const formId = `form--paymentType-${String(paymentType.paymentTypeId)}`
 
-      tableRowElement.dataset.paymentTypeId =
-        paymentType.paymentTypeId.toString()
+      tableRowElement.dataset.paymentTypeId = String(paymentType.paymentTypeId)
 
       tableRowElement.innerHTML = /* html */ `
         <td>
@@ -181,7 +180,7 @@ declare const exports: {
             <input
               name="paymentTypeId"
               type="hidden"
-              value="${cityssm.escapeHTML(paymentType.paymentTypeId.toString())}"
+              value="${cityssm.escapeHTML(String(paymentType.paymentTypeId))}"
             />
             <input
               class="input"

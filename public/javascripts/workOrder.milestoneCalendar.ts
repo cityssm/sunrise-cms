@@ -87,7 +87,7 @@ declare const exports: {
       // eslint-disable-next-line browser-security/no-innerhtml
       dateCell.innerHTML = /* html */ `
         <a href="${sunrise.urlPrefix}/work-orders/workday/?workdayDateString=${cityssm.escapeHTML(cityssm.dateToString(calendarDate))}">
-          ${cityssm.escapeHTML(calendarDate.getDate().toString())}
+          ${cityssm.escapeHTML(String(calendarDate.getDate()))}
         </a>
       `
 
@@ -270,7 +270,7 @@ declare const exports: {
       ) as HTMLTableCellElement
 
       let workOrderElement = calendarDateCell.querySelector(
-        `[data-work-order-id="${CSS.escape(workOrderMilestone.workOrderId.toString())}"]`
+        `[data-work-order-id="${CSS.escape(String(workOrderMilestone.workOrderId))}"]`
       )
 
       if (workOrderElement === null) {
@@ -354,7 +354,7 @@ declare const exports: {
 
         if (
           document.querySelector(
-            `option[value="${CSS.escape(previousYear.toString())}"]`
+            `option[value="${CSS.escape(String(previousYear))}"]`
           ) === null
         ) {
           const newOption = document.createElement('option')
@@ -386,7 +386,7 @@ declare const exports: {
 
         if (
           document.querySelector(
-            `option[value="${CSS.escape(nextYear.toString())}"]`
+            `option[value="${CSS.escape(String(nextYear))}"]`
           ) === null
         ) {
           const newOption = document.createElement('option')

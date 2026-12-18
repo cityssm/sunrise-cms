@@ -79,7 +79,7 @@ declare const exports: {
                 document.querySelector(
                   '#tag--intermentContainerTypes'
                 ) as HTMLElement
-              ).textContent = intermentContainerTypes.length.toString()
+              ).textContent = String(intermentContainerTypes.length)
             }
 
             bulmaJS.alert({
@@ -148,7 +148,7 @@ declare const exports: {
   function renderIntermentContainerTypes(): void {
     ;(
       document.querySelector('#tag--intermentContainerTypes') as HTMLElement
-    ).textContent = intermentContainerTypes.length.toString()
+    ).textContent = String(intermentContainerTypes.length)
 
     if (intermentContainerTypes.length === 0) {
       containerElement.innerHTML = /* html */ `
@@ -169,10 +169,11 @@ declare const exports: {
     for (const intermentContainerType of intermentContainerTypes) {
       const tableRowElement = document.createElement('tr')
 
-      tableRowElement.dataset.intermentContainerTypeId =
-        intermentContainerType.intermentContainerTypeId.toString()
+      tableRowElement.dataset.intermentContainerTypeId = String(
+        intermentContainerType.intermentContainerTypeId
+      )
 
-      const formId = `form--updateIntermentContainerType_${intermentContainerType.intermentContainerTypeId.toString()}`
+      const formId = `form--updateIntermentContainerType_${String(intermentContainerType.intermentContainerTypeId)}`
 
       // eslint-disable-next-line browser-security/no-innerhtml
       tableRowElement.insertAdjacentHTML(
@@ -182,7 +183,7 @@ declare const exports: {
             <form id="${formId}">
               <input
                 name="intermentContainerTypeId" type="hidden"
-                value="${cityssm.escapeHTML(intermentContainerType.intermentContainerTypeId.toString())}"
+                value="${cityssm.escapeHTML(String(intermentContainerType.intermentContainerTypeId))}"
               />
               <div class="field">
                 <div class="control">

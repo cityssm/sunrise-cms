@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-restricted-types */
 
 import type { BulmaJS } from '@cityssm/bulma-js/types.js'
 import type { CityssmGlobal } from '@cityssm/bulma-webapp-js/types.js'
@@ -316,11 +315,11 @@ declare const exports: {
         <div class="level-left">
           <div class="level-item has-text-weight-bold">
             Displaying
-            ${(offset + 1).toString()}
+            ${String(offset + 1)}
             to
-            ${Math.min(count, limit + offset).toString()}
+            ${String(Math.min(count, limit + offset))}
             of
-            ${count.toString()}
+            ${String(count)}
           </div>
         </div>
         <div class="level-right is-hidden-print">
@@ -388,7 +387,7 @@ declare const exports: {
     }
 
     if (hasTimestamp) {
-      urlPieces.push(`/?t=${Date.now().toString()}`)
+      urlPieces.push(`/?t=${String(Date.now())}`)
     }
 
     return urlPieces.join('')

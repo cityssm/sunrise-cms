@@ -36,7 +36,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--paymentTypes').textContent = paymentTypes.length.toString();
+                        document.querySelector('#tag--paymentTypes').textContent = String(paymentTypes.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -88,7 +88,7 @@
     function renderPaymentTypes() {
         ;
         document.querySelector('#tag--paymentTypes').textContent =
-            paymentTypes.length.toString();
+            String(paymentTypes.length);
         if (paymentTypes.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -104,16 +104,15 @@
         containerElement.replaceChildren();
         for (const paymentType of paymentTypes) {
             const tableRowElement = document.createElement('tr');
-            const formId = `form--paymentType-${paymentType.paymentTypeId.toString()}`;
-            tableRowElement.dataset.paymentTypeId =
-                paymentType.paymentTypeId.toString();
+            const formId = `form--paymentType-${String(paymentType.paymentTypeId)}`;
+            tableRowElement.dataset.paymentTypeId = String(paymentType.paymentTypeId);
             tableRowElement.innerHTML = `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input
               name="paymentTypeId"
               type="hidden"
-              value="${cityssm.escapeHTML(paymentType.paymentTypeId.toString())}"
+              value="${cityssm.escapeHTML(String(paymentType.paymentTypeId))}"
             />
             <input
               class="input"

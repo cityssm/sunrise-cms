@@ -7,14 +7,14 @@
     function populateCommentTypeOptions(selectElement, selectedCommentTypeId) {
         selectElement.innerHTML = [
             '<option value="">(No Type)</option>',
-            ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(commentType.commentTypeId.toString())}">
+            ...commentTypes.map((commentType) => `<option value="${cityssm.escapeHTML(String(commentType.commentTypeId))}">
             ${cityssm.escapeHTML(commentType.commentType)}
           </option>`)
         ].join('');
         selectElement.value =
             selectedCommentTypeId === null || selectedCommentTypeId === undefined
                 ? ''
-                : selectedCommentTypeId.toString();
+                : String(selectedCommentTypeId);
     }
     function openEditWorkOrderComment(clickEvent) {
         const workOrderCommentId = Math.trunc(Number(clickEvent.currentTarget.closest('tr')?.dataset
@@ -43,7 +43,7 @@
             onshow(modalElement) {
                 ;
                 modalElement.querySelector('#workOrderCommentEdit--workOrderId').value = workOrderId;
-                modalElement.querySelector('#workOrderCommentEdit--workOrderCommentId').value = workOrderCommentId.toString();
+                modalElement.querySelector('#workOrderCommentEdit--workOrderCommentId').value = String(workOrderCommentId);
                 modalElement.querySelector('#workOrderCommentEdit--comment').value = workOrderComment.comment ?? '';
                 const workOrderCommentDateStringElement = modalElement.querySelector('#workOrderCommentEdit--commentDateString');
                 workOrderCommentDateStringElement.value =

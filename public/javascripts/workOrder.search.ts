@@ -194,12 +194,12 @@ declare const exports: {
                     <div class="column is-narrow pb-0">
                       <span class="tag ${milestoneTagClass}" title="Progress">
                         ${cityssm.escapeHTML(
-                          (
+                          String(
                             workOrder.workOrderMilestoneCompletionCount ?? 0
-                          ).toString()
+                          )
                         )}
                         /
-                        ${cityssm.escapeHTML((workOrder.workOrderMilestoneCount ?? 0).toString())}
+                        ${cityssm.escapeHTML(String(workOrder.workOrderMilestoneCount ?? 0))}
                       </span>
                     </div>
                   `
@@ -262,7 +262,7 @@ declare const exports: {
             <td>
               <a
                 class="button is-small"
-                href="${sunrise.urlPrefix}/print/${workOrderPrints[0]}/?workOrderId=${workOrder.workOrderId.toString()}"
+                href="${sunrise.urlPrefix}/print/${workOrderPrints[0]}/?workOrderId=${String(workOrder.workOrderId)}"
                 title="Print"
                 target="_blank"
               >
@@ -331,19 +331,23 @@ declare const exports: {
   }
 
   function previousAndGetWorkOrders(): void {
-    offsetElement.value = Math.max(
-      Math.trunc(Number(offsetElement.value)) -
-        Math.trunc(Number(limitElement.value)),
-      0
-    ).toString()
+    offsetElement.value = String(
+      Math.max(
+        // eslint-disable-next-line unicorn/max-nested-calls
+        Math.trunc(Number(offsetElement.value)) -
+          // eslint-disable-next-line unicorn/max-nested-calls
+          Math.trunc(Number(limitElement.value)),
+        0
+      )
+    )
     getWorkOrders()
   }
 
   function nextAndGetWorkOrders(): void {
-    offsetElement.value = (
+    offsetElement.value = String(
       Math.trunc(Number(offsetElement.value)) +
-      Math.trunc(Number(limitElement.value))
-    ).toString()
+        Math.trunc(Number(limitElement.value))
+    )
     getWorkOrders()
   }
 

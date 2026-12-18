@@ -79,7 +79,7 @@ declare const exports: {
       editFormElement.querySelector(
         '#transactionReportEdit--contractId'
       ) as HTMLInputElement
-    ).value = transaction.contractId.toString()
+    ).value = String(transaction.contractId)
     ;(
       editFormElement.querySelector(
         '#transactionReportEdit--transactionIndex'
@@ -254,21 +254,25 @@ declare const exports: {
     resultsContainerElement
       .querySelector("button[data-page='previous']")
       ?.addEventListener('click', () => {
-        offsetElement.value = Math.max(
-          Math.trunc(Number(offsetElement.value)) -
-            Math.trunc(Number(limitElement.value)),
-          0
-        ).toString()
+        offsetElement.value = String(
+          Math.max(
+            // eslint-disable-next-line unicorn/max-nested-calls
+            Math.trunc(Number(offsetElement.value)) -
+              // eslint-disable-next-line unicorn/max-nested-calls
+              Math.trunc(Number(limitElement.value)),
+            0
+          )
+        )
         getTransactions()
       })
 
     resultsContainerElement
       .querySelector("button[data-page='next']")
       ?.addEventListener('click', () => {
-        offsetElement.value = (
+        offsetElement.value = String(
           Math.trunc(Number(offsetElement.value)) +
-          Math.trunc(Number(limitElement.value))
-        ).toString()
+            Math.trunc(Number(limitElement.value))
+        )
         getTransactions()
       })
   }

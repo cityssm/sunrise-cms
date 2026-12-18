@@ -75,12 +75,12 @@
         `);
             searchResultRowElement.insertAdjacentHTML('beforeend', `
           <td class="has-text-right">
-            ${cityssm.escapeHTML(funeralHome.upcomingFuneralCount.toString())}
+            ${cityssm.escapeHTML(String(funeralHome.upcomingFuneralCount))}
           </td>
         `);
             searchResultRowElement.insertAdjacentHTML('beforeend', `
           <td class="has-text-right">
-            ${cityssm.escapeHTML(funeralHome.openWorkOrderCount.toString())}
+            ${cityssm.escapeHTML(String(funeralHome.openWorkOrderCount))}
           </td>
         `);
             searchResultsTbodyElement.append(searchResultRowElement);

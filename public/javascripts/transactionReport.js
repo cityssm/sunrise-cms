@@ -25,7 +25,7 @@
             return;
         }
         ;
-        editFormElement.querySelector('#transactionReportEdit--contractId').value = transaction.contractId.toString();
+        editFormElement.querySelector('#transactionReportEdit--contractId').value = String(transaction.contractId);
         editFormElement.querySelector('#transactionReportEdit--transactionIndex').value = transaction.transactionIndex?.toString() ?? '';
         editFormElement.querySelector('#transactionReportEdit--paymentTypeId').value = transaction.paymentTypeId?.toString() ?? '';
         editFormElement.querySelector('#transactionReportEdit--externalReceiptNumber').value = transaction.externalReceiptNumber ?? '';
@@ -136,15 +136,15 @@
         resultsContainerElement
             .querySelector("button[data-page='previous']")
             ?.addEventListener('click', () => {
-            offsetElement.value = Math.max(Math.trunc(Number(offsetElement.value)) -
-                Math.trunc(Number(limitElement.value)), 0).toString();
+            offsetElement.value = String(Math.max(Math.trunc(Number(offsetElement.value)) -
+                Math.trunc(Number(limitElement.value)), 0));
             getTransactions();
         });
         resultsContainerElement
             .querySelector("button[data-page='next']")
             ?.addEventListener('click', () => {
-            offsetElement.value = (Math.trunc(Number(offsetElement.value)) +
-                Math.trunc(Number(limitElement.value))).toString();
+            offsetElement.value = String(Math.trunc(Number(offsetElement.value)) +
+                Math.trunc(Number(limitElement.value)));
             getTransactions();
         });
     }

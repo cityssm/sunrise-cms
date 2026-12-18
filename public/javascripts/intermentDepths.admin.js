@@ -34,7 +34,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--intermentDepths').textContent = intermentDepths.length.toString();
+                        document.querySelector('#tag--intermentDepths').textContent = String(intermentDepths.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -85,7 +85,7 @@
     }
     function renderIntermentDepths() {
         ;
-        document.querySelector('#tag--intermentDepths').textContent = intermentDepths.length.toString();
+        document.querySelector('#tag--intermentDepths').textContent = String(intermentDepths.length);
         if (intermentDepths.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -101,13 +101,12 @@
         containerElement.replaceChildren();
         for (const intermentDepth of intermentDepths) {
             const tableRowElement = document.createElement('tr');
-            tableRowElement.dataset.intermentDepthId =
-                intermentDepth.intermentDepthId.toString();
+            tableRowElement.dataset.intermentDepthId = String(intermentDepth.intermentDepthId);
             const formId = `form--updateIntermentDepth--${intermentDepth.intermentDepthId}`;
             tableRowElement.insertAdjacentHTML('beforeend', `
           <td>
             <form id="${cityssm.escapeHTML(formId)}">
-              <input name="intermentDepthId" type="hidden" value="${cityssm.escapeHTML(intermentDepth.intermentDepthId.toString())}" />
+              <input name="intermentDepthId" type="hidden" value="${cityssm.escapeHTML(String(intermentDepth.intermentDepthId))}" />
               <div class="field has-addons">
                 <div class="control is-expanded">
                   <input

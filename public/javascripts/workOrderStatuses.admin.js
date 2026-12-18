@@ -80,7 +80,7 @@
                     }
                     else {
                         tableRowElement.remove();
-                        document.querySelector('#tag--workOrderStatuses').textContent = workOrderStatuses.length.toString();
+                        document.querySelector('#tag--workOrderStatuses').textContent = String(workOrderStatuses.length);
                     }
                     bulmaJS.alert({
                         contextualColorName: 'success',
@@ -131,7 +131,7 @@
     }
     function renderWorkOrderStatuses() {
         ;
-        document.querySelector('#tag--workOrderStatuses').textContent = workOrderStatuses.length.toString();
+        document.querySelector('#tag--workOrderStatuses').textContent = String(workOrderStatuses.length);
         if (workOrderStatuses.length === 0) {
             containerElement.innerHTML = `
         <tr>
@@ -147,16 +147,15 @@
         containerElement.replaceChildren();
         for (const workOrderStatus of workOrderStatuses) {
             const tableRowElement = document.createElement('tr');
-            const formId = `form--workOrderStatus-${workOrderStatus.workOrderStatusId.toString()}`;
-            tableRowElement.dataset.workOrderStatusId =
-                workOrderStatus.workOrderStatusId.toString();
+            const formId = `form--workOrderStatus-${String(workOrderStatus.workOrderStatusId)}`;
+            tableRowElement.dataset.workOrderStatusId = String(workOrderStatus.workOrderStatusId);
             tableRowElement.innerHTML = `
         <td>
           <form id="${cityssm.escapeHTML(formId)}">
             <input
               name="workOrderStatusId"
               type="hidden"
-              value="${cityssm.escapeHTML(workOrderStatus.workOrderStatusId.toString())}"
+              value="${cityssm.escapeHTML(String(workOrderStatus.workOrderStatusId))}"
             />
             <input
               class="input"

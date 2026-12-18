@@ -123,16 +123,16 @@
         <div class="columns">
           <div class="column is-narrow">
             <input
-              id="workOrderCreate--workOrderMilestoneId_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
-              name="workOrderMilestoneId_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+              id="workOrderCreate--workOrderMilestoneId_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
+              name="workOrderMilestoneId_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
               type="checkbox"
-              value="${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+              value="${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
               form="form--workOrderEdit"
             />
           </div>
           <div class="column">
             <p class="has-text-weight-bold mb-2">
-              <label for="workOrderCreate--workOrderMilestoneId_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}">
+              <label for="workOrderCreate--workOrderMilestoneId_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}">
                 ${cityssm.escapeHTML(milestoneType.workOrderMilestoneType)}
               </label>
             </p>
@@ -142,8 +142,8 @@
                   <div class="control">
                     <input
                       class="input is-small"
-                      id="workOrderCreate--workOrderMilestoneDateString_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
-                      name="workOrderMilestoneDateString_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+                      id="workOrderCreate--workOrderMilestoneDateString_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
+                      name="workOrderMilestoneDateString_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
                       type="date"
                       value="${cityssm.escapeHTML(workOrderMilestoneDateString)}"
                       title="Milestone Date"
@@ -157,8 +157,8 @@
                   <div class="control">
                     <input
                       class="input is-small"
-                      id="workOrderCreate--workOrderMilestoneTimeString_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
-                      name="workOrderMilestoneTimeString_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+                      id="workOrderCreate--workOrderMilestoneTimeString_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
+                      name="workOrderMilestoneTimeString_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
                       type="time"
                       value=""
                       step="900"
@@ -171,13 +171,13 @@
               </div>
               <p
                 class="has-text-warning-dark is-size-7 mb-4"
-                id="workOrderCreate--workOrderMilestoneDateTimeMessage_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+                id="workOrderCreate--workOrderMilestoneDateTimeMessage_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
               ></p>
               <div class="control">
                 <textarea
                   class="textarea is-small"
-                  id="workOrderCreate--workOrderMilestoneDescription_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
-                  name="workOrderMilestoneDescription_${cityssm.escapeHTML(milestoneType.workOrderMilestoneTypeId.toString())}"
+                  id="workOrderCreate--workOrderMilestoneDescription_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
+                  name="workOrderMilestoneDescription_${cityssm.escapeHTML(String(milestoneType.workOrderMilestoneTypeId))}"
                   placeholder="Milestone Description"
                   rows="2"
                   form="form--workOrderEdit"
@@ -264,7 +264,7 @@
             workOrderMilestoneDateFilter: 'date',
             workOrderMilestoneDateString
         }, (responseJSON) => {
-            const conflictingWorkOrderMilestones = responseJSON.workOrderMilestones.filter((possibleMilestone) => possibleMilestone.workOrderId.toString() !== workOrderId);
+            const conflictingWorkOrderMilestones = responseJSON.workOrderMilestones.filter((possibleMilestone) => String(possibleMilestone.workOrderId) !== workOrderId);
             clearPanelBlockElements(targetPanelElement);
             for (const milestone of conflictingWorkOrderMilestones) {
                 targetPanelElement.insertAdjacentHTML('beforeend', `
@@ -486,13 +486,12 @@
             onshow(modalElement) {
                 ;
                 modalElement.querySelector('#milestoneEdit--workOrderId').value = workOrderId;
-                modalElement.querySelector('#milestoneEdit--workOrderMilestoneId').value = workOrderMilestone.workOrderMilestoneId.toString();
+                modalElement.querySelector('#milestoneEdit--workOrderMilestoneId').value = String(workOrderMilestone.workOrderMilestoneId);
                 const milestoneTypeElement = modalElement.querySelector('#milestoneEdit--workOrderMilestoneTypeId');
                 let isMilestoneTypeFound = false;
                 for (const milestoneType of workOrderMilestoneTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value =
-                        milestoneType.workOrderMilestoneTypeId.toString();
+                    optionElement.value = String(milestoneType.workOrderMilestoneTypeId);
                     optionElement.textContent = milestoneType.workOrderMilestoneType;
                     if (milestoneType.workOrderMilestoneTypeId ===
                         workOrderMilestone.workOrderMilestoneTypeId) {
@@ -504,8 +503,7 @@
                 if (!isMilestoneTypeFound &&
                     workOrderMilestone.workOrderMilestoneTypeId) {
                     const optionElement = document.createElement('option');
-                    optionElement.value =
-                        workOrderMilestone.workOrderMilestoneTypeId.toString();
+                    optionElement.value = String(workOrderMilestone.workOrderMilestoneTypeId);
                     optionElement.textContent =
                         workOrderMilestone.workOrderMilestoneType ?? '';
                     optionElement.selected = true;
@@ -554,8 +552,7 @@
             (milestone.workOrderMilestoneDateString ?? '') < currentDateString) {
             panelBlockElement.classList.add('has-background-warning-light');
         }
-        panelBlockElement.dataset.workOrderMilestoneId =
-            milestone.workOrderMilestoneId.toString();
+        panelBlockElement.dataset.workOrderMilestoneId = String(milestone.workOrderMilestoneId);
         panelBlockElement.innerHTML = `
       <div class="columns is-mobile">
         <div class="column is-narrow">
@@ -713,8 +710,7 @@
                 const milestoneTypeElement = modalElement.querySelector('#milestoneAdd--workOrderMilestoneTypeId');
                 for (const milestoneType of workOrderMilestoneTypes) {
                     const optionElement = document.createElement('option');
-                    optionElement.value =
-                        milestoneType.workOrderMilestoneTypeId.toString();
+                    optionElement.value = String(milestoneType.workOrderMilestoneTypeId);
                     optionElement.textContent = milestoneType.workOrderMilestoneType;
                     milestoneTypeElement.append(optionElement);
                 }

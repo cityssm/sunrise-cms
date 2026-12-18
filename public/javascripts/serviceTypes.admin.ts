@@ -79,7 +79,7 @@ declare const exports: {
               tableRowElement.remove()
               ;(
                 document.querySelector('#tag--serviceTypes') as HTMLElement
-              ).textContent = serviceTypes.length.toString()
+              ).textContent = String(serviceTypes.length)
             }
 
             bulmaJS.alert({
@@ -152,7 +152,7 @@ declare const exports: {
 
   function renderServiceTypes(): void {
     ;(document.querySelector('#tag--serviceTypes') as HTMLElement).textContent =
-      serviceTypes.length.toString()
+      String(serviceTypes.length)
 
     if (serviceTypes.length === 0) {
       containerElement.innerHTML = /* html */ `
@@ -173,17 +173,16 @@ declare const exports: {
     for (const serviceType of serviceTypes) {
       const tableRowElement = document.createElement('tr')
 
-      tableRowElement.dataset.serviceTypeId =
-        serviceType.serviceTypeId.toString()
+      tableRowElement.dataset.serviceTypeId = String(serviceType.serviceTypeId)
 
-      const formId = `form--editServiceType--${serviceType.serviceTypeId.toString()}`
+      const formId = `form--editServiceType--${String(serviceType.serviceTypeId)}`
 
       tableRowElement.insertAdjacentHTML(
         'beforeend',
         /* html */ `
           <td>
             <form id="${cityssm.escapeHTML(formId)}">
-              <input name="serviceTypeId" type="hidden" value="${cityssm.escapeHTML(serviceType.serviceTypeId.toString())}" />
+              <input name="serviceTypeId" type="hidden" value="${cityssm.escapeHTML(String(serviceType.serviceTypeId))}" />
               <div class="field">
                 <div class="control">
                   <input
