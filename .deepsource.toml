@@ -1,7 +1,13 @@
 version = 1
 
 exclude_patterns = [
-  "**/*.js"
+  "**/*.js",
+  "temp/**"
+]
+
+test_patterns = [
+  "cypress/**",
+  "test/**"
 ]
 
 [[analyzers]]
