@@ -1,4 +1,5 @@
 /* eslint-disable max-lines */
+
 import path from 'node:path'
 import { debuglog } from 'node:util'
 
@@ -10,8 +11,7 @@ import {
 import { SqliteSessionStore } from '@cityssm/sqlite-session-store'
 import {
   millisecondsInOneHour,
-  millisecondsInOneMinute,
-  minutesToMillis
+  millisecondsInOneMinute
 } from '@cityssm/to-millis'
 import * as dateTimeFunctions from '@cityssm/utils-datetime'
 import compression from 'compression'
@@ -42,7 +42,11 @@ import { useTestDatabases } from '../helpers/database.helpers.js'
 import dataLists from '../helpers/dataLists.js'
 import { i18next } from '../helpers/i18n.helpers.js'
 import printFunctions from '../helpers/print.helpers.js'
-import { getSessionSecret } from '../helpers/session.helpers.js'
+import {
+  abusePointsExpiryMillis,
+  getSessionSecret,
+  sessionDatabasePath
+} from '../helpers/session.helpers.js'
 import { getCsrfSecret } from '../helpers/settings.helpers.js'
 import packageJson from '../package.json' with { type: 'json' }
 import routerAdmin from '../routes/admin.js'
@@ -218,7 +222,7 @@ export default async function getApp(): Promise<express.Express> {
    */
 
   const sqliteSessionStore = new SqliteSessionStore({
-    databaseFilePath: path.join('data', 'sessions.db')
+    databaseFilePath: sessionDatabasePath
   })
 
   app.use(
@@ -369,8 +373,9 @@ export default async function getApp(): Promise<express.Express> {
 
     clearIntervalMillis: millisecondsInOneHour,
 
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    expiryMillis: minutesToMillis(5),
+    expiryMillis: abusePointsExpiryMillis,
+
+    abuseDatabasePath: sessionDatabasePath,
 
     abuseMessageText: 'Too many login attempts. Please try again later.'
   })

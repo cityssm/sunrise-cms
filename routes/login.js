@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { authenticate, getSafeRedirectUrl } from '../helpers/authentication.helpers.js';
 import { getConfigProperty } from '../helpers/config.helpers.js';
 import { useTestDatabases } from '../helpers/database.helpers.js';
+import { abusePointsExpiryMillis, sessionDatabasePath } from '../helpers/session.helpers.js';
 import { getUser } from '../helpers/user.helpers.js';
 function getHandler(request, response) {
     const sessionCookieName = getConfigProperty('session.cookieName');
@@ -31,7 +32,7 @@ async function postHandler(request, response) {
         userObject = getUser(username);
     }
     if (isAuthenticated && userObject !== undefined) {
-        clearAbuse(request);
+        clearAbuse(request, sessionDatabasePath);
         request.session.regenerate((error) => {
             if (error !== null && error !== undefined) {
                 response.render('login', {
@@ -47,7 +48,7 @@ async function postHandler(request, response) {
         });
     }
     else {
-        recordAbuse(request);
+        recordAbuse(request, 1, abusePointsExpiryMillis, sessionDatabasePath);
         response.render('login', {
             message: 'Login Failed',
             redirect: redirectUrl,

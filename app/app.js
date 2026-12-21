@@ -2,7 +2,7 @@ import path from 'node:path';
 import { debuglog } from 'node:util';
 import { abuseCheck, clearAbuse, shutdown as shutdownAbuseCheck } from '@cityssm/express-abuse-points';
 import { SqliteSessionStore } from '@cityssm/sqlite-session-store';
-import { millisecondsInOneHour, millisecondsInOneMinute, minutesToMillis } from '@cityssm/to-millis';
+import { millisecondsInOneHour, millisecondsInOneMinute } from '@cityssm/to-millis';
 import * as dateTimeFunctions from '@cityssm/utils-datetime';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
@@ -31,7 +31,7 @@ import { useTestDatabases } from '../helpers/database.helpers.js';
 import dataLists from '../helpers/dataLists.js';
 import { i18next } from '../helpers/i18n.helpers.js';
 import printFunctions from '../helpers/print.helpers.js';
-import { getSessionSecret } from '../helpers/session.helpers.js';
+import { abusePointsExpiryMillis, getSessionSecret, sessionDatabasePath } from '../helpers/session.helpers.js';
 import { getCsrfSecret } from '../helpers/settings.helpers.js';
 import packageJson from '../package.json' with { type: 'json' };
 import routerAdmin from '../routes/admin.js';
@@ -103,7 +103,7 @@ export default async function getApp() {
         .use(`${urlPrefix}/lib/i18next-http-backend/i18nextHttpBackend.min.js`, express.static('node_modules/i18next-http-backend/i18nextHttpBackend.min.js'))
         .use(`${urlPrefix}/lib/leaflet`, express.static('node_modules/leaflet/dist'));
     const sqliteSessionStore = new SqliteSessionStore({
-        databaseFilePath: path.join('data', 'sessions.db')
+        databaseFilePath: sessionDatabasePath
     });
     app.use(session({
         name: sessionCookieName,
@@ -176,7 +176,8 @@ export default async function getApp() {
         abusePoints: 1,
         abusePointsMax: 5,
         clearIntervalMillis: millisecondsInOneHour,
-        expiryMillis: minutesToMillis(5),
+        expiryMillis: abusePointsExpiryMillis,
+        abuseDatabasePath: sessionDatabasePath,
         abuseMessageText: 'Too many login attempts. Please try again later.'
     });
     app.use(`${urlPrefix}/login`, loginAbuseCheck, routerLogin());
