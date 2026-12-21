@@ -191,6 +191,55 @@ export default function getReportData(reportName, reportParameters = {}, connect
                 sqlParameters.push(dateToInteger(new Date()), reportParameters.cemeteryId);
                 break;
             }
+            case 'contracts-purchased-byContractTypeAndYear': {
+                sql = `
+          SELECT
+            c.contractId,
+            c.contractNumber,
+            ct.contractType,
+            c.contractStartDate,
+            c.contractEndDate,
+            c.purchaserName,
+            cem.cemeteryName,
+            bs.burialSiteName,
+            COALESCE(cf.feeTotal, 0) AS feeTotal,
+            COALESCE(ct.transactionTotal, 0) AS transactionTotal
+          FROM
+            Contracts c
+            LEFT JOIN ContractTypes ct ON c.contractTypeId = ct.contractTypeId
+            LEFT JOIN BurialSites bs ON c.burialSiteId = bs.burialSiteId
+            LEFT JOIN Cemeteries cem ON bs.cemeteryId = cem.cemeteryId
+            LEFT JOIN (
+              SELECT
+                contractId,
+                SUM((feeAmount + taxAmount) * quantity) AS feeTotal
+              FROM
+                ContractFees
+              WHERE
+                recordDelete_timeMillis IS NULL
+              GROUP BY
+                contractId
+            ) cf ON c.contractId = cf.contractId
+            LEFT JOIN (
+              SELECT
+                contractId,
+                SUM(transactionAmount) AS transactionTotal
+              FROM
+                ContractTransactions
+              WHERE
+                recordDelete_timeMillis IS NULL
+              GROUP BY
+                contractId
+            ) ct ON c.contractId = ct.contractId
+          WHERE
+            c.recordDelete_timeMillis IS NULL
+            AND c.contractStartDate >= ? * 10000
+            AND c.contractStartDate < (? + 1) * 10000
+            AND c.contractTypeId = ?
+        `;
+                sqlParameters.push(reportParameters.contractStartYear, reportParameters.contractStartYear, reportParameters.contractTypeId);
+                break;
+            }
             case 'contracts-purchaserCityProvince-dataIntegrity': {
                 sql = `
           SELECT

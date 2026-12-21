@@ -140,6 +140,58 @@
               </div>
             </div>
           </form>
+          <form class="panel-block align-items-flex-start" action="<%= urlPrefix %>/reports/contracts-purchased-byContractTypeAndYear" method="get">
+            <div class="has-text-centered my-2 ml-2 mr-3">
+              <span class="icon has-text-info">
+                <i class="fa-solid fa-2x fa-file"></i>
+              </span><br />
+              <span class="tag is-info">CSV</span>
+            </div>
+            <div>
+              <h2 class="title is-5 mb-0">
+                Purchased Contracts By Contract Type And Year
+              </h2>
+              <div class="field has-addons mt-2">
+                <div class="control">
+                  <label class="button is-small is-static has-text-grey-dark" for="contracts-purchased-byContractTypeAndYear--contractTypeId">
+                    Contract Type
+                  </label>
+                </div>
+                <div class="control is-expanded">
+                  <div class="select is-small is-fullwidth">
+                    <select id="contracts-purchased-byContractTypeAndYear--contractTypeId" name="contractTypeId">
+                      <% for (const contractType of contractTypes) { %>
+                      <option value="<%= contractType.contractTypeId %>">
+                        <%= contractType.contractType || ('(' + t('contractTypes.noName') + ')') %>
+                      </option>
+                      <% } %>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="field has-addons mt-2">
+                <div class="control">
+                  <label class="button is-small is-static has-text-grey-dark" for="contracts-purchased-byContractTypeAndYear--contractStartYear">
+                    Contract Start Year
+                  </label>
+                </div>
+                <div class="control is-expanded">
+                  <input
+                    class="input is-small"
+                    id="contracts-purchased-byContractTypeAndYear--contractStartYear"
+                    name="contractStartYear"
+                    type="number"
+                    required
+                  />
+                </div>
+                <div class="control">
+                  <button class="button is-small is-primary" type="submit">
+                    Export
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
           <form
             class="panel-block align-items-flex-start"
             action="<%= urlPrefix %>/reports/contractTransactions-byTransactionDateString"
