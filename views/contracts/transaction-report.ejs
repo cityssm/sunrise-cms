@@ -58,7 +58,7 @@
             <div class="column">
               <div class="field">
                 <label class="label" for="searchFilter--transactionYear"><%= t('contracts.transactionYear') %></label>
-                <div class="control">
+                <div class="control has-icons-left">
                   <input
                     class="input"
                     id="searchFilter--transactionYear"
@@ -67,13 +67,14 @@
                     min="1"
                     max="9999"
                   />
+                  <span class="icon is-small is-left"><i class="fa-solid fa-search"></i></span>
                 </div>
               </div>
             </div>
             <div class="column">
               <div class="field">
                 <label class="label" for="searchFilter--transactionMonth"><%= t('contracts.transactionMonth') %></label>
-                <div class="control">
+                <div class="control has-icons-left">
                   <div class="select is-fullwidth">
                     <select id="searchFilter--transactionMonth" name="transactionMonth">
                       <option value=""><%= t('all') %></option>
@@ -82,13 +83,14 @@
                       <% } %>
                     </select>
                   </div>
+                  <span class="icon is-small is-left"><i class="fa-solid fa-search"></i></span>
                 </div>
               </div>
             </div>
             <div class="column">
               <div class="field">
                 <label class="label" for="searchFilter--transactionDay"><%= t('contracts.transactionDay') %></label>
-                <div class="control">
+                <div class="control has-icons-left">
                   <div class="select is-fullwidth">
                     <select id="searchFilter--transactionDay" name="transactionDay">
                       <option value=""><%= t('all') %></option>
@@ -97,6 +99,7 @@
                       <% } %>
                     </select>
                   </div>
+                  <span class="icon is-small is-left"><i class="fa-solid fa-search"></i></span>
                 </div>
               </div>
             </div>
@@ -104,8 +107,23 @@
           <div class="columns">
             <div class="column">
               <div class="field">
+                <label class="label" for="searchFilter--contractNumber"><%= t('contracts.contractNumber') %></label>
+                <div class="control has-icons-left">
+                  <input
+                    class="input"
+                    id="searchFilter--contractNumber"
+                    name="contractNumber"
+                    type="text"
+                    autocomplete="off"
+                  />
+                  <span class="icon is-small is-left"><i class="fa-solid fa-search"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="column">
+              <div class="field">
                 <label class="label" for="searchFilter--paymentTypeId"><%= t('contracts.paymentType') %></label>
-                <div class="control">
+                <div class="control has-icons-left">
                   <div class="select is-fullwidth">
                     <select id="searchFilter--paymentTypeId" name="paymentTypeId">
                       <option value=""><%= t('all') %></option>
@@ -114,6 +132,7 @@
                       <% } %>
                     </select>
                   </div>
+                  <span class="icon is-small is-left"><i class="fa-solid fa-search"></i></span>
                 </div>
               </div>
             </div>
@@ -212,11 +231,13 @@
       </form>
     </section>
     <div class="modal-card-foot is-justify-content-right">
-      <button class="button is-success" type="submit" form="form--transactionReportEdit">
-        <span class="icon"><i class="fa-solid fa-save"></i></span>
-        <span><%= t('save') %></span>
-      </button>
-      <button class="button is-close-modal-button" type="button"><%= t('cancel') %></button>
+      <div class="buttons">
+        <button class="button is-success" type="submit" form="form--transactionReportEdit">
+          <span class="icon"><i class="fa-solid fa-save"></i></span>
+          <span><%= t('save') %></span>
+        </button>
+        <button class="button is-close-modal-button" type="button"><%= t('cancel') %></button>
+      </div>
     </div>
   </div>
 </div>

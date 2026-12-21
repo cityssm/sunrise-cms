@@ -152,18 +152,20 @@ declare const exports: {
           <strong>${cityssm.escapeHTML(transaction.transactionDateString ?? '')}</strong><br />
           <span class="is-size-7">${cityssm.escapeHTML(transaction.transactionTimeString ?? '')}</span>
         </td>
-        <td class="has-text-right">
-          <strong>$${cityssm.escapeHTML(transactionAmount)}</strong>
+        <td class="has-text-right has-text-weight-semibold">
+          $${cityssm.escapeHTML(transactionAmount)}
         </td>
         <td>
           <span class="tag is-light">${cityssm.escapeHTML(transaction.paymentType ?? '')}</span>
         </td>
         <td>${cityssm.escapeHTML(receiptNumber ?? '—')}</td>
         <td>
-          <a href="${cityssm.escapeHTML(
+          <a class="has-text-weight-semibold" href="${cityssm.escapeHTML(
             sunrise.getContractUrl(transaction.contractId)
-          )}"><strong>${cityssm.escapeHTML(transaction.contractNumber)}</strong></a><br />
-          <span class="is-size-7">${cityssm.escapeHTML(recipientName)}</span>
+          )}">${cityssm.escapeHTML(transaction.contractNumber)}</a><br />
+          <span class="is-size-7" title="Recipient Name">
+            ${cityssm.escapeHTML(recipientName)}
+          </span>
         </td>
         <td class="is-size-7">
           ${cityssm.escapeHTML(transaction.transactionNote ?? '')}
@@ -306,6 +308,7 @@ declare const exports: {
   }
 
   receiptNumberElement.addEventListener('change', resetOffsetAndGetTransactions)
+
   blankReceiptElement.addEventListener('change', () => {
     receiptNumberElement.disabled = blankReceiptElement.checked
     resetOffsetAndGetTransactions()

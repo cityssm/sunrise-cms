@@ -20,10 +20,13 @@ export type ContractTransactionReportRecord = ContractTransaction & {
 }
 
 export type GetContractTransactionReportFilters = {
-  transactionYear?: number | string
-  transactionMonth?: number | string
   transactionDay?: number | string
+  transactionMonth?: number | string
+  transactionYear?: number | string
+
+  contractNumber?: string
   paymentTypeId?: number | string
+
   externalReceiptNumber?: string
   receiptNumberIsBlank?: boolean
 }
@@ -37,8 +40,8 @@ export default function getContractTransactionReport(
   filters: GetContractTransactionReportFilters,
   options: GetContractTransactionReportOptions = {}
 ): {
-  transactions: ContractTransactionReportRecord[]
   count: number
+  transactions: ContractTransactionReportRecord[]
 } {
   const database = getDatabaseConnection(true)
 
@@ -88,6 +91,14 @@ export default function getContractTransactionReport(
   ) {
     whereClauses.push('t.transactionDate % 100 = ?')
     sqlParameters.push(transactionDay)
+  }
+
+  const contractNumber = (filters.contractNumber ?? '').trim()
+  if (contractNumber.length > 0) {
+    whereClauses.push(
+      "INSTR(LOWER(COALESCE(c.contractNumber, '')), ?) > 0"
+    )
+    sqlParameters.push(contractNumber.toLowerCase())
   }
 
   const paymentTypeId = Math.trunc(Number(filters.paymentTypeId))

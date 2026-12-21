@@ -30,6 +30,11 @@ export default function getContractTransactionReport(filters, options = {}) {
         whereClauses.push('t.transactionDate % 100 = ?');
         sqlParameters.push(transactionDay);
     }
+    const contractNumber = (filters.contractNumber ?? '').trim();
+    if (contractNumber.length > 0) {
+        whereClauses.push("INSTR(LOWER(COALESCE(c.contractNumber, '')), ?) > 0");
+        sqlParameters.push(contractNumber.toLowerCase());
+    }
     const paymentTypeId = Math.trunc(Number(filters.paymentTypeId));
     if (filters.paymentTypeId !== undefined &&
         filters.paymentTypeId !== '' &&
