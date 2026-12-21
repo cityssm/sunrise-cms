@@ -181,6 +181,9 @@
                     id="contracts-purchased-byContractTypeAndYear--contractStartYear"
                     name="contractStartYear"
                     type="number"
+                    value="<%= new Date().getFullYear() %>"
+                    min="1900"
+                    max="<%= new Date().getFullYear() + 1 %>"
                     required
                   />
                 </div>

@@ -334,6 +334,7 @@ declare const exports: {
           bulmaJS.alert({
             contextualColorName: 'danger',
             title: i18next.t('error'),
+
             message: responseJSON.errorMessage
           })
         }

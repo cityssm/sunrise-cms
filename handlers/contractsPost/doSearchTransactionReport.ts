@@ -16,6 +16,7 @@ export type DoSearchTransactionReportRequest = Omit<
 
 export type DoSearchTransactionReportResponse = {
   transactions: ContractTransactionReportRecord[]
+
   count: number
   offset: number
 }
@@ -42,6 +43,7 @@ export default function handler(
 
   response.json({
     transactions: result.transactions,
+
     count: result.count,
     offset:
       Number.isFinite(requestedOffset) && requestedOffset >= 0

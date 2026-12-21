@@ -95,9 +95,7 @@ export default function getContractTransactionReport(
 
   const contractNumber = (filters.contractNumber ?? '').trim()
   if (contractNumber.length > 0) {
-    whereClauses.push(
-      "INSTR(LOWER(COALESCE(c.contractNumber, '')), ?) > 0"
-    )
+    whereClauses.push("INSTR(LOWER(COALESCE(c.contractNumber, '')), ?) > 0")
     sqlParameters.push(contractNumber.toLowerCase())
   }
 
@@ -188,6 +186,7 @@ export default function getContractTransactionReport(
 
   return {
     transactions,
+
     count: hasPaging ? count : transactions.length
   }
 }
