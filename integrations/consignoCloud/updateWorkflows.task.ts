@@ -1,12 +1,8 @@
-import { ScheduledTask } from '@cityssm/scheduled-task'
-import { minutesToMillis } from '@cityssm/to-millis'
-import { Range } from 'node-schedule'
+import { Cron } from 'croner'
 
 import getConsignoCloudContractMetadata from '../../database/getConsignoCloudContractMetadata.js'
 
 import pollWorkflow, { clearApiCache } from './pollWorkflow.js'
-
-const taskName = 'Update Consigno Workflows Task'
 
 const taskUser: User = {
   username: 'task.updateConsignoWorkflows',
@@ -38,19 +34,6 @@ async function updateConsignoWorkflows(): Promise<void> {
   clearApiCache()
 }
 
-/* eslint-disable @typescript-eslint/no-magic-numbers */
+const job = new Cron('@hourly', {}, updateConsignoWorkflows)
 
-const scheduledTask = new ScheduledTask(taskName, updateConsignoWorkflows, {
-  schedule: {
-    hour: new Range(0, 23),
-    minute: 0,
-    second: 0
-  },
-
-  minimumIntervalMillis: minutesToMillis(10),
-  startTask: true
-})
-
-/* eslint-enable @typescript-eslint/no-magic-numbers */
-
-await scheduledTask.runTask()
+await job.trigger()

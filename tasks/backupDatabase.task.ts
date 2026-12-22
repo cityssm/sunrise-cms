@@ -2,12 +2,11 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { debuglog } from 'node:util'
 
-import { ScheduledTask } from '@cityssm/scheduled-task'
 import {
   daysToMillis,
-  hoursToMillis,
   millisecondsInOneDay
 } from '@cityssm/to-millis'
+import { Cron } from 'croner'
 
 import { backupDatabase } from '../database/backupDatabase.js'
 import { DEBUG_NAMESPACE } from '../debug.config.js'
@@ -93,20 +92,10 @@ const backupHour = getConfigProperty('settings.databaseBackup.backupHour')
 
 const lastBackupDate = await getLastBackupDate()
 
-const scheduledTask = new ScheduledTask(taskName, runDatabaseBackup, {
-  schedule: {
-    hour: backupHour,
-    minute: 0,
-    second: 0
-  },
+const cronExpression = `0 0 ${backupHour} * * *`
 
-  lastRunMillis: lastBackupDate?.getTime(),
-  // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-  minimumIntervalMillis: hoursToMillis(6),
-
-  startTask: true
-})
+const job = new Cron(cronExpression, {}, runDatabaseBackup)
 
 if (Date.now() - (lastBackupDate?.getTime() ?? 0) > millisecondsInOneDay) {
-  await scheduledTask.runTask()
+  await job.trigger()
 }
