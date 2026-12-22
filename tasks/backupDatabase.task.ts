@@ -2,10 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { debuglog } from 'node:util'
 
-import {
-  daysToMillis,
-  millisecondsInOneDay
-} from '@cityssm/to-millis'
+import { daysToMillis, millisecondsInOneDay } from '@cityssm/to-millis'
 import { Cron } from 'croner'
 
 import { backupDatabase } from '../database/backupDatabase.js'
