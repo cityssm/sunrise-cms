@@ -64,7 +64,7 @@
     "@cityssm/ms-graph-mail": "^1.0.0",
     "@cityssm/ntfy-publish": "^1.1.1",
     "@cityssm/object-difference": "^0.1.0",
-    "@cityssm/pdf-puppeteer": "^8.0.0",
+    "@cityssm/pdf-puppeteer": "^8.1.0",
     "@cityssm/sqlite-session-store": "^0.1.1",
     "@cityssm/to-millis": "^1.0.1",
     "@cityssm/utils-datetime": "^1.5.0",
@@ -132,10 +132,8 @@
     }
   },
   "allowScripts": {
-    "@cityssm/pdf-puppeteer@8.0.0": true,
+    "@cityssm/pdf-puppeteer@8.1.0": true,
     "cypress@16.6.0": true,
-    "puppeteer@25.19.0": true,
-    "registry-js@1.16.1": true,
-    "win-version-info@6.0.1": true
+    "puppeteer@26.3.0": true
   }
 }
