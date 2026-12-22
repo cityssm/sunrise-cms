@@ -129,7 +129,9 @@
   "overrides": {
     "cypress-axe": {
       "cypress": "16.6.0"
-    }
+    },
+    "katex": "0.19.1",
+    "minimatch": "11.0.21"
   },
   "allowScripts": {
     "@cityssm/pdf-puppeteer@8.1.0": true,
