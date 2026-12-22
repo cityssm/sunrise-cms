@@ -108,7 +108,6 @@
     "@types/http-errors": "^2.0.5",
     "@types/multer": "^2.3.0",
     "@types/node": "^26.6.12",
-    "@types/node-schedule": "^2.1.8",
     "@types/node-windows": "^0.1.6",
     "@types/papaparse": "^5.5.3",
     "@types/tcp-port-used": "^1.0.4",
