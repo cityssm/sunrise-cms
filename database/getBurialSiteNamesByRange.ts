@@ -3,9 +3,9 @@
 import type { DatabaseSync } from 'node:sqlite'
 
 import fillBlockRange, {
-  calculateCartesianProductLength
+  calculateCartesianProductLength,
+  cartesianProduct
 } from '@cityssm/fill-block-range'
-import cartesianProduct from 'just-cartesian-product'
 
 import { buildBurialSiteName } from '../helpers/burialSites.helpers.js'
 import { getDatabaseConnection } from '../helpers/database.helpers.js'

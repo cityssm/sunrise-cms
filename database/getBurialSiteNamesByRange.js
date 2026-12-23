@@ -1,5 +1,4 @@
-import fillBlockRange, { calculateCartesianProductLength } from '@cityssm/fill-block-range';
-import cartesianProduct from 'just-cartesian-product';
+import fillBlockRange, { calculateCartesianProductLength, cartesianProduct } from '@cityssm/fill-block-range';
 import { buildBurialSiteName } from '../helpers/burialSites.helpers.js';
 import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import getCemetery from './getCemetery.js';
