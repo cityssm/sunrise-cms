@@ -113,7 +113,7 @@
     "@types/tcp-port-used": "^1.0.4",
     "axe-core": "^4.14.1",
     "cspell-cli": "^10.7.0",
-    "cypress": "^16.6.0",
+    "cypress": "^16.7.0",
     "cypress-axe": "^1.7.0",
     "editorconfig-checker": "^7.0.0",
     "eslint-config-cityssm": "^63.1.0",
@@ -128,14 +128,14 @@
   },
   "overrides": {
     "cypress-axe": {
-      "cypress": "16.6.0"
+      "cypress": "16.7.0"
     },
     "katex": "0.19.1",
     "minimatch": "11.0.21"
   },
   "allowScripts": {
     "@cityssm/pdf-puppeteer@8.1.0": true,
-    "cypress@16.6.0": true,
+    "cypress@16.7.0": true,
     "puppeteer@26.3.0": true
   }
 }
