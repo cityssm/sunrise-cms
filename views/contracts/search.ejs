@@ -73,36 +73,23 @@
                     <select id="searchFilter--contractTypeId" name="contractTypeId">
                       <option value=""><%= t('contracts.allContractTypes') %></option>
 
-                      <%
-                        let preneedHtml = ''
-                        let atNeedHtml = ''
-
-                        for (const contractType of contractTypes) {
-                          if (contractType.isPreneed) {
-                            preneedHtml += `
-                              <option value="${contractType.contractTypeId}">
-                                ${contractType.contractType}
-                              </option>
-                            `
-                          } else {
-                            atNeedHtml += `
-                              <option value="${contractType.contractTypeId}">
-                                ${contractType.contractType}
-                              </option>
-                            `
-                          }
-                        }
-                      %>
-
-                      <% if (preneedHtml !== '') { %>
+                      <% if (preneedContractTypes.length > 0) { %>
                       <optgroup label="<%= t('contracts.preneedContractTypes') %>">
-                        <%- preneedHtml %>
+                        <% for (const contractType of preneedContractTypes) { %>
+                        <option value="<%= contractType.contractTypeId %>">
+                          <%= contractType.contractType %>
+                        </option>
+                        <% } %>
                       </optgroup>
                       <% } %>
 
-                      <% if (atNeedHtml !== '') { %>
+                      <% if (atNeedContractTypes.length > 0) { %>
                       <optgroup label="<%= t('contracts.atNeedContractTypes') %>">
-                        <%- atNeedHtml %>
+                        <% for (const contractType of atNeedContractTypes) { %>
+                        <option value="<%= contractType.contractTypeId %>">
+                          <%= contractType.contractType %>
+                        </option>
+                        <% } %>
                       </optgroup>
                       <% } %>
                     </select>

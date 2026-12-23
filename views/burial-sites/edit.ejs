@@ -268,7 +268,7 @@
             <% if (burialSiteNameSegments.includeCemeteryKey ?? false) { %>
             <p class="control">
               <span class="button is-static">
-                <span id="burialSite--cemeteryKey"><%- burialSite.cemeteryKey ?? '&nbsp;' %></span>
+                <span id="burialSite--cemeteryKey"><%= burialSite.cemeteryKey ?? ' ' %></span>
                 <% if ((burialSiteNameSegments.separator ?? '') !== '') { %>
                 <%= burialSiteNameSegments.separator %>
                 <% } %>

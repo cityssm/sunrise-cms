@@ -29,7 +29,6 @@ declare const exports: {
   sunrise: Sunrise
 
   workdayDateString: string
-  workOrderStatuses: WorkOrderStatus[]
 }
 
 {
@@ -50,6 +49,10 @@ declare const exports: {
   const workdayContainer = document.querySelector(
     '#container--workday'
   ) as HTMLElement
+
+  const workOrderStatuses = JSON.parse(
+    workdayContainer.dataset.workOrderStatuses ?? '[]'
+  ) as WorkOrderStatus[]
 
   let incompleteMilestoneDays:
     DoGetWorkdayReportResponse['incompleteMilestoneDays'] | undefined
@@ -335,7 +338,7 @@ declare const exports: {
       (statusResponseJSON: DoUpdateWorkOrderResponse) => {
         if (statusResponseJSON.success) {
           workOrder.workOrderStatusId = Math.trunc(Number(selectElement.value))
-          workOrder.workOrderStatus = exports.workOrderStatuses.find(
+          workOrder.workOrderStatus = workOrderStatuses.find(
             (status) =>
               status.workOrderStatusId ===
               Math.trunc(Number(selectElement.value))
@@ -804,7 +807,7 @@ declare const exports: {
                           data-work-order-id="${cityssm.escapeHTML(String(workOrder.workOrderId))}"
                           aria-label="Work Order Status"
                         >
-                          ${exports.workOrderStatuses
+                          ${workOrderStatuses
                             .map(
                               (status) => /* html */ `
                                 <option

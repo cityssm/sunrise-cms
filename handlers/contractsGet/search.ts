@@ -6,7 +6,10 @@ import getFuneralHomes from '../../database/getFuneralHomes.js'
 import { getUnprocessedOrderFormCount } from '../../database/getOrderForms.js'
 import { getCachedBurialSiteTypes } from '../../helpers/cache/burialSiteTypes.cache.js'
 import { getCachedCemeteries } from '../../helpers/cache/cemeteries.cache.js'
-import { getCachedContractTypes } from '../../helpers/cache/contractTypes.cache.js'
+import {
+  getCachedAtNeedContractTypes,
+  getCachedPreneedContractTypes
+} from '../../helpers/cache/contractTypes.cache.js'
 import { getCachedServiceTypes } from '../../helpers/cache/serviceTypes.cache.js'
 import { getConfigProperty } from '../../helpers/config.helpers.js'
 import { i18next } from '../../helpers/i18n.helpers.js'
@@ -68,7 +71,10 @@ export default async function handler(
 
   const cemeteries = getCachedCemeteries()
   const burialSiteTypes = getCachedBurialSiteTypes()
-  const contractTypes = getCachedContractTypes()
+
+  const preneedContractTypes = getCachedPreneedContractTypes()
+  const atNeedContractTypes = getCachedAtNeedContractTypes()
+
   const funeralHomes = getFuneralHomes()
   const feeCategories = getFeeCategories({}, { includeFees: true })
   const serviceTypes = getCachedServiceTypes()
@@ -90,7 +96,10 @@ export default async function handler(
 
     burialSiteTypes,
     cemeteries,
-    contractTypes,
+
+    atNeedContractTypes,
+    preneedContractTypes,
+
     feeCategories,
     funeralHomes,
     serviceTypes,

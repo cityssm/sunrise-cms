@@ -18,6 +18,14 @@ export function getCachedContractTypeById(contractTypeId) {
     const cachedTypes = getCachedContractTypes();
     return cachedTypes.find((currentType) => currentType.contractTypeId === contractTypeId);
 }
+export function getCachedPreneedContractTypes(shouldIncludeDeletedRecords = false, connectedDatabase) {
+    const allContractTypes = getCachedContractTypes(shouldIncludeDeletedRecords, connectedDatabase);
+    return allContractTypes.filter((type) => type.isPreneed);
+}
+export function getCachedAtNeedContractTypes(shouldIncludeDeletedRecords = false, connectedDatabase) {
+    const allContractTypes = getCachedContractTypes(shouldIncludeDeletedRecords, connectedDatabase);
+    return allContractTypes.filter((type) => !type.isPreneed);
+}
 export function getCachedContractTypePrintsById(contractTypeId) {
     const contractType = getCachedContractTypeById(contractTypeId);
     if (contractType?.contractTypePrints === undefined ||

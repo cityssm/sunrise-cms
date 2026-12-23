@@ -15,6 +15,7 @@ export default function handler(request: Request, response: Response): void {
 
     cemeteries,
     workOrderStatuses: getCachedWorkOrderStatuses(),
+
     workdayDateString:
       request.query.workdayDateString ?? dateToString(new Date())
   })

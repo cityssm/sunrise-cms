@@ -6,6 +6,7 @@
     let renderedWorkOrders = [];
     const cemeteryFilterElement = document.querySelector('#filter--cemeteryId');
     const workdayContainer = document.querySelector('#container--workday');
+    const workOrderStatuses = JSON.parse(workdayContainer.dataset.workOrderStatuses ?? '[]');
     let incompleteMilestoneDays;
     function toggleWorkOrderMilestoneCompletion(clickEvent) {
         const toggleButtonElement = clickEvent.currentTarget;
@@ -187,7 +188,7 @@
         }, (statusResponseJSON) => {
             if (statusResponseJSON.success) {
                 workOrder.workOrderStatusId = Math.trunc(Number(selectElement.value));
-                workOrder.workOrderStatus = exports.workOrderStatuses.find((status) => status.workOrderStatusId ===
+                workOrder.workOrderStatus = workOrderStatuses.find((status) => status.workOrderStatusId ===
                     Math.trunc(Number(selectElement.value)))?.workOrderStatus;
                 bulmaJS.alert({
                     contextualColorName: 'success',
@@ -519,7 +520,7 @@
                           data-work-order-id="${cityssm.escapeHTML(String(workOrder.workOrderId))}"
                           aria-label="Work Order Status"
                         >
-                          ${exports.workOrderStatuses
+                          ${workOrderStatuses
                     .map((status) => `
                                 <option
                                   value="${status.workOrderStatusId}"

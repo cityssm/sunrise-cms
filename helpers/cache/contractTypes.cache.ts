@@ -50,6 +50,30 @@ export function getCachedContractTypeById(
   )
 }
 
+export function getCachedPreneedContractTypes(
+  shouldIncludeDeletedRecords = false,
+  connectedDatabase?: DatabaseSync
+): ContractType[] {
+  const allContractTypes = getCachedContractTypes(
+    shouldIncludeDeletedRecords,
+    connectedDatabase
+  )
+
+  return allContractTypes.filter((type) => type.isPreneed)
+}
+
+export function getCachedAtNeedContractTypes(
+  shouldIncludeDeletedRecords = false,
+  connectedDatabase?: DatabaseSync
+): ContractType[] {
+  const allContractTypes = getCachedContractTypes(
+    shouldIncludeDeletedRecords,
+    connectedDatabase
+  )
+
+  return allContractTypes.filter((type) => !type.isPreneed)
+}
+
 export function getCachedContractTypePrintsById(
   contractTypeId: number
 ): string[] {
