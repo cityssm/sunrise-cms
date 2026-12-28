@@ -74,7 +74,7 @@
     "chokidar": "^6.0.1",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
-    "croner": "^11.2.0",
+    "croner": "^11.2.1",
     "csrf-csrf": "^4.1.0",
     "date-holidays": "^4.0.1",
     "ejs": "^7.0.2",
